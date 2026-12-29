@@ -120,7 +120,7 @@
       ],
       "a": 0,
       "x": "Il paese porta il nome della fragola cilena.",
-      "block": "cl-frutillar-museo"
+      "block": "cl-frutillar-lungolago"
     },
     {
       "q": "Come si arriva a Peulla?",
@@ -213,7 +213,7 @@
       "text": "Il traghetto tra Dalcahue e l'isola di Quinchao va giorno e notte, e a piedi è gratis."
     },
     {
-      "block": "cl-frutillar-lungolago",
+      "block": "cl-frutillar-teatro",
       "text": "Il Teatro del Lago fu inaugurato nel 2010, dopo dodici anni di lavori."
     }
   ],
@@ -239,7 +239,7 @@
       "solo": "Conta le finestre della chiesa dal prato, senza contarne una due volte."
     },
     {
-      "block": "cl-frutillar-museo",
+      "block": "cl-frutillar-lungolago",
       "team": "Scegliete la casa di legno più bella della strada e spiegate perché."
     },
     {

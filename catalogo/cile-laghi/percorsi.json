@@ -68,6 +68,10 @@
               "at": "13:00"
             },
             {
+              "block": "cl-frutillar-teatro",
+              "at": "14:30"
+            },
+            {
               "link": "cl-bus-puerto-varas-frutillar",
               "back": true
             }

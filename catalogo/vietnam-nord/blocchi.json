@@ -1,0 +1,763 @@
+{
+ "format": 2,
+ "blocks": [
+  {
+   "id": "vn-hoan-kiem",
+   "destination": "vietnam-nord",
+   "base": "hanoi",
+   "name": "Il lago della spada e il tempio sul ponte rosso",
+   "category": "tempio",
+   "ll": [
+    21.0307,
+    105.8524
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 1.8,
+   "optional": false,
+   "weather": false,
+   "text": "Un lago in mezzo alla città, con una torre su un'isoletta: qui, dice la leggenda, una tartaruga d'oro si riprese la spada del re. Il giro a piedi è di mezz'ora. Su un ponte di legno rosso si entra nel tempio di Ngoc Son. All'alba c'è chi fa ginnastica, la sera la torre è illuminata.",
+   "car_free": true,
+   "open": [
+    "07:00",
+    "17:00"
+   ],
+   "cost_note": "50.000 dong per il tempio di Ngoc Son; il lago è gratis.",
+   "art": "vnlago",
+   "photo": "hoan-kiem",
+   "chapter": "hoan-kiem",
+   "level": "researched",
+   "sources": [
+    "https://vietnam.travel/things-to-do/11-must-see-attractions-ha-noi/",
+    "https://www.vietnamtourism.com/en/places/hanoi/ngoc-son-temple",
+    "https://www.roughguides.com/vietnam/hanoi-and-around/hoan-kiem-district/",
+    "https://www.routard.com/fr/guide/asie/vietnam/hanoi-et-le-nord/hanoi/lac-hoan-kiem",
+    "https://www.routard.com/fr/guide/asie/vietnam/hanoi-et-le-nord/hanoi"
+   ],
+   "checked_at": "2026-12-29",
+   "warning": "Nel tempio spalle e ginocchia coperte. Chiude alle 18, il sabato e la domenica alle 21. Dal venerdì sera alla domenica sera le strade intorno al lago sono solo per i pedoni."
+  },
+  {
+   "id": "vn-quartiere-vecchio",
+   "destination": "vietnam-nord",
+   "base": "hanoi",
+   "name": "Il quartiere vecchio delle 36 strade",
+   "category": "citta",
+   "ll": [
+    21.0345,
+    105.852
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Ogni strada porta il nome di un mestiere: la strada della seta, quella dello zucchero, quella della carta. Le case sono strette e lunghe, i marciapiedi pieni di pentole e sgabelli. Il modo giusto è perdersi: il tempio di Bach Ma, il mercato di Dong Xuan, una casa antica in Ma May e una zuppa seduti bassi.",
+   "car_free": true,
+   "open": "any",
+   "warning": "I motorini non si fermano: si attraversa piano, senza correre e senza tornare indietro. Borse davanti e telefono in tasca, soprattutto al mercato della sera.",
+   "art": "vnvecchia",
+   "photo": "quartiere-vecchio",
+   "chapter": "quartiere-vecchio",
+   "level": "researched",
+   "sources": [
+    "https://vietnam.travel/things-to-do/11-must-see-attractions-ha-noi/",
+    "https://www.roughguides.com/vietnam/hanoi-and-around/the-old-quarter/",
+    "https://www.routard.com/fr/guide/asie/vietnam/hanoi-et-le-nord/hanoi",
+    "https://wander-lush.org/hanoi-old-quarter-photography/"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "vn-tempio-letteratura",
+   "destination": "vietnam-nord",
+   "base": "hanoi",
+   "name": "Il Tempio della Letteratura",
+   "category": "tempio",
+   "ll": [
+    21.0287,
+    105.8356
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 2.5,
+   "optional": false,
+   "weather": false,
+   "text": "Cinque cortili uno dopo l'altro, silenziosi in mezzo ai motorini. È dedicato a Confucio dal 1070, e qui nacque la prima università del Vietnam. Nel terzo cortile ci sono 82 stele di pietra sulle spalle di altrettante tartarughe: portano i nomi di chi superava gli esami.",
+   "car_free": true,
+   "open": [
+    "08:00",
+    "16:00"
+   ],
+   "cost_note": "70.000 dong (pagina letta il 29 dicembre 2026). Si paga in contanti. Una guida più vecchia dice ancora 30.000.",
+   "art": "vntempio",
+   "photo": "tempio-letteratura",
+   "chapter": "tempio-letteratura",
+   "level": "researched",
+   "sources": [
+    "https://vietnam.travel/things-to-do/11-must-see-attractions-ha-noi/",
+    "https://www.vietnamtourism.com/en/temple-of-literature-in-hanoi-tickets-dress-code-and-what-to-look-at",
+    "https://www.roughguides.com/vietnam/hanoi-and-around/ba-dinh-district/",
+    "https://www.roughguides.com/vietnam/things-to-do-hanoi/"
+   ],
+   "checked_at": "2026-12-29",
+   "warning": "L'ente del turismo scrive che il lunedì è chiuso, altre guide no: di lunedì si controlla prima. Ultima entrata alle 16:30. Durante il Tet chiude per alcuni giorni. Spalle e ginocchia coperte."
+  },
+  {
+   "id": "vn-marionette",
+   "destination": "vietnam-nord",
+   "base": "hanoi",
+   "name": "Le marionette sull'acqua",
+   "category": "museo",
+   "ll": [
+    21.0317,
+    105.8535
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 5.4,
+   "optional": false,
+   "weather": false,
+   "text": "Il palco è una vasca. Draghi, contadini e pesci ballano sull'acqua, mossi da persone nascoste dietro una tenda, con i musicisti accanto. È un'arte nata nelle risaie del Fiume Rosso. Il teatro Thang Long è all'angolo nord-est del lago: non serve capire la lingua.",
+   "car_free": true,
+   "cost_note": "Da 100.000 a 200.000 dong secondo il posto: qui contato quello di mezzo. Per fare foto si pagano 20.000 dong in più.",
+   "book_ahead": true,
+   "warning": "Dal lunedì al sabato alle 16:10, 17:20, 18:30 e 20:00; la domenica anche la mattina. Dura 50 minuti. Da novembre a marzo i posti della sera finiscono giorni prima. Gli orari si rileggono sul sito del teatro.",
+   "art": "vnmarionette",
+   "photo": "marionette",
+   "chapter": "marionette",
+   "level": "researched",
+   "sources": [
+    "https://vietnam.travel/things-to-do/11-must-see-attractions-ha-noi/",
+    "https://www.vietnamtourism.com/en/thang-long-water-puppet-theatre-in-hanoi-showtimes-tickets-and-how-long-it-lasts",
+    "https://www.roughguides.com/vietnam/hanoi-and-around/",
+    "https://www.roughguides.com/vietnam/things-to-do-hanoi/"
+   ],
+   "checked_at": "2026-12-29",
+   "open": [
+    "16:10",
+    "20:00"
+   ]
+  },
+  {
+   "id": "vn-tran-quoc",
+   "destination": "vietnam-nord",
+   "base": "hanoi",
+   "name": "Il lago dell'Ovest e la pagoda di Tran Quoc",
+   "category": "tempio",
+   "ll": [
+    21.0479,
+    105.8368
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Tra due laghi passa una strada con gli alberi. Da un lato, su una lingua di terra, c'è la pagoda più antica di Hanoi, con una torre alta e nuova che si specchia nell'acqua. Accanto, il piccolo lago di Truc Bach con i caffè, e il tempio di Quan Thanh con la sua grande statua nera di bronzo.",
+   "car_free": true,
+   "open": [
+    "13:30",
+    "17:00"
+   ],
+   "warning": "La pagoda chiude a metà giornata, dalle 11:30 alle 13:30, e poi alle 18. All'ingresso guardano come si è vestiti: spalle e ginocchia coperte. Si parla piano: ci vivono i monaci.",
+   "art": "vnpagoda",
+   "photo": "tran-quoc",
+   "chapter": "tran-quoc",
+   "level": "researched",
+   "sources": [
+    "https://www.vietnamtourism.com/en/tran-quoc-pagoda-in-hanoi-opening-hours-dress-code-and-what-to-see",
+    "https://www.roughguides.com/vietnam/hanoi-and-around/west-lake/",
+    "https://wander-lush.org/interesting-places-in-hanoi-truc-bach-lake/"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "vn-cattedrale",
+   "destination": "vietnam-nord",
+   "base": "hanoi",
+   "name": "La cattedrale di San Giuseppe",
+   "category": "citta",
+   "ll": [
+    21.0287,
+    105.8489
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 0.7,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Due torri grigie che sembrano arrivate dalla Francia, e davanti una piazza di sgabelli e tè al limone. Fu costruita negli anni Ottanta dell'Ottocento, pagata anche con due lotterie. Da fuori si guarda sempre; si entra dalla porticina sul lato, di solito tra le 8 e le 11 e tra le 14 e le 17.",
+   "car_free": true,
+   "open": "any",
+   "art": "vnvecchia",
+   "photo": "cattedrale",
+   "chapter": "cattedrale",
+   "level": "researched",
+   "sources": [
+    "https://vietnam.travel/things-to-do/11-must-see-attractions-ha-noi/",
+    "https://www.vietnamtourism.com/en/st-joseph-s-cathedral-hanoi-history-mass-times-opening-hours",
+    "https://www.roughguides.com/vietnam/hanoi-and-around/hoan-kiem-district/"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "vn-trang-an",
+   "destination": "vietnam-nord",
+   "base": "tam-coc",
+   "name": "Le grotte di Trang An in barca",
+   "category": "barca",
+   "ll": [
+    20.2527,
+    105.9182
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 3.5,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": 9,
+   "optional": false,
+   "weather": true,
+   "text": "Una barca, una persona che rema e acqua ferma tra monti verticali. Si entra in grotte basse, al buio, e si esce in valli chiuse dove si sente solo il remo. Ogni tanto si scende in un piccolo tempio. È patrimonio dell'umanità, e il giro dura da due ore e mezza a tre. Ci sono tre percorsi: il secondo è quello di mezzo.",
+   "open": [
+    "07:00",
+    "14:30"
+   ],
+   "cost_note": "250.000 dong con la barca, in contanti (pagine lette il 29 dicembre 2026). La mancia a chi rema, 50-100.000 dong a barca, non è contata: vivono anche di quella.",
+   "warning": "Il giubbotto di salvataggio si tiene addosso. Tra le 9 e le 13, e nelle feste, il molo è pieno: si va presto.",
+   "art": "vngrotta",
+   "photo": "trang-an",
+   "chapter": "trang-an",
+   "level": "researched",
+   "sources": [
+    "https://vietnam.travel/things-to-do/guide-boat-tours-ninh-binh/",
+    "https://www.vietnamtourism.com/en/trang-an-boat-tours-the-complete-guide-to-ninh-binh-s-karst-waterways",
+    "https://wander-lush.org/ninh-binh-from-hanoi-ninh-binh-itinerary/",
+    "https://www.routard.com/fr/guide/asie/vietnam/hanoi-et-le-nord/ninh-binh/hoa-lu",
+    "https://www.roughguides.com/vietnam/the-northern-coast/tam-coc/"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "vn-tam-coc",
+   "destination": "vietnam-nord",
+   "base": "tam-coc",
+   "name": "Tam Coc, tre grotte tra il riso",
+   "category": "barca",
+   "ll": [
+    20.2159,
+    105.9368
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2.2,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 7,
+   "optional": false,
+   "weather": true,
+   "text": "Il fiume passa in mezzo ai campi di riso e sotto tre grotte: la prima è lunga 127 metri. Chi rema spesso usa i piedi. Il riso è verde in marzo e aprile e dorato tra maggio e giugno; d'inverno i campi sono solo acqua e terra scura. Il molo è in paese, si arriva a piedi.",
+   "open": [
+    "08:00",
+    "15:00"
+   ],
+   "car_free": true,
+   "cost_note": "120.000 dong a testa più 150.000 per la barca, qui divisi per due (letto il 29 dicembre 2026). La mancia a chi rema non è contata.",
+   "warning": "In barca c'è poca ombra. Possono insistere per vendere bibite e ricami: basta un no gentile.",
+   "art": "vnbarca",
+   "photo": "tam-coc",
+   "chapter": "tam-coc",
+   "level": "researched",
+   "sources": [
+    "https://vietnam.travel/things-to-do/guide-boat-tours-ninh-binh/",
+    "https://www.vietnamtourism.com/en/tam-coc-bich-ong-entrance-fees-boat-ride-best-season",
+    "https://www.vietnamtourism.com/en/ninh-binh-things-to-do-caves-rivers-and-rice-paddies",
+    "https://wander-lush.org/ninh-binh-from-hanoi-ninh-binh-itinerary/",
+    "https://www.routard.com/fr/guide/asie/vietnam/hanoi-et-le-nord/ninh-binh/grottes-de-tam-coc-baie-d-along-terrestre",
+    "https://www.roughguides.com/vietnam/the-northern-coast/tam-coc/"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "vn-hoa-lu",
+   "destination": "vietnam-nord",
+   "base": "tam-coc",
+   "name": "Hoa Lu, l'antica capitale",
+   "category": "storia",
+   "ll": [
+    20.2849,
+    105.9051
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 3.6,
+   "optional": false,
+   "weather": false,
+   "text": "Mille anni fa la capitale era qui, chiusa tra i monti come dietro un muro. Dei palazzi resta poco, ma ci sono due templi del Seicento, scuri e pieni di draghi, dedicati ai re Dinh Tien Hoang e Le Dai Hanh. I bambini dei paesi vicini ci passano in bicicletta.",
+   "open": [
+    "08:00",
+    "16:00"
+   ],
+   "cost_note": "Le pagine lette non sono d'accordo: da 20.000 a 100.000 dong. Qui è contato il prezzo più alto.",
+   "warning": "Nei templi si entra con spalle e ginocchia coperte.",
+   "art": "vnhoalu",
+   "photo": "hoa-lu",
+   "chapter": "hoa-lu",
+   "level": "researched",
+   "sources": [
+    "https://vietnam.travel/things-to-do/10-must-do-activities-ninh-binh/",
+    "https://www.vietnamtourism.com/en/ninh-binh-things-to-do-caves-rivers-and-rice-paddies",
+    "https://www.vietnamtourism.com/en/bai-dinh-pagoda-a-complete-guide-to-vietnam-s-largest-temple-complex",
+    "https://wander-lush.org/ninh-binh-from-hanoi-ninh-binh-itinerary/",
+    "https://www.routard.com/fr/guide/asie/vietnam/hanoi-et-le-nord/ninh-binh/hoa-lu",
+    "https://www.roughguides.com/vietnam/the-northern-coast/"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "vn-bich-dong",
+   "destination": "vietnam-nord",
+   "base": "tam-coc",
+   "name": "La pagoda di Bich Dong nella roccia",
+   "category": "tempio",
+   "ll": [
+    20.2064,
+    105.9093
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Un ponticello, uno stagno di loto e un portale sotto la parete. La prima pagoda è in piano; le altre due stanno più su, una dentro una grotta con la campana. Ci si arriva in bicicletta da Tam Coc, due chilometri tra i campi: chi non vuole fare gradini si ferma alla prima.",
+   "car_free": true,
+   "open": [
+    "07:00",
+    "16:00"
+   ],
+   "warning": "I gradini per le pagode alte sono ripidi, lisci e bui in un punto: scarpe con la suola buona e la luce del telefono. Nei templi spalle e ginocchia coperte.",
+   "art": "vnhoalu",
+   "photo": "bich-dong",
+   "chapter": "bich-dong",
+   "level": "researched",
+   "sources": [
+    "https://vietnam.travel/things-to-do/10-must-do-activities-ninh-binh/",
+    "https://www.vietnamtourism.com/en/bich-dong-pagoda-the-complete-guide-to-ninh-binh-s-cliff-carved-sanctuary",
+    "https://wander-lush.org/ninh-binh-from-hanoi-ninh-binh-itinerary/",
+    "https://www.routard.com/fr/guide/asie/vietnam/hanoi-et-le-nord/ninh-binh/grottes-de-tam-coc-baie-d-along-terrestre",
+    "https://www.roughguides.com/vietnam/the-northern-coast/tam-coc/"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "vn-hang-mua",
+   "destination": "vietnam-nord",
+   "base": "tam-coc",
+   "name": "La scala del drago di Hang Mua",
+   "category": "panorama",
+   "ll": [
+    20.2275,
+    105.9325
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2,
+   "difficulty": 3,
+   "wild": 2,
+   "cost_eur": 7.2,
+   "optional": true,
+   "weather": true,
+   "text": "Quasi 500 gradini ripidi salgono su un monte dove un drago di pietra sta sdraiato in cima. Da lassù si vedono il fiume di Tam Coc, i campi e tutti i monti intorno. È bellissimo al tramonto, ma ci vanno tutti, non c'è ombra e non ci sono luci: si scende prima che faccia buio.",
+   "alternative": "Chi non vuole salire resta tra gli stagni in basso, o gira in bicicletta tra i campi di Tam Coc.",
+   "open": [
+    "06:30",
+    "16:00"
+   ],
+   "cost_note": "Le pagine lette non sono d'accordo: 100, 150 o 200.000 dong. Qui è contato il prezzo più alto, quello dell'ente del turismo.",
+   "warning": "Gradini alti, senza ombra e senza luci. Con il sole forte o la pietra bagnata si rinuncia.",
+   "walk": {
+    "km": null,
+    "up_m": null,
+    "hours": 1.5
+   },
+   "art": "vnscale",
+   "photo": "hang-mua",
+   "chapter": "hang-mua",
+   "level": "researched",
+   "sources": [
+    "https://www.vietnamtourism.com/en/hang-mua-viewpoint-mua-caves-ninh-binh-history-the-climb",
+    "https://vietnam.travel/things-to-do/10-must-do-activities-ninh-binh/",
+    "https://wander-lush.org/ninh-binh-from-hanoi-ninh-binh-itinerary/",
+    "https://www.routard.com/fr/guide/asie/vietnam/hanoi-et-le-nord/ninh-binh/grottes-de-tam-coc-baie-d-along-terrestre"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "vn-van-long",
+   "destination": "vietnam-nord",
+   "base": "tam-coc",
+   "name": "La laguna di Van Long",
+   "category": "barca",
+   "ll": [
+    20.3731,
+    105.8731
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2.5,
+   "difficulty": 1,
+   "wild": 4,
+   "cost_eur": 1.8,
+   "optional": false,
+   "weather": true,
+   "text": "Un'acqua bassa e trasparente ai piedi delle rocce, dove si va in barca piatta, piano. Qui vive il langur di Delacour, una scimmia nera con i fianchi bianchi che si trova solo nel nord del Vietnam. Ci sono spatole, aironi e pochissimo rumore. Con un binocolo è un'altra cosa.",
+   "open": [
+    "07:00",
+    "15:00"
+   ],
+   "cost_note": "Circa 100.000 dong per tutta la barca, qui divisi per due: lo dice una sola guida, da verificare sul posto.",
+   "warning": "Gli animali sono liberi: vederli non è sicuro, e la mattina presto è il momento migliore. Non si chiede a chi rema di avvicinarsi.",
+   "art": "vnlaguna",
+   "photo": "van-long",
+   "chapter": "van-long",
+   "level": "researched",
+   "sources": [
+    "https://vietnam.travel/things-to-do/guide-boat-tours-ninh-binh/",
+    "https://www.vietnamtourism.com/en/ninh-binh-s-quiet-corners-where-locals-go-after-tam-coc",
+    "https://wander-lush.org/ninh-binh-from-hanoi-ninh-binh-itinerary/",
+    "https://www.roughguides.com/vietnam/the-northern-coast/"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "vn-lan-ha",
+   "destination": "vietnam-nord",
+   "base": "cat-ba",
+   "name": "La baia di Lan Ha in barca",
+   "category": "barca",
+   "ll": [
+    20.76,
+    107.12
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 6,
+   "difficulty": 1,
+   "wild": 4,
+   "cost_eur": 36.1,
+   "optional": false,
+   "weather": true,
+   "text": "Una giornata in barca tra centinaia di isole di roccia, verdi in cima e ripide sui lati. È la baia accanto a Ha Long, con le stesse forme e meno navi. Si passa davanti ai villaggi galleggianti e agli allevamenti di ostriche, e ci si ferma in qualche spiaggetta. Chi vuole sale in kayak.",
+   "book_ahead": true,
+   "cost_note": "Da 400.000 a 1.000.000 di dong per la giornata, secondo la barca e il gruppo: contato il prezzo più alto.",
+   "warning": "Solo di giorno: il governo britannico chiede prudenza per le notti in barca. Con l'allerta vento non si esce. Si guarda che ci siano i giubbotti. L'acqua d'inverno è a 18-20 gradi, e in mare c'è plastica.",
+   "art": "vnbaia",
+   "photo": "lan-ha",
+   "chapter": "lan-ha",
+   "level": "researched",
+   "sources": [
+    "https://vietnam.travel/things-to-do/lan-ha-bay-gliding-through-emerald-waters/",
+    "https://www.vietnamtourism.com/en/cat-ba-island-things-to-do-the-complete-2026-travel-guide",
+    "https://www.vietnamtourism.com/en/lan-ha-bay-cruise-from-cat-ba",
+    "https://www.roughguides.com/vietnam/the-northern-coast/",
+    "https://wander-lush.org/halong-bay-alternative/"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "vn-forte",
+   "destination": "vietnam-nord",
+   "base": "cat-ba",
+   "name": "Il forte dei cannoni",
+   "category": "panorama",
+   "ll": [
+    20.7265,
+    107.0525
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 1.4,
+   "optional": true,
+   "weather": true,
+   "text": "In cima al monte sopra il paese ci sono vecchi cannoni, trincee e bunker. Ma si sale per la vista: da una parte il porto, dall'altra la baia piena di isole. È il posto più bello dell'isola al tramonto. La strada è ripida: ci si fa portare in taxi, poi restano quindici o venti minuti a piedi in salita.",
+   "alternative": "La passeggiata sul porto, in piano, con le barche dei pescatori.",
+   "cost_note": "40.000 dong, più il taxi: circa 40.000 dong a corsa.",
+   "warning": "Il forte apre alle 7 e chiude alle 19 (una sola fonte, letta a dicembre 2026). Per scendere col buio serve la luce del telefono.",
+   "art": "vnforte",
+   "photo": "forte",
+   "chapter": "forte",
+   "level": "researched",
+   "sources": [
+    "https://www.vietnamtourism.com/en/cat-ba-island-things-to-do-the-complete-2026-travel-guide",
+    "https://www.vietnamtourism.com/en/how-to-get-around-cat-ba-island-the-complete-transport-guide-for-2026",
+    "https://www.roughguides.com/vietnam/the-northern-coast/",
+    "https://wander-lush.org/halong-bay-alternative/",
+    "https://www.routard.com/fr/guide/asie/vietnam/hanoi-et-le-nord/baie-d-along-vinh-ha-long"
+   ],
+   "checked_at": "2026-12-29",
+   "open": "sunset"
+  },
+  {
+   "id": "vn-cat-co",
+   "destination": "vietnam-nord",
+   "base": "cat-ba",
+   "name": "Le spiagge di Cat Co",
+   "category": "spiaggia",
+   "ll": [
+    20.7241,
+    107.053
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2.5,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": true,
+   "text": "Tre piccole spiagge chiuse tra le rocce, a quindici o venti minuti a piedi dal paese. Un sentiero sopra il mare le unisce. A maggio e a ottobre si fa il bagno; d'inverno si cammina, si guarda e si torna a mangiare pesce al porto.",
+   "car_free": true,
+   "open": "light",
+   "art": "vnspiaggia",
+   "photo": "cat-co",
+   "chapter": "cat-co",
+   "level": "researched",
+   "sources": [
+    "https://www.vietnamtourism.com/en/best-beaches-on-cat-ba-island-the-complete-2026-guide",
+    "https://www.roughguides.com/vietnam/the-northern-coast/"
+   ],
+   "checked_at": "2026-12-29",
+   "warning": "Sul lungomare c'è un grande cantiere: nei giorni di lavoro si sente e si vede, e qualche marciapiede è chiuso."
+  },
+  {
+   "id": "vn-parco-cat-ba",
+   "destination": "vietnam-nord",
+   "base": "cat-ba",
+   "name": "Il parco nazionale di Cat Ba",
+   "category": "natura",
+   "ll": [
+    20.7998,
+    106.999
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 3.5,
+   "difficulty": 3,
+   "wild": 4,
+   "cost_eur": 2.9,
+   "optional": true,
+   "weather": true,
+   "text": "Metà dell'isola è foresta su monti di roccia, con grotte e farfalle. Il sentiero più famoso sale alla cima di Ngu Lam, con la vista su un mare di colline verdi. Qui vive il langur di Cat Ba, una delle scimmie più rare del mondo: ne restano poche decine, e quasi mai si fanno vedere.",
+   "alternative": "Una mattina lenta sulle spiagge di Cat Co.",
+   "cost_note": "80.000 dong con la grotta di Trung Trang, in contanti. Il taxi, 150-200.000 dong a tratta, non è contato.",
+   "warning": "Gradini alti, e alla fine rocce dove si usano le mani; con la pioggia si scivola. Acqua, repellente e scarpe chiuse. All'uscita non ci sono taxi: ci si mette d'accordo per il ritorno.",
+   "walk": {
+    "km": 5,
+    "up_m": null,
+    "hours": 3
+   },
+   "art": "vnbaia",
+   "photo": "parco-cat-ba",
+   "chapter": "parco-cat-ba",
+   "level": "researched",
+   "sources": [
+    "https://www.vietnamtourism.com/en/cat-ba-national-park-the-complete-hiking-wildlife-guide-2026",
+    "https://www.roughguides.com/vietnam/the-northern-coast/",
+    "https://wander-lush.org/best-vietnam-national-parks-trekking/"
+   ],
+   "checked_at": "2026-12-29",
+   "open": [
+    "07:00",
+    "13:00"
+   ]
+  }
+ ]
+}

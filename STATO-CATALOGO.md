@@ -31,6 +31,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | Transilvania | `transilvania` | 25 | 10 | 4 (4) |
 | Costa turca, la Licia | `turchia-licia` | 26 | 2 | 2 (2) |
 | Vilnius, Riga e Tallinn | `baltici` | 25 | 12 | 5 (5) |
+| Vietnam del Nord | `vietnam-nord` | 16 | 15 | 2 (2) |
 
 (To count again: `blocchi.json`, `bozze.json`, `percorsi.json` of each folder.)
 
@@ -69,6 +70,8 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 
 ## Open
 
+**Northern Vietnam, two trips without a car, online since 29 December 2026, with Daniele's yes.** Hanoi and Ninh Binh in 7 days (about 55 euros a day), Hanoi, Cat Ba and Ninh Binh in 10 (about 50), October to May. Answers with fewer than three trips and with none: 320 and 14 to 282 and 13; without a car 1,144 and 37 to 950 and 35. Details in `stato/vietnam-nord.md`.
+
 **Five cheap winter trips without a car, 29 December 2026, online.** Baltic capitals 13 and 7 days (all year), Nile 11, Thailand 13 and 6; only places and photos already here. Answers with fewer than three trips and with none: 584 and 15 to 320 and 14; without a car 1,965 and 45 to 1,144 and 37. With `claude/vietnam-nord` too: 464 and 13 to 264 and 13, 1,494 and 40 to 881 and 33. Details in `stato/baltici.md`, `egitto-nilo.md`, `thailandia.md`. What is left is mostly summer + cold + cheap: next destination in `stato/viaggi.md`.
 
 **Five more trips without a car, 29 December 2026, online with Daniele's yes.** Tenerife 11 and 5 days, Tatra 8 and 11, southern Sri Lanka 11, all with places and photos already here. Answers without a car (29,700) with fewer than three trips: 3,627 to 1,965; empty: 66 to 45. With `claude/vietnam-nord` too: 1,494 and 40. Details in the three files of `stato/`.
@@ -76,6 +79,8 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | What | When |
 |---|---|
 | Vilnius, Riga and Tallinn: summer times of all the trains (works between Tapa and Tartu), Riga-Sigulda trains and Turaida bus, beds in July and August: `stato/baltici.md` | March and May 2027 |
+| Chile, the lakes and Chiloé: facts and plan in the chat of `claude/cile-laghi`; first good photos, looked at one by one, in `stato/cile-laghi-foto.md` (tool: `strumenti/foto-comuni.py`) | January 2027 |
+| Northern Vietnam: two trips online since 29 December 2026. The mountain trip needs 10 more photos, the Hospital Cave one (`stato/vietnam-nord-foto.md`). To read again: boat, car and van prices: `stato/vietnam-nord.md` | photos now, prices September 2027 |
 | Georgia: online since 29 December 2026. Open: Svaneti (no source for the temperatures), minibus law, Vardzia, bus hours from Batumi: `stato/georgia.md` | Spring 2027 |
 | Sri Lanka: online since 28 December 2026, with Daniele's yes. Open: Tickets, trains and parks on the official pages (the sites do not open from here), beds, train Nanu Oya to Ella: `stato/sri-lanka.md` | January 2027 |
 | Azores: summer ferry times, dates of the shuttle at Lagoa do Fogo, two places that wait for a photo: `stato/azzorre.md` | March to June 2027 |

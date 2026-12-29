@@ -23,6 +23,10 @@
       0
     ],
     "frutillar-lungolago": [
+      "cllago",
+      0
+    ],
+    "frutillar-teatro": [
       "clfrutillar",
       1
     ],
@@ -89,12 +93,18 @@
       "checked": true
     },
     "frutillar-museo": {
-      "t": "Il paese delle fragoline",
-      "s": "Frutillar viene da «frutilla», la fragola cilena. Lo fondarono nel 1856, e il paese crebbe intorno al molo. Le case di legno sono tenute così bene che a volte sembra un museo tutto intero. Quello vero ha un mulino ad acqua, la casa del fabbro e un campanile.",
+      "t": "I cavalli che giravano in tondo",
+      "s": "Qui piove così tanto che anche il grano si lavorava al coperto. Nel granaio rotondo si facevano trottare i cavalli in cerchio, senza ferri, per separare i chicchi dalle spighe. Fuori pioveva, dentro si trebbiava. Quello del museo ha il tetto a punta e si chiama Campanario.",
       "f": "I coloni tedeschi erano sul lago dal 1852.",
       "checked": true
     },
     "frutillar-lungolago": {
+      "t": "Il paese delle fragoline",
+      "s": "Frutillar viene da «frutilla», la fragola cilena. Lo fondarono nel 1856, e il paese crebbe intorno al molo. Le case di legno in fila davanti all'acqua sono tenute così bene che a volte sembra un museo tutto intero.",
+      "f": "Il paese è fatto di due quartieri: Bajo, sul lago, e Alto.",
+      "checked": true
+    },
+    "frutillar-teatro": {
       "t": "Un teatro venuto da un incendio",
       "s": "Nel 1996 bruciò l'Hotel Frutillar, e le settimane di musica del paese restarono senza casa. Così si decise di costruire un teatro vero, proprio sulla riva. Ci vollero dodici anni. Oggi ha una sala per più di mille persone e un vulcano come vicino di casa.",
       "f": "Dal 2017 Frutillar è una città creativa della musica per l'Unesco.",

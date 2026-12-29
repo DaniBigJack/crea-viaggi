@@ -1,0 +1,42 @@
+ok    1 «siamo in due, una settimana a settembre, ci piace il mare e mangiare bene, non vogliamo spendere una follia» 43s 1125+22 token [non vogliamo spendere una follia] {"budget":{"v":0,"per":"non vogliamo spendere una follia"}}
+ok    2 «Vorrei portare mia figlia di 6 anni a vedere gli animali, 10 giorni ad agosto» 11s 1159+20 token [Vorrei portare mia figlia di 6 anni a vedere gli animali] {"selvaggio":{"v":4,"per":"vedere gli animali"}}
+ok    3 «cerco un posto tranquillo per staccare dal lavoro, massimo 5 giorni a ottobre» 5s 1158+7 token [cerco un posto tranquillo per staccare dal lavoro] {}
+ok    4 «quattro amiche, ponte del primo maggio, vogliamo divertirci e uscire la sera» 15s 1133+21 token [ponte del primo maggio, vogliamo divertirci e uscire la sera] {"selvaggio":{"v":1,"per":"uscire la sera"}}
+ok    5 «mio marito ha avuto un infarto l'anno scorso quindi niente di pesante» 11s 1161+20 token [mio marito ha avuto un infarto l'anno scorso quindi niente di pesante] {"fatica":{"v":2,"per":"niente di pesante"}}
+ok    6 «a gennaio, dove si possa fare il bagno» 8s 1152+19 token [dove si possa fare il bagno] {"clima":{"v":2,"per":"fare il bagno"}}
+ok    7 «due settimane a luglio, io soffro molto l'umidità» 10s 1155+24 token [io soffro molto l'umidità] {"clima":{"v":1,"per":"soffro molto l'umidità"}}
+ok    8 «abbiamo un budget risicato ma tanta voglia di vedere posti nuovi» 10s 1109+7 token [tanta voglia di vedere posti nuovi] {}
+ok    9 «siamo una famiglia con un bimbo piccolo, ci serve un alloggio pulito e un supermercato vicino» 15s 1168+21 token [siamo una famiglia con un bimbo piccolo, ci serve un alloggio pulito e un supermercato vicino] {"selvaggio":{"v":1,"per":"supermercato vicino"}}
+ok    10 «è il nostro anniversario e per una volta vogliamo trattarci bene» 8s 1159+20 token [è il nostro anniversario e per una volta vogliamo trattarci bene] {"budget":{"v":2,"per":"vogliamo trattarci bene"}}
+NO    11 «non abbiamo mai fatto trekking ma ci piacerebbe provare con qualcosa di semplice» 8s 1154+19 token [ci piacerebbe provare con qualcosa di semplice] {"budget":{"v":0,"per":"qualcosa di semplice"}}  -> budget: 0 invece di ; fatica: aperta invece di 2
+ok    12 «mi piacerebbe dormire in rifugio e camminare tutto il giorno, sono allenato» 14s 1108+22 token [mi piacerebbe dormire in rifugio e camminare tutto il giorno] {}
+ok    13 «ho 19 anni, primo viaggio da sola, ho messo da parte pochi risparmi» 13s 1087+22 token [primo viaggio da sola, ho messo da parte pochi risparmi] {}
+NO    14 «vorremmo vedere l'aurora, abbiamo già le tute da sci» 11s 1153+7 token [vorremmo vedere l'aurora] {}  -> clima: aperta invece di 0
+NO    15 «io e mio padre, lui ha 78 anni e cammina col bastone»  -> fatica: aperta invece di 1,2; persone: aperta invece di 2
+ok    16 «non mi fido a guidare all'estero, meglio pullman e treni» 10s 1164+23 token [non mi fido a guidare all'estero, meglio pullman e treni] {"senza":{"v":1,"per":"non mi fido a guidare"}}
+NO    17 «ci basta un ostello, i soldi li teniamo per le esperienze» 9s 1154+23 token [i soldi li teniamo per le esperienze] {"budget":{"v":2,"per":"i soldi li teniamo per le esperienze"}}  -> budget: 2 invece di 0,1
+NO    18 «dove non ci siano pullman di turisti e bancarelle» 10s 1159+29 token [dove non ci siano pullman di turisti e bancarelle] {"selvaggio":{"v":1,"per":"non ci siano pullman di turisti e bancarelle"}}  -> selvaggio: 1 invece di ,3,4,5
+ok    19 «nn vogliamo ne caldo afoso ne freddo, tipo 20 gradi» 16s 1126+23 token [nn vogliamo ne caldo afoso ne freddo] {}
+ok    20 «siamo tre colleghi, un weekend lungo a novembre, birrerie e centro storico» 16s 1130+23 token [siamo tre colleghi, birrerie e centro storico] {"selvaggio":{"v":1,"per":"birrerie e centro storico"}}
+ok    21 «siamo alla canna del gas ma una vacanza ce la meritiamo» 12s 1161+22 token [siamo alla canna del gas, una vacanza ce la meritiamo] {"budget":{"v":0,"per":"siamo alla canna del gas"}}
+ok    22 «vogliamo fare la vita da nababbi» 9s 1155+20 token [vogliamo fare la vita da nababbi] {"budget":{"v":2,"per":"vita da nababbi"}}
+NO    23 «ho le gambe che fanno giacomo giacomo dopo una rampa di scale» 11s 1159+28 token [ho le gambe che fanno … dopo una rampa di scale] {"fatica":{"v":4,"per":"le gambe che fanno … dopo una rampa di scale"}}  -> fatica: 4 invece di 1,2
+ok    24 «dove lupi e volpi si danno la buonanotte» 9s 1158+22 token [dove lupi e volpi si danno la buonanotte] {"selvaggio":{"v":4,"per":"lupi e volpi"}}
+ok    25 «voglio cuocermi come una lucertola» 10s 1156+24 token [voglio cuocermi come una lucertola] {"clima":{"v":2,"per":"cuocermi come una lucertola"}}
+ok    26 «dove si battono i denti e si sta tutti attorno alla stufa» 8s 1161+23 token [dove si battono i denti e si sta tutti attorno alla stufa] {"clima":{"v":0,"per":"si sta tutti attorno alla stufa"}}
+ok    27 «mia suocera, mio suocero e noi due, che Dio ce la mandi buona» 6s 1124+7 token [che … ce la mandi buona] {}
+ok    28 «io in macchina non tocco nemmeno la radio, figurati il cambio» 12s 1160+24 token [io in macchina non tocco nemmeno la radio, figurati il cambio] {"senza":{"v":1,"per":"in macchina non tocco nemmeno la radio"}}
+ok    29 «ho il conto in rosso e il capo che fa finta di niente sugli arretrati» 9s 1164+20 token [ho il conto in rosso e il capo che fa finta di niente sugli arretrati] {"budget":{"v":0,"per":"ho il conto in rosso"}}
+ok    30 «un viaggio coi fiocchi» 6s 1151+19 token [un viaggio coi fiocchi] {"budget":{"v":2,"per":"coi fiocchi"}}
+NO    31 «mio cugino si è svenato per un viaggio di nozze alle Maldive» 6s 1136+7 token [mio cugino si è svenato per un viaggio di nozze alle Maldive] {}  -> persone: 2 invece di 
+ok    32 «questa città mi soffoca»
+ok    33 «ho una fame da lupi e un sonno da orsi» 7s 1159+7 token [ho una fame da lupi e un sonno da orsi] {}
+ok    34 «il primo giorno saremo stravolti dal volo, poi ci riprendiamo» 5s 1151+7 token [poi ci riprendiamo] {}
+ok    35 «i miei sono andati in montagna sessant'anni di fila, io mai»
+ok    36 «la mia collega torna sempre abbronzata, che invidia» 5s 1158+7 token [la mia collega torna sempre abbronzata, che invidia] {}
+NO    37 «mia figlia vorrebbe stare in hotel, mio figlio in tenda, io dormo ovunque» 9s 1157+21 token [mio figlio in tenda, io dormo ovunque] {"selvaggio":{"v":5,"per":"dormo ovunque"}}  -> selvaggio: 5 invece di ,3
+ok    38 «non è che non abbia i soldi, è che mi secca buttarli» 8s 1162+22 token [non è che non abbia i soldi, è che mi secca buttarli] {"budget":{"v":1,"per":"non è che non abbia i soldi"}}
+NO    39 «siamo cotti l'uno dell'altra» 7s 1156+20 token [siamo cotti l'uno dell'altra] {"fatica":{"v":1,"per":"siamo cotti"}}  -> fatica: 1 invece di 
+ok    40 «ci hanno trattato con i guanti di velluto l'ultima volta»
+31 frasi giuste su 40; chieste al modello 36; risposte sue: 19 giuste, 6 sbagliate; rimaste aperte e si capivano: 4
+per ogni frase chiesta: 1148 token letti, 19 scritti, circa 21 neuroni, 11 secondi su questo computer

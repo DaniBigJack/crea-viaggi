@@ -1,0 +1,133 @@
+{
+ "format": 2,
+ "photos": {
+  "hoan-kiem": {
+   "author": "Jorge Láscar",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Lascar_The_Huc_bridge_-_Hoan_Kiem_Lake_(4550383673).jpg",
+   "w": 800,
+   "h": 600
+  },
+  "quartiere-vecchio": {
+   "author": "Andrea Schaffer",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Old_Quarter,_Hanoi_(5678877743).jpg",
+   "w": 1024,
+   "h": 683
+  },
+  "marionette": {
+   "author": "mattjkelley",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/mattjkelley/4434632875",
+   "w": 877,
+   "h": 768
+  },
+  "tempio-letteratura": {
+   "author": "Jean-Pierre Dalbéra",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Le_bassin_de_la_Lumi%C3%A8re_c%C3%A9leste_(Temple_de_la_litt%C3%A9rature,_Hanoi)_(4356113674).jpg",
+   "w": 1024,
+   "h": 683
+  },
+  "trang-an": {
+   "author": "Kien1980v",
+   "licence": "Pubblico dominio",
+   "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Bentrangan.jpg",
+   "w": 800,
+   "h": 450
+  },
+  "tam-coc": {
+   "author": "Ji-Elle",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Transport_%C3%A0_Tam_Coc.jpg",
+   "w": 800,
+   "h": 533
+  },
+  "hoa-lu": {
+   "author": "Jean-Pierre Dalbéra",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Temple_comm%C3%A9moratif_au_roi_Dinh_Tien_Hoang_(Hoa_Lu).jpg",
+   "w": 1024,
+   "h": 683
+  },
+  "bich-dong": {
+   "author": "Tango7174",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Bich_Dong1_tango7174.JPG",
+   "w": 800,
+   "h": 600
+  },
+  "lan-ha": {
+   "author": "Maria Ly",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/mariachily/3381141842",
+   "w": 1024,
+   "h": 768
+  },
+  "cat-co": {
+   "author": "Vuong Tri Binh",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Beach_of_Cat_Ba_in_2015_02.jpg",
+   "w": 800,
+   "h": 450
+  },
+  "parco-cat-ba": {
+   "author": "Schwede66",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Cat_Ba_National_Park_267.JPG",
+   "w": 800,
+   "h": 533
+  },
+  "cattedrale": {
+   "author": "Eustaquio Santimano",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Statue_of_our_Lady,_St._Joseph%27s_Cathedral,_Hanoi.jpg",
+   "w": 800,
+   "h": 508
+  },
+  "forte": {
+   "author": "Tuyencabr",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Ph%C3%A1o_%C4%91%C3%A0i_Th%E1%BA%A7n_c%C3%B4ng_C%C3%A1t_B%C3%A0.jpg",
+   "w": 800,
+   "h": 449
+  },
+  "tran-quoc": {
+   "author": "Greg Willis",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Tran_Quoc_Pagoda_on_West_Lake_(3694375351).jpg",
+   "w": 800,
+   "h": 533
+  },
+  "hang-mua": {
+   "author": "pululante",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/42392772@N00/5182610928",
+   "w": 1024,
+   "h": 768
+  },
+  "van-long": {
+   "author": "observingeye",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/24476712@N00/6283626108",
+   "w": 1024,
+   "h": 684
+  }
+ }
+}

@@ -1,0 +1,876 @@
+{
+ "format": 2,
+ "id": "vietnam-nord",
+ "name": "Vietnam del Nord",
+ "country": "Vietnam",
+ "continent": "asia",
+ "language": "vietnamita",
+ "thanks": "Cảm ơn (cam en)",
+ "timezone": "Asia/Ho_Chi_Minh",
+ "currency": {
+  "code": "VND",
+  "symbol": "₫",
+  "name": "dong",
+  "per_eur": 27734,
+  "checked_at": "2026-12-28",
+  "sources": [
+   "https://open.er-api.com/v6/latest/EUR"
+  ]
+ },
+ "text": "Una capitale di vicoli e laghi, barche a remi tra monti che sembrano dita, un'isola di foresta e, più a nord, un altopiano di pietra con i mercati della domenica. Si mangia per strada, si spende poco e nessuno guida: treni, un traghetto e autisti del posto.",
+ "cover": "trang-an",
+ "categories": {
+  "citta": "Città",
+  "tempio": "Templi e pagode",
+  "museo": "Musei e teatro",
+  "storia": "Storia",
+  "barca": "In barca",
+  "natura": "Natura",
+  "villaggio": "Paesi",
+  "panorama": "Dall'alto",
+  "spiaggia": "Mare e spiagge"
+ },
+ "counters": [
+  [
+   "templi e pagode",
+   [
+    "tempio"
+   ]
+  ],
+  [
+   "giri in barca",
+   [
+    "barca"
+   ]
+  ],
+  [
+   "passeggiate in città e nei paesi",
+   [
+    "citta",
+    "villaggio"
+   ]
+  ],
+  [
+   "musei, teatro e storia",
+   [
+    "museo",
+    "storia"
+   ]
+  ],
+  [
+   "tappe nel verde, al mare e dall'alto",
+   [
+    "natura",
+    "panorama",
+    "spiaggia"
+   ]
+  ]
+ ],
+ "labels": [
+  [
+   "Hanoi",
+   21.03,
+   105.85,
+   "c"
+  ],
+  [
+   "Ninh Binh",
+   20.25,
+   105.97,
+   "c"
+  ],
+  [
+   "Haiphong",
+   20.86,
+   106.68,
+   "c"
+  ],
+  [
+   "Cat Ba",
+   20.73,
+   107.05,
+   "c"
+  ],
+  [
+   "Ha Giang",
+   22.82,
+   104.98,
+   "c"
+  ],
+  [
+   "Dong Van",
+   23.28,
+   105.36,
+   "c"
+  ]
+ ],
+ "airports": [
+  {
+   "code": "HAN",
+   "name": "Hanoi Noi Bai",
+   "ll": [
+    21.2139,
+    105.8031
+   ],
+   "before_min": null,
+   "to_town": "I voli internazionali arrivano al Terminal 2. Con l'app Grab si paga da 300.000 a 450.000 dong per tutta l'auto, 40-60 minuti fino al centro. Il bus 86 va alla stazione di Hanoi: 50.000 dong, ogni mezz'ora, dalle 6:40 alle 22:15.",
+   "sleep": null,
+   "sources": [
+    "https://www.vietnamtourism.com/en/airports/noi-bai",
+    "https://noibaiairport.vn/en/transportation"
+   ],
+   "checked_at": "2026-12-29"
+  }
+ ],
+ "hubs": [
+  {
+   "id": "ninh-binh",
+   "name": "Stazione di Ninh Binh",
+   "kind": "station",
+   "ll": [
+    20.242,
+    105.9749
+   ]
+  }
+ ],
+ "prices": {
+  "high": [
+   11,
+   12,
+   1,
+   2,
+   3
+  ],
+  "bed": {
+   "eur": 37,
+   "sources": [
+    "https://www.roughguides.com/vietnam/accommodation/",
+    "https://www.routard.com/fr/guide/a/argent-et-budget/asie/vietnam"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  "food": {
+   "eur": 16,
+   "sources": [
+    "https://www.routard.com/fr/guide/a/argent-et-budget/asie/vietnam",
+    "https://www.roughguides.com/vietnam/travel-tips/"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  "local": {
+   "eur": 4,
+   "sources": [
+    "https://www.routard.com/fr/guide/a/argent-et-budget/asie/vietnam",
+    "https://www.vietnamtourism.com/en/how-to-get-around-cat-ba-island-the-complete-transport-guide-for-2026",
+    "https://www.vietnamtourism.com/en/trang-an-boat-tours-the-complete-guide-to-ninh-binh-s-karst-waterways"
+   ],
+   "checked_at": "2026-12-29"
+  }
+ },
+ "bases": [
+  {
+   "id": "hanoi",
+   "name": "Hanoi",
+   "ll": [
+    21.0333,
+    105.85
+   ],
+   "sleep": {
+    "area": "Il quartiere vecchio, o le strade a ovest del lago di Hoan Kiem",
+    "why": "Il lago, i ristoranti di strada e il teatro delle marionette sono a piedi, e la stazione è a pochi minuti di taxi. Le camere sul retro sono più silenziose.",
+    "avoid": "Le strade intorno a Ta Hien: la musica va avanti fino a mezzanotte e oltre.",
+    "parking": null,
+    "busy": [
+     11,
+     12,
+     1,
+     2,
+     3
+    ],
+    "search": "Hoan Kiem, Hanoi",
+    "sources": [
+     "https://www.routard.com/fr/guide/asie/vietnam/hanoi-et-le-nord/hanoi",
+     "https://www.vietnamtourism.com/en/where-to-stay-in-hanoi-the-best-neighborhoods-for-every-budget",
+     "https://www.roughguides.com/vietnam/accommodation/"
+    ],
+    "checked_at": "2026-12-29"
+   }
+  },
+  {
+   "id": "tam-coc",
+   "name": "Tam Coc",
+   "ll": [
+    20.2159,
+    105.9368
+   ],
+   "sleep": {
+    "area": "Il paese di Tam Coc, o le case tra i campi verso Trang An",
+    "why": "I monti e il riso cominciano fuori dalla porta, il molo delle barche è a piedi e quasi tutti prestano o affittano le biciclette. La città di Ninh Binh, con la stazione, è a sette chilometri ma è solo traffico.",
+    "avoid": "Il fine settimana e le feste vietnamite: arrivano tutti da Hanoi.",
+    "parking": null,
+    "busy": [
+     11,
+     12,
+     1,
+     2,
+     3
+    ],
+    "search": "Tam Coc, Ninh Binh",
+    "sources": [
+     "https://www.vietnamtourism.com/en/where-to-stay-in-ninh-binh-tam-coc-versus-trang-an",
+     "https://wander-lush.org/tam-coc-hotels/",
+     "https://wander-lush.org/ninh-binh-from-hanoi-ninh-binh-itinerary/"
+    ],
+    "checked_at": "2026-12-29"
+   }
+  },
+  {
+   "id": "cat-ba",
+   "name": "Cat Ba",
+   "ll": [
+    20.7266,
+    107.048
+   ],
+   "sleep": {
+    "area": "In paese, un po' lontano dal lungomare",
+    "why": "Le barche per la baia partono da lì vicino, e spiagge e ristoranti sono a piedi. Meglio le strade interne, la collina o la zona di Hung Son.",
+    "avoid": "Il lungomare, la strada 1/4: c'è un grande cantiere, con rumore e polvere dalle 7 al pomeriggio.",
+    "parking": null,
+    "busy": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "search": "Cat Ba, Hai Phong",
+    "sources": [
+     "https://www.vietnamtourism.com/en/where-to-stay-on-cat-ba-island-in-2026-an-honest-area-by-area-guide",
+     "https://www.roughguides.com/vietnam/the-northern-coast/"
+    ],
+    "checked_at": "2026-12-29"
+   }
+  },
+  {
+   "id": "ha-giang",
+   "name": "Ha Giang",
+   "ll": [
+    22.8325,
+    104.9468
+   ],
+   "sleep": {
+    "area": "Il villaggio di Thon Tha, a cinque o sei chilometri dalla città",
+    "why": "Si dorme nelle case su pali delle famiglie Tay, tra i campi, con la cena in casa. Molte camere hanno il bagno privato. Chi preferisce un albergo lo trova in città, vicino al fiume.",
+    "avoid": null,
+    "parking": null,
+    "busy": [
+     10,
+     11,
+     3,
+     4
+    ],
+    "search": "Ha Giang, Vietnam",
+    "sources": [
+     "https://vietnam.travel/things-to-do/ha-giang-adventures/",
+     "https://wander-lush.org/ha-giang-tour-itinerary-no-motorbike-yesd-vietnam-review/",
+     "https://www.routard.com/fr/guide/asie/vietnam/hanoi-et-le-nord/ha-giang",
+     "https://wander-lush.org/northern-vietnam-off-the-beaten-track/"
+    ],
+    "checked_at": "2026-12-29"
+   }
+  },
+  {
+   "id": "quan-ba",
+   "name": "Quan Ba",
+   "ll": [
+    23.065,
+    104.9923
+   ],
+   "sleep": {
+    "area": "Il villaggio di Nam Dam, o il paese di Tam Son",
+    "why": "A Nam Dam le famiglie Dao ospitano in case basse con le tegole tonde: si mangia insieme, e la mattina si cammina tra i campi. La domenica a Tam Son c'è il mercato.",
+    "avoid": null,
+    "parking": null,
+    "busy": [
+     10,
+     11,
+     3,
+     4
+    ],
+    "search": "Quan Ba, Ha Giang",
+    "sources": [
+     "https://wander-lush.org/ha-giang-tour-itinerary-no-motorbike-yesd-vietnam-review/"
+    ],
+    "checked_at": "2026-12-29"
+   }
+  },
+  {
+   "id": "dong-van",
+   "name": "Dong Van",
+   "ll": [
+    23.2783,
+    105.3615
+   ],
+   "sleep": {
+    "area": "Vicino alla piazza vecchia, o in una casa per ospiti poco fuori dal paese",
+    "why": "Il mercato e le case antiche sono a piedi, e ci sono ristoranti e caffè. D'inverno si chiede se la camera è riscaldata: spesso c'è solo una coperta elettrica.",
+    "avoid": "Arrivare senza prenotazione il sabato, o in ottobre e novembre: i letti finiscono due o tre settimane prima.",
+    "parking": null,
+    "busy": [
+     10,
+     11,
+     3,
+     4
+    ],
+    "search": "Dong Van, Ha Giang",
+    "sources": [
+     "https://www.vietnamtourism.com/en/where-to-stay-in-ha-giang-the-best-bases-along-the-loop",
+     "https://wander-lush.org/ha-giang-tour-itinerary-no-motorbike-yesd-vietnam-review/"
+    ],
+    "checked_at": "2026-12-29"
+   }
+  }
+ ],
+ "climate": {
+  "base": "hanoi",
+  "tmax_c": [
+   21.4,
+   22.6,
+   25.3,
+   28.9,
+   32.6,
+   35.2,
+   34.5,
+   33.7,
+   32.8,
+   30.0,
+   27.3,
+   22.8
+  ],
+  "tmin_c": [
+   15.7,
+   16.8,
+   19.9,
+   22.7,
+   25.3,
+   27.3,
+   27.1,
+   26.5,
+   25.8,
+   23.2,
+   20.2,
+   16.2
+  ],
+  "years": "2016–2025",
+  "sources": [
+   "https://www.data.jma.go.jp/cpd/monitor/climatview/graph_mkhtml.php?n=48825&p=999&s=1&r=0&y=2026&m=11&e=0&k=0&d=0"
+  ],
+  "checked_at": "2026-12-28"
+ },
+ "periods": [
+  {
+   "name": "Tet, il Capodanno vietnamita",
+   "from": "2027-02-04",
+   "to": "2027-02-10",
+   "avoid": true,
+   "before": "Da domani comincia il Tet: si prelevano i contanti e si fa la spesa oggi, e si confermano autisti e biglietti.",
+   "text": "Il Capodanno vietnamita è il 6 febbraio 2027. Le ferie ufficiali vanno dal 4 al 10. Per tre giorni chiude quasi tutto: ristoranti di famiglia, mercati, musei, banche. Poi si riapre piano. Treni e minivan finiscono settimane prima e i prezzi salgono. È bello da vedere, ma difficile per viaggiare: meglio un'altra settimana.",
+   "sources": [
+    "https://www.vietnamtourism.com/en/tet-dates",
+    "https://www.vietnamtourism.com/en/tet-in-vietnam-the-closure-trap-that-ruins-tourist-trips",
+    "https://www.routard.com/fr/guide/a/traditions/asie/vietnam",
+    "https://www.roughguides.com/vietnam/when-to-go/"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "name": "Tet, il Capodanno vietnamita",
+   "from": "2028-01-24",
+   "to": "2028-01-30",
+   "avoid": true,
+   "before": "Da domani comincia il Tet: si prelevano i contanti e si fa la spesa oggi, e si confermano autisti e biglietti.",
+   "text": "Il Capodanno vietnamita è il 26 gennaio 2028. Le ferie ufficiali non sono ancora uscite. Per tre giorni chiude quasi tutto: ristoranti di famiglia, mercati, musei, banche. Poi si riapre piano. Treni e minivan finiscono settimane prima e i prezzi salgono. È bello da vedere, ma difficile per viaggiare: meglio un'altra settimana.",
+   "sources": [
+    "https://www.vietnamtourism.com/en/tet-dates",
+    "https://www.vietnamtourism.com/en/tet-in-vietnam-the-closure-trap-that-ruins-tourist-trips",
+    "https://www.routard.com/fr/guide/a/traditions/asie/vietnam",
+    "https://www.roughguides.com/vietnam/when-to-go/"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "name": "I giorni prima del Tet",
+   "from": "2027-01-28",
+   "to": "2027-02-03",
+   "text": "La settimana prima del Tet tutti tornano a casa: treni, pullman e autisti sono pieni e più cari. Le città sono piene di fiori e di mercati. I biglietti si comprano molto prima.",
+   "sources": [
+    "https://www.vietnamtourism.com/en/tet-dates",
+    "https://www.vietnamtourism.com/en/tet-in-vietnam-the-closure-trap-that-ruins-tourist-trips"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "name": "Festa dei re Hung",
+   "from": "2027-04-16",
+   "to": "2027-04-18",
+   "before": "Domani comincia un fine settimana lungo: barche e treni si confermano oggi.",
+   "text": "Un ponte di tre giorni, con molta gente di Hanoi a Ninh Binh e sul mare. Per le barche si va all'apertura.",
+   "sources": [
+    "https://www.vietnamtourism.com/en/calendar"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "name": "Il ponte del 30 aprile e del 1° maggio",
+   "from": "04-30",
+   "to": "05-03",
+   "before": "Domani comincia il ponte più affollato della primavera: letti, treni e barche si confermano oggi.",
+   "text": "Festa della riunificazione e festa del lavoro. È uno dei ponti più affollati dell'anno: prezzi dei trasporti più alti, code alle barche di Ninh Binh, traghetti pieni per Cat Ba.",
+   "sources": [
+    "https://www.vietnamtourism.com/en/calendar",
+    "https://www.vietnamtourism.com/en/hanoi-to-ha-giang-3-routes-compared-sleeper-bus-limousine-van-private-car"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "name": "Capodanno",
+   "from": "01-01",
+   "to": "01-03",
+   "text": "Il primo gennaio è festa: uffici e banche chiusi, e più gente del solito sui laghi di Hanoi e a Ninh Binh.",
+   "sources": [
+    "https://www.vietnamtourism.com/en/calendar"
+   ],
+   "checked_at": "2026-12-29"
+  }
+ ],
+ "good_to_know": [
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Prima di partire si compila online la registrazione d'arrivo, nelle 72 ore prima del volo, su prearrival.immigration.gov.vn: arriva un codice QR da mostrare. Senza, le code sono più lunghe (Farnesina, letta il 28 dicembre 2026)."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Le compagnie aeree chiedono il biglietto di ritorno o di uscita dal Paese, e la Farnesina dice che serve un'assicurazione sanitaria internazionale. Si tengono tutti e due stampati."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "I dong hanno molti zeri: un euro sono circa 27.700 dong. Attenzione: i biglietti da 20.000 e da 500.000 sono tutti e due azzurri. I bancomat danno poco alla volta, di solito fra due e tre milioni di dong."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Per i taxi in città si usa l'app Grab: il prezzo si vede prima di salire. Nei mercati si tratta, con un sorriso, e per l'auto con l'autista ci si accorda prima, per scritto."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Un'auto con autista costa da 50 a 100 dollari al giorno, per tutta l'auto (Routard, metà 2026); sull'altopiano di Ha Giang anche di più. Nei costi è divisa per due: in quattro si spende la metà, da soli il doppio. Non si guida e non si va in moto: è il pericolo più grande del viaggio."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Si beve solo acqua in bottiglia chiusa. Niente liquori fatti in casa e niente cocktail di origine incerta: ci sono stati casi di metanolo. Le sigarette elettroniche sono vietate."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Nei templi e nelle pagode spalle e ginocchia sono coperte, e spesso si lasciano le scarpe fuori. Non si fotografano caserme, posti di confine e soldati."
+  },
+  {
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "text": "Da giugno a ottobre, e a volte fino a novembre, arrivano tifoni e piogge molto forti, con allagamenti e frane. I viaggi di montagna qui cominciano in ottobre. In quei mesi si guarda il bollettino ogni mattina, soprattutto prima di barche e passi."
+  },
+  {
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "text": "D'inverno a Hanoi e a Ninh Binh il cielo è spesso grigio, con una pioggia sottile. Non fa freddo, ma nelle case il riscaldamento di solito non c'è."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "blocks": [
+    "vn-dong-van",
+    "vn-ma-pi-leng",
+    "vn-quan-ba"
+   ],
+   "text": "Per l'altopiano di Ha Giang serve la registrazione della zona di confine: la fa l'albergo a Ha Giang, con il passaporto, di solito per 300.000 dong. Si chiede il giorno dell'arrivo. In certi posti di confine ci sono cartelli di divieto: ci si ferma lì."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "blocks": [
+    "vn-dong-van",
+    "vn-thon-tha",
+    "vn-lung-tam"
+   ],
+   "text": "Nei villaggi si entra da ospiti: si chiede prima di fotografare una persona, non si danno soldi o caramelle ai bambini, si compra da chi lavora. Se qualcuno dice di no, va bene così."
+  },
+  {
+   "months": [
+    10,
+    11
+   ],
+   "blocks": [
+    "vn-sung-la",
+    "vn-dong-van"
+   ],
+   "text": "Tra ottobre e novembre sull'altopiano fiorisce il grano saraceno, rosa. Sono anche le settimane con più gente: migliaia di moto sulla strada e code ai punti famosi. A gennaio e febbraio fa freddo, ma si è quasi soli."
+  }
+ ],
+ "packing": [
+  [
+   "scarpe",
+   "Scarpe chiuse con buona suola",
+   "Marciapiedi rotti, gradini di pietra e terra bagnata"
+  ],
+  [
+   "pioggia",
+   "Una giacca leggera da pioggia",
+   "La pioggia sottile può durare tutto il giorno, soprattutto da gennaio ad aprile"
+  ],
+  [
+   "coperti",
+   "Pantaloni lunghi leggeri e una maglia con le maniche",
+   "Nei templi spalle e ginocchia sono coperte"
+  ],
+  [
+   "repellente",
+   "Repellente per zanzare",
+   "C'è la dengue, anche in città: si mette pure di giorno"
+  ],
+  [
+   "contanti",
+   "Un portafoglio con le banconote divise per colore",
+   "Il biglietto da 20.000 e quello da 500.000 si somigliano"
+  ],
+  [
+   "farmaci",
+   "Le medicine personali e qualcosa per lo stomaco",
+   "Con la ricetta in inglese, nella loro scatola"
+  ],
+  [
+   "adattatore",
+   "Un adattatore per le prese",
+   "Spesso vanno bene quelle a due poli, ma non dappertutto"
+  ],
+  [
+   "felpa",
+   "Una felpa pesante",
+   "La sera d'inverno in casa fa fresco, e il riscaldamento di solito non c'è",
+   {
+    "months": [
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  [
+   "caldo",
+   "Giacca calda, berretto e guanti",
+   "Dong Van è a mille metri: d'inverno di notte si va vicino allo zero",
+   {
+    "months": [
+     11,
+     12,
+     1,
+     2,
+     3
+    ],
+    "blocks": [
+     "vn-dong-van"
+    ]
+   }
+  ],
+  [
+   "mal-auto",
+   "Qualcosa per il mal d'auto",
+   "La strada dei passi è tutta curve",
+   {
+    "blocks": [
+     "vn-ma-pi-leng"
+    ]
+   }
+  ],
+  [
+   "binocolo",
+   "Un binocolo",
+   "Per uccelli e scimmie, senza chiedere alla barca di avvicinarsi",
+   {
+    "blocks": [
+     "vn-van-long"
+    ]
+   }
+  ],
+  [
+   "costume",
+   "Costume e asciugamano leggero",
+   "Per le spiagge di Cat Co e il kayak",
+   {
+    "months": [
+     10,
+     11,
+     4,
+     5
+    ],
+    "blocks": [
+     "vn-cat-co",
+     "vn-lan-ha"
+    ]
+   }
+  ],
+  [
+   "sole",
+   "Cappello e crema solare",
+   "In barca non c'è ombra",
+   {
+    "months": [
+     3,
+     4,
+     5,
+     10,
+     11
+    ]
+   }
+  ],
+  [
+   "torcia",
+   "Una torcia piccola",
+   "Nei villaggi la sera è buio davvero",
+   {
+    "blocks": [
+     "vn-thon-tha",
+     "vn-ospedale"
+    ]
+   }
+  ]
+ ],
+ "phrases": [
+  [
+   "Xin chào",
+   "Buongiorno",
+   "sin ciào"
+  ],
+  [
+   "Cảm ơn",
+   "Grazie",
+   "cam en"
+  ],
+  [
+   "Bao nhiêu?",
+   "Quanto costa?",
+   "bao gniù"
+  ],
+  [
+   "Cho tôi một bát phở bò",
+   "Vorrei una zuppa di manzo",
+   "cio toi mot bat fe bo"
+  ],
+  [
+   "Không cay",
+   "Non piccante",
+   "com cai"
+  ],
+  [
+   "Tôi ăn chay",
+   "Sono vegetariano o vegetariana",
+   "toi an ciai"
+  ],
+  [
+   "Không đá",
+   "Senza ghiaccio",
+   "com da"
+  ],
+  [
+   "Ngon quá!",
+   "Buonissimo!",
+   "ngon qua"
+  ],
+  [
+   "Cho tôi tính tiền",
+   "Il conto, per favore",
+   "cio toi tin tien"
+  ]
+ ],
+ "entry": {
+  "documents": "Serve il passaporto, valido ancora almeno sei mesi, in ottimo stato e con almeno una pagina libera. Nelle 72 ore prima dell'arrivo si fa la registrazione online su prearrival.immigration.gov.vn, che dà un codice QR. Le compagnie chiedono il biglietto di ritorno. Contanti sopra 5.000 dollari o 15 milioni di dong si dichiarano.",
+  "visa": "Non serve per turismo fino a 45 giorni. Per restare di più si chiede il visto elettronico prima di partire.",
+  "health": "Ci sono dengue e, nelle montagne del nord-ovest, malaria: ci si protegge dalle zanzare. L'acqua del rubinetto non si beve. Attenzione al metanolo nei liquori fatti in casa. Non si toccano cani, gatti e scimmie: c'è la rabbia. Serve un'assicurazione con spese mediche e rimpatrio. Per i vaccini (epatite, tifo, encefalite giapponese, rabbia, tetano) si chiede al medico.",
+  "safety": "La Farnesina non sconsiglia nessuna zona del nord. I pericoli più veri sono la strada, le piogge forti e i tifoni da giugno a novembre, con frane e allagamenti. Vicino ai confini ci sono zone militari chiuse, con i cartelli. Il governo britannico chiede prudenza per le notti in barca e i pullman notturni: qui non ci sono. Attenti alle borse in città. Prima di partire si legge Viaggiare Sicuri.",
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/VNM.pdf",
+   "https://vietnam.travel/plan-your-trip/visa-requirements/",
+   "https://ambhanoi.esteri.it/it/chi-siamo/numeri-di-emergenza/",
+   "https://www.gov.uk/foreign-travel-advice/vietnam/entry-requirements",
+   "https://www.gov.uk/foreign-travel-advice/vietnam/safety-and-security",
+   "https://www.gov.uk/foreign-travel-advice/vietnam/health",
+   "https://travel.gc.ca/destinations/vietnam"
+  ],
+  "checked_at": "2026-12-28",
+  "border": true
+ },
+ "driving": null,
+ "leave_before": [
+  1
+ ],
+ "emergency": {
+  "numbers": [
+   [
+    "113",
+    "Polizia"
+   ],
+   [
+    "114",
+    "Vigili del fuoco"
+   ],
+   [
+    "115",
+    "Ambulanza"
+   ],
+   [
+    "+84 903430950",
+    "Ambasciata d'Italia, solo emergenze"
+   ]
+  ],
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/VNM.pdf",
+   "https://ambhanoi.esteri.it/it/chi-siamo/numeri-di-emergenza/"
+  ],
+  "checked_at": "2026-12-28"
+ },
+ "embassy": {
+  "name": "Ambasciata d'Italia a Hanoi",
+  "address": "9 Le Phung Hieu, Hanoi",
+  "phone": "+84 24 38256256",
+  "sources": [
+   "https://ambhanoi.esteri.it/it/chi-siamo/la-sede/",
+   "https://ambhanoi.esteri.it/it/chi-siamo/contatti/",
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/VNM.pdf"
+  ],
+  "checked_at": "2026-12-28"
+ }
+}

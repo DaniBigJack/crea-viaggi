@@ -1,0 +1,334 @@
+{
+ "format": 2,
+ "routes": [
+  {
+   "id": "vn-barche-e-templi",
+   "name": "Hanoi e le barche di Ninh Binh",
+   "text": "Una settimana senza fatica: i vicoli e i laghi di Hanoi, poi due ore di treno e si arriva in un paesaggio di monti verticali e campi di riso, da guardare seduti in barca. Due soli letti, niente notti in viaggio, e nessuno guida.",
+   "photo": "trang-an",
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    10,
+    11,
+    12
+   ],
+   "difficulty": 1,
+   "wild": 2,
+   "vehicle": "public",
+   "airport": "HAN",
+   "budget_day_eur": null,
+   "budget_note": "Letti e cibo vengono da medie di guide per tutto il Paese. L'auto con l'autista di un giorno è contata per due persone.",
+   "early_visits": [
+    "vn-cattedrale"
+   ],
+   "days": [
+    {
+     "title": "Arrivo a Hanoi",
+     "art": "arrivo",
+     "base": "hanoi",
+     "kind": "arrival",
+     "stops": [
+      {
+       "link": "vn-taxi-aeroporto",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Chi atterra tardi va dritto a letto: il giorno dopo si comincia con calma. Chi arriva presto fa due passi intorno al lago."
+    },
+    {
+     "title": "Vicoli, una spada e le marionette",
+     "art": "vnvecchia",
+     "base": "hanoi",
+     "stops": [
+      {
+       "block": "vn-quartiere-vecchio",
+       "at": "10:00"
+      },
+      {
+       "block": "vn-hoan-kiem",
+       "at": "15:30"
+      },
+      {
+       "block": "vn-marionette",
+       "at": "18:30"
+      }
+     ],
+     "plan_b": "Con la pioggia si gira tra il mercato coperto e i caffè; le marionette sono al coperto."
+    },
+    {
+     "title": "In treno tra i monti",
+     "art": "vntreno",
+     "base": "tam-coc",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "vn-treno-ninh-binh",
+       "at": "08:00"
+      },
+      {
+       "block": "vn-bich-dong",
+       "at": "15:00"
+      }
+     ],
+     "plan_b": "Se il treno delle otto è pieno ce n'è uno alle 13:00: la pagoda si vede allora un altro pomeriggio."
+    },
+    {
+     "title": "Le grotte in barca",
+     "art": "vngrotta",
+     "base": "tam-coc",
+     "stops": [
+      {
+       "block": "vn-trang-an",
+       "at": "08:30"
+      },
+      {
+       "block": "vn-hang-mua",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Con il temporale le barche aspettano: si scambia con il giorno dopo, o si va quando smette. La scala del drago si fa solo con la pietra asciutta: se no, bicicletta tra i campi."
+    },
+    {
+     "title": "La laguna e l'antica capitale",
+     "art": "vnlaguna",
+     "base": "tam-coc",
+     "stops": [
+      {
+       "link": "vn-auto-van-long",
+       "at": "08:15"
+      },
+      {
+       "block": "vn-van-long",
+       "at": "09:00"
+      },
+      {
+       "block": "vn-hoa-lu",
+       "at": "14:00"
+      }
+     ],
+     "plan_b": "Se piove forte la barca di Van Long non esce: si va subito a Hoa Lu, e l'autista può fermarsi alle pagode di Bai Dinh, in parte al coperto."
+    },
+    {
+     "title": "Remare con i piedi, poi Hanoi",
+     "art": "vnbarca",
+     "base": "hanoi",
+     "stops": [
+      {
+       "block": "vn-tam-coc",
+       "at": "08:00"
+      },
+      {
+       "link": "vn-treno-ninh-binh",
+       "at": "11:29",
+       "back": true
+      },
+      {
+       "block": "vn-tempio-letteratura",
+       "at": "15:00"
+      }
+     ],
+     "plan_b": "Se la barca non esce si resta a Tam Coc, tra i caffè e i campi, fino al treno; ce n'è un altro alle 13:59. Il tempio ha molti portici."
+    },
+    {
+     "title": "Il volo",
+     "art": "arrivo",
+     "base": null,
+     "kind": "departure",
+     "stops": [
+      {
+       "link": "vn-taxi-aeroporto",
+       "at": "10:00",
+       "back": true
+      }
+     ],
+     "plan_b": "Con un volo la sera resta una mattina per il mercato e l'ultima zuppa. Con un volo all'alba l'auto si prenota la sera prima."
+    }
+   ]
+  },
+  {
+   "id": "vn-isola",
+   "name": "Hanoi, l'isola di Cat Ba e Ninh Binh",
+   "text": "Dieci giorni lenti tra terra e acqua: quattro notti su un'isola di foresta e roccia, con una giornata in barca nella baia di Lan Ha, poi le grotte e il riso di Ninh Binh. Ci si sposta con un minivan che sale sul traghetto e con un treno. Un giorno è libero, per il mare o per il maltempo.",
+   "photo": "lan-ha",
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    10,
+    11,
+    12
+   ],
+   "difficulty": 2,
+   "wild": 3,
+   "vehicle": "public",
+   "airport": "HAN",
+   "budget_day_eur": null,
+   "budget_note": "Letti e cibo vengono da medie di guide per tutto il Paese. La giornata in barca è contata con il prezzo più alto letto. I taxi sull'isola, pochi euro a corsa, stanno negli spostamenti di ogni giorno. L'ospedale nella grotta, 40.000 dong, non è contato.",
+   "early_visits": [
+    "vn-cattedrale"
+   ],
+   "days": [
+    {
+     "title": "Arrivo a Hanoi",
+     "art": "arrivo",
+     "base": "hanoi",
+     "kind": "arrival",
+     "stops": [
+      {
+       "link": "vn-taxi-aeroporto",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Chi atterra tardi va dritto a letto: il giorno dopo si comincia con calma. Chi arriva presto fa due passi intorno al lago."
+    },
+    {
+     "title": "Vicoli, lago e marionette",
+     "art": "vnvecchia",
+     "base": "hanoi",
+     "stops": [
+      {
+       "block": "vn-quartiere-vecchio",
+       "at": "10:00"
+      },
+      {
+       "block": "vn-hoan-kiem",
+       "at": "15:30"
+      },
+      {
+       "block": "vn-marionette",
+       "at": "18:30"
+      }
+     ],
+     "plan_b": "Con la pioggia si gira tra il mercato coperto e i caffè; le marionette sono al coperto."
+    },
+    {
+     "title": "Un traghetto e un'isola",
+     "art": "vnbaia",
+     "base": "cat-ba",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "vn-pullman-cat-ba",
+       "at": "08:00"
+      },
+      {
+       "block": "vn-cat-co",
+       "at": "15:00"
+      }
+     ],
+     "plan_b": "Se il mare è grosso i traghetti si fermano: si resta una notte in più a Hanoi, e si usa il giorno libero sull'isola per recuperare."
+    },
+    {
+     "title": "Un giorno tra le isole",
+     "art": "vnbaia",
+     "base": "cat-ba",
+     "stops": [
+      {
+       "block": "vn-lan-ha",
+       "at": "08:30"
+      }
+     ],
+     "plan_b": "Con vento o pioggia le barche restano in porto: si scambia con uno dei due giorni dopo."
+    },
+    {
+     "title": "Un cannone al tramonto",
+     "art": "vnforte",
+     "base": "cat-ba",
+     "stops": [
+      {
+       "block": "vn-forte",
+       "at": "16:30"
+      }
+     ],
+     "plan_b": "La mattina, o se piove tutto il giorno, si va all'ospedale nella grotta: stanze vere scavate nella roccia, usate in guerra. È a otto chilometri, in taxi, aperto dalle 7 alle 16. Dentro è umido: scarpe chiuse. Poi si mangia con calma al porto."
+    },
+    {
+     "title": "Il giorno libero",
+     "art": "vnspiaggia",
+     "base": "cat-ba",
+     "stops": [
+      {
+       "block": "vn-parco-cat-ba",
+       "at": "08:00"
+      }
+     ],
+     "plan_b": "È la scorta per la barca: se un giorno ha piovuto, si esce oggi. Se il tempo è bello e la barca è già fatta, si cammina nella foresta o si resta al mare."
+    },
+    {
+     "title": "Dal mare ai monti",
+     "art": "vnhoalu",
+     "base": "tam-coc",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "vn-pullman-cat-ba-ninh-binh",
+       "at": "08:30"
+      },
+      {
+       "block": "vn-bich-dong",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Se i traghetti sono fermi si aspetta un giorno sull'isola, e a Ninh Binh si resta una notte in meno."
+    },
+    {
+     "title": "Le grotte e l'antica capitale",
+     "art": "vngrotta",
+     "base": "tam-coc",
+     "stops": [
+      {
+       "block": "vn-trang-an",
+       "at": "08:00"
+      },
+      {
+       "block": "vn-hoa-lu",
+       "at": "14:30"
+      }
+     ],
+     "plan_b": "Con il temporale le barche aspettano: prima i templi di Hoa Lu, poi il fiume quando smette."
+    },
+    {
+     "title": "Tre grotte e un treno",
+     "art": "vnbarca",
+     "base": "hanoi",
+     "stops": [
+      {
+       "block": "vn-tam-coc",
+       "at": "08:00"
+      },
+      {
+       "link": "vn-treno-ninh-binh",
+       "at": "11:29",
+       "back": true
+      },
+      {
+       "block": "vn-tempio-letteratura",
+       "at": "15:00"
+      }
+     ],
+     "plan_b": "Se la barca non esce resta la bicicletta tra i campi. Ci sono treni anche alle 13:59 e alle 16:55."
+    },
+    {
+     "title": "Il volo",
+     "art": "arrivo",
+     "base": null,
+     "kind": "departure",
+     "stops": [
+      {
+       "link": "vn-taxi-aeroporto",
+       "at": "10:00",
+       "back": true
+      }
+     ],
+     "plan_b": "Con un volo la sera resta una mattina per il lago e per i regali."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,340 @@
+{
+ "format": 2,
+ "quiz": [
+  {
+   "q": "Chi si riprese la spada del re nel lago di Hoan Kiem?",
+   "o": [
+    "Un drago",
+    "Una tartaruga d'oro",
+    "Un pescatore"
+   ],
+   "a": 1,
+   "x": "Per questo il lago si chiama «della spada restituita».",
+   "block": "vn-hoan-kiem"
+  },
+  {
+   "q": "Che cosa vuol dire «hàng» nei nomi delle strade del quartiere vecchio?",
+   "o": [
+    "Merce, mestiere",
+    "Ponte",
+    "Collina"
+   ],
+   "a": 0,
+   "x": "Ogni strada vendeva una cosa sola: seta, zucchero, carta.",
+   "block": "vn-quartiere-vecchio"
+  },
+  {
+   "q": "Su che cosa poggiano le 82 stele del Tempio della Letteratura?",
+   "o": [
+    "Su leoni",
+    "Su barche",
+    "Su tartarughe"
+   ],
+   "a": 2,
+   "x": "La tartaruga è il segno di chi vive a lungo.",
+   "block": "vn-tempio-letteratura"
+  },
+  {
+   "q": "Dove stanno le persone che muovono le marionette sull'acqua?",
+   "o": [
+    "In una barca",
+    "Nell'acqua, dietro una tenda",
+    "Sopra il tetto"
+   ],
+   "a": 1,
+   "x": "L'acqua arriva circa alla vita.",
+   "block": "vn-marionette"
+  },
+  {
+   "q": "Che cosa fa la gente di Hanoi all'alba sul lago?",
+   "o": [
+    "Pesca",
+    "Ginnastica e tai chi",
+    "Il bucato"
+   ],
+   "a": 1,
+   "x": "Prima del traffico il lago è una palestra all'aperto.",
+   "block": "vn-hoan-kiem"
+  },
+  {
+   "q": "Con che cosa rema spesso chi porta le barche di Tam Coc?",
+   "o": [
+    "Con i piedi",
+    "Con una pala da neve",
+    "Con una pagaia di vetro"
+   ],
+   "a": 0,
+   "x": "Così le mani restano libere.",
+   "block": "vn-tam-coc"
+  },
+  {
+   "q": "Che cosa c'è in cima alla scala di Hang Mua?",
+   "o": [
+    "Una fontana",
+    "Un drago di pietra",
+    "Una pizzeria"
+   ],
+   "a": 1,
+   "x": "Sta sdraiato sulla cresta, con la testa verso la valle.",
+   "block": "vn-hang-mua"
+  },
+  {
+   "q": "Di che colore è il langur di Delacour?",
+   "o": [
+    "Tutto rosso",
+    "Nero, con i fianchi bianchi",
+    "Giallo e blu"
+   ],
+   "a": 1,
+   "x": "Sembra che porti un paio di pantaloncini bianchi.",
+   "block": "vn-van-long"
+  },
+  {
+   "q": "Che cosa era Hoa Lu mille anni fa?",
+   "o": [
+    "Un porto",
+    "La capitale del Vietnam",
+    "Un vulcano"
+   ],
+   "a": 1,
+   "x": "I monti intorno facevano da mura.",
+   "block": "vn-hoa-lu"
+  },
+  {
+   "q": "Che cosa nascondeva la grotta sulla strada di Cat Ba?",
+   "o": [
+    "Un ospedale",
+    "Una fabbrica di caramelle",
+    "Un treno"
+   ],
+   "a": 0,
+   "x": "Aveva posto per 150 malati.",
+   "block": "vn-ospedale"
+  },
+  {
+   "q": "Che cosa sono le montagne gemelle di Quan Ba?",
+   "o": [
+    "Due vulcani",
+    "Due collinette tonde e uguali",
+    "Due torri"
+   ],
+   "a": 1,
+   "x": "Stanno in mezzo ai campi, vicine come due panini.",
+   "block": "vn-quan-ba"
+  },
+  {
+   "q": "Che fiore è scolpito nel palazzo del re dei Hmong?",
+   "o": [
+    "Il papavero",
+    "Il girasole",
+    "La rosa"
+   ],
+   "a": 0,
+   "x": "Il re diventò ricco con l'oppio, che viene dal papavero.",
+   "block": "vn-palazzo-hmong"
+  },
+  {
+   "q": "Come si chiama la strada costruita a mano dai giovani volontari?",
+   "o": [
+    "Strada della Felicità",
+    "Strada del Drago",
+    "Strada delle Nuvole"
+   ],
+   "a": 0,
+   "x": "Fu aperta negli anni Sessanta.",
+   "block": "vn-ma-pi-leng"
+  },
+  {
+   "q": "Quando c'è il mercato grande di Dong Van?",
+   "o": [
+    "Il lunedì sera",
+    "La domenica mattina",
+    "Solo a Natale"
+   ],
+   "a": 1,
+   "x": "Scendono tutti dalle montagne, e si comincia presto.",
+   "block": "vn-dong-van"
+  }
+ ],
+ "facts": [
+  {
+   "block": "vn-hoan-kiem",
+   "text": "La torre in mezzo al lago è del 1886: non si visita, ma tutti la fotografano."
+  },
+  {
+   "block": "vn-quartiere-vecchio",
+   "text": "Le case del quartiere vecchio sono larghe anche solo due metri e lunghe fino a sessanta: una volta si pagavano le tasse sulla larghezza."
+  },
+  {
+   "block": "vn-tempio-letteratura",
+   "text": "Gli esami per diventare funzionario si facevano ogni tre anni."
+  },
+  {
+   "block": "vn-marionette",
+   "text": "Le marionette sull'acqua sono nate nelle risaie, quando i campi erano allagati."
+  },
+  {
+   "block": "vn-tran-quoc",
+   "text": "La statua del tempio di Quan Thanh pesa quattro tonnellate."
+  },
+  {
+   "block": "vn-trang-an",
+   "text": "Tra le grotte di Trang An è stato girato un film di King Kong."
+  },
+  {
+   "block": "vn-tam-coc",
+   "text": "Tam Coc vuol dire tre grotte. Una volta sotto si passa quasi con la testa bassa."
+  },
+  {
+   "block": "vn-hoa-lu",
+   "text": "Il re che dà il nome al primo tempio unì il Paese nel 968."
+  },
+  {
+   "block": "vn-lan-ha",
+   "text": "Cat Ba è la più grande di 367 isole."
+  },
+  {
+   "block": "vn-ospedale",
+   "text": "Dentro la grotta l'ospedale ha tre piani."
+  },
+  {
+   "block": "vn-thon-tha",
+   "text": "A Thon Tha vivono circa cinquecento persone."
+  },
+  {
+   "block": "vn-ma-pi-leng",
+   "text": "La strada della Felicità è lunga circa 180 chilometri: più di mille ragazzi e ragazze la fecero con attrezzi semplici."
+  },
+  {
+   "block": "vn-palazzo-hmong",
+   "text": "Nel palazzo del re dei Hmong c'è una grande vasca di pietra: serviva per fare il bagno nel latte di capra."
+  },
+  {
+   "block": "vn-lung-tam",
+   "text": "Dalla canapa al vestito ci sono tantissimi passaggi, e il blu viene da una pianta: l'indaco."
+  }
+ ],
+ "missions": [
+  {
+   "block": null,
+   "team": "La prima foto di gruppo con un cappello a cono."
+  },
+  {
+   "block": null,
+   "solo": "Saluta qualcuno con «xin chào» e aspetta la risposta."
+  },
+  {
+   "block": null,
+   "team": "Mangiate una zuppa di phở seduti sugli sgabelli bassi. Chi finisce ultimo ordina il caffè."
+  },
+  {
+   "block": null,
+   "solo": "Trova una parola italiana o francese nascosta in un menù vietnamita."
+  },
+  {
+   "block": "vn-quartiere-vecchio",
+   "team": "Attraversate una strada piena di motorini tutti insieme, piano, senza correre."
+  },
+  {
+   "block": "vn-quartiere-vecchio",
+   "solo": "Trova una strada che comincia con «Hàng» e scopri che cosa vende."
+  },
+  {
+   "block": "vn-hoan-kiem",
+   "team": "Fate tutto il giro del lago contando chi gioca a scacchi."
+  },
+  {
+   "block": "vn-tempio-letteratura",
+   "solo": "Scegli la tartaruga di pietra più simpatica."
+  },
+  {
+   "block": "vn-trang-an",
+   "team": "In grotta, due minuti di silenzio tutti insieme."
+  },
+  {
+   "block": "vn-tam-coc",
+   "solo": "Guarda come si rema con i piedi, poi prova a spiegarlo a cena."
+  },
+  {
+   "block": "vn-van-long",
+   "solo": "Conta gli uccelli bianchi prima di tornare a riva."
+  },
+  {
+   "block": "vn-lan-ha",
+   "team": "Date un nome all'isola con la forma più strana."
+  },
+  {
+   "block": "vn-cat-co",
+   "solo": "Raccogli tre pezzi di plastica dalla spiaggia e buttali nel cestino."
+  },
+  {
+   "block": "vn-thon-tha",
+   "team": "Imparate a dire grazie alla famiglia che vi ospita, e ditelo insieme."
+  },
+  {
+   "block": "vn-quan-ba",
+   "solo": "Trova le due montagne gemelle prima che le indichi l'autista."
+  },
+  {
+   "block": "vn-ma-pi-leng",
+   "team": "Una foto di gruppo con il fiume verde in fondo, lontani dal bordo."
+  },
+  {
+   "block": "vn-palazzo-hmong",
+   "solo": "Trova tre fiori di papavero scolpiti."
+  }
+ ],
+ "bingo": [
+  {
+   "text": "Una barca con chi rema con i piedi",
+   "blocks": [
+    "vn-tam-coc"
+   ]
+  },
+  {
+   "text": "Un villaggio che galleggia",
+   "blocks": [
+    "vn-lan-ha"
+   ]
+  },
+  {
+   "text": "Un campo di fiori rosa",
+   "blocks": [
+    "vn-sung-la"
+   ],
+   "months": [
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "text": "Una casa di terra gialla",
+   "blocks": [
+    "vn-dong-van"
+   ]
+  },
+  {
+   "text": "Una scimmia nera e bianca",
+   "blocks": [
+    "vn-van-long"
+   ]
+  },
+  "Un cappello a cono",
+  "Cinque cose su un motorino",
+  "Uno sgabello rosso o blu",
+  "Una lanterna accesa",
+  "Un cane che dorme sulla porta",
+  "Un caffè con l'uovo",
+  "Una tartaruga di pietra",
+  "Un drago su un tetto",
+  "Un fiore di loto, vero o dipinto",
+  "Una bicicletta piena di fiori",
+  "Un gallo per strada",
+  "Una zuppa che fuma",
+  "Un incenso acceso",
+  "Un bufalo",
+  "Un campo di riso",
+  "Una parola con tre accenti"
+ ]
+}

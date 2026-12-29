@@ -131,6 +131,7 @@ Phone screen, processor 4 times slower, network 1.6 Mbps and 150 ms, 15 destinat
 
 ## Last changes
 
+- 29 December 2026, online together with northern Vietnam, with Daniele's yes: a sentence for who mentions a wheelchair in «Raccontaci il viaggio» («"Per tutti" vuol dire che si cammina poco, non che il viaggio sia adatto a una sedia a rotelle: non lo abbiamo verificato.»). In `verifica.js`, not shown for a pushchair; checked in `prova-pagine`. All the tests passed.
 - 29 December 2026, online. Two things about the evening (chapter 1, "Sleep" and `open: "sunset"`).
   - **Nine hours of rest, always.** With flights or a closed place the app could write a visit at 8:00 after an evening that ends at 23:45. Same rule as before (`rest_h`), now also for a visit moved to the front of a day, for the day before the flight home and when whole days change places. Counted on every trip, month and test flight, and with each place closed in turn (103,053 cases, 903,943 days): nights made too short by the app 104 before, 10 now; 94 cases change. The 10 are `ma-atlante-e-vento`, 8.88 hours already in the catalogue. No visit is lost.
   - **`open: "sunset"`**, new in the format: the app gives the hour so that the sun goes down during the visit, and the validator checks it. Tried before any place had it: 6,441 recipes made by the code online open the same (12,882 openings), 700 places of 1,478 with a day before and after.

@@ -1,0 +1,658 @@
+{
+ "format": 2,
+ "drafts": [
+  {
+   "id": "vn-mausoleo",
+   "destination": "vietnam-nord",
+   "base": "hanoi",
+   "name": "La piazza di Ba Dinh e la casa di Ho Chi Minh",
+   "category": "storia",
+   "ll": [
+    21.0368,
+    105.8346
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0.9,
+   "optional": true,
+   "weather": false,
+   "text": "Una piazza enorme, dove nel 1945 fu letta la dichiarazione d'indipendenza, e il mausoleo di granito dove riposa Ho Chi Minh. Si entra in fila, in silenzio. Dietro ci sono i giardini, la semplice casa di legno su pali dove visse e la Pagoda a Pilastro Unico, su una sola colonna in mezzo all'acqua.",
+   "car_free": true,
+   "alternative": "La piazza e la Pagoda a Pilastro Unico si vedono da fuori, senza fila.",
+   "closed_days": [
+    1,
+    5
+   ],
+   "cost_note": "Il mausoleo è gratis; la casa su pali circa 25.000 dong per gli stranieri. Manca una foto con licenza libera.",
+   "warning": "Il mausoleo apre solo la mattina e chiude circa due mesi l'anno, spesso in autunno. Spalle e ginocchia coperte, borse e macchine fotografiche si lasciano all'ingresso.",
+   "art": "vntempio",
+   "chapter": "mausoleo",
+   "level": "researched",
+   "sources": [
+    "https://vietnam.travel/things-to-do/11-must-see-attractions-ha-noi/",
+    "https://www.vietnamtourism.com/en/places/hanoi/presidential-palace-and-stilt-house",
+    "https://www.roughguides.com/vietnam/hanoi-and-around/ba-dinh-district/",
+    "https://www.routard.com/fr/guide/asie/vietnam/hanoi-et-le-nord/hanoi/lang-bac-mausolee-de-ho-chi-minh"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "vn-etnologia",
+   "destination": "vietnam-nord",
+   "base": "hanoi",
+   "name": "Il Museo di Etnologia",
+   "category": "museo",
+   "ll": [
+    21.0406,
+    105.799
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 1.4,
+   "optional": true,
+   "weather": false,
+   "text": "Il Paese ha 54 popoli, e qui c'è un pezzo di ognuno: vestiti, strumenti, giochi, telai, con video e pannelli anche in inglese. È il posto giusto per capire chi si incontra poi in montagna. Sta a circa sette chilometri dal centro: si va in taxi.",
+   "alternative": "Con la pioggia o poco tempo si resta in centro, al Museo delle Donne vicino al lago.",
+   "cost_note": "40.000 dong; le marionette sull'acqua del museo si pagano a parte. Manca una foto con licenza libera.",
+   "art": "vnpalafitta",
+   "chapter": "etnologia",
+   "level": "researched",
+   "sources": [
+    "https://vietnam.travel/things-to-do/11-must-see-attractions-ha-noi/",
+    "https://www.vietnamtourism.com/en/vietnam-museum-of-ethnology-in-hanoi-tickets-opening-hours-and-what-not-to-miss",
+    "https://www.roughguides.com/vietnam/hanoi-and-around/west-lake/",
+    "https://www.roughguides.com/vietnam/hanoi-and-around/",
+    "https://www.roughguides.com/vietnam/things-to-do-hanoi/"
+   ],
+   "checked_at": "2026-12-29",
+   "closed_days": [
+    1
+   ],
+   "open": [
+    "08:30",
+    "15:00"
+   ],
+   "warning": "Chiuso il lunedì e durante il Tet. Ultima entrata verso le 16:45."
+  },
+  {
+   "id": "vn-bai-dinh",
+   "destination": "vietnam-nord",
+   "base": "tam-coc",
+   "name": "Le pagode di Bai Dinh",
+   "category": "tempio",
+   "ll": [
+    20.2737,
+    105.8644
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2.5,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 2.2,
+   "optional": true,
+   "weather": false,
+   "text": "Il gruppo di pagode più grande del Vietnam, su un monte: un corridoio lunghissimo di statue di pietra, Buddha enormi e una torre alta. In mezzo al nuovo c'è ancora il vecchio tempio nella grotta. Per andare da una parte all'altra servono venti minuti a piedi.",
+   "alternative": "Chi preferisce un pomeriggio tranquillo resta a Tam Coc, in bicicletta.",
+   "cost_note": "L'ingresso è gratis; il trenino elettrico costa 30.000 dong a tratta, qui contato andata e ritorno. Manca una foto con licenza libera.",
+   "warning": "Molte scale e tanta strada a piedi. Da febbraio ad aprile, per la festa di primavera, arrivano migliaia di pellegrini al giorno. Spalle e ginocchia coperte.",
+   "art": "vnpagoda",
+   "chapter": "bai-dinh",
+   "level": "researched",
+   "sources": [
+    "https://vietnam.travel/things-to-do/10-must-do-activities-ninh-binh/",
+    "https://www.vietnamtourism.com/en/bai-dinh-pagoda-a-complete-guide-to-vietnam-s-largest-temple-complex",
+    "https://wander-lush.org/ninh-binh-from-hanoi-ninh-binh-itinerary/",
+    "https://www.routard.com/fr/guide/asie/vietnam/hanoi-et-le-nord/ninh-binh/hoa-lu"
+   ],
+   "checked_at": "2026-12-29",
+   "open": [
+    "07:00",
+    "15:00"
+   ]
+  },
+  {
+   "id": "vn-ospedale",
+   "destination": "vietnam-nord",
+   "base": "cat-ba",
+   "name": "L'ospedale nella grotta",
+   "category": "storia",
+   "ll": [
+    20.7763,
+    107.0208
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 1.4,
+   "optional": false,
+   "weather": false,
+   "text": "Da fuori è una bocca nella roccia. Dentro ci sono stanze di cemento su tre piani, con la sala operatoria e perfino un cinema: negli anni della guerra con gli Stati Uniti fu un ospedale vero, nascosto dalle bombe, con posto per 150 malati. È a otto chilometri dal paese, sulla strada che attraversa l'isola.",
+   "open": [
+    "07:00",
+    "16:00"
+   ],
+   "cost_note": "40.000 dong. Il taxi dal paese costa 100-200.000 dong e non è contato. Manca una foto con licenza libera.",
+   "warning": "Dentro è umido e c'è poca luce: scarpe chiuse.",
+   "art": "vnospedale",
+   "chapter": "ospedale",
+   "level": "researched",
+   "sources": [
+    "https://www.vietnamtourism.com/en/cat-ba-island-things-to-do-the-complete-2026-travel-guide",
+    "https://www.vietnamtourism.com/en/how-to-get-around-cat-ba-island-the-complete-transport-guide-for-2026",
+    "https://www.roughguides.com/vietnam/the-northern-coast/",
+    "https://wander-lush.org/halong-bay-alternative/"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "vn-thon-tha",
+   "destination": "vietnam-nord",
+   "base": "ha-giang",
+   "name": "Il villaggio di Thon Tha",
+   "category": "villaggio",
+   "ll": [
+    22.8325,
+    104.9468
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 3,
+   "difficulty": 2,
+   "wild": 4,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": true,
+   "text": "Case di legno su pali, con il tetto di foglie, in mezzo al riso. È un villaggio del popolo Tay, a cinque o sei chilometri da Ha Giang: si dorme nelle case di chi ci vive e si cammina tra canali e orti, fino alla cascata vicina. Poche auto, molte anatre.",
+   "car_free": true,
+   "open": "light",
+   "warning": "È un paese dove si vive e si lavora: si saluta, e si chiede prima di fare una foto a una persona o entrare in una casa.",
+   "art": "vnpalafitta",
+   "chapter": "thon-tha",
+   "level": "researched",
+   "sources": [
+    "https://vietnam.travel/things-to-do/ha-giang-adventures/",
+    "https://wander-lush.org/ha-giang-tour-itinerary-no-motorbike-yesd-vietnam-review/",
+    "https://www.routard.com/fr/guide/asie/vietnam/hanoi-et-le-nord/ha-giang"
+   ],
+   "checked_at": "2026-12-29",
+   "cost_note": "Manca una foto con licenza libera."
+  },
+  {
+   "id": "vn-museo-ha-giang",
+   "destination": "vietnam-nord",
+   "base": "ha-giang",
+   "name": "Ha Giang, il museo e il chilometro zero",
+   "category": "museo",
+   "ll": [
+    22.8285,
+    104.9805
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": null,
+   "optional": false,
+   "weather": false,
+   "text": "Una città tranquilla lungo il fiume Lo, con la pietra del chilometro zero da cui parte la strada per l'altopiano. Il museo mostra i vestiti dei popoli delle montagne e grandi tamburi di bronzo di duemila anni fa. La mattina presto c'è il mercato coperto.",
+   "cost_note": "Da verificare: il prezzo non è nelle pagine lette. Manca una foto con licenza libera.",
+   "warning": "Gli orari del museo non sono nelle pagine lette: si chiede alla casa dove si dorme.",
+   "art": "vnmercato",
+   "chapter": "museo-ha-giang",
+   "level": "researched",
+   "sources": [
+    "https://www.routard.com/fr/guide/asie/vietnam/hanoi-et-le-nord/ha-giang",
+    "https://www.roughguides.com/vietnam/the-far-north/"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "vn-quan-ba",
+   "destination": "vietnam-nord",
+   "base": "quan-ba",
+   "name": "La Porta del Cielo e le montagne gemelle",
+   "category": "panorama",
+   "ll": [
+    23.0487,
+    104.9926
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.25,
+   "difficulty": 1,
+   "wild": 4,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": true,
+   "text": "Il primo passo della strada, a quasi 1.500 metri: sotto si apre una valle con i campi e due collinette tonde, identiche, che sembrano fatte con lo stampo. La leggenda dice che sono i seni di una fata, lasciati lì per nutrire il figlio. Ci si ferma accanto alla strada; chi vuole sale ancora qualche gradino.",
+   "open": "light",
+   "warning": "Da novembre a febbraio la nebbia può coprire tutto: se non si vede niente si riprova al ritorno, si passa di nuovo da qui. Prima delle 9 c'è poca gente.",
+   "art": "vngemelle",
+   "chapter": "quan-ba",
+   "level": "researched",
+   "sources": [
+    "https://vietnam.travel/things-to-do/ha-giang-adventures/",
+    "https://vietnam.travel/place-to-go/northern-midlands-mountains/ha-giang/",
+    "https://www.vietnamtourism.com/en/tam-son-town-quan-ba-heaven-gate-fairy-bosom-and-the-first",
+    "https://www.vietnamtourism.com/en/things-to-do-in-ha-giang-beyond-the-loop",
+    "https://www.routard.com/fr/guide/asie/vietnam/hanoi-et-le-nord/ha-giang",
+    "https://wander-lush.org/ha-giang-tour-itinerary-no-motorbike-yesd-vietnam-review/"
+   ],
+   "checked_at": "2026-12-29",
+   "cost_note": "Dalla strada è gratis; la terrazza a pagamento costa 20-30.000 dong e la vista è la stessa. Manca una foto con licenza libera."
+  },
+  {
+   "id": "vn-lung-tam",
+   "destination": "vietnam-nord",
+   "base": "quan-ba",
+   "name": "Il lino di Lung Tam",
+   "category": "villaggio",
+   "ll": [
+    23.0376,
+    105.0498
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": null,
+   "optional": false,
+   "weather": false,
+   "text": "In questa valle un gruppo di donne Hmong lavora insieme la canapa: la fila, la tesse, disegna con la cera d'api e la tinge di blu. Si vede ogni passaggio, e c'è il negozio della cooperativa: quello che si compra resta nel villaggio.",
+   "open": [
+    "08:00",
+    "16:00"
+   ],
+   "warning": "È un posto di lavoro: si guarda senza toccare e si chiede prima di fotografare.",
+   "art": "vnpalafitta",
+   "chapter": "lung-tam",
+   "level": "researched",
+   "sources": [
+    "https://vietnam.travel/things-to-do/ha-giang-adventures/",
+    "https://www.vietnamtourism.com/en/tam-son-town-quan-ba-heaven-gate-fairy-bosom-and-the-first",
+    "https://wander-lush.org/ha-giang-tour-itinerary-no-motorbike-yesd-vietnam-review/",
+    "https://www.routard.com/fr/guide/asie/vietnam/hanoi-et-le-nord/ha-giang"
+   ],
+   "checked_at": "2026-12-29",
+   "cost_note": "Nelle pagine lette non si parla di biglietto: si paga solo quello che si compra. Manca una foto con licenza libera."
+  },
+  {
+   "id": "vn-sung-la",
+   "destination": "vietnam-nord",
+   "base": "dong-van",
+   "name": "La valle di Sung La",
+   "category": "natura",
+   "ll": [
+    23.233,
+    105.2161
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 4,
+   "cost_eur": null,
+   "optional": false,
+   "weather": true,
+   "text": "Una valle verde in mezzo al deserto di pietra, con case basse di terra gialla e muretti a secco. Qui si coltivano fiori e grano saraceno, che tra ottobre e novembre diventa rosa. In una di queste case fu girato un film molto amato in Vietnam, La storia di Pao.",
+   "open": "light",
+   "cost_note": "Da verificare: per entrare nei campi di fiori si paga poco a chi li coltiva. Manca una foto con licenza libera.",
+   "art": "vnpietra",
+   "chapter": "sung-la",
+   "level": "researched",
+   "sources": [
+    "https://vietnam.travel/things-to-do/buckwheat-bounty-ha-giang/",
+    "https://www.vietnamtourism.com/en/ha-giang-loop-the-honest-2026-guide",
+    "https://www.vietnamtourism.com/en/best-time-to-visit-ha-giang-weather-and-flower-seasons-month-by-month",
+    "https://wander-lush.org/ha-giang-tour-itinerary-no-motorbike-yesd-vietnam-review/"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "vn-palazzo-hmong",
+   "destination": "vietnam-nord",
+   "base": "dong-van",
+   "name": "Il palazzo del re dei Hmong",
+   "category": "storia",
+   "ll": [
+    23.2568,
+    105.262
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.25,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": 1.4,
+   "optional": false,
+   "weather": false,
+   "text": "Tra i cipressi di Sa Phin, un palazzo di pietra e legno di circa un secolo fa. Lo fece costruire Vuong Chinh Duc, che i Hmong chiamavano re e che diventò ricco con l'oppio: guardando bene, i fiori di papavero sono scolpiti dappertutto. Tre cortili, stanze scure e il silenzio intorno.",
+   "open": [
+    "08:00",
+    "16:00"
+   ],
+   "cost_note": "30-40.000 dong: contato il prezzo più alto. Manca una foto con licenza libera.",
+   "art": "vnpalazzo",
+   "chapter": "palazzo-hmong",
+   "level": "researched",
+   "sources": [
+    "https://vietnam.travel/things-to-do/ha-giang-adventures/",
+    "https://vietnam.travel/things-to-do/ha-giang-loop/",
+    "https://vietnam.travel/place-to-go/northern-midlands-mountains/ha-giang/",
+    "https://www.vietnamtourism.com/en/things-to-do-in-ha-giang-beyond-the-loop",
+    "https://www.vietnamtourism.com/en/ha-giang-loop-the-honest-2026-guide",
+    "https://wander-lush.org/ha-giang-tour-itinerary-no-motorbike-yesd-vietnam-review/"
+   ],
+   "checked_at": "2026-12-29",
+   "warning": "Qualche stanza può essere chiusa per restauri."
+  },
+  {
+   "id": "vn-dong-van",
+   "destination": "vietnam-nord",
+   "base": "dong-van",
+   "name": "Il quartiere vecchio di Dong Van",
+   "category": "citta",
+   "ll": [
+    23.2783,
+    105.3615
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Una piazza di pietra con il vecchio mercato degli anni Venti e case basse di terra, quasi al confine con la Cina. Il quartiere vecchio è piccolo: un'ora basta, il resto è un caffè sotto un portico. La domenica mattina scendono tutti dalle montagne per il mercato, con i vestiti della festa.",
+   "car_free": true,
+   "open": "any",
+   "warning": "Il mercato grande è solo la domenica, dall'alba, e il momento migliore è tra le 7 e le 10. Il sabato notte i letti finiscono. Prima di fotografare una persona si chiede.",
+   "art": "vnmercato",
+   "chapter": "dong-van",
+   "level": "researched",
+   "sources": [
+    "https://vietnam.travel/things-to-do/ha-giang-adventures/",
+    "https://vietnam.travel/things-to-do/ha-giang-loop-four-day-road-trip/",
+    "https://www.vietnamtourism.com/en/dong-van-market-the-complete-guide-to-not-missing-ha-giang-s-sunday-market",
+    "https://www.vietnamtourism.com/en/things-to-do-in-ha-giang-beyond-the-loop",
+    "https://wander-lush.org/ha-giang-tour-itinerary-no-motorbike-yesd-vietnam-review/",
+    "https://www.roughguides.com/vietnam/the-far-north/"
+   ],
+   "checked_at": "2026-12-29",
+   "cost_note": "Manca una foto con licenza libera."
+  },
+  {
+   "id": "vn-ma-pi-leng",
+   "destination": "vietnam-nord",
+   "base": "dong-van",
+   "name": "Il passo di Ma Pi Leng",
+   "category": "panorama",
+   "ll": [
+    23.2322,
+    105.4017
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 5,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": true,
+   "text": "La strada è appesa alla parete: sotto, lontanissimo, il fiume Nho Que è una riga verde in fondo a un taglio nella roccia. La costruirono a mano, negli anni Sessanta, ragazzi e ragazze volontari, legati con le corde. Ci si ferma nei punti larghi, si scende dall'auto e si resta zitti.",
+   "open": "light",
+   "warning": "La cima è piena tra le 9 e le 11: dieci minuti più avanti si vede lo stesso senza folla. Il sentiero sulla parete non ha ringhiera e non è per chi soffre di vertigini. Lontani dal bordo.",
+   "art": "vnpasso",
+   "chapter": "ma-pi-leng",
+   "level": "researched",
+   "sources": [
+    "https://vietnam.travel/things-to-do/buckwheat-bounty-ha-giang/",
+    "https://vietnam.travel/things-to-do/ha-giang-loop-four-day-road-trip/",
+    "https://www.vietnamtourism.com/en/ma-pi-leng-pass-and-skywalk-the-complete-guide-to-ha-giang",
+    "https://wander-lush.org/ha-giang-tour-itinerary-no-motorbike-yesd-vietnam-review/",
+    "https://www.roughguides.com/vietnam/the-far-north/"
+   ],
+   "checked_at": "2026-12-29",
+   "cost_note": "Gratis, a ottobre 2026. Manca una foto con licenza libera."
+  },
+  {
+   "id": "vn-nho-que",
+   "destination": "vietnam-nord",
+   "base": "dong-van",
+   "name": "In barca sul fiume Nho Que",
+   "category": "barca",
+   "ll": [
+    23.243,
+    105.4141
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2.5,
+   "difficulty": 2,
+   "wild": 5,
+   "cost_eur": 9,
+   "optional": true,
+   "weather": true,
+   "text": "In fondo al taglio del passo di Ma Pi Leng, una barca va tra due pareti che si stringono fino al canyon di Tu San. Visto da sotto, il passo sembra impossibile. Per arrivare al molo si scende da una strada ripida, con le navette del posto.",
+   "alternative": "Si resta in alto, al passo: la vista è già lì.",
+   "cost_note": "Da 100.000 a 250.000 dong secondo la guida: contato il prezzo più alto. Manca una foto con licenza libera.",
+   "warning": "Strada ripida fino al molo. Il giubbotto è obbligatorio. Se è molto affollato si lascia stare: la vista dall'alto vale di più.",
+   "art": "vnpasso",
+   "chapter": "nho-que",
+   "level": "researched",
+   "sources": [
+    "https://www.vietnamtourism.com/en/things-to-do-in-ha-giang-beyond-the-loop",
+    "https://www.vietnamtourism.com/en/ha-giang-loop-the-honest-2026-guide",
+    "https://wander-lush.org/ha-giang-tour-itinerary-no-motorbike-yesd-vietnam-review/"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "vn-meo-vac",
+   "destination": "vietnam-nord",
+   "base": "dong-van",
+   "name": "Meo Vac, in fondo alla valle",
+   "category": "villaggio",
+   "ll": [
+    23.1633,
+    105.4104
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Un paese in una conca, chiuso da cime di pietra, dove finisce la strada del passo. La domenica, dall'alba alle undici, c'è il mercato più grande dell'altopiano, con tanti popoli diversi. Negli altri giorni si beve un tè caldo e si guarda la gente passare.",
+   "open": "any",
+   "art": "vnmercato",
+   "chapter": "meo-vac",
+   "level": "researched",
+   "sources": [
+    "https://vietnam.travel/things-to-do/ha-giang-loop-four-day-road-trip/",
+    "https://www.vietnamtourism.com/en/meo-vac-night-stop-and-sunday-market-a-complete-guide",
+    "https://wander-lush.org/ha-giang-tour-itinerary-no-motorbike-yesd-vietnam-review/",
+    "https://www.roughguides.com/vietnam/the-far-north/"
+   ],
+   "checked_at": "2026-12-29",
+   "cost_note": "Manca una foto con licenza libera."
+  },
+  {
+   "id": "vn-lung-cu",
+   "destination": "vietnam-nord",
+   "base": "dong-van",
+   "name": "La torre di Lung Cu, in cima al Paese",
+   "category": "panorama",
+   "ll": [
+    23.3638,
+    105.3155
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1.5,
+   "difficulty": 3,
+   "wild": 4,
+   "cost_eur": 1.4,
+   "optional": true,
+   "weather": true,
+   "text": "Il punto più a nord del Vietnam: una torre con una bandiera enorme sopra una collina, e intorno campi, case di terra e la Cina. Ci sono 389 gradini dal parcheggio e altri 140 dentro la torre. Con il cielo coperto non si vede niente.",
+   "alternative": "Un giorno lento a Dong Van, tra la piazza e i vicoli.",
+   "cost_note": "20-40.000 dong: contato il prezzo più alto. Manca una foto con licenza libera.",
+   "warning": "Siamo sul confine: niente droni, e verso la Cina non si fotografa. Serve la registrazione della zona, con il passaporto.",
+   "art": "vnpietra",
+   "chapter": "lung-cu",
+   "level": "researched",
+   "sources": [
+    "https://vietnam.travel/place-to-go/northern-midlands-mountains/ha-giang/",
+    "https://www.vietnamtourism.com/en/things-to-do-in-ha-giang-beyond-the-loop",
+    "https://en.wikivoyage.org/wiki/Dong_Van"
+   ],
+   "checked_at": "2026-12-29",
+   "open": "light"
+  }
+ ]
+}
