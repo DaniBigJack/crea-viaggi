@@ -234,6 +234,8 @@ Capo Verde`.split('\n').map(r => r.split('|'));
 
     // "Mio figlio vuole scalare, noi preferiamo dormire": decide chi viaggia insieme, non uno solo
     for (const m of [...t.matchAll(re(`\\b(?:mi[ao]|nostr[ao]) ${CARO} (?:vuole|vorrebbe|ama|adora) [^.;!?,\n]{3,40},? (?:ma |mentre )?(?=noi (?:invece )?preferi)`))]) { const a = m.index, z = a + m[0].length; if (v.slice(a, z).includes('#')) continue; x.dubbi.push(scritto(a, z)); leva(a, z); }
+    // "Qui si muore di caldo": è il tempo di casa, non quello che si cerca. Può voler dire il contrario: la domanda resta aperta
+    for (const m of [...t.matchAll(re(`\\b(?:qui|qua|a casa|da noi|in ufficio|in citta|da queste parti)(?: da noi| a casa| in citta)? (?:si (?:muore|crepa|schiatta|gela|congela|soffoca|sta morendo)(?: di| dal)?|fa|c'e|e(?: sempre| tutto)?|piove|nevica)(?: (?:sempre|troppo|un|gia|cosi|tanto))*(?: (?:cald|fredd|gel|afa|umid|neve|nebbia|grigi|piogg)\\w*)?`))]) { const a = m.index, z = a + m[0].length; if (v.slice(a, z).includes('#') || !/muore|crepa|schiatta|gela|soffoca|morendo|piove|nevica|cald|fredd|gel|afa|umid|neve|nebbia|grigi|piogg/.test(m[0])) continue; x.dubbi.push(scritto(a, z)); leva(a, z); }
     // ——— date ———
     const [aa, mm, gg] = oggi.split('-').map(Number), giorniTra = (g1, m1, g2, m2) => Math.round((Date.UTC(m2 < m1 ? 2028 : 2027, m2 - 1, g2) - Date.UTC(2027, m1 - 1, g1)) / 864e5) + 1, bene = (g, m) => g >= 1 && g <= 31 && m >= 1 && m <= 12;
     const [d1, d2] = R.days, durata = (n, a, z, altro = {}) => dice('giorni', n < d1 || n > d2 ? [] : n, a, z, { ...altro, ...(n < d1 ? { corto: true, forse: true } : n > d2 ? { lungo: true, forse: true } : {}) });
@@ -270,6 +272,7 @@ Capo Verde`.split('\n').map(r => r.split('|'));
     const GRUPPO = '(?:persone|pax|adulti|amic\\w+|ragazz\\w+)', tanti = (m, a, z) => { const w = m.slice(1).find(Boolean); return !/^una?$|^uno$/.test(w) && !/^per \S+$/.test(m[0]) && !(/ragazz/.test(m[0]) && prima(a, 'con|piu|e')) && quanti(numero(w), a, z); };   // "una famiglia con tre ragazzi" non sono tre persone
     trova(`\\b(?:noi ${N}(?:,| e| con| piu)|(?:siamo |saremo )?(?:in )?${N} piu) (${UNO}(?:(?:,| e| con| piu) ${UNO})*)`, (m, a, z) => { const n = numero(m[1] || m[2]), x = m[0].replace(/^.*?(?:,| e| con| piu) /, ''); return n > 1 && quanti(n + loro(x), a, z); });
     // "Mia moglie, io e i miei due figli": chi scrive può stare in mezzo
+    trova(/\b(?:io e (?:lei|lui)|(?:lei|lui) e io)\b(?!,? (?:e|piu|con)\b)/g, (m, a, z) => quanti(2, a, z));
     trova(`\\b(?:mi[ao] )${CARO}(?:,| e| ed) io\\b((?:(?:,| e| con| ed) ${UNO})*)`, (m, a, z) => { if (/^ ?(?:,|e) (?:i|le|gli|altr|dei|degli) /.test(t.slice(z))) return false; return quanti(2 + loro(m[1] || ''), a, z); });
     trova(`\\b(?:siamo |saremo |saremmo )?(?:in |per |noi )?${N} ${GRUPPO}\\b(?!(?:,| e| con| piu) (?:i |le )?${N} ${GENTE})`, tanti);
     // Senza "persone" conta solo se dopo non c'è un'altra cosa: "in due settimane", "per 3 notti", "siamo tre famiglie"
@@ -315,7 +318,9 @@ Capo Verde`.split('\n').map(r => r.split('|'));
     trova(/\b(?:il )?(?:prezzo|costo|budget) (?:non (?:e un problema|importa|conta)|non ci interessa|libero|indifferente)\b/g, (m, a, z) => dice('budget', [1, 2], a, z, { forse: true }));
     trova(/\b(?:budget|spesa|fascia) (?:medi[oa][- ](?:bass|alt)[oa]|(?:bass|alt)[oa][- ]medi[oa])\b/g, (m, a, z) => dice('budget', /bass/.test(m[0]) ? [0, 1] : [1, 2], a, z, { forse: true }));
     trova(/\b(?:budget (?:medio|normale)|spesa media)\b/g, (m, a, z) => dice('budget', 1, a, z));
+    trova(/\b(?:non (?:(?:ci|mi) )?(?:interessa|importa|serve|occorre|bisogna|vogliamo|voglio|dobbiamo|devo)|senza(?: dover)?) risparmiare\b/g, (m, a, z) => dice('budget', [1, 2], a, z));
     trova(/\b(?:siamo|sono|siam|resto|restiamo) (?:rimast\w+ |quasi |sempre |un po' |completamente )?al verde\b/g, (m, a, z) => dice('budget', 0, a, z));   // senza soldi, non in mezzo ai prati
+    trova(/\b(?:(?:il |i |le |la )?(?:nostr[oaie] |mi[oa] )?(?:conto|portafogli\w*|finanze|tasche|carta)(?: in banca| di credito)? (?:piang\w+|langu\w+|(?:e|sono) (?:vuot|in rosso|a secco|magr|leggere)\w*)|piang\w+ (?:il |i )(?:nostro |mio )?(?:conto|portafogli\w*))/g, (m, a, z) => dice('budget', 0, a, z));
     trova(/\blow ?cost\b|\beconomic\w*|\bspend\w+ (?:il )?(?:molto |pochissim)?(?:poco|meno possibile|meno|minimo|o)\b|\bpoch\w* (?:soldi|spesa|budget)|\bpoco budget\b|\bbudget (?:molto )?(?:bass|ridott|limitat|piccol|risicat|contenut|minim|strett)\w+|\bbasso budget\b|\brisparmi\w*|\bsquattrinat\w+|\ba buon mercato\b/g, (m, a, z) => nega(a) ? false : dice('budget', 0, a, z));
 
     // ——— quanti giorni ———
@@ -349,7 +354,10 @@ Capo Verde`.split('\n').map(r => r.split('|'));
     // ——— clima ———
     const RIFIUTA = z => /^[^,.;!?]{0,30}? non (?:fa per|fanno per|(?:ci|mi|gli|le) (?:piac|va|interess|attir)|l[oi] (?:regg|sopport|vogli|vorre))/.test(t.slice(z));   // "il caldo di Marrakech non fa per noi"
     const VA = z => /^ (?:ok|va bene|(?:non|nessun) )/.test(t.slice(z)) ? { forse: true } : {};   // "freddo ok" lo accetta, non lo chiede
-    const [t1, t2] = R.tmax_c, fascia = n => n < t1 ? 0 : n < t2 ? 1 : 2, NO = `(?:non ${FRA}|niente |no |senza |odi\\w+ |detest\\w* |soffr\\w+ |fugg\\w+ |scapp\\w+ |stanc\\w+ |stuf\\w+ |lontan\\w+ )(?:il |al |dal |dall'|del |dell'|di |i |un |posti |posto |clima |paese |troppo |lontano dal )*`, TANTO = '(?:troppo|tanto|molto|esageratamente)';
+    const [t1, t2] = R.tmax_c, fascia = n => n < t1 ? 0 : n < t2 ? 1 : 2, NO = `(?:nemmeno |neanche |neppure |ne |non (?:(?:c'e|ci (?:sia|siano|sono|sara)|fa|faccia|fara|sia|e) (?:mai |piu )?(?:la |il )?)?${FRA}|niente |no |senza |odi\\w+ |detest\\w* |soffr\\w+ |fugg\\w+ |scapp\\w+ |stanc\\w+ |stuf\\w+ |lontan\\w+ )(?:il |al |dal |dall'|del |dell'|di |i |un |posti |posto |clima |paese |troppo |lontano dal )*`, TANTO = '(?:troppo|tanto|molto|esageratamente)';
+    // "Odio il freddo ma anche il caldo" e "non temiamo il freddo": la prima parola da sola direbbe il contrario
+    trova(/\b(?:odi\w+|detest\w*|non (?:sopport|toller|regg|am)\w+) (?:il |i )?(?:freddo|caldo) (?:e|ma|e pure|ma pure|e anche|ma anche|come)(?: (?:anche|pure|nemmeno|neanche))? (?:il |i )?(?:freddo|caldo)\b/g, (m, a, z) => dice('clima', 1, a, z));
+    trova(/\bnon (?:(?:ci|mi) (?:dispiace|spaventa|pesa|da fastidio|fa paura)|temiamo|temo|abbiamo paura del|ho paura del) (?:il |del |un po' di )?(freddo|caldo)\b/g, (m, a, z) => dice('clima', m[1] === 'freddo' ? [0, 1] : [1, 2], a, z));
     // "Sotto i 25 gradi" non è 25; "40 gradi non li reggo" è il contrario di 40; l'acqua a 25 gradi non è l'aria
     const NUMG = '(\\d{1,2}|venti\\w*|trenta\\w*|quindici|dieci|quaranta)', fino = n => Array.from({ length: fascia(n - 1) + 1 }, (_, i) => i), da_ = n => Array.from({ length: 3 - fascia(n) }, (_, i) => fascia(n) + i), piu = (V, a, z) => dice('clima', V, a, z, V.length > 1 ? { forse: true } : {});
     trova(`\\b(?:(?:non|mai) )?(?:sotto|meno di|massimo|al massimo|max|(?:non|mai) (?:piu di|oltre|sopra)|fino a)(?: a)?(?: i| ai)? ${NUMG} ?(?:gradi|°)|\\b(?:stare|restare|temperatur\\w+) (?:sotto|entro) (?:i |ai )?${NUMG}(?! ?[a-z]*(?:giorn|euro|person|or[ae]))\\b`, (m, a, z) => { if (prima(a, 'acqua|acqua a|mare|mare a')) return; const n = numero(m[1] || m[2]); if (n == null) return false; if (/^(?:non|mai) (?:sotto|meno)/.test(m[0])) return void piu(da_(n), a, z); piu(fino(n), a, z); });

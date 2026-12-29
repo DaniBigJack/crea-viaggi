@@ -159,9 +159,10 @@ function proposta(p, s, q, i) {
 function senza(p, s) {
   const gia = con => `nel viaggio c'è già «${p.D.blocks[con].name}», che è lo stesso posto`, letto = ore => Number.isFinite(ore) ? `a circa ${guida(ore).replace(/^circa /, '')} di strada` : 'lontano', PERCHE = {
     mese: () => 'nel mese che avete scelto non si visita', mezzo: () => 'serve un fuoristrada, e questo viaggio non ce l\'ha', senzaauto: () => 'non sappiamo come ci si arriva senza auto', corse: () => 'non abbiamo trovato corse, con un orario che conosciamo, che ci arrivino in tempo', isola: () => 'in auto non ci si arriva: c\'è di mezzo il mare, o una strada che non conosciamo', strada: () => 'si passerebbe più tempo in viaggio che a vedere qualcosa',
-    data: () => 'con la data o i voli di questo viaggio non va bene', lontano: ore => `è ${letto(ore)} dal posto più vicino dove dormite: è troppo, anche dormendo più vicino`, fatica: () => 'è più faticoso di quello che avete chiesto', tempo: () => 'non c\'è un giorno in cui ci stia senza orari impossibili'
+    data: () => 'con la data o i voli di questo viaggio non va bene', lontano: ore => `è ${letto(ore)} dal posto più vicino dove dormite: è troppo, anche dormendo più vicino`, fatica: () => 'è più faticoso di quello che avete chiesto', tempo: () => 'non c\'è un giorno in cui ci stia senza orari impossibili',
+    buio: (ore, cala) => `si visita con la luce, ma ci arrivereste troppo tardi, e prima di finire sarebbe già buio${cala ? ` (il sole tramonta verso le ${window.Voli.ora(Math.round(cala / 5) * 5)})` : ''}`
   };
-  return s.esito.senza.map(({ b, che, ore, con }) => esc(`«${p.D.blocks[b].name}» non ci sta: ${con ? gia(con) : PERCHE[che](ore)}.`)).join(' ');
+  return s.esito.senza.map(({ b, che, ore, con, cala }) => esc(`«${p.D.blocks[b].name}» non ci sta: ${con ? gia(con) : PERCHE[che](ore, cala)}.`)).join(' ');
 }
 // Perché non c'è niente, e che cosa si può fare
 function niente(p, s) {

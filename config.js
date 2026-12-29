@@ -23,9 +23,9 @@ window.PAROLE_AI = 'https://crea-viaggi.danielegiaccone02.workers.dev';
 // «Cambia qualcosa» anche in un viaggio già creato (giorni.js): solo chi l'ha creato, prima di partire. Acceso per tutti dal 27 dicembre 2026; false lo spegne, e i viaggi già cambiati si aprono lo stesso. Vuole nella console le regole di strumenti/regole-database.rules ("modifiche" fra le cose che si cambiano con la chiave).
 window.CAMBIA_CREATI = true;
 // «Raccontaci il viaggio» (racconto.js, verifica.js): nella prima domanda si può scrivere il viaggio con parole proprie. L'app ne ricava le risposte, chi scrive le controlla, e i viaggi li sceglie il solito abbina.js. Quello che l'app non capisce da sola va al servizio di PAROLE_AI, se c'è.
-// SPENTO: si accende per tutti (true) solo con il sì di Daniele, e dopo che su Cloudflare c'è il worker.js nuovo. Fino ad allora si prova con ?prova.
-window.RACCONTA = false;
-// Per provare una cosa sul proprio telefono prima degli altri (adesso: «Raccontaci il viaggio»): l'app aperta una volta con ?prova in fondo all'indirizzo (loader.js) accende quello che qui sopra è spento, solo in quella pagina, finché non si chiude. Non è un segreto, solo un indirizzo che non è scritto da nessuna parte nell'app
+// Acceso per tutti il 29 dicembre 2026, con il sì di Daniele. Per spegnerlo: false.
+window.RACCONTA = true;
+// Per provare una cosa sul proprio telefono prima degli altri (adesso: niente): l'app aperta una volta con ?prova in fondo all'indirizzo (loader.js) accende quello che qui sopra è spento, solo in quella pagina, finché non si chiude. Non è un segreto, solo un indirizzo che non è scritto da nessuna parte nell'app
 window.IN_PROVA = false;
 try { if (sessionStorage.getItem('crea-viaggi:prova')) { if (!window.CAMBIA_CREATI) window.CAMBIA_CREATI = window.IN_PROVA = true; if (!window.RACCONTA) window.RACCONTA = window.RACCONTA_IN_PROVA = true; } } catch (e) {}
 
