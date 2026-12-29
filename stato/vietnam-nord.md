@@ -78,4 +78,8 @@ Written: `mappa.js` (outline from Natural Earth), `disegni.js` (21 drawings). To
 
 **Effort, looked at again (question of the lead chat):** Thon Tha (3 hours, walk to a waterfall), Cat Co (path on the cliff) and the Hospital Cave (three floors) are 2, so `vn-isola` and `vn-altopiano` are 2. `vn-barche-e-templi` stays 1: every stair there is optional. The text of the mountain trip says the hours: 7 by van each way, and half an hour to five hours a day by car.
 
-**Measured with the real climate:** fewer than three 1,012 -> 691, empty 17 -> 15; without a car 3,627 -> 2,461, empty 66 -> 52. With effort 1 for all it was 699 and 2,513: the true effort costs nothing.
+**Measured on the final texts joined with main bbdff07 (placeholder photos):** fewer than three 1,012 -> 813, empty 17 -> 15; without a car 3,627 -> 2,867, empty 66 -> 59. **The numbers 691 and 2,461 sent to the lead chat at 03:20 were wrong:** they were measured with the trips at 2 but Thon Tha, Cat Co and the Hospital Cave still at 1, and the app then offers those trips also to who asks for effort 1. The true effort costs 122 answers. The three places are not made optional: their days would stay empty.
+
+**The taxi between Ninh Binh and Tam Coc is not a ride of its own:** station and village are 7 minutes apart, and the app's "add a place" then built days with a useless ride (prova-modifiche failed). Price and text are inside the train.
+
+**Tests on the joined version, placeholder photos, 29 Dec 03:45 UTC:** all pass (also vecchi, trasloco, pagine 151, voli complete). With a new destination run `foto-leggere.py` before `prova-google.js`, or it fails for missing small photos. To repeat when the real photos are in.
