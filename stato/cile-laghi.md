@@ -2,7 +2,7 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`. Branch `claude/cile-laghi`, from main `b10ee6c`. Work of 29 December 2026.
 
-**State, 29 December 2026, evening: trips 1 and 2 are written and pass `valida.ps1`. 65 € and 75 € a day per person for two. 16 places, 5 drafts without a photo, 8 rides. Not on main, not published. Open points: section "Part 2: what is written". Trip 3 only later.**
+**State, 29 December 2026, evening: trips 1 and 2 are written and pass `valida.ps1`. 60 € and 70 € a day per person for two, local buses not counted. 17 places, 5 drafts without a photo, 11 rides. Joined with main of 17:17 UTC (northern Vietnam). Not on main, not published. Open points: section "Part 2: what is written". Trip 3 only later.**
 
 How sure a fact is:
 - **Page** = the page was opened and read on 29 December 2026.
@@ -129,7 +129,7 @@ The tourist office of Puerto Varas links to **www.busescruzdelsur.cl**: closed t
 - **`local` is 0** (lead chat: never invent a price). Our estimate of 4 € a day is gone. Every local bus that a day needs is a ride of its own with a null price: Puerto Varas-Frutillar, Puerto Varas-Llanquihue, Castro-Dalcahue, Castro-Achao, each there and back.
 - **Two effects of `local` 0 on shared files, both for the lead chat:** `prova-componi` fails one check of 300, because it wants the line "Spostamenti di ogni giorno" on every trip without a car; and the sheet "Da dove vengono i prezzi" still lists "Spostamenti di ogni giorno" with two pages, though nothing is counted. Neither file was touched.
 - The volcano tour is counted: 28,000 + 8,200 for the park. The boat to Peulla too: 51,000. From 7 September to 13 April the park asks 7,800 more on the boat day: said in the text, not in the count (about 1 € a day).
-- Puerto Montt-Castro and Puerto Varas-Castro: 6,000 CLP, **a fare of 2019** (Wikivoyage). No newer one found on 29 December 2026.
+- Castro-Puerto Montt: 6,000 CLP, **a fare of 2019** (Wikivoyage). No newer one found on 29 December 2026. Puerto Varas-Castro had the same number, but it is the fare of another leg: now null.
 - Puerto Varas-Ancud, Ancud-Castro and the four local buses: no fare found, null, "Prezzo non trovato". The app says it by itself, with the days.
 
 **Fares, the two sites opened for us:** `ellanquihue.cl` and `www.ellanquihue.cl`: robots.txt lets only Googlebot in, so no article was opened. `dtpr.gob.cl`: "Ficha Los Lagos 2026" lists only the subsidised lines and has no fares. `www.dtpr.gob.cl` is closed by the proxy.
@@ -141,17 +141,24 @@ The tourist office of Puerto Varas links to **www.busescruzdelsur.cl**: closed t
 **New facts (Page):**
 - Passenger train Llanquihue-Puerto Varas-Alerce-Puerto Montt (La Paloma), since 22 April 2025, by EFE Sur (en.wikipedia.org). Days, hours and fare not known: the site of the railway, www.efe.cl, is closed to this session. In the app only "orari e giorni da verificare in stazione". **It could replace buses in both trips: worth opening the site.**
 - The legend of Princess Likanrayen and the spirit of the Osorno, and the story of the pier and of the church of Puerto Varas: leaflet of the tourist office, turismo.ptovaras.cl. Used in the book.
+- **The "Campanario" of the museum of Frutillar is not a bell tower**: it is a round barn where horses trotted in a circle to thresh the wheat out of the rain (es.wikipedia.org, Museo Colonial Alemán de Frutillar, Page). The first text said "campanile": corrected in the place and in the book. The same page gives the point of the museum, -41.13257, -73.029114.
+- Teatro del Lago: its site, www.teatrodellago.cl, is closed to this session. A search result says that the official page gives the hours of the guided tours (every day at 12, more in the afternoon) without a date: not used, the app says "orari da verificare". The price of the tour was not found.
 - The fox of the park of Chiloé is called "zorro chilote" on the pages we read: the name "Darwin's fox" is not in them, so it is not in the app.
 
 **The point of the boat to Peulla is the pier of Petrohué** (es.wikipedia.org, -41.1378, -72.4006; chile.travel gives nearly the same). With a point in the middle of the lake the road went round through Argentina, 282 minutes, and `prova-voli` found a day that ended after midnight.
 
-**Photos:** 15 of the 18 are used, in `catalogo/cile-laghi/img/`. Not used: 101412658 (Gamboa from far), 3261140432 (Dalcahue inside), 3395969090 (San Francisco inside). Small: `castro-chiesa` 666 pixels wide, `dalcahue` 687. The wooden house of 381175877 is a private building: no name in the text.
+**Photos:** 16 used, in `catalogo/cile-laghi/img/`. From the second round (commit 4b36ccc): 8519707601, the finished Teatro del Lago (its name is on a flag), and 8520823366, the round barn of the museum of Frutillar. Not used: 101412658 (Gamboa from far), 3261140432 (Dalcahue inside), 3395969090 (San Francisco inside), 8519709033 and 8520821048 (inside a house, and a country house: the museum has one photo), 381175877 (a private house, replaced). Small: `castro-chiesa` 666 pixels wide, `dalcahue` 687.
 
 **The facts of the book and of the quiz were checked again against the pages read**, and the ones without a source were taken out.
 
-**Tests** (29 December 2026, after the changes asked by the lead chat): all the list of `LAVORO.md` plus `prova-scambi` and `prova-voglie`, 0 errors, except one check of `prova-componi` (299 of 300: the missing line "Spostamenti di ogni giorno", see above; the 28 cases are all of these two trips and all for this reason). `prova-pagine` alone, 151 ok, 0 NO. `prova-pagine.js` reads any word after its name as a filter: with `--trace off` it runs 3 checks only, so it goes without arguments. `prova-regole` is not in the list and needs the database emulator: not run. `prova-modello` was run before these changes, not after. Both trips looked at 390 light and 320 dark: nothing wider than the screen, no page errors.
+**Tests** (29 December 2026, 17:50 UTC, on the version joined with main and northern Vietnam): all the list of `LAVORO.md` plus `prova-scambi`, `prova-voglie` and `prova-modello`. `prova-pagine` alone: 153 ok, 0 NO. **Two checks do not pass, and nobody loosened them:**
 
-**Still missing for 18-25 places:** photos of Chonchi, Cucao, Nercón and the two museums of Ancud (their drafts are written), and of the theatre of Frutillar.
+- `prova-componi`, 301 of 302: with `local` 0 the line "Spostamenti di ogni giorno" is not there, and the test wants it on every trip without a car. All the cases are of these two trips and all for this reason.
+- `prova-voglie`, 7 of 8: "un desiderio che un viaggio adatto può dare di solito si vede fra i tre". For the wish "Camminate" the test wants more than 85% and finds 84.7% (1,324 of 1,564). It passes on main alone and passed with Chile alone: with both it goes just under. The two trips of Chile have no walk of 4 km or two hours, so sometimes they take the place of a trip that has one. **No walk was added to pass the test: we have no source for one.**
+
+`prova-pagine.js` reads any word after its name as a filter: with `--trace off` it runs 3 checks only, so it goes without arguments. `prova-regole` is not in the list and needs the database emulator: not run. Both trips looked at 390 light and 320 dark: nothing wider than the screen, no page errors.
+
+**Still missing for 18-25 places:** photos of Chonchi, Cucao, Nercón and the two museums of Ancud (their drafts are written). Now 17 places.
 
 ## More facts read on 29 December 2026 (all Page)
 
@@ -192,6 +199,8 @@ Exchange of 29 December 2026: 1 € = 1,084.02 CLP (open.er-api.com, Page).
 | Without a car: main | 1,144 | 37 |
 | with trip 1 | 992 | 29 |
 | with trips 1 and 2 | 943 | 29 |
+
+The same measure on top of main with northern Vietnam (17:50 UTC): everybody 282 and 13 → 229 and 11; without a car 950 and 35 → 749 and 27. The gain is the same: 53 and 201 answers, 2 and 8 empty ones.
 
 The numbers below (187, 254) are the forecast of the plan and add the two kinds: do not quote them.
 

@@ -252,7 +252,7 @@
       "airport": "PMC",
       "airport_out": "MHC",
       "budget_day_eur": null,
-      "budget_note": "Prezzi letti a dicembre 2026. Nel conto ci sono la gita al vulcano con il biglietto delle cascate, il battello per Peulla (51.000 pesos), le due auto degli aeroporti e l'autobus per Castro, con un prezzo del 2019. Dal 7 settembre al 13 aprile il battello chiede anche 7.800 pesos per il parco. Gli autobus locali, come quello per Achao, non sono contati: il prezzo non l'abbiamo trovato.",
+      "budget_note": "Prezzi letti a dicembre 2026. Nel conto ci sono la gita al vulcano con il biglietto delle cascate, il battello per Peulla (51.000 pesos) e le due auto degli aeroporti. Dal 7 settembre al 13 aprile il battello chiede anche 7.800 pesos per il parco. L'autobus per Castro e quello per Achao non sono contati: il prezzo non l'abbiamo trovato.",
       "days": [
         {
           "title": "Arrivo sul lago",

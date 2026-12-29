@@ -254,8 +254,8 @@
         12
       ],
       "weather": true,
-      "cost_eur": 5.5,
-      "cost_note": "Contiamo 6.000 pesos, il prezzo da Puerto Montt nel 2019, traghetto compreso: oggi può essere di più.",
+      "cost_eur": null,
+      "cost_note": "Prezzo non trovato: si chiede al terminal.",
       "text": "Cruz del Sur parte da San Francisco 1317, ETM da Ramón Ricardo Rosas 1017. Si sale sul traghetto di Chacao senza scendere dall'autobus, poi un'ora e mezza di isola fino al centro di Castro.",
       "warning": "Orari da verificare al terminal il giorno prima, o su busescds.online: non li abbiamo trovati scritti. Con una tempesta il traghetto può fermarsi.",
       "operator": "Cruz del Sur",
