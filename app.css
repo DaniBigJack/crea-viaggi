@@ -627,12 +627,15 @@ ul.si,.attenti{list-style:none;margin:12px 0;padding:0;font-size:15px}
 /* «Raccontaci il viaggio» (verifica.js): il riquadro nella prima domanda, che si apre quando si comincia a scrivere, e la pagina dove si controlla */
 .racconta label{display:block;margin:0 0 6px;font:700 15px Montserrat,sans-serif}
 .racconta textarea{display:block;width:100%;min-height:76px;padding:12px 14px;border:1px solid var(--mute);border-radius:16px;background:var(--card);color:var(--ink);font:16px/1.45 'Open Sans',sans-serif;resize:none;field-sizing:content;max-height:220px}.racconta textarea::placeholder{color:var(--mute);opacity:1}
+.prima{margin:0 0 12px}.prima .quale{margin:0;font:700 14px Montserrat,sans-serif;color:var(--or2)}.prima h3{margin:2px 0 0;font-size:20px}.prima p{margin:2px 0 0}
 .racconta:not(.aperto) .poi{display:none}.racconta .poi{margin-top:10px}.racconta .poi p{margin:8px 0 0}
 .oppure{display:flex;align-items:center;gap:12px;margin:16px 0 12px;font-size:15px;color:var(--mute)}.oppure::before,.oppure::after{content:"";flex:1;height:1px;background:var(--line)}
 .rcf{font-style:italic;overflow-wrap:anywhere}
-.rcs{margin:18px 0 0;border-top:1px solid var(--line)}.rc{padding:14px 0;border-bottom:1px solid var(--line)}
+.gr{border-top:1px solid var(--line)}.rc{padding:14px 0;border-bottom:1px solid var(--line)}
 .su2{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.su2>div{min-width:0}.su2>.btn,.su2>.tag{flex:none}.su2>.tag{margin:2px 0 0;background:light-dark(#fde7da,#3a2416);color:light-dark(#9e3b0b,#f08a55)}
-.rc h3{margin:0;font:700 14px Montserrat,sans-serif;color:var(--mute)}.rc p{margin:2px 0 0;overflow-wrap:anywhere}.rc .val{font:700 19px/1.25 Montserrat,sans-serif}.rc.manca h3{font-size:17px;color:var(--ink)}
+.rc h4{margin:0;font:700 14px Montserrat,sans-serif;color:var(--mute)}.rc p{margin:2px 0 0;overflow-wrap:anywhere}.rc .val{font:700 19px/1.25 Montserrat,sans-serif}.rc.manca h4{font-size:17px;color:var(--ink)}
+/* Quello che si è già capito sta in poco: nome e risposta sulla stessa riga, sotto le parole da cui viene */
+.rc.detta{padding:8px 0}.rc.detta .su2{align-items:center}.rc.detta .su2>div{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}.rc.detta .val{margin:0;font-size:17px}.rc.detta .small{flex-basis:100%}.rcn{margin:12px 0 0;overflow-wrap:anywhere}
 .rc .chips{padding:12px 0 2px}.rc .chips button{padding:0 13px;font-size:15px}.rc .chips .forse:not([aria-pressed=true]){border:2px solid var(--or)}
 .rcm{margin:16px 0}.rcm .btn{display:flex;width:100%;margin:10px 0 0;min-height:56px;padding:8px 16px;flex-direction:column;gap:2px;text-align:center}.rcm .btn small{font:400 14px 'Open Sans',sans-serif}.rcm p{margin:10px 0 0}
 .rch{margin:26px 0 6px;font-size:17px}.rcr{margin:0;padding:0 0 0 20px;font-size:15px}.rcr li+li{margin-top:8px}.rcr li{overflow-wrap:anywhere}.racconto .chiedi{margin-top:20px}

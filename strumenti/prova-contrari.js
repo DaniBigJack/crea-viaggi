@@ -23,7 +23,7 @@ function guarda(f, a) {
 let ko = 0;
 // Quante devono essere giuste: chi migliora le regole alza il numero, chi le cambia per altro non deve farlo scendere
 // Lette la prima volta, senza correggere: le 60 «oneste» 43 giuste e 9 sbagliate (come il codice di prima: 44 e 9), le 60 «oneste2», dopo l'ultimo cambio, 49 e 6 (il codice di prima 42 e 13). Ormai sono viste: per un numero onesto servono frasi nuove
-for (const [file, nome, almeno] of [['frasi-contrari.json', 'scritte prima di leggere le regole', 260], ['frasi-contrari-altre.json', 'scritte fra una correzione e l\'altra', 288], ['frasi-contrari-oneste.json', 'nuove, ormai viste', 58], ['frasi-contrari-oneste2.json', 'nuove, ormai viste (2)', 55]]) {
+for (const [file, nome, almeno] of [['frasi-contrari.json', 'scritte prima di leggere le regole', 260], ['frasi-contrari-altre.json', 'scritte fra una correzione e l\'altra', 316], ['frasi-contrari-oneste.json', 'nuove, ormai viste', 58], ['frasi-contrari-oneste2.json', 'nuove, ormai viste (2)', 55]]) {
   const L = JSON.parse(fs.readFileSync(path.join(__dirname, file), 'utf8')); let bene = 0, lasciate = 0, male = 0;
   for (const [f, a] of L) {
     const { sbagliate, aperte } = guarda(f, a); if (sbagliate.length) male++; else if (aperte.length) lasciate++; else bene++;
