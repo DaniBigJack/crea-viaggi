@@ -65,7 +65,7 @@
     if (di('servizio').length) R.push(`${detti('servizio')}: questo non si può ancora chiedere.`);
     if (di('zona').length) R.push(`${detti('zona')}: non si può scegliere una zona. Le trovi tutte in <a href="#mete">Tutte le mete</a>.`);
     if (di('tranne').length) R.push(`${detti('tranne')}: l'app non sa ancora lasciare fuori un posto. Se esce fra le proposte, saltalo.`);
-    if (di('accesso').length) R.push(`${detti('accesso')}: non sappiamo ancora quali tappe siano accessibili. Da verificare prima di scegliere.`);
+    if (di('accesso').length) R.push(`${detti('accesso')}: non sappiamo ancora quali tappe siano accessibili. Da verificare prima di scegliere.${di('accesso').some(y => /rotelle|carrozz/i.test(y.per)) ? ' Fatica 1 vuol dire che si cammina poco, non che il viaggio sia adatto a una sedia a rotelle: non lo abbiamo verificato.' : ''}`);
     if (di('mezzo').length) R.push(`${detti('mezzo')}: i viaggi partono con un volo e, dove serve, un'auto a noleggio.`);
     if (di('citta').length) R.push(`${detti('citta')}: la città da cui parti si sceglie dopo, quando apri un viaggio. Fra le mete non c'è.`);
     if (di('passato').length) R.push(`${detti('passato')}: è un viaggio già fatto, non lo contiamo.`);
