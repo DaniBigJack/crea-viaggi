@@ -97,3 +97,7 @@ Branch `claude/norvegia-nord-senza-auto`. Three routes `vehicle` "public", 8 new
 Coastal ship: southbound from Tromso 23:45 and in Svolvaer 18:30-20:30 the day after (havilavoyages.com); prices not shown. The Arctic Route bus Tromso - Lofoten seems stopped (search result only): not used.
 
 Closed or refused: visitnorway.com (403), torghatten-nord.no and museumnord.no (connection cut), Wikivoyage, Wikipedia and Commons (429, stopped).
+
+## Opening hours in `open`, 29 December 2026
+
+`no-polaria` stays empty: about 10-17 only in search results; polaria.no and visittromso.no are closed to this network. `no-balene-andenes` too: whalesafari.no is closed.

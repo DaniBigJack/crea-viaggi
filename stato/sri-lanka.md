@@ -106,3 +106,7 @@ The three routes are among the proposals in 2,319 answers and first in 898 (with
 
 ## Clima (Wikipedia, NOAA 1991-2020)
 - Anuradhapura per la destinazione e il viaggio del nord; Galle per gli altri due. Nuwara Eliya: minime di 10 gradi da gennaio a marzo.
+
+## Opening hours in `open`, 29 December 2026
+
+`lk-ruwanwelisaya`, `lk-jetavana` and `lk-abhayagiri` stay empty: the hours in search results disagree, and ccf.gov.lk, ouratravel.com and amazinglanka.com are closed to this network.

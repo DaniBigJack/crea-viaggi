@@ -55,3 +55,7 @@ Researched on 24 December 2026 on branch `claude/messico-yucatan`. All `research
 - A time zone for each base: done.
 - `closed_days` for weekly closing days (asked for Japan too): done.
 - `official_domains` in `regole.json`: add `gob.mx` and `caribemexicano.travel`: done on `claude/percorsi-nuovi`.
+
+## Opening hours in `open`, 29 December 2026
+
+`mx-rio-lagartos`, `mx-celestun` and `mx-bacalar` stay empty: boats that leave when people arrive or at an hour agreed the day before. No page with hours opened: yucatantoday.com and tourriolagartos.com are closed to this network, and the page of Bacalar on caribemexicano.travel has none.

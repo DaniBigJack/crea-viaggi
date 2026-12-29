@@ -180,7 +180,30 @@ A small script looked for places without `open` whose text speaks of hours. Fill
 - `gr-fortezza`: the guides disagree, see `creta.md`.
 - `al-gjiro` (castle of Argirocastro): 9-19 from May to September, "shorter" from October to April. `open` has one pair of hours for the whole year: the shortest would refuse the published days of summer too.
 - `hr-krka`: npkrka.hr, opened on 28 December 2026: from 8 from April to 15 October (closes at 18 in April, 19 in May, 20 from June to August, 19 in September, 18 in October), 9-17 from 16 October. The shortest, 09:00-14:00, would refuse `hr-laghi-canyon` day 3 at 08:30, which is right from May to September. Without the second half of October it would be 08:00-15:00.
-- `nz-oamaru`: the hour of the penguins changes with the season, and the visit also has the old town by day.
 - `pl-sant-adalberto`: the hours are only those of the little museum below, June to September. `ro-sinagoga`: the guides disagree.
-- Boats with hours not known: `es-balene`, `is-husavik`, `no-balene-andenes`, `no-geirangerfjord`, `nz-milford-sound`.
+- Boats with hours not known: `es-balene`, `is-husavik`, `no-balene-andenes`.
 - Drafts without a length of visit: `az-arnel`, `az-gruta-carvao`, `jp-kokoen`.
+
+## Opening hours in `open`, 29 December 2026: the whole round
+
+Places without `open` in the 23 destinations online: 122 before, 54 now. Each destination has its section with the same title in its own file; Albania and Croatia, with no file, are here.
+
+**Albania**
+
+- **`"light"`, our judgement**, free open country in their own text: `al-bogove`, `al-vjosa`, `al-gjipe`, `al-benje` (free in 2026, but there are works and a ticket may come: check in spring). At the end of September the written evening at Bënjë, 17:30-19:00, ends about 35 minutes after sunset.
+- **Left empty:** `al-syri` (a small ticket at the gate; guides say 7-19, 8-20 or until 16 in winter); `al-butrint` (search results: 8:30-20 from April to October, last entry 18; 9-17:30 in winter; butrint.al and himara.net are closed here); `al-osum` (guide); `al-bazar` (a town, also in the evening); `al-gjiro` (nothing new, see above).
+- **`al-himare` is for the sunset:** no key for it. Asked to the lead chat.
+
+**Croatia**
+
+- **`"light"`, our judgement:** `hr-cetina`, a spring seen from the edge, free.
+- `hr-krka` stays without `open` as decided, but its hours by month are now in `cost_note` (npkrka.hr, the same on 28 and 29 December 2026).
+- `hr-visovac`: `closed_dates` 2 and 15 August, and a `warning`: the FAQ of the park says that on those days the island is open only to pilgrims. No hours of the boat: the tickets are sold on the spot.
+- **Left empty:** `hr-vranjaca` (10-18 or 9-19, pages closed here), `hr-zrmanja` (guide), `hr-zeleni-vir`.
+- **Zeleni vir and Vražji prolaz, to check before summer.** A search result said that floods and landslides damaged the canyon and that visits are prohibited. ju-priroda.hr, opened on 29 December 2026, does not say so: the access road is being rebuilt, and people arrive from Donji Ložac near Brod na Kupi or on foot from the station of Skrad. No date on the page. pins-skrad.hr and novilist.hr are closed here. Trips: `hr-laghi-canyon` day 6, `hr-laghi-e-mulini` day 3.
+
+**Trips written at an hour that does not fit** (not changed; told to the lead chat): the Geiranger boat, see `norvegia-occidentale.md`; the whales of Kaikoura, check-in at 10:00 and not 10:30, see `nuova-zelanda-sud.md`; Glaumbær at the weekend after 20 September, see above.
+
+**A key that is missing:** "at sunset", for `al-himare`, `ma-erg-chebbi` and `nz-wanaka`. **A fault of the app:** see `nz-tekapo` in `nuova-zelanda-sud.md`.
+
+**`strumenti/misura-posti.js`:** 1,478 places offered and 700 with a day, the same before and after, and the same in every destination.

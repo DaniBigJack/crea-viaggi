@@ -69,3 +69,7 @@ Euros per person per day, without the flight, exact numbers before the rounding 
 - `gr-arkadi`: `open` 09:00-16:30, from the hours already in the text (from 9:00, in October until 18:00). A web search shows the same hours for the monastery's own site (arkadimonastery.gr), but this network does not open it. The search also says that on Sundays the museum opens after the service: not checked.
 - `gr-fortezza`: **no `open`, decided by the lead chat on 28 December 2026: hours that nobody could read stay unknown.** The text says about 8:30-20:00 and that the guides disagree; the shortest version, seen only in a web search, was 10-18. The pages of the city of Rethymno and of incrediblecrete.gr, opened on 28 December 2026, have no hours.
 - The published days (Arkadi at 10:30) are inside.
+
+## Opening hours in `open`, 29 December 2026
+
+`gr-fortezza` stays empty: read again, the guides still disagree and the page of incrediblecrete.gr has no hours.
