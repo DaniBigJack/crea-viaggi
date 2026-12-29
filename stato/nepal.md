@@ -1,8 +1,33 @@
-# Nepal: part 1, the check of the facts
+# Nepal
 
-Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`. Branch `claude/nepal`, from main `7f4ab4b`. Work of 29 December 2026.
+Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`. Branch `claude/nepal`. Work of 29 December 2026.
 
-**State, 29 December 2026: only facts, no trip written. The trip can be made: nobody advises against it, about 50 € a day each for two, October to April, nobody drives. Waiting for the yes of the lead chat and for the closed sites (last section).**
+**State, 29 December 2026. Trip B is written: `np-valle-a-piedi`, "La valle di Kathmandu a piedi", 8 days, October to April, nobody drives, about 53 euros a day each for two. Trip A (12 days, Bandipur and Pokhara) waits for a page that shows the Prithvi highway open.** Decision of the lead chat: first B, then A.
+
+## Trip B, what was decided while writing
+
+- 17 ready blocks, 14 in the days, 1 early visit, 2 to ask for (Swayambhu, Dattatreya). Drafts: `np-panauti` and `np-sentiero-panoramico`, both without a photo.
+- **The walk "Nagarkot, Changu Narayan, Bhaktapur, 10 km" of part 1 is wrong and is not in the app.** Rough Guides writes 10 km, but the straight line from Nagarkot to Changu Narayan alone is about 9.5 km. Day 6 is a taxi to Changu Narayan and then the walk Changu Narayan-Bhaktapur, 6 km, an hour and a half (Wikivoyage, Bhaktapur). The longer walk is only named, with "ask how many hours".
+- Guide: the page of the tourist board (TIMS) lists the protected areas where it is compulsory: the valley, Nagarkot, Dhulikhel and Namobuddha are not there. The Farnesina asks for authorised guides for "escursioni nelle regioni montane": said in the warning of every walk in the hills. Counted for two walks at 30 dollars a day (Rough Guides, 25-30), divided by two.
+- Always the highest price read: car with driver for the day 100 dollars (guides say 40 to 100). It is the biggest cost of the trip, 47 euros each; by bus it would be under one euro.
+- Tickets from the official list of ntb.gov.np (heritage site entry fees), read on 29 December 2026: Bhaktapur 1,800 rupees, Patan 1,000, Boudha 400, Swayambhu 200, Changu Narayan 300.
+- **Air.** The Kathmandu Post, 27 December 2026: fine dust more than twenty times over the WHO limit, Bhaktapur included, and it is normal in winter. Said in the text of the trip, in "Buono a sapersi" and in the health part. October, November and spring are better for who has asthma.
+- Dashain and Tihar 2027: no page with sure dates could be read, so they are in `good_to_know`, not in `periods`.
+- Measured with trip B in the catalogue: walks among the first three trips 86.6% of the times (84.7% before).
+- `before_min` of KTM is empty: no page found.
+- The box of `mappa.js` holds only the valley. Trip A needs a wider one (longitude from 83.6).
+- To read again: opening hours of the Patan Museum (from a guide of 2023); cost of the stop at Changu Narayan with the luggage; Dhulikhel-Nagarkot (only "from" prices); ticket of Swayambhu, which should go up.
+
+## Trip A: the road, what the pages say
+
+- The Kathmandu Post, 9 October 2026: Prithvi highway completely stopped by a subsidence near Gajuri. 29 December 2026: the Tribhuvan highway is the other way in "whenever the Prithvi and BP highways are blocked". 2 December 2026: a school bus from Kathmandu was in Bandipur. **None of them says that the Prithvi highway is open now.**
+- dor.gov.np does not say it on its pages. The state of the roads is on `https://navigate.dor.gov.np/`, closed to this session.
+
+## Closed addresses met while reading
+
+`https://navigate.dor.gov.np/` (state of the roads), `https://www.10adventures.com/` (10adventures.com sends there), `trade.ntb.gov.np` (the walk Nagarkot-Changu Narayan of the tourist board). immigration.gov.np has an incomplete certificate: not read. greenline.com.np answers 502. lalitpurmun.gov.np cuts the connection.
+
+# Part 1, the check of the facts
 
 How sure a fact is:
 - **Page** = the page was opened and read on 29 December 2026.
@@ -69,7 +94,7 @@ en.wikipedia.org, from WMO and the Nepali weather office, 1991-2020. **Page.** J
 
 | Walk | What the pages say | Effort | Sure? |
 |---|---|---|---|
-| **Nagarkot, Changu Narayan, Bhaktapur** | 10 km (Rough Guides). Mostly downhill, 3-4 h (Search) | 2 | Page: km. Search: hours |
+| **Nagarkot, Changu Narayan, Bhaktapur** | ~~10 km (Rough Guides)~~ wrong, see above | 2 | Page: km. Search: hours |
 | Loop around Nagarkot | 12 km, 3-4 h, not well marked (Wikivoyage) | 2-3 | Page |
 | **Namobuddha to Panauti** | 9 km (Rough Guides), 8 km downhill (Wikipedia), 2½-3 h (Wikivoyage) | 2 | Page |
 | Dhulikhel to Namobuddha | about 9.5 km by the ridge road (Rough Guides), about 3 h, well signed (Wikivoyage). Both in one day are 18 km: effort 4 | 3 | Page |
@@ -124,7 +149,7 @@ For two people in a double room, per person. No flight, no insurance, no visa (3
 | 1 | Bhaktapur | arrival, taxi from the airport |
 | 2 | Bhaktapur | the old town on foot |
 | 3 | Nagarkot | up by bus or taxi, sunset |
-| 4 | Kathmandu | **walk of 10 km** to Changu Narayan and Bhaktapur, taxi to Kathmandu |
+| 4 | Kathmandu | **walk** (6 km from Changu Narayan) to Changu Narayan and Bhaktapur, taxi to Kathmandu |
 | 5 | Bandipur | tourist bus to Dumre (4-5 h), cable car or road |
 | 6 | Bandipur | **walk to Ramkot**, 2 h each way |
 | 7 | Pokhara | bus 2-3 h, the lake |
@@ -142,7 +167,7 @@ For two people in a double room, per person. No flight, no insurance, no visa (3
 | 3 | Dhulikhel | bus 2 h, Kali shrine |
 | 4 | Dhulikhel | taxi to Namobuddha, **walk of 8-9 km to Panauti**, bus back |
 | 5 | Nagarkot | taxi, sunset |
-| 6 | Bhaktapur | **walk of 10 km** by Changu Narayan |
+| 6 | Bhaktapur | taxi to Changu Narayan, **walk of 6 km** to Bhaktapur |
 | 7 | Bhaktapur | the old town |
 | 8 | | flight |
 

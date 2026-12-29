@@ -470,7 +470,7 @@
    "cost_eur": 0,
    "optional": false,
    "weather": true,
-   "text": "Nagarkot è un villaggio lungo una cresta, a quasi duemila metri. Sotto ci sono campi a gradoni, case isolate e pini; verso sera la luce diventa arancione e la valle si riempie d'ombra. Nei giorni limpidi si vede una lunga fila di montagne bianche. Non è una promessa: spesso ci sono nuvole o foschia. L'aria è pulita e, dopo la città, si sente.",
+   "text": "Nagarkot è un villaggio lungo una cresta, a quasi duemila metri. Sotto ci sono campi a gradoni, case isolate e pini; verso sera la luce diventa arancione e la valle si riempie d'ombra. Nei giorni limpidi si vede una lunga fila di montagne bianche. Non è una promessa: spesso ci sono nuvole o foschia. Restano le terrazze, il bosco e la sera.",
    "open": "sunset",
    "car_free": true,
    "art": "npterrazze",
@@ -569,7 +569,7 @@
    "cost_eur": 1.9,
    "optional": false,
    "weather": false,
-   "text": "In cima a una collina, in fondo a una salita di gradini e botteghe, c'è il tempio più antico della valle. È dedicato a Vishnu. Le travi sotto i tetti sono scolpite e dipinte, la porta è di metallo dorato, e nel cortile una colonna porta un'iscrizione del quinto secolo. In ginocchio davanti al dio c'è Garuda, metà uomo e metà uccello.",
+   "text": "In cima a una collina, dopo una salita di gradini e botteghe, c'è il tempio più antico della valle. È dedicato a Vishnu. Le travi sotto i tetti sono scolpite e dipinte, la porta è di metallo dorato, e nel cortile una colonna porta un'iscrizione del quinto secolo. In ginocchio davanti al dio c'è Garuda, metà uomo e metà uccello.",
    "open": [
     "08:00",
     "16:00"
@@ -775,7 +775,7 @@
    "car_free": true,
    "art": "npvasai",
    "cost_note": "Compreso nel biglietto della città.",
-   "warning": "Con la pioggia i vasi restano al coperto e si vede poco.",
+   "warning": "I vasi asciugano al sole: con la pioggia si vede poco.",
    "photo": "vasai",
    "chapter": "vasai",
    "level": "researched",
