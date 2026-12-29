@@ -192,13 +192,36 @@ Decision of the lead chat: B, then A, then D. Not C.
 - Shuttle counted at 60 $, the highest price read (30 $ on Wikivoyage, 50-60 on Rough Guides). No hour is written for it: pages give only the way there. The bus of 12:45 is the plan B for the way back.
 - The river moved to the day of the volcano, on the way home: so it is by day, and no taxi price is missing.
 - To check: the opening hour of the waterfall (said in the app), the hours of the buses (leaflets of 2023), whether the shuttle stops in Alajuela.
-- `to_town` of the airport now says "gli autobus per il centro" and not "per San José": otherwise the app sent to San José also who sleeps in Alajuela.
+- `to_town` of the airport stays "autobus per San José" (decision of the lead chat): the trips by car sleep there.
 - Two questions added to the quiz (Místico, Tabacón): a trip needs five.
 - Looked at on screen at 390, 320 and 1440, every day and the map: no errors, nothing wider than the screen. The online map was not tested (closed here).
 
 Measured with the trip in the catalogue: 64 answers helped, 40 now have three trips, 5 no longer empty (716 with fewer than three become 676, 25 with none become 20).
 
-**Two checks fail, and both are about the tests, not the trip. They belong to the app chat, not touched:**
+Two checks failed because the tests were out of date (`prova-voli.js` expected San José as the nearest base, `prova-componi.js` did not know a trip without a car that sleeps beside the airport). The lead chat corrected them. After the merge all the 21 tests pass, with A and B in the catalogue.
 
-1. `prova-voli.js`, "se il catalogo non dice dove, vale la base più vicina": it expects `san-jose` by name. The nearest base is now `alajuela`, and the app chooses it.
-2. `prova-componi.js`, "dall'aeroporto alla città": for a trip without a car that sleeps beside the airport it wants the words "come andare in albergo". Here the ride is already in the trip as a link, so the app rightly does not say them. It is the first trip of this kind.
+**A is written: `cr-tortuguero-senza-auto`, "Tortuguero, dove finiscono le strade", 5 days, February, March, April, September, October, effort 1, wild 5, about 110 euros a day each in high season, 105 in the others.**
+
+- One ticket for shuttle and boat, "from 68 $" (Rough Guides). It is the lowest price, and the app says so: read the price of a known company when the sites open.
+- The warning of gov.uk about small boats is in the ride: known company, life jacket on for the whole crossing. The advice on the life jacket is ours, the page only says "an established company".
+- One visit by day (the canoe) and the turtles at night in September and October. The text says it is slow, with few things to do. No new place was needed. The path in the park is only in the plan B, with the guide.
+- Its climate is the one of Tortuguero (Wikipedia, from Climate-Data.org; the page does not give the years).
+- Two questions added to the quiz (no cars, three kinds of monkeys: Wikivoyage).
+- Looked at on screen at 390, 320 and 1440, every day: no errors.
+- Measured with A and B in the catalogue: 86 answers helped, 73 now have three trips, 5 no longer empty (716 become 643, 25 become 20).
+
+**`cr-monteverde` has no price now** (`cost_eur` null, "Da verificare"). It came from the site of the reserve, which refuses Claude. The only page that can be read (tourist board) says 8 $, and it is old. On screen, for two in February: "Vulcano, nuvole, Pacifico" goes from 155 to 150 euros a day, the trip of 15 days stays at 165, the Caribbean one at 140. The app names Monteverde among the things out of the count. The walk and the warning of this place still lean on the same site: to read again elsewhere.
+
+**The sites opened on 29 December 2026, robots.txt first:**
+
+| Site | Result |
+|---|---|
+| caribeshuttle.com, interbusonline.com, desafiocostarica.com, monteverdeinfo.com | they send to `www.`, which is not in the list of allowed sites: not read |
+| caribeshuttle.rezdy.com, www.frommers.com, twoweeksincostarica.com | answer 403 also for robots.txt: not read |
+| www.weather2travel.com, aresep.go.cr | robots.txt refuses ClaudeBot: not read |
+| www.ctp.go.cr | open, but the page of the bus lines has only forms, no timetables |
+| reservasantaelena.org | open, read |
+
+**`cr-santa-elena`, not changed, to decide:** its own site has the prices "from 1 January to 31 December 2027": 10,000 colones an adult alone, 8,500 the over 65, 7,000 students, 5,500 children 8-12; 20,000 with the guide, at 7:30, 9:15, 11:30 and 13:00, to book one day before. Open 7-16, last entry at 15. The catalogue says 18 $ (16.8 euros) and 35 $. At the rate of 29 December 10,000 colones are about 21.1 euros. Page: https://reservasantaelena.org/index.php/reservaciones/
+
+**D is not written: it waits.** Two rides are still only in search results: Tortuguero-La Fortuna and Monteverde-Manuel Antonio. Both can be done with what is already on pages: back to Alajuela for a night between Tortuguero and La Fortuna (the two shuttles of A and B), and the public bus Monteverde-Puntarenas, then Puntarenas-Quepos (3 hours each; bus hours to check again).
