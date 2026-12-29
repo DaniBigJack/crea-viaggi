@@ -240,7 +240,7 @@ Average maximum in May, June, July, August (climate tables of Wikipedia, 1991-20
 
 Moved here from `STATO-CATALOGO.md`.
 
-**Chile, the lakes and Chiloé, two trips without a car, online since 29 December 2026, with Daniele's yes.** 13 days (about 60 euros a day) and 8 days (about 70), April, May and July to October. Answers with fewer than three trips and with none: 282 and 13 to 229 and 11; without a car 950 and 35 to 749 and 27. Details in `stato/cile-laghi.md`. **Next: Peru**, two trips without a car of about 12 and 14 days, April to October. With Chile the limit for walks in `prova-voglie` went from 85% to 84%, with Daniele's yes.
+**Chile, the lakes and Chiloé, two trips without a car, online since 29 December 2026, with Daniele's yes.** 13 days (about 60 euros a day) and 8 days (about 70), April, May and July to October. Answers with fewer than three trips and with none: 282 and 13 to 229 and 11; without a car 950 and 35 to 749 and 27. Details in `stato/cile-laghi.md`. With Chile the limit for walks in `prova-voglie` went from 85% to 84%, with Daniele's yes.
 
 **Nepal, two trips without a car, online since 29 December 2026.** 8 days in the valley (about 53 euros a day, October to April) and 12 days with Bandipur and Pokhara (about 50, October to March). Winter smog and the road to Pokhara, broken by the flood of August 2026, are said in the texts. Who asks for walks sees one in 88.0% of the cases, so the limit is 85% again. Details in `stato/nepal.md`; read the state of the road again before every season.
 

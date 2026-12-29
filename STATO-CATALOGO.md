@@ -72,7 +72,9 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 
 ## Open
 
-**Next: Peru**, two trips without a car of about 12 and 14 days, April to October. With invented trips the answers under three go from 229 to 201, without a car from 749 to 594 (an estimate, climate not yet read). Still weak after it: summer, cool weather, little money, very wild.
+**Not Peru, not Bolivia:** viaggiaresicuri.it asks people to avoid the inner parts of the country (stopped on 28 and again on 29 December 2026). **Before a new destination read the table in `stato/viaggi.md`, "What the catalogue still misses", and the branches that already exist.**
+
+**Next: trips without a car where we already have places and photos.** With Nepal 716 of 29,700 answers without a car have fewer than three trips and 25 none. One invented trip at a time, with the real climate of the place: Azores 13 days, April, May, October, November, about 65 euros a day -109 (110 euros: -92); Costa Rica 5 days, January to April and November, December, about 100 to 140 euros -78 and 5 of the empty ones; Iceland 13 days -82; northern Norway 5 days, June to August -64 and 15 of the empty ones. To check first: do the buses exist and at what hours.
 
 **Online since 29 December 2026, all without a car:** Nepal (8 days, about 53 euros a day, October to April; 12 days, about 50, October to March: read the state of the road to Pokhara again before every season), Chile (13 and 8 days), northern Vietnam (7 and 10), five cheap winter trips (Baltic capitals, Nile, Thailand), five more (Tenerife, Tatra, Sri Lanka). Prices, months and measures: `stato/viaggi.md`, "Trips of 29 December 2026", and the file of each destination.
 
