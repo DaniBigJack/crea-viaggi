@@ -1,0 +1,330 @@
+{
+ "format": 2,
+ "quiz": [
+  {
+   "q": "Quanti tetti ha la pagoda di Nyatapola?",
+   "o": [
+    "Tre",
+    "Cinque",
+    "Sette"
+   ],
+   "a": 1,
+   "x": "Cinque tetti e cinque gradoni: è la pagoda più alta del Nepal.",
+   "block": "np-nyatapola"
+  },
+  {
+   "q": "Chi fa la guardia sul gradino più basso di Nyatapola?",
+   "o": [
+    "Due lottatori",
+    "Due pavoni",
+    "Due monaci"
+   ],
+   "a": 0,
+   "x": "Sopra di loro ci sono elefanti, leoni, grifoni e dee, sempre più forti.",
+   "block": "np-nyatapola"
+  },
+  {
+   "q": "Secondo la leggenda, da dove vengono le scimmie di Swayambhu?",
+   "o": [
+    "Da un circo",
+    "Dai pidocchi di un santo",
+    "Dalla Cina"
+   ],
+   "a": 1,
+   "x": "Manjushri si fece crescere i capelli, e i pidocchi diventarono scimmie.",
+   "block": "np-swayambhu"
+  },
+  {
+   "q": "Quanti gradini ha la scala di Swayambhu?",
+   "o": [
+    "108",
+    "365",
+    "999"
+   ],
+   "a": 1,
+   "x": "Uno per ogni giorno dell'anno.",
+   "block": "np-swayambhu"
+  },
+  {
+   "q": "In che senso si gira intorno alla cupola di Boudha?",
+   "o": [
+    "Orario",
+    "Antiorario",
+    "Come si vuole"
+   ],
+   "a": 0,
+   "x": "La cupola resta sempre alla destra di chi cammina.",
+   "block": "np-boudha"
+  },
+  {
+   "q": "Con che cosa una donna misurò il terreno per la cupola di Boudha?",
+   "o": [
+    "Una corda di seta",
+    "Una pelle di bufalo",
+    "I passi del re"
+   ],
+   "a": 1,
+   "x": "La tagliò a strisce sottilissime, e il cerchio diventò enorme.",
+   "block": "np-boudha"
+  },
+  {
+   "q": "A chi si diede in pasto il principe di Namobuddha?",
+   "o": [
+    "A un drago",
+    "A una tigre",
+    "A un coccodrillo"
+   ],
+   "a": 1,
+   "x": "La tigre era troppo debole per cacciare, e aveva i cuccioli.",
+   "block": "np-namobuddha"
+  },
+  {
+   "q": "Chi è Garuda?",
+   "o": [
+    "Il re della valle",
+    "Metà uomo e metà uccello, porta in volo Vishnu",
+    "Un serpente"
+   ],
+   "a": 1,
+   "x": "A Changu Narayan sta in ginocchio davanti al tempio.",
+   "block": "np-changu"
+  },
+  {
+   "q": "Di che secolo è la scritta sulla colonna di Changu Narayan?",
+   "o": [
+    "Del quinto",
+    "Del dodicesimo",
+    "Del diciottesimo"
+   ],
+   "a": 0,
+   "x": "Racconta del re Manadeva: è tra le più antiche del Nepal.",
+   "block": "np-changu"
+  },
+  {
+   "q": "Quante finestre ha il palazzo di Bhaktapur?",
+   "o": [
+    "12",
+    "55",
+    "365"
+   ],
+   "a": 1,
+   "x": "Tutte di legno scolpito.",
+   "block": "np-durbar-bhaktapur"
+  },
+  {
+   "q": "Con quanti alberi fu fatto, si racconta, il tempio di Dattatreya?",
+   "o": [
+    "Uno solo",
+    "Cento",
+    "Nessuno: è di pietra"
+   ],
+   "a": 0,
+   "x": "Un solo tronco, dice la storia.",
+   "block": "np-dattatreya"
+  },
+  {
+   "q": "Quante guglie dorate ha il tempio di Krishna a Patan?",
+   "o": [
+    "7",
+    "21",
+    "50"
+   ],
+   "a": 1,
+   "x": "È di pietra, del 1637.",
+   "block": "np-patan"
+  },
+  {
+   "q": "Che cosa vuol dire uno dei vecchi nomi di Dhulikhel?",
+   "o": [
+    "Dove giocano le tigri",
+    "Dove dorme il re",
+    "Dove nasce il fiume"
+   ],
+   "a": 0,
+   "x": "Un altro nome vuol dire «dove si vende lo yogurt».",
+   "block": "np-dhulikhel"
+  },
+  {
+   "q": "Quando in Italia, d'inverno, è mezzogiorno, che ore sono in Nepal?",
+   "o": [
+    "Le 16:00",
+    "Le 16:45",
+    "Le 17:30"
+   ],
+   "a": 1,
+   "x": "Il Nepal ha un'ora tutta sua, con i 45 minuti.",
+   "block": null
+  }
+ ],
+ "facts": [
+  {
+   "block": "np-patan",
+   "text": "Il tempio di Krishna, tutto di pietra, fu costruito in sei anni e mezzo."
+  },
+  {
+   "block": "np-tempio-oro",
+   "text": "Le scimmie di bronzo del cortile hanno in mano un frutto: lo offrono al Buddha."
+  },
+  {
+   "block": "np-vicoli-patan",
+   "text": "Il tempio di Mahaboudha fu costruito da una famiglia: solo il quinto figlio riuscì a finirlo, nel 1610."
+  },
+  {
+   "block": "np-boudha",
+   "text": "Dopo il terremoto del 2015 la cupola fu riparata in un anno e mezzo, e le bandierine tornarono al loro posto."
+  },
+  {
+   "block": "np-dhulikhel",
+   "text": "Da qui passavano i mercanti che andavano in Tibet."
+  },
+  {
+   "block": "np-kali",
+   "text": "Nessuno è sicuro che i gradini siano davvero mille: chi li conta lo dica."
+  },
+  {
+   "block": "np-namobuddha",
+   "text": "Il monastero è stato fondato nel 1978, e il tempio grande è del 2008."
+  },
+  {
+   "block": "np-namobuddha-panauti",
+   "text": "Sul tempio di Panauti sono appese pentole e padelle: le portano gli sposi giovani, per una casa felice."
+  },
+  {
+   "block": "np-nagarkot",
+   "text": "Kot vuol dire forte: da questa cresta si controllava la strada per il Tibet."
+  },
+  {
+   "block": "np-torre-nagarkot",
+   "text": "Con un cielo perfetto dalla torre si vede anche l'Everest: è un puntino."
+  },
+  {
+   "block": "np-changu",
+   "text": "Solo gli induisti possono entrare nel tempio: tutti gli altri si godono il cortile."
+  },
+  {
+   "block": "np-vasai",
+   "text": "Qui i vasai lavorano dal Cinquecento."
+  },
+  {
+   "block": "np-dattatreya",
+   "text": "La finestra del pavone la chiamano «la Gioconda del Nepal»."
+  }
+ ],
+ "missions": [
+  {
+   "block": null,
+   "team": "La prima foto di gruppo, con le mani giunte: namastè."
+  },
+  {
+   "block": null,
+   "solo": "Di' «dhanyabaad» a qualcuno e guarda se sorride."
+  },
+  {
+   "block": null,
+   "team": "Assaggiate tutti un piatto di momo, i ravioli, e date un voto."
+  },
+  {
+   "block": "np-patan",
+   "solo": "Trova una finestra di legno scolpito e cerca l'animale più strano."
+  },
+  {
+   "block": "np-tempio-oro",
+   "solo": "Conta le scimmie di bronzo nel cortile."
+  },
+  {
+   "block": "np-vicoli-patan",
+   "team": "Ascoltate: chi sente per primo il martello su una statua?"
+  },
+  {
+   "block": "np-boudha",
+   "team": "Tre giri della cupola, tutti insieme, nel senso giusto."
+  },
+  {
+   "block": "np-swayambhu",
+   "solo": "Sali senza niente da mangiare in mano, e guarda le scimmie."
+  },
+  {
+   "block": "np-dhulikhel",
+   "solo": "Trova la casa più alta fatta solo di mattoni."
+  },
+  {
+   "block": "np-kali",
+   "team": "Contate i gradini ad alta voce: sono davvero mille?"
+  },
+  {
+   "block": "np-namobuddha",
+   "team": "Cinque minuti di silenzio, seduti, a guardare la valle."
+  },
+  {
+   "block": "np-namobuddha-panauti",
+   "solo": "Saluta tutte le persone che incontri sul sentiero."
+  },
+  {
+   "block": "np-nagarkot",
+   "team": "La foto delle vostre ombre lunghe sulla terrazza."
+  },
+  {
+   "block": "np-changu",
+   "solo": "Trova Garuda: ha le ali e sta in ginocchio."
+  },
+  {
+   "block": "np-changu-bhaktapur",
+   "team": "Chi vede per primo la pagoda a cinque tetti sceglie la cena."
+  },
+  {
+   "block": "np-nyatapola",
+   "team": "Una foto con uno di voi accanto a ogni guardiano della scala."
+  },
+  {
+   "block": "np-vasai",
+   "solo": "Compra una cosa piccola di terra e portala a casa intera."
+  },
+  {
+   "block": null,
+   "team": "L'ultima foto prima del volo, con la polvere sulle scarpe."
+  }
+ ],
+ "bingo": [
+  {
+   "text": "Una scimmia che ruba qualcosa",
+   "blocks": [
+    "np-swayambhu"
+   ]
+  },
+  {
+   "text": "Una fontana di pietra sul sentiero",
+   "blocks": [
+    "np-namobuddha-panauti"
+   ]
+  },
+  {
+   "text": "Vasi ad asciugare al sole",
+   "blocks": [
+    "np-vasai"
+   ]
+  },
+  {
+   "text": "Un monaco vestito di rosso",
+   "blocks": [
+    "np-boudha",
+    "np-namobuddha"
+   ]
+  },
+  "Una fila di bandierine al vento",
+  "Due occhi dipinti su una torre",
+  "Un leone di pietra",
+  "Una ruota di preghiera che gira",
+  "Una capra per strada",
+  "Una campana di bronzo",
+  "Una finestra di legno scolpito",
+  "Un piatto di momo",
+  "Una lampada a olio accesa",
+  "Un cane che dorme al sole",
+  "Un campo a gradoni",
+  "Una ghirlanda di fiori arancioni",
+  "Un tè al latte con le spezie",
+  "Una pagoda con più di due tetti",
+  "Un autobus pieno di colori",
+  "Qualcuno che dice «namastè»"
+ ]
+}

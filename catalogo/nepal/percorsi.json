@@ -1,0 +1,180 @@
+{
+ "format": 2,
+ "routes": [
+  {
+   "id": "np-valle-a-piedi",
+   "name": "La valle di Kathmandu a piedi",
+   "text": "Otto giorni tra città di mattoni e colline a gradoni, con tre camminate facili: nel bosco di Nagarkot, da un monastero a un paese antico, da un tempio a una città senza auto. Il giorno si sta bene anche in pieno inverno, le notti sono fredde. Si resta nella valle e intorno, senza voli interni e senza guidare. Il viaggio per arrivare è lungo: chi può aggiunge un giorno.",
+   "photo": "namobuddha",
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12
+   ],
+   "difficulty": 2,
+   "wild": 3,
+   "vehicle": "public",
+   "airport": "KTM",
+   "budget_day_eur": null,
+   "budget_note": "Letti e cibo vengono da medie di guide per tutto il Paese. La guida delle due camminate in collina e l'auto con l'autista sono contate con il prezzo più alto letto, divise per due. Il visto, 30 dollari per 15 giorni, non è contato, come il volo e l'assicurazione.",
+   "early_visits": [
+    "np-vicoli-patan"
+   ],
+   "days": [
+    {
+     "title": "Arrivo a Patan",
+     "art": "arrivo",
+     "base": "patan",
+     "kind": "arrival",
+     "stops": [
+      {
+       "link": "np-taxi-patan",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Chi atterra tardi va dritto a letto: il giorno dopo si comincia con calma. Chi arriva presto fa due passi nei vicoli degli artigiani."
+    },
+    {
+     "title": "I re di Patan e la cupola con gli occhi",
+     "art": "nppagoda",
+     "base": "patan",
+     "stops": [
+      {
+       "block": "np-tempio-oro",
+       "at": "09:00"
+      },
+      {
+       "block": "np-patan",
+       "at": "10:30"
+      },
+      {
+       "block": "np-boudha",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Con la pioggia si sta di più nel museo, che è al coperto. Se il traffico è fermo, Boudha si lascia per un'altra volta e si gira tra i cortili di Patan."
+    },
+    {
+     "title": "Sul bordo della valle",
+     "art": "npborgo",
+     "base": "dhulikhel",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "np-bus-dhulikhel",
+       "at": "09:00"
+      },
+      {
+       "block": "np-dhulikhel",
+       "at": "13:30"
+      },
+      {
+       "block": "np-kali",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Se c'è un «bandh», lo sciopero che ferma le strade, si parte il giorno dopo. Con la pioggia niente gradini: si resta nel paese vecchio, tra i portici."
+    },
+    {
+     "title": "Il monastero e il sentiero per Panauti",
+     "art": "npsentiero",
+     "base": "dhulikhel",
+     "stops": [
+      {
+       "link": "np-auto-namobuddha",
+       "at": "08:30"
+      },
+      {
+       "block": "np-namobuddha",
+       "at": "09:30"
+      },
+      {
+       "block": "np-namobuddha-panauti",
+       "at": "11:45"
+      }
+     ],
+     "plan_b": "Con la pioggia il sentiero scivola: si visita il monastero e si va a Panauti con la stessa auto, per il tempio e il museo."
+    },
+    {
+     "title": "Salire a Nagarkot",
+     "art": "npterrazze",
+     "base": "nagarkot",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "np-taxi-nagarkot",
+       "at": "09:30"
+      },
+      {
+       "block": "np-torre-nagarkot",
+       "at": "13:30"
+      },
+      {
+       "block": "np-nagarkot",
+       "at": "17:00"
+      }
+     ],
+     "plan_b": "Con le nuvole basse si cammina solo nel bosco vicino, e si riprova la torre all'alba del giorno dopo: la mattina è il momento più limpido."
+    },
+    {
+     "title": "Un tempio antico, poi a piedi in città",
+     "art": "npsentiero",
+     "base": "bhaktapur",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "np-taxi-changu",
+       "at": "09:30"
+      },
+      {
+       "block": "np-changu",
+       "at": "10:45"
+      },
+      {
+       "block": "np-changu-bhaktapur",
+       "at": "13:30"
+      }
+     ],
+     "plan_b": "Con la pioggia si visita il tempio e si scende a Bhaktapur con lo stesso taxi: la città è bella anche bagnata."
+    },
+    {
+     "title": "Bhaktapur, la città senza auto",
+     "art": "npnyatapola",
+     "base": "bhaktapur",
+     "stops": [
+      {
+       "block": "np-durbar-bhaktapur",
+       "at": "09:00"
+      },
+      {
+       "block": "np-nyatapola",
+       "at": "11:30"
+      },
+      {
+       "block": "np-vasai",
+       "at": "14:30"
+      }
+     ],
+     "plan_b": "Con la pioggia ci sono il museo d'arte nel palazzo e i caffè intorno a Taumadhi, sotto le tettoie. Di martedì il museo è chiuso."
+    },
+    {
+     "title": "Il volo",
+     "art": "arrivo",
+     "base": null,
+     "kind": "departure",
+     "stops": [
+      {
+       "link": "np-taxi-volo",
+       "at": "10:00"
+      }
+     ],
+     "plan_b": "Con un volo la sera resta la mattina per la piazza di Dattatreya. Se le strade sono chiuse per uno sciopero, si parte prima dell'alba."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "format": 2,
+ "drafts": [
+  {
+   "id": "np-panauti",
+   "destination": "nepal",
+   "base": "dhulikhel",
+   "name": "Panauti, il paese sui due fiumi",
+   "category": "paese",
+   "ll": [
+    27.583,
+    85.517
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 1.9,
+   "optional": false,
+   "weather": false,
+   "text": "Uno dei paesi newari più antichi, costruito, si dice, su una sola grande pietra: per questo i terremoti gli fanno poco. Il tempio di Indreshwar è del 1294 e ha le travi scolpite più belle della valle. Più in basso i due fiumi si incontrano tra piccoli templi, e la leggenda ne aggiunge un terzo, che non si vede.",
+   "open": "light",
+   "car_free": false,
+   "art": "npborgo",
+   "cost_note": "300 rupie per il tempio e il museo. Manca una foto con licenza libera.",
+   "chapter": "panauti",
+   "level": "researched",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Panauti",
+    "https://www.thelongestwayhome.com/travel-guides/nepal/panauti/guide-to-panauti.html",
+    "https://travellingmandala.com/panauti-nepal/",
+    "https://en.wikivoyage.org/wiki/Dhulikhel"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "np-sentiero-panoramico",
+   "destination": "nepal",
+   "base": "nagarkot",
+   "name": "Il sentiero panoramico di Nagarkot",
+   "category": "escursione",
+   "ll": [
+    27.73054,
+    85.52786
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 4.5,
+   "difficulty": 3,
+   "wild": 4,
+   "cost_eur": 14.0,
+   "optional": false,
+   "weather": true,
+   "text": "Un giro ad anello intorno a Nagarkot: prima un pezzo facile nel bosco, poi terrazze coltivate, case di campagna e, nei giorni limpidi, le montagne. Undici o dodici chilometri, tre o quattro ore. I segnali sono pochi.",
+   "open": [
+    "08:00",
+    "11:00"
+   ],
+   "car_free": true,
+   "art": "npterrazze",
+   "walk": {
+    "km": 12,
+    "up_m": null,
+    "hours": 4
+   },
+   "cost_note": "Guida 30 dollari al giorno, il prezzo più alto letto, diviso per due. Da soli si paga tutto. Manca una foto del sentiero.",
+   "warning": "La Farnesina chiede guide autorizzate per le escursioni nelle zone di montagna: qui la guida è contata, e si prende da un'agenzia autorizzata o tramite l'albergo. Il sentiero è segnato male. Con le piogge è pieno di sanguisughe.",
+   "chapter": "sentiero-panoramico",
+   "level": "researched",
+   "sources": [
+    "https://travellingmandala.com/things-to-do-in-nagarkot/",
+    "https://en.wikivoyage.org/wiki/Nagarkot",
+    "https://www.roughguides.com/nepal/itineraries/",
+    "https://ntb.gov.np/en/plan-your-trip/before-you-come/tims-card",
+    "https://www.viaggiaresicuri.it/schede_paese/pdf/NPL.pdf"
+   ],
+   "checked_at": "2026-12-29"
+  }
+ ]
+}

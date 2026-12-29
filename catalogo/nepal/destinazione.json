@@ -1,0 +1,676 @@
+{
+ "format": 2,
+ "id": "nepal",
+ "name": "Nepal",
+ "country": "Nepal",
+ "continent": "asia",
+ "language": "nepalese",
+ "thanks": "Dhanyabaad (dhan-ia-baad)",
+ "timezone": "Asia/Kathmandu",
+ "currency": {
+  "code": "NPR",
+  "symbol": "Rs",
+  "name": "rupie nepalesi",
+  "per_eur": 159.61,
+  "checked_at": "2026-12-29",
+  "sources": [
+   "https://open.er-api.com/v6/latest/EUR"
+  ]
+ },
+ "text": "Città di mattoni e legno scolpito, cupole bianche con gli occhi dipinti, monasteri in cima alle colline. Si cammina su sentieri facili tra campi a gradoni, senza salire in alta montagna, e si spende poco. D'inverno il cielo è asciutto e di giorno si sta bene. Nessuno guida: bus, taxi e i propri piedi.",
+ "cover": "namobuddha",
+ "categories": {
+  "tempio": "Templi e monasteri",
+  "storia": "Piazze dei re",
+  "citta": "Vicoli e botteghe",
+  "paese": "Paesi",
+  "cammino": "A piedi",
+  "escursione": "Salite",
+  "panorama": "Dall'alto"
+ },
+ "counters": [
+  [
+   "templi e monasteri",
+   [
+    "tempio"
+   ]
+  ],
+  [
+   "camminate",
+   [
+    "cammino",
+    "escursione"
+   ]
+  ],
+  [
+   "piazze, vicoli e paesi",
+   [
+    "storia",
+    "citta",
+    "paese"
+   ]
+  ],
+  [
+   "viste dall'alto",
+   [
+    "panorama"
+   ]
+  ]
+ ],
+ "labels": [
+  [
+   "Kathmandu",
+   27.7117,
+   85.31,
+   "c"
+  ],
+  [
+   "Patan",
+   27.6727,
+   85.3253,
+   "c"
+  ],
+  [
+   "Bhaktapur",
+   27.6722,
+   85.4278,
+   "c"
+  ],
+  [
+   "Dhulikhel",
+   27.6183,
+   85.5519,
+   "c"
+  ],
+  [
+   "Nagarkot",
+   27.7236,
+   85.5247,
+   "c"
+  ],
+  [
+   "Pokhara",
+   28.2083,
+   83.9889,
+   "c"
+  ]
+ ],
+ "airports": [
+  {
+   "code": "KTM",
+   "name": "Kathmandu Tribhuvan",
+   "ll": [
+    27.7018,
+    85.3564
+   ],
+   "before_min": null,
+   "to_town": "È dentro la città, cinque chilometri e mezzo a est di Thamel. All'arrivo si fa il visto: passaporto, foto e dollari in mano, le code sono lunghe. Prima dell'uscita c'è il banco dei taxi prepagati: 900 rupie fino a Thamel o Boudha.",
+   "sleep": null,
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Kathmandu",
+    "https://en.wikipedia.org/wiki/Tribhuvan_International_Airport",
+    "https://ntb.gov.np/en/plan-your-trip/before-you-come/tourist-visa"
+   ],
+   "checked_at": "2026-12-29"
+  }
+ ],
+ "prices": {
+  "high": [
+   4,
+   10,
+   11
+  ],
+  "bed": {
+   "eur": [
+    37,
+    42
+   ],
+   "sources": [
+    "https://www.routard.com/fr/guide/a/argent-et-budget/asie/nepal"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  "food": {
+   "eur": 16,
+   "sources": [
+    "https://www.routard.com/fr/guide/a/argent-et-budget/asie/nepal"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  "local": {
+   "eur": 4,
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Kathmandu",
+    "https://en.wikivoyage.org/wiki/Patan",
+    "https://www.thelongestwayhome.com/travel-guides/nepal/swayambhunath-monkey-temple.html"
+   ],
+   "checked_at": "2026-12-29"
+  }
+ },
+ "bases": [
+  {
+   "id": "patan",
+   "name": "Patan",
+   "ll": [
+    27.6727,
+    85.3253
+   ],
+   "sleep": {
+    "area": "I vicoli intorno alla piazza reale",
+    "why": "La piazza la mattina presto e la sera è quasi vuota, e i templi sono fuori dalla porta. È più tranquilla di Thamel, il quartiere dei turisti di Kathmandu, e l'aeroporto è vicino.",
+    "avoid": "Le strade grandi vicino al Ring Road: traffico e polvere.",
+    "parking": null,
+    "busy": [
+     4,
+     10,
+     11
+    ],
+    "search": "Patan Durbar Square, Lalitpur",
+    "sources": [
+     "https://www.thelongestwayhome.com/travel-guides/nepal/patan/guide-to-patan-durbar-square.html",
+     "https://en.wikivoyage.org/wiki/Patan",
+     "https://www.routard.com/fr/guide/asie/nepal/vallee-de-kathmandu/patan"
+    ],
+    "checked_at": "2026-12-29"
+   }
+  },
+  {
+   "id": "dhulikhel",
+   "name": "Dhulikhel",
+   "ll": [
+    27.6183,
+    85.5519
+   ],
+   "sleep": {
+    "area": "Vicino alla strada principale, o verso la salita del tempio di Kali",
+    "why": "Il bus si ferma lì, il paese vecchio è a piedi e la scala per il tempio comincia poco lontano. Nel borgo antico ci sono solo poche case per ospiti, semplici.",
+    "avoid": "Gli alberghi che scrivono «Dhulikhel» ma sono lontani dal paese: si guarda la mappa prima di prenotare.",
+    "parking": null,
+    "busy": [
+     4,
+     10,
+     11
+    ],
+    "search": "Dhulikhel",
+    "sources": [
+     "https://www.thelongestwayhome.com/travel-guides/nepal/dhulikhel/guide-to-dhulikhel.html",
+     "https://en.wikivoyage.org/wiki/Dhulikhel",
+     "https://www.roughguides.com/nepal/the-central-hills/"
+    ],
+    "checked_at": "2026-12-29"
+   }
+  },
+  {
+   "id": "nagarkot",
+   "name": "Nagarkot",
+   "ll": [
+    27.7187,
+    85.5186
+   ],
+   "sleep": {
+    "area": "Sulla cresta, con la camera verso est o verso nord",
+    "why": "Quasi tutti gli alberghi guardano le colline: con un cielo limpido l'alba si vede dal letto. I ristoranti sono quasi solo negli alberghi: si cena dove si dorme. D'inverno, prima di prenotare, si chiede se la camera è riscaldata.",
+    "avoid": "Il fine settimana e le feste: salgono in tanti da Kathmandu.",
+    "parking": null,
+    "busy": [
+     4,
+     10,
+     11
+    ],
+    "search": "Nagarkot",
+    "sources": [
+     "https://www.thelongestwayhome.com/travel-guides/nepal/nagarkot/nagarkot-guide.html",
+     "https://en.wikivoyage.org/wiki/Nagarkot",
+     "https://www.roughguides.com/nepal/the-central-hills/"
+    ],
+    "checked_at": "2026-12-29"
+   }
+  },
+  {
+   "id": "bhaktapur",
+   "name": "Bhaktapur",
+   "ll": [
+    27.6722,
+    85.4278
+   ],
+   "sleep": {
+    "area": "Nella città vecchia, tra Taumadhi e la piazza dei vasai",
+    "why": "Quando i gruppi tornano a Kathmandu la città resta a chi ci vive e a chi ci dorme. Le auto non entrano, tutto è a piedi. Dalla parte di Dattatreya è ancora più silenziosa.",
+    "avoid": "Le stanze sulle strade di fuori, dove passano i camion.",
+    "parking": null,
+    "busy": [
+     4,
+     10,
+     11
+    ],
+    "search": "Bhaktapur Durbar Square",
+    "sources": [
+     "https://www.thelongestwayhome.com/travel-guides/nepal/bhaktapur/bhaktapur-city.html",
+     "https://www.thelongestwayhome.com/travel-guides/nepal/bhaktapur/guide-to-dattatreya-square.html",
+     "https://en.wikivoyage.org/wiki/Bhaktapur",
+     "https://www.routard.com/fr/guide/asie/nepal/vallee-de-kathmandu/bhaktapur"
+    ],
+    "checked_at": "2026-12-29"
+   }
+  }
+ ],
+ "climate": {
+  "base": "patan",
+  "tmax_c": [
+   19.2,
+   22.1,
+   26.0,
+   28.6,
+   29.2,
+   29.5,
+   28.7,
+   29.0,
+   28.6,
+   27.2,
+   23.6,
+   20.2
+  ],
+  "tmin_c": [
+   2.8,
+   5.3,
+   8.8,
+   12.3,
+   16.1,
+   19.3,
+   20.3,
+   20.2,
+   18.8,
+   13.9,
+   8.4,
+   4.2
+  ],
+  "years": "1991–2020",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kathmandu"
+  ],
+  "checked_at": "2026-12-29"
+ },
+ "periods": [
+  {
+   "name": "Il Capodanno nepalese e la festa dei carri",
+   "from": "04-12",
+   "to": "04-16",
+   "before": "Domani comincia la festa: si prelevano i contanti, si conferma il letto a Bhaktapur e si chiede quando passano i carri.",
+   "text": "Il Capodanno nepalese cade il 13 o il 14 aprile. A Bhaktapur, nei giorni intorno, la gente tira a corda due grandi carri con gli dei e alza un palo altissimo: è la festa di Bisket. È bellissima e molto affollata. Uffici e banche chiudono, gli alberghi si riempiono. Vicino ai carri e alle corde non si sta.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bisket_Jatra",
+    "https://www.thelongestwayhome.com/travel-guides/nepal/bhaktapur/bhaktapur-city.html"
+   ],
+   "checked_at": "2026-12-29"
+  }
+ ],
+ "good_to_know": [
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "L'orologio è 4 ore e 45 minuti avanti rispetto all'Italia, 3 ore e 45 con l'ora legale. Sì, anche i minuti contano."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Il visto si fa all'arrivo: 30 dollari per 15 giorni, 50 per 30. Nei quindici giorni prima si compila il modulo online dell'immigrazione. Si portano una foto con lo sfondo chiaro e dollari in contanti, anche se le carte sono accettate."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Il sabato è il giorno di riposo: banche e uffici sono chiusi. Le banche aprono dalle 10 alle 16, il venerdì fino alle 15. Nei paesi si paga in contanti, e i biglietti rovinati non li vuole nessuno."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Nei ristoranti al prezzo si aggiungono spesso il 10% di servizio e il 13% di tasse: è scritto piccolo in fondo al menù."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Si gira intorno a templi e cupole in senso orario. Si dà e si prende con la mano destra. Prima di fotografare una persona si chiede. In alcuni templi entrano solo gli induisti: non è scortesia, è la regola."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Le guide: dal 2023 nelle zone protette di trekking la guida è obbligatoria. Questi sentieri non sono in quell'elenco, ma la Farnesina chiede guide autorizzate per le escursioni in montagna: per questo è nel conto. Si prende da un'agenzia, non per strada."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Uno sciopero, il «bandh», può fermare bus e taxi con poco preavviso. La sera si chiede in albergo se per domani ne è annunciato uno, soprattutto prima del volo."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Non si prendono voli interni: nessuna compagnia nepalese rispetta gli standard internazionali, dice il governo britannico, e l'Unione Europea le vieta. In questo viaggio non servono."
+  },
+  {
+   "months": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "text": "D'inverno il giorno è mite e asciutto, ma la notte a Kathmandu si scende a 3-5 gradi, e in collina fa più freddo. Nelle camere semplici il riscaldamento spesso manca: si chiede una coperta in più."
+  },
+  {
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "text": "Le montagne non si vedono sempre: nella valle c'è spesso foschia e smog, soprattutto d'inverno e nel pomeriggio. La mattina presto è il momento migliore. Se si vedono, è un regalo."
+  },
+  {
+   "months": [
+    10,
+    11
+   ],
+   "text": "Tra la fine di settembre e novembre cadono le due feste più grandi, Dashain e Tihar: le date cambiano ogni anno. Per qualche giorno molti negozi, uffici e ristoranti chiudono, i bus sono pieni e tutti tornano a casa. Tihar, con le lampade alle finestre, è bella da vedere. Le date dell'anno si controllano prima di prenotare."
+  },
+  {
+   "months": [
+    10
+   ],
+   "text": "La pioggia forte può durare fino a ottobre: frane e strade chiuse capitano. In quelle settimane si leggono gli avvisi dell'ente del turismo prima di partire."
+  }
+ ],
+ "packing": [
+  [
+   "scarpe",
+   "Scarpe da cammino con buona suola",
+   "Sentieri di terra, gradini di mattoni e pietre lisce"
+  ],
+  [
+   "mascherina",
+   "Qualche mascherina FFP2",
+   "Per lo smog della città e la polvere della strada di Dhulikhel"
+  ],
+  [
+   "torcia",
+   "Una torcia piccola",
+   "La corrente può mancare, e nei paesi la sera è buio"
+  ],
+  [
+   "coperti",
+   "Pantaloni lunghi e una maglia con le maniche",
+   "Nei templi spalle e ginocchia sono coperte"
+  ],
+  [
+   "foto-visto",
+   "Due foto formato tessera e dollari in contanti",
+   "Servono all'arrivo per il visto, e una per la scheda del telefono"
+  ],
+  [
+   "borraccia",
+   "Una borraccia con il filtro, o le pastiglie",
+   "L'acqua del rubinetto non si beve mai"
+  ],
+  [
+   "farmaci",
+   "Le medicine personali e qualcosa per lo stomaco",
+   "Nei paesi non è facile trovarle"
+  ],
+  [
+   "adattatore",
+   "Un adattatore per le prese",
+   "Le prese sono di tipi diversi, a 220 volt"
+  ],
+  [
+   "zainetto",
+   "Uno zaino piccolo, da un giorno",
+   "Quando si cammina le valigie viaggiano in taxi"
+  ],
+  [
+   "caldo",
+   "Giacca calda, berretto e guanti",
+   "Di notte e all'alba in collina fa freddo",
+   {
+    "months": [
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  [
+   "pigiama",
+   "Calze e maglia pesanti per dormire",
+   "Non tutte le camere sono riscaldate",
+   {
+    "months": [
+     12,
+     1,
+     2
+    ]
+   }
+  ],
+  [
+   "pioggia",
+   "Una giacca leggera da pioggia",
+   "In ottobre e in aprile può piovere",
+   {
+    "months": [
+     10,
+     3,
+     4
+    ]
+   }
+  ],
+  [
+   "bastoncini",
+   "Un bastoncino da cammino",
+   "La discesa verso Panauti è lunga",
+   {
+    "blocks": [
+     "np-namobuddha-panauti"
+    ]
+   }
+  ],
+  [
+   "sole",
+   "Cappello e crema solare",
+   "Sui sentieri tra i campi c'è poca ombra",
+   {
+    "months": [
+     10,
+     3,
+     4
+    ]
+   }
+  ]
+ ],
+ "phrases": [
+  [
+   "Namaste",
+   "Buongiorno",
+   "na-ma-stè"
+  ],
+  [
+   "Dhanyabad",
+   "Grazie",
+   "dhan-ia-bad"
+  ],
+  [
+   "Dherai dherai dhanyabad",
+   "Grazie mille",
+   "dhe-rai dhe-rai dhan-ia-bad"
+  ],
+  [
+   "Pheri bhetaula",
+   "Arrivederci",
+   "fe-ri bhe-tau-la"
+  ],
+  [
+   "Yes ko kati parchha?",
+   "Quanto costa questo?",
+   "ies ko ka-ti par-cia"
+  ],
+  [
+   "Ma masu khandina",
+   "Non mangio carne",
+   "ma ma-su khan-di-na"
+  ]
+ ],
+ "entry": {
+  "documents": "Serve il passaporto, valido ancora almeno sei mesi. Nei quindici giorni prima si compila online il modulo dell'immigrazione nepalese. All'arrivo possono chiedere la prenotazione della prima notte e l'assicurazione. Più di 5.000 dollari si dichiarano; le rupie nepalesi non si portano fuori.",
+  "visa": "È obbligatorio e si fa all'arrivo a Kathmandu: 30 dollari per 15 giorni, 50 per 30, 125 per 90. Servono una foto con lo sfondo chiaro e dollari; le carte sono accettate. Si può chiedere prima al consolato onorario del Nepal a Roma. Chi cambia aereo in India controlla se serve un visto di transito.",
+  "health": "Fuori da Kathmandu e Pokhara gli ospedali sono pochi e poveri: serve un'assicurazione con spese mediche e rimpatrio. L'acqua del rubinetto non si beve. Ci sono dengue e rabbia: repellente, e niente carezze a cani e scimmie. Attenzione ai liquori fatti in casa. Per i vaccini (epatite A e B, tifo, rabbia) si chiede al medico. Queste colline non arrivano alle quote del mal di montagna.",
+  "safety": "La Farnesina non sconsiglia i luoghi di questo viaggio. Chiede cautela nel Terai e nelle zone colpite dalle alluvioni dell'agosto 2026, che qui non ci sono. Scioperi e proteste possono fermare i trasporti. Il Paese è a forte rischio di terremoti; da giugno a ottobre ci sono frane e alluvioni. Non si viaggia in bus di notte. Prima di partire si legge Viaggiare Sicuri.",
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/NPL.pdf",
+   "https://www.gov.uk/foreign-travel-advice/nepal/entry-requirements",
+   "https://www.gov.uk/foreign-travel-advice/nepal/safety-and-security",
+   "https://www.gov.uk/foreign-travel-advice/nepal/health",
+   "https://travel.gc.ca/destinations/nepal",
+   "https://ntb.gov.np/en/plan-your-trip/before-you-come/tourist-visa"
+  ],
+  "checked_at": "2026-12-29",
+  "border": true
+ },
+ "driving": null,
+ "leave_before": [
+  1
+ ],
+ "emergency": {
+  "numbers": [
+   [
+    "1144",
+    "Polizia turistica"
+   ],
+   [
+    "100",
+    "Polizia"
+   ],
+   [
+    "101",
+    "Vigili del fuoco"
+   ],
+   [
+    "102",
+    "Ambulanza"
+   ],
+   [
+    "+91 9831212216",
+    "Consolato generale a Calcutta, solo emergenze"
+   ]
+  ],
+  "sources": [
+   "https://ntb.gov.np/en/travel-updates1",
+   "https://en.wikivoyage.org/wiki/Nepal",
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/NPL.pdf"
+  ],
+  "checked_at": "2026-12-29"
+ },
+ "embassy": {
+  "name": "Consolato generale d'Italia a Calcutta (India), che segue anche il Nepal",
+  "address": "In Nepal c'è il consolato onorario: R B Tower, settimo piano, Lazimpat-2, Kathmandu, +977 1 4538388",
+  "phone": "+91 33 24792414",
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/NPL.pdf"
+  ],
+  "checked_at": "2026-12-29"
+ }
+}
