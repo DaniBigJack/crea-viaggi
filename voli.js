@@ -152,6 +152,8 @@
     const accanto = (c, base) => !!base && (base === vicina(c) || base === zona(c) || (strada(c, base) ?? Infinity) <= vicino);
     // Una notte a bordo (overnight): quel giorno non ha un letto, e la corsa è l'ultima cosa. Le sue ore sono la notte, non la giornata; il giorno dopo si comincia quando si arriva, senza aspettare le ore di riposo di chi va a letto
     const aBordo = g => g.programma.find(x => x.l?.overnight), dormito = (g, fine) => fine - 1440 + (aBordo(g) ? 0 : F.rest_h * 60);
+    // Da quando si può uscire, dopo la giornata ieri. Il programma scritto che esce prima resta com'è; quello che l'app mette o anticipa no
+    const riposati = ieri => ieri?.base ? Math.max(min(F.wake), dormito(ieri, ieri.fine ?? ieri.scritta?.fine ?? 0)) : min(F.wake);
     // Un treno o un autobus tra l'aeroporto e la città: l'ora scritta è solo un esempio, e segue il volo. Traghetti, barche e voli interni invece hanno la loro ora
     const capi = x => x.back ? [x.l.to, x.l.from] : [x.l.from, x.l.to], CORSE = ['train', 'bus', 'transfer'];
     const daQui = x => !!x?.l && !x.l.overnight && CORSE.includes(x.l.by) && capi(x)[0] === IN, perVolo = x => !!x?.l && !x.l.overnight && CORSE.includes(x.l.by) && capi(x)[1] === OUT;
@@ -300,7 +302,7 @@
         if (x.b.vehicle === '4x4' && !x.b.pickup && modo(g) === 'car') continue;
         if (modo(g) === 'public' && ![g.base, gg[j - 1]?.base].some(l => l && aPiedi(x.b, l))) continue;   // senza auto, dove ci porta una corsa non si va in un giorno che non ha quella corsa
         // Il sonno: la sera prima può finire tardi, e il giorno dopo può cominciare presto
-        const ieri = gg[j - 1], y = gg[j + 1], sonno = { dopo: ieri?.base ? dormito(ieri, ieri.fine ?? ieri.scritta?.fine ?? 0) : 0, entro: y ? (y.partenza ?? y.scritta?.parte ?? 1440) + 1440 - F.rest_h * 60 : Infinity };
+        const ieri = gg[j - 1], y = gg[j + 1], sonno = { dopo: riposati(ieri), entro: y ? (y.partenza ?? y.scritta?.parte ?? 1440) + 1440 - F.rest_h * 60 : Infinity };
         const s = inizio(gg, j), gia = (s === g.da || s === g.scritta?.da) && !ieri?.tocca && !y?.tocca ? (provate.get(g) || provate.set(g, new Map()).get(g)) : new Map();
         let bene = gia.get(x);
         if (bene === undefined) gia.set(x, bene = inserisci(g, j, x, s, data, o, sonno));
@@ -352,13 +354,13 @@
       x = nelGiorno(x, data, D);
       const nodi = [s.pos, ...luoghi(g).map(y => y.b.id), g.base], A = g.atterrato, P = g.programma;
       if (!nodi.some(p => (strada(p, x.b.id) ?? Infinity) <= vicino)) return null;
-      // Non si esce prima di avere dormito, a meno che il programma scritto quel giorno non esca già prima
+      // Non si esce prima di avere dormito, a meno che il programma scritto quel giorno non esca già prima: vale per lui, non per una visita messa davanti a tutto (guarda)
       const via = { data, parte: g.parte ?? Math.max(min(F.wake), Math.min(sonno.dopo, g.scritta?.parte ?? 0)), ...(A && { atterrato: true, guida: A.guida }) };
       const senza = prova(g, s, { ...via, buio: true, scritto: true }).guida, tardi = min(F.base_until), serale = x.at && min(x.at) >= PIU_TARDI;   // una visita della sera (finoA) resta della sera, ma non fa finire tardi le altre
       const nuova = { ...x, nom: null, mossa: true, daGiorno: x.daGiorno ?? x.g, g: j };
       let bene = null;
       const guarda = (programma, y) => {
-        const p = { ...g, programma }, r = prova(p, s, { ...via, sera: !A && programma.at(-1) === y ? Math.max(tardi, (x.finoA || 0) + (x.b.open === 'dark' ? F.late_min : 0)) : tardi, buio: o.buio });
+        const p = { ...g, programma }, r = prova(p, s, { ...via, ...(g.parte == null && programma[0] === y && { parte: Math.max(via.parte, sonno.dopo) }), sera: !A && programma.at(-1) === y ? Math.max(tardi, (x.finoA || 0) + (x.b.open === 'dark' ? F.late_min : 0)) : tardi, buio: o.buio });
         // Lì vicino vuol dire anche una deviazione corta
         if (r.no || r.guida - senza > 2 * vicino / 60) return false;
         if (g.domani && r.fine + F.rest_h * 60 > g.domani) return false;
@@ -458,7 +460,7 @@
         if (sera && !accanto(OUT, base) || base !== g1.base && g2.programma.some(x => x.l)) continue;
         for (const K1 of sottoinsiemi(T1)) {
           if (!soloSera(aperte(T1)) && !K1.length) continue;
-          const h0 = { ...con(g1, K1), base }, serate = new Map(), o1 = { data: d1, parte: g1.parte ?? min(F.wake), sera: min(F.base_until), buio: o.buio }, giri = [];
+          const h0 = { ...con(g1, K1), base }, serate = new Map(), o1 = { data: d1, parte: g1.parte ?? Math.max(min(F.wake), Math.min(riposati(gg[N - 3]), g1.scritta?.parte ?? 0)), sera: min(F.base_until), buio: o.buio }, giri = [];
           // La sera prima l'auto si riconsegna dopo l'ultima tappa che ne ha bisogno: si prova dal fondo
           if (!sera) giri.push(h0); else for (let k = h0.programma.length; k >= 0; k--) giri.push({ ...h0, programma: [...h0.programma.slice(0, k), { auto: 'riconsegna' }, ...h0.programma.slice(k)] });
           for (const K2 of sottoinsiemi(T2)) {
@@ -507,8 +509,10 @@
         // Fino a sei giorni si provano tutti gli ordini, oltre solo gli scambi a due a due
         const ordini = I.length <= 6 ? permuta(I) : I.flatMap((a, x) => I.slice(x + 1).map(b => I.map(i => i === a ? b : i === b ? a : i)));
         const dentro = P => P.every((era, k) => gg[era].programma.every(x => x.auto || (x.b || x.l).months.includes(mese(I[k])) || !(x.b || x.l).months.includes(mese(era))));
+        // Due giornate che si trovano in fila solo per lo scambio lasciano dormire: dopo le stelle non si mette quella che esce all'alba
+        const come = {}, messa = (era, i) => come[[era, i]] ||= passato(gg[era], era, i), dorme = P => { const Q = gg.map((_, i) => I.includes(i) ? P[I.indexOf(i)] : i); return Q.every((era, i) => !i || Q[i - 1] === era - 1 || !cosa(gg[era].programma[0] || {}) || !messa(era, i).programma[0].at || messa(era, i).scritta.parte + 1 >= riposati(messa(Q[i - 1], i - 1))); };
         let bene = { P: I, voto: [...pesa(prima), 0, 0] };
-        for (const P of ordini) if (dentro(P)) { const voto = [...pesa(male(P)), P.filter((era, k) => era !== I[k]).length, P.reduce((t, era, k) => t + Math.abs(era - I[k]), 0)]; if (meglio(voto, bene.voto)) bene = { P, voto }; }
+        for (const P of ordini) if (dentro(P) && dorme(P)) { const voto = [...pesa(male(P)), P.filter((era, k) => era !== I[k]).length, P.reduce((t, era, k) => t + Math.abs(era - I[k]), 0)]; if (meglio(voto, bene.voto)) bene = { P, voto }; }
         if (bene.P === I) continue;
         const resta = male(bene.P), perche = I.flatMap(i => fermi(gg[i], i).filter((x, k, L) => !resta.includes(x) && !L.slice(0, k).some(y => x.l && y.l === x.l)).map(x => ({ x, quando: chiuso(cosa(x), piu(start, i)) })));
         scambi.push({ perche, giorni: bene.P.map((era, k) => ({ title: gg[era].title, era, i: I[k] })).filter(x => x.era !== x.i) });
