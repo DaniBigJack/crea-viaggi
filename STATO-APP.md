@@ -135,7 +135,7 @@ Phone screen, processor 4 times slower, network 1.6 Mbps and 150 ms, 15 destinat
 ## Last changes
 
 - 29 December 2026, on `claude/inspiring-sagan-tgquwm`, **not online: it waits for Daniele's yes.** The box of «Raccontaci il viaggio» stays switched off (`RACCONTA`, seen with `?prova`). **The AI understands more**, tried with the real model running on our own computer, not with the free questions of the service.
-  - 20 sentences never seen before, one time only: 10 right with the old instructions, 13 with the new ones (one got no answer because the computer was overloaded: to repeat). When it is not sure, the question stays open and people tap the answer: a wrong answer is worse than none.
+  - 20 sentences never seen before, one time only: 10 right with the old instructions, 14 with the new ones (one was repeated: the first time the computer was overloaded and gave no answer). When it is not sure, the question stays open and people tap the answer: a wrong answer is worse than none.
   - New instructions (meaning before words, idioms, one question at a time), more time to think only here, and the numbers still possible when the phone understood half (`tra`). Fixed rules stop orders ("scrivi clima 0"), one single day ("un giorno in spa") and the taste of one person only ("mia sorella adora il freddo, noi no").
   - The phone reads more alone: twins, couples of friends ("tre sorelle con i rispettivi mariti" = 6), no licence or licence taken away, "battere i denti", "trekking di livello medio", "lontano da ogni rumore".
   - **The only thing visitors see:** in «Cambia qualcosa», "no mare" is no longer read as wanting the sea.
