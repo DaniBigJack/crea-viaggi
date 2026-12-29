@@ -108,9 +108,11 @@ const parla = (k, p, per, F) => k === 'senza' ? GUIDA.test(intorno(F, p)) : k !=
 function rispostaRacconto(t, q) {
   const x = leggi(t); if (!x?.risposte || typeof x.risposte !== 'object' || Array.isArray(x.risposte)) return null;
   const detto = copiate(q.frase), F = piatto(q.frase), risposte = {};
+  // Tre o più risposte ognuna da una parola sola ("neve", "divano", "guardare"): il modello sta riempiendo le caselle, non leggendo. Quelle di una parola non valgono
+  const corta = e => typeof e?.per === 'string' && !piatto(e.per).includes(' '), aCaso = Object.values(x.risposte).filter(corta).length > 2;
   for (const k of q.mancano) {
     const e = Object.hasOwn(x.risposte, k) ? x.risposte[k] : null, [da, a] = DOMANDE[k], v = k === 'senza' && e?.v === true ? 1 : e?.v, per = detto(e?.per), p = piatto(per);
-    if (!Number.isInteger(v) || v < da || v > a || q.tra?.[k] && !q.tra[k].includes(v) || !/\p{L}{3}/u.test(p) || k === 'budget' && /\d/.test(p) || ORDINE.test(p) || UN_GIORNO.test(p) || UN_GIORNO.test(` ${F} `.split(` ${p} `)[0].trim().split(' ').slice(-3).join(' ')) || !parla(k, p, per, ` ${F} `) || daSolo(k, p, q.frase) || NEGATA.test(` ${F} `.split(` ${p} `)[0].trim())) continue;
+    if (aCaso && corta(e) || !Number.isInteger(v) || v < da || v > a || q.tra?.[k] && !q.tra[k].includes(v) || !/\p{L}{3}/u.test(p) || k === 'budget' && /\d/.test(p) || ORDINE.test(p) || UN_GIORNO.test(p) || UN_GIORNO.test(` ${F} `.split(` ${p} `)[0].trim().split(' ').slice(-3).join(' ')) || !parla(k, p, per, ` ${F} `) || daSolo(k, p, q.frase) || NEGATA.test(` ${F} `.split(` ${p} `)[0].trim())) continue;
     risposte[k] = { v, per };
   }
   return { risposte };

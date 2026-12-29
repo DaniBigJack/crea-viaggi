@@ -566,20 +566,24 @@ Capo Verde`.split('\n').map(r => r.split('|'));
 
     // I pezzi non letti: quelli che parole.js conosce sono desideri per «Cambia qualcosa», gli altri si dicono come sono scritti
     const pezzi = []; { let a = 0; for (const m of [...t.matchAll(/(?:[;:!?\n()]|[.,](?!\d))+|\b(?:ma|pero)\b/g), { index: t.length, 0: '' }]) { pezzi.push([a, m.index]); a = m.index + m[0].length; } }
-    const daChiedere = [];
+    const daChiedere = [], MIO = re(`\\b(?:mi[ao]|nostr[ao]) ${CARO}|\\b(?:lui|lei)\\b`, ''), ALTRA_META = /^[\s,.;:]*(?:(?:e|ma|pero|invece|mentre) )*(?:io|noi|a me|a noi)\b(?=(?: [a-z']+){0,3} (?:no|niente|invece|contrario|mica|opposto|anzi|affatto)\b)/;
+    // "Mio fratello è tirchio, io per niente": la metà che cambia il senso il telefono l'ha già letta e non parte. Allora non parte nemmeno l'altra: da sola direbbe il contrario
+    const mezza = z => ALTRA_META.test(t.slice(z, z + 60));
     for (const [a, z] of pezzi) {
       let resto = ''; for (let i = a; i < z; i++) resto += v[i] === '#' ? '\n' : vero.slice(i && da[i] === da[i - 1] ? da[i] + 1 : da[i], da[i] + 1); if (!tiene(resto.replace(/\n/g, ' ')).length) continue;
       const y = P.capisci(resto), aPiedi = /\b(?:chilometri|km)\b/.test(piano(resto)) && !/\b(?:auto|macchina|guid\w+|volante|strada)\b/.test(piano(resto)) && /\b(?:a piedi|scarpon\w+|cammin\w+|trek\w*|sentier\w*)\b/.test(t), voglie = y.voglie.filter(k => !['piu', 'meno', 'costo', aPiedi && 'guida'].includes(k)), dubbi = [...y.dubbi, ...(y.voglie.length > voglie.length && !y.dubbi.length ? [resto] : [])].map(s => s.replace(/\s+/g, ' ').trim()).filter(s => tiene(s).length);
       if (voglie.length) x.altro.push({ per: resto.replace(/\s+/g, ' ').trim(), che: 'voglia', voglie });
       for (const d of dubbi) SERVIZI.test(piano(d)) ? x.altro.push({ per: d, che: 'servizio' }) : x.dubbi.push(d);
-      if (dubbi.some(d => !SERVIZI.test(piano(d)) && tiene(d).some(w => w.length > 3)) || voglie.length && y.resta || incerti.some(i => i >= a && i < z)) daChiedere.push(scritto(a, z));
+      if (dubbi.some(d => !SERVIZI.test(piano(d)) && tiene(d).some(w => w.length > 3)) || voglie.length && y.resta || incerti.some(i => i >= a && i < z)) daChiedere.push({ a, z, s: scritto(a, z) });
     }
+    // Se parte anche l'altra metà il senso c'è tutto, e partono insieme
+    for (let i = daChiedere.length - 1; i >= 0; i--) if (MIO.test(t.slice(daChiedere[i].a, daChiedere[i].z)) && mezza(daChiedere[i].z) && !daChiedere.some(y => y.a > daChiedere[i].z - 1 && y.a - daChiedere[i].z < 4)) daChiedere.splice(i, 1);
     // Una frase da cui non esce niente si dice tutta: "qualcosa di bello"
     if (vero.trim() && !x.dubbi.length && !x.altro.length && !x.mete.length && !x.fuori.length && !x.persone && !x.citta && !x.senza && !x.soldi && CHIAVI.every(k => !voci[k].length)) x.dubbi.push(vero.replace(/\s+/g, ' ').trim());
     // All'AI resta solo questo: i pezzi con dentro qualcosa di non capito, e le domande di cui non si è detto niente. Mese e giorni no: date e numeri si leggono qui, e un'AI li indovinerebbe
     // Una risposta capita a metà ("trekking": 3, 4 o 5?) si chiede anche all'AI, che può scegliere solo fra quelle rimaste. Se la frase si contraddice sceglie la persona
     const resta = k => x.aperte[k].ai || x.aperte[k].tra, libera = k => !!x.aperte[k]?.libera, ameta = k => x.aperte[k] && !x.aperte[k].contro && resta(k).length > 1, mancano = [...['budget', 'clima', 'selvaggio', 'fatica'].filter(k => (!voci[k].length || ameta(k) || libera(k)) && !(k === 'budget' && x.soldi)), ...(x.persone ? [] : ['persone']), ...(x.senza || conAuto ? [] : ['senza'])];
-    if (daChiedere.length && mancano.length) { const frase = nascondi(daChiedere.join(', '), NOMI); if (tiene(frase).length && !daSolo('clima', parole(frase), x.luoghi)) x.chiedere = { frase, mancano, ...(mancano.some(ameta) && { tra: Object.fromEntries(mancano.filter(ameta).map(k => [k, resta(k)])) }) }; }   // solo nomi di posti e paesaggi: un'AI potrebbe solo indovinare
+    if (daChiedere.length && mancano.length) { const frase = nascondi(daChiedere.map(y => y.s).join(', '), NOMI); if (tiene(frase).length && !daSolo('clima', parole(frase), x.luoghi)) x.chiedere = { frase, mancano, ...(mancano.some(ameta) && { tra: Object.fromEntries(mancano.filter(ameta).map(k => [k, resta(k)])) }) }; }   // solo nomi di posti e paesaggi: un'AI potrebbe solo indovinare
     return x;
   }
 
