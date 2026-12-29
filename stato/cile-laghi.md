@@ -149,7 +149,7 @@ The tourist office of Puerto Varas links to **www.busescruzdelsur.cl**: closed t
 
 **The facts of the book and of the quiz were checked again against the pages read**, and the ones without a source were taken out.
 
-**Tests** (29 December 2026, with both trips): all the list of `LAVORO.md` plus `prova-scambi`, 0 errors; `prova-pagine` alone, 151 ok. `prova-pagine.js` reads any word after its name as a filter: with `--trace off` it runs 3 checks only, so it goes without arguments. `prova-regole` is not in the list and needs the database emulator: not run.
+**Tests** (29 December 2026, after the changes asked by the lead chat): all the list of `LAVORO.md` plus `prova-scambi` and `prova-voglie`, 0 errors, except one check of `prova-componi` (299 of 300: the missing line "Spostamenti di ogni giorno", see above; the 28 cases are all of these two trips and all for this reason). `prova-pagine` alone, 151 ok, 0 NO. `prova-pagine.js` reads any word after its name as a filter: with `--trace off` it runs 3 checks only, so it goes without arguments. `prova-regole` is not in the list and needs the database emulator: not run. `prova-modello` was run before these changes, not after. Both trips looked at 390 light and 320 dark: nothing wider than the screen, no page errors.
 
 **Still missing for 18-25 places:** photos of Chonchi, Cucao, Nercón and the two museums of Ancud (their drafts are written), and of the theatre of Frutillar.
 
@@ -182,7 +182,7 @@ Exchange of 29 December 2026: 1 € = 1,084.02 CLP (open.er-api.com, Page).
 
 ## Measures
 
-**The real gain** (trip 1 measured by the lead chat too, with the same result):
+**The real gain**, measured again with the new prices: nothing moved (trip 1 measured by the lead chat too, with the same result):
 
 | | Answers with fewer than three trips | Answers with none |
 |---|---|---|
