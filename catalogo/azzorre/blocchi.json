@@ -92,9 +92,9 @@
       "cost_note": "10 € con il bagno, 3 € solo per la visita (2026).",
       "optional": false,
       "weather": false,
-      "warning": "I posti sono pochi e quasi sempre si prendono su internet: la vendita chiude a mezzanotte del giorno prima. Il ferro macchia i costumi chiari. Se il turno è pieno si può entrare solo a guardare.",
+      "warning": "Dopo i danni del maltempo dovrebbe riaprire ai primi di aprile 2027, ma non è sicuro: prima di partire si controlla sul sito dei parchi. Se è chiusa, il bagno caldo si può fare a Furnas, nel parco Terra Nostra. I posti sono pochi e quasi sempre si prendono su internet: la vendita chiude a mezzanotte del giorno prima. Il ferro macchia i costumi chiari. Se il turno è pieno si può entrare solo a guardare.",
       "open": ["09:00", "15:00"],
-      "closed_dates": ["01-01", "12-25"],
+      "closed_dates": ["2027-01-01/2027-03-31", "01-01", "12-25"],
       "book_days_before": 1,
       "text": "Vasche di acqua calda in un bosco di felci giganti, con una piccola cascata color ruggine. Il colore viene dal ferro dell'acqua. Si entra a turni di 90 minuti: si fa il bagno, poi si guarda il piccolo centro che spiega il vulcano.",
       "photo": "caldeira-velha",
@@ -104,9 +104,10 @@
       "sources": [
         "https://parquesnaturais.azores.gov.pt/en/parques/9/centro/21/horarios",
         "https://parquesnaturais.azores.gov.pt/en/parques/9/centro/21/bilheteira",
-        "https://azorestravelatlas.com/guides/azores-hot-springs-guide/"
+        "https://azorestravelatlas.com/guides/azores-hot-springs-guide/",
+        "https://www.futurismo.pt/tours/jeep-tour-to-sete-cidades-lagoa-do-fogo-sao-miguel-azores/"
       ],
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-29"
     },
     {
       "id": "az-gorreana",
