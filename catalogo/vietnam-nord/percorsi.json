@@ -70,10 +70,6 @@
        "at": "08:00"
       },
       {
-       "link": "vn-taxi-tam-coc",
-       "at": "10:30"
-      },
-      {
        "block": "vn-bich-dong",
        "at": "15:00"
       }
@@ -124,11 +120,6 @@
       {
        "block": "vn-tam-coc",
        "at": "08:00"
-      },
-      {
-       "link": "vn-taxi-tam-coc",
-       "at": "10:40",
-       "back": true
       },
       {
        "link": "vn-treno-ninh-binh",
@@ -314,11 +305,6 @@
       {
        "block": "vn-tam-coc",
        "at": "08:00"
-      },
-      {
-       "link": "vn-taxi-tam-coc",
-       "at": "10:40",
-       "back": true
       },
       {
        "link": "vn-treno-ninh-binh",
