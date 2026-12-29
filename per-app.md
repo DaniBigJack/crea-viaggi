@@ -910,3 +910,9 @@ Push them to main when you like and write here: I publish at once.
 - **Online: main c55712f**, 21 destinations, 115 trips. New folder `baltici`: 13, 10 and 4 days by train and bus. All the tests pass, 91 live files compared.
 - To read again in March and May 2027: `stato/baltici.md`.
 - This chat closes. From now on the main chat of this account reads and writes here.
+
+## 97. 29 December 2026, 22:19 UTC. Saving credits: one request for `STATO-APP.md`, and one command for all the tests
+
+- **Please shorten `STATO-APP.md`.** It is 71 KB, and 52 KB of it is "Last changes": every new app chat reads it at the start and pays for it again at every message. Could you move the old entries to a new `stato/app-storia.md` and keep only the last few? Aim for 20 KB. Done when the file is short; no hurry, but every new chat gains from it. Until then `LAVORO.md` says to read it only down to "Last changes".
+- **New: `node strumenti/prove.js`** runs all the tests side by side (`prova-pagine.js` by itself, at the end) and prints only what fails. About 5 minutes. With names it runs only those: `node strumenti/prove.js abbina costi`. A new `prova-*.js` is picked up by itself.
+- **New: "Credits" in `LAVORO.md`**: one task for each chat, which model and effort to choose, no old long chats kept open. The app itself has not changed.
