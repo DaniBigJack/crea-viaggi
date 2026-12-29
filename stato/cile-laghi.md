@@ -2,7 +2,7 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`. Branch `claude/cile-laghi`, from main `b10ee6c`. Work of 29 December 2026.
 
-**State: only the facts are checked. No place, ride or trip is written. The plan waits for the answer of the lead chat.**
+**State: only the facts are checked. No place, ride or trip is written. The plan (below) waits for the answer of the lead chat.**
 
 How sure a fact is:
 - **Page** = the page was opened and read on 29 December 2026.
@@ -113,7 +113,66 @@ Script in the scratchpad, on `abbina.js` of main. All months, 4-14 days, budgets
 | 13 + 8 days without June | 254 | 10 |
 | 13 + 8 without June, and 10 days November-March at 85 € | 301 | 10 |
 
+## The plan sent to the lead chat (29 December 2026, waiting for the answer)
+
+**A yes with conditions.** The cold and the price hold, the region works in winter, the gain is over 80 even in the prudent version. It rains a lot, and the trip must say so in its first lines.
+
+| Trip | Days | Months | A day | Wildness | Effort | Beds |
+|---|---|---|---|---|---|---|
+| 1. Lakes and Chiloé, slowly | 13, no car | April, May, July-October | about 80 € | 2 | 1 | Puerto Varas about 6, Ancud 1, Castro about 4, Puerto Montt 1 |
+| 2. Volcano, lake and ocean | 8, no car | the same | about 80-90 € | 3 | 2 | Puerto Varas about 4, Castro about 3 |
+| 3. Summer with the penguins (optional) | 10 | November-March | about 85 € | 3 | 2 | Puerto Varas, Ancud, Castro |
+
+- **Gain**: trip 1 alone 187 answers and 10 empty ones; trips 1 and 2, 254 and 10; all three, 301 and 10. If July and August are left out: 93 and 1 with trip 1, 105 and 1 with two.
+- **June is left out**: shortest days, least sun (53 hours in the month), most days with rain in Puerto Montt (19). With June trip 1 would give 204.
+- **Valdivia is left out**: wetter, gov.uk asks for caution in Los Ríos, hours more on the road.
+- Nights, days and cost are a draft: to count again when the days are written.
+- To say in the app: rain on more than half of the days from May to August; only four churches open in winter; storms can stop the ferry and close the park; the hantavirus alert until 31 July 2027.
+- Weak points: most winter hours come from search results, not from pages; the winter bus to Petrohué and the boat on the lake are not proved.
+
+## Places to look for a photo
+
+33 places, the essential ones first (1-18). Sources of the points: **A** es.wikipedia.org, list of the national monuments of Los Lagos; **W** en.wikipedia.org, page of the place; **V** en.wikivoyage.org; **D** Dalcahue in Wikipedia (Search); **P** Peulla Airport in Wikipedia (Search); **T** trek.zone (Search); **G** GCatholic, plus code turned into degrees by us (Search); **B** bamwor.com (Search, weak).
+
+The list of the monuments puts the Sagrado Corazón of Puerto Varas about 2 km away from the point of GCatholic: we use GCatholic, whose street (Verbo Divino) is in the centre. To check. Caulín and Ensenada are not in the list: no source gave a point.
+
+| # | Id | Name | Lat, long | Source | What the photo must show | Trip | Note on the point |
+|---|---|---|---|---|---|---|---|
+| 1 | `cl-petrohue-cascate` | Saltos del Petrohué | -41.17235, -72.44683 | W | the green water among black lava rocks, better with the volcano behind | 1, 2, 3 |  |
+| 2 | `cl-castro-palafitos-gamboa` | Palafitos de Gamboa, Castro | -42.4864, -73.7744 | T | the row of coloured houses on stilts over the water | 1, 2, 3 |  |
+| 3 | `cl-castro-san-francisco` | Iglesia San Francisco, Castro | -42.481528, -73.763976 | A | the bright yellow front; the wooden inside is a good second photo | 1, 2, 3 |  |
+| 4 | `cl-puerto-varas-lago` | Lakefront of Puerto Varas | -41.320861, -72.979828 | A | the lake Llanquihue from the town, with the Osorno volcano | 1, 2, 3 |  |
+| 5 | `cl-frutillar-teatro` | Teatro del Lago, Frutillar | -41.1395, -73.0254 | V | the colourful wooden theatre on the lake | 1, 3 |  |
+| 6 | `cl-frutillar-bajo` | Frutillar Bajo | -41.134096, -73.02892 | A | German wooden houses on the lake road | 1, 3 |  |
+| 7 | `cl-frutillar-museo` | Museo Colonial Alemán, Frutillar | -41.134096, -73.02892 | A | the water mill, or the main house in the garden above the lake | 1 | point of the old quarter, the museum is in it or next to it |
+| 8 | `cl-dalcahue-chiesa` | Iglesia de Dalcahue | -42.379138, -73.647436 | A | the wooden church, whole front | 1, 2 |  |
+| 9 | `cl-dalcahue-mercato` | Crafts market and food stalls, Dalcahue | -42.3796, -73.6473 | D | the wool stalls, or the food stalls behind the market | 1, 2 | point of the town |
+| 10 | `cl-achao` | Iglesia de Achao | -42.472686, -73.491205 | A | the oldest of the wooden churches, outside or inside | 1, 2, 3 |  |
+| 11 | `cl-chonchi` | Iglesia and Calle Centenario, Chonchi | -42.624073, -73.77308 | A | the bright blue church, or the steep street of old wooden houses | 1 |  |
+| 12 | `cl-cucao-spiaggia` | Ocean beach and dunes, Cucao | -42.6388, -74.1086 | B | the long Pacific beach, or the dunes | 1, 2, 3 | point of the village, weak source |
+| 13 | `cl-tepual` | El Tepual trail, Chiloé National Park | -42.6388, -74.1086 | B | the log walkway among twisted, mossy trunks | 1, 2 | point of Cucao: the trail starts across the bridge |
+| 14 | `cl-lago-todos-los-santos` | Lago Todos los Santos at Petrohué | -41.1, -72.2 | W | the green lake between steep forests, a boat or the beach at Petrohué | 1, 2, 3 | middle of the lake, some km from Petrohué |
+| 15 | `cl-angelmo` | Angelmó, Puerto Montt | -41.477258, -72.950001 | V | the fish market and its kitchens, boats unloading | 1, 2, 3 | point of the bus station: Angelmó is about 1 km south-west |
+| 16 | `cl-osorno-vulcano` | Osorno volcano, chairlift side | -41.104722, -72.496111 | W | the snowy cone, or the view on the lake from the chairlift | 1, 2, 3 | the top; the chairlift is lower |
+| 17 | `cl-ancud-forte` | Fuerte San Antonio, Ancud | -41.8682, -73.8287 | V | the small Spanish fort over the bay | 1 | point of the town: the fort is about 700 m north-west |
+| 18 | `cl-ancud-museo-chiese` | Museo de las Iglesias, Ancud | -41.8682, -73.8287 | V | the wooden models of the churches | 1 | point of the town: the museum is about 200 m away |
+| 19 | `cl-castro-palafitos-montt` | Palafitos of Pedro Montt, Castro | -42.4787, -73.7608 | V | the houses on stilts in the north of the town | 1, 2 | point of a hostel on the same waterfront |
+| 20 | `cl-nercon` | Iglesia de Nercón | -42.501145, -73.785659 | A | the wooden church, whole front | 1 |  |
+| 21 | `cl-vilupulli` | Iglesia de Vilupulli | -42.593921, -73.7873 | A | the thin tower in the middle of the fields | 1, 2 |  |
+| 22 | `cl-curaco-de-velez` | Curaco de Vélez | -42.439426, -73.596976 | A | old houses covered with shingles | 1 |  |
+| 23 | `cl-quinchao` | Iglesia de Quinchao | -42.53511, -73.427437 | A | the largest of the wooden churches | 2, 3 |  |
+| 24 | `cl-puerto-varas-chiesa` | Sagrado Corazón, Puerto Varas | -41.32044, -72.98606 | G | the church with red roofs on its hill | 1 |  |
+| 25 | `cl-puerto-montt-lungomare` | Seafront of Puerto Montt | -41.474232, -72.945021 | V | the bay from the seafront, or the wooden cathedral | 1 |  |
+| 26 | `cl-isla-aucar` | Isla Aucar, Quemchi | -42.161944, -73.478889 | A | the long wooden footbridge to the small island | 2, 3 |  |
+| 27 | `cl-tenaun` | Iglesia de Tenaún | -42.337628, -73.358985 | A | the royal blue church with three towers and two big white stars | 2, 3 |  |
+| 28 | `cl-ancud-forte-agui` | Fuerte Agüi, Lacuy | -41.829497, -73.855122 | A | the ruins above the sea | 3 |  |
+| 29 | `cl-puerto-octay` | Puerto Octay | -40.975216, -72.883464 | A | German wooden houses, lake and hills | 3 |  |
+| 30 | `cl-alerce-andino` | Alerce Andino National Park | -41.57795, -72.54414 | V | an old alerce tree or a lagoon in the forest | 2, 3 |  |
+| 31 | `cl-chepu` | Chepu, the sunken forest | -42.0486, -73.9727 | V | dead trees standing in the river | 3 |  |
+| 32 | `cl-punihuil` | Penguins of Puñihuil | -41.924722, -74.039167 | W | penguins on the rocks near the beach (October to March only) | 3 |  |
+| 33 | `cl-peulla` | Peulla | -41.05722, -72.01389 | P | the head of the lake, boat pier and mountains | 2, 3 | point of the landing strip, near the village |
+
 ## Sites closed to this session
 
-Outside the allowed network: pasesparques.cl, chileatiende.gob.cl, theclinic.cl, meteored.cl, openstreetmap.org and its services, wikidata.org. Wikipedia and Wikivoyage answer 429 to two pages in a row: 25 seconds between pages.
+Outside the allowed network: pasesparques.cl, chileatiende.gob.cl, theclinic.cl, meteored.cl, openstreetmap.org and its services, wikidata.org, whc.unesco.org, loslagos.travel, chile.travel, registromuseoschile.cl, iglesiaschiloe.cl, ine.gob.cl. Wikipedia and Wikivoyage answer 429 to two pages in a row: 25 seconds between pages. On 29 December in the afternoon they refused twice: we stopped there.
 Positions: es.wikipedia.org, "Anexo:Monumentos nacionales de la Región de Los Lagos" gives the point of the churches, the forts and the old quarters (Page).
