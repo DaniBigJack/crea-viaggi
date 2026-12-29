@@ -1,0 +1,631 @@
+{
+ "format": 2,
+ "routes": [
+  {
+   "id": "vn-barche-e-templi",
+   "name": "Hanoi e le barche di Ninh Binh",
+   "text": "Una settimana senza fatica: i vicoli e i laghi di Hanoi, poi due ore di treno e si arriva in un paesaggio di monti verticali e campi di riso, da guardare seduti in barca. Due soli letti, niente notti in viaggio, e nessuno guida.",
+   "photo": "trang-an",
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    10,
+    11,
+    12
+   ],
+   "difficulty": 1,
+   "wild": 2,
+   "vehicle": "public",
+   "airport": "HAN",
+   "budget_day_eur": null,
+   "budget_note": "Letti e cibo vengono da medie di guide per tutto il Paese. L'auto con l'autista di un giorno è contata per due persone. Per alcuni ingressi il prezzo non è nelle pagine lette: contano zero, e sono tutti piccoli.",
+   "early_visits": [
+    "vn-cattedrale"
+   ],
+   "days": [
+    {
+     "title": "Arrivo a Hanoi",
+     "art": "arrivo",
+     "base": "hanoi",
+     "kind": "arrival",
+     "stops": [
+      {
+       "link": "vn-taxi-aeroporto",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Chi atterra tardi va dritto a letto: il giorno dopo si comincia con calma. Chi arriva presto fa due passi intorno al lago."
+    },
+    {
+     "title": "Tartarughe, vicoli e una spada",
+     "art": "vnlago",
+     "base": "hanoi",
+     "stops": [
+      {
+       "block": "vn-tempio-letteratura",
+       "at": "09:30"
+      },
+      {
+       "block": "vn-quartiere-vecchio",
+       "at": "14:00"
+      },
+      {
+       "block": "vn-hoan-kiem",
+       "at": "16:45"
+      }
+     ],
+     "plan_b": "Con la pioggia si gira il quartiere vecchio tra un portico e un caffè.",
+     "swappable": [
+      "vn-tempio-letteratura"
+     ]
+    },
+    {
+     "title": "In treno tra i monti",
+     "art": "vntreno",
+     "base": "tam-coc",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "vn-treno-ninh-binh",
+       "at": "08:00"
+      },
+      {
+       "link": "vn-taxi-tam-coc",
+       "at": "10:30"
+      },
+      {
+       "block": "vn-bich-dong",
+       "at": "15:00"
+      }
+     ],
+     "plan_b": "Se il treno delle otto è pieno ce n'è uno alle 13:00: la pagoda si vede allora un altro pomeriggio."
+    },
+    {
+     "title": "Le grotte in barca",
+     "art": "vngrotta",
+     "base": "tam-coc",
+     "stops": [
+      {
+       "block": "vn-trang-an",
+       "at": "08:30"
+      },
+      {
+       "block": "vn-hang-mua",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Con il temporale le barche aspettano: si scambia con il giorno dopo, o si va quando smette. La scala del drago si fa solo con la pietra asciutta: se no, bicicletta tra i campi."
+    },
+    {
+     "title": "La laguna e l'antica capitale",
+     "art": "vnlaguna",
+     "base": "tam-coc",
+     "stops": [
+      {
+       "link": "vn-auto-van-long",
+       "at": "08:15"
+      },
+      {
+       "block": "vn-van-long",
+       "at": "09:00"
+      },
+      {
+       "block": "vn-hoa-lu",
+       "at": "14:00"
+      }
+     ],
+     "plan_b": "Se piove forte la barca di Van Long non esce: si va subito a Hoa Lu, e l'autista può fermarsi alle pagode di Bai Dinh, in parte al coperto."
+    },
+    {
+     "title": "Remare con i piedi, poi Hanoi",
+     "art": "vnbarca",
+     "base": "hanoi",
+     "stops": [
+      {
+       "block": "vn-tam-coc",
+       "at": "08:30"
+      },
+      {
+       "link": "vn-taxi-tam-coc",
+       "at": "13:00",
+       "back": true
+      },
+      {
+       "link": "vn-treno-ninh-binh",
+       "at": "13:59",
+       "back": true
+      },
+      {
+       "block": "vn-marionette",
+       "at": "18:30"
+      }
+     ],
+     "plan_b": "Se la barca non esce si resta a Tam Coc, tra i caffè e i campi, fino al treno. Lo spettacolo delle marionette è al coperto."
+    },
+    {
+     "title": "Il volo",
+     "art": "arrivo",
+     "base": null,
+     "kind": "departure",
+     "stops": [
+      {
+       "link": "vn-taxi-aeroporto",
+       "at": "10:00",
+       "back": true
+      }
+     ],
+     "plan_b": "Con un volo la sera resta una mattina per il mercato e l'ultima zuppa. Con un volo all'alba l'auto si prenota la sera prima."
+    }
+   ]
+  },
+  {
+   "id": "vn-isola",
+   "name": "Hanoi, l'isola di Cat Ba e Ninh Binh",
+   "text": "Dieci giorni lenti tra terra e acqua: quattro notti su un'isola di foresta e roccia, con una giornata in barca nella baia di Lan Ha, poi le grotte e il riso di Ninh Binh. Ci si sposta con un minivan che sale sul traghetto e con un treno. Un giorno è libero, per il mare o per il maltempo.",
+   "photo": "lan-ha",
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    10,
+    11,
+    12
+   ],
+   "difficulty": 1,
+   "wild": 3,
+   "vehicle": "public",
+   "airport": "HAN",
+   "budget_day_eur": null,
+   "budget_note": "Letti e cibo vengono da medie di guide per tutto il Paese. La giornata in barca è contata con il prezzo più alto letto. I taxi sull'isola, pochi euro a corsa, stanno negli spostamenti di ogni giorno.",
+   "early_visits": [
+    "vn-cattedrale"
+   ],
+   "days": [
+    {
+     "title": "Arrivo a Hanoi",
+     "art": "arrivo",
+     "base": "hanoi",
+     "kind": "arrival",
+     "stops": [
+      {
+       "link": "vn-taxi-aeroporto",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Chi atterra tardi va dritto a letto: il giorno dopo si comincia con calma. Chi arriva presto fa due passi intorno al lago."
+    },
+    {
+     "title": "Vicoli, lago e marionette",
+     "art": "vnvecchia",
+     "base": "hanoi",
+     "stops": [
+      {
+       "block": "vn-quartiere-vecchio",
+       "at": "10:00"
+      },
+      {
+       "block": "vn-hoan-kiem",
+       "at": "15:30"
+      },
+      {
+       "block": "vn-marionette",
+       "at": "18:30"
+      }
+     ],
+     "plan_b": "Con la pioggia si gira tra il mercato coperto e i caffè; le marionette sono al coperto."
+    },
+    {
+     "title": "Un traghetto e un'isola",
+     "art": "vnbaia",
+     "base": "cat-ba",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "vn-pullman-cat-ba",
+       "at": "08:00"
+      },
+      {
+       "block": "vn-cat-co",
+       "at": "15:00"
+      }
+     ],
+     "plan_b": "Se il mare è grosso i traghetti si fermano: si resta una notte in più a Hanoi, e si usa il giorno libero sull'isola per recuperare."
+    },
+    {
+     "title": "Un giorno tra le isole",
+     "art": "vnbaia",
+     "base": "cat-ba",
+     "stops": [
+      {
+       "block": "vn-lan-ha",
+       "at": "08:30"
+      }
+     ],
+     "plan_b": "Con vento o pioggia le barche restano in porto: si scambia con uno dei due giorni dopo."
+    },
+    {
+     "title": "Una grotta e un cannone",
+     "art": "vnospedale",
+     "base": "cat-ba",
+     "stops": [
+      {
+       "block": "vn-ospedale",
+       "at": "10:00"
+      },
+      {
+       "block": "vn-forte",
+       "at": "16:30"
+      }
+     ],
+     "plan_b": "Con la pioggia si vede l'ospedale nella grotta, poi si mangia con calma al porto."
+    },
+    {
+     "title": "Il giorno libero",
+     "art": "vnspiaggia",
+     "base": "cat-ba",
+     "stops": [
+      {
+       "block": "vn-parco-cat-ba",
+       "at": "08:00"
+      }
+     ],
+     "plan_b": "È la scorta per la barca: se un giorno ha piovuto, si esce oggi. Se il tempo è bello e la barca è già fatta, si cammina nella foresta o si resta al mare."
+    },
+    {
+     "title": "Dal mare ai monti",
+     "art": "vnhoalu",
+     "base": "tam-coc",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "vn-pullman-cat-ba-ninh-binh",
+       "at": "08:30"
+      },
+      {
+       "block": "vn-bich-dong",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Se i traghetti sono fermi si aspetta un giorno sull'isola, e a Ninh Binh si resta una notte in meno."
+    },
+    {
+     "title": "Le grotte e l'antica capitale",
+     "art": "vngrotta",
+     "base": "tam-coc",
+     "stops": [
+      {
+       "block": "vn-trang-an",
+       "at": "08:00"
+      },
+      {
+       "block": "vn-hoa-lu",
+       "at": "14:30"
+      }
+     ],
+     "plan_b": "Con il temporale le barche aspettano: prima i templi di Hoa Lu, poi il fiume quando smette."
+    },
+    {
+     "title": "Tre grotte e l'ultimo treno",
+     "art": "vnbarca",
+     "base": "hanoi",
+     "stops": [
+      {
+       "block": "vn-tam-coc",
+       "at": "09:00"
+      },
+      {
+       "link": "vn-taxi-tam-coc",
+       "at": "16:00",
+       "back": true
+      },
+      {
+       "link": "vn-treno-ninh-binh",
+       "at": "16:55",
+       "back": true
+      }
+     ],
+     "plan_b": "Se la barca non esce resta la bicicletta tra i campi. C'è un treno anche alle 13:59."
+    },
+    {
+     "title": "Il volo",
+     "art": "arrivo",
+     "base": null,
+     "kind": "departure",
+     "stops": [
+      {
+       "link": "vn-taxi-aeroporto",
+       "at": "10:00",
+       "back": true
+      }
+     ],
+     "plan_b": "Con un volo la sera resta una mattina per il lago e per i regali."
+    }
+   ]
+  },
+  {
+   "id": "vn-altopiano",
+   "name": "Ha Giang, l'altopiano di pietra",
+   "text": "Tredici giorni verso il confine con la Cina: case su pali, passi a picco su un fiume verde, villaggi di pietra e un palazzo tra i cipressi. L'altopiano si gira in cinque giorni con un'auto e un autista del posto. Le camminate sono brevi. Chi arriva a Hanoi di lunedì trova, il settimo giorno, il grande mercato della domenica.",
+   "photo": "ma-pi-leng",
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12
+   ],
+   "difficulty": 1,
+   "wild": 4,
+   "vehicle": "public",
+   "airport": "HAN",
+   "budget_day_eur": null,
+   "budget_note": "Letti e cibo vengono da medie di guide per tutto il Paese. I cinque giorni con l'autista sono contati con il prezzo più alto letto per l'auto intera, diviso per due: in quattro si spende la metà, da soli il doppio.",
+   "early_visits": [
+    "vn-cattedrale"
+   ],
+   "climate": {
+    "base": "ha-giang",
+    "tmax_c": [
+     19.5,
+     21,
+     24,
+     28.5,
+     31.5,
+     33,
+     33,
+     33,
+     32,
+     29,
+     25,
+     21
+    ],
+    "tmin_c": [
+     13,
+     14.5,
+     17.5,
+     21,
+     23.5,
+     25,
+     25,
+     25,
+     23.5,
+     21,
+     17.5,
+     14
+    ],
+    "years": "DA LEGGERE",
+    "sources": [
+     "https://en.wikipedia.org/wiki/H%C3%A0_Giang"
+    ],
+    "checked_at": "2026-12-29"
+   },
+   "days": [
+    {
+     "title": "Arrivo a Hanoi",
+     "art": "arrivo",
+     "base": "hanoi",
+     "kind": "arrival",
+     "stops": [
+      {
+       "link": "vn-taxi-aeroporto",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Chi atterra tardi va dritto a letto: il giorno dopo si comincia con calma. Chi arriva presto fa due passi intorno al lago."
+    },
+    {
+     "title": "Vicoli, lago e marionette",
+     "art": "vnvecchia",
+     "base": "hanoi",
+     "stops": [
+      {
+       "block": "vn-quartiere-vecchio",
+       "at": "10:00"
+      },
+      {
+       "block": "vn-hoan-kiem",
+       "at": "15:30"
+      },
+      {
+       "block": "vn-marionette",
+       "at": "18:30"
+      }
+     ],
+     "plan_b": "Con la pioggia si gira tra il mercato coperto e i caffè; le marionette sono al coperto."
+    },
+    {
+     "title": "Verso nord",
+     "art": "vnpalafitta",
+     "base": "ha-giang",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "vn-pullman-ha-giang",
+       "at": "08:00"
+      }
+     ],
+     "plan_b": "Dopo piogge forti la strada può essere interrotta: si chiede alla compagnia la sera prima, e se serve si resta un giorno in più a Hanoi."
+    },
+    {
+     "title": "Una casa su pali",
+     "art": "vnpalafitta",
+     "base": "ha-giang",
+     "stops": [
+      {
+       "block": "vn-thon-tha",
+       "at": "09:30"
+      }
+     ],
+     "plan_b": "Con la pioggia si resta sotto il tetto di foglie, a guardare come si cucina. Chi vuole camminare davvero chiede alla casa una guida per i villaggi più in alto: mezza giornata o una intera, in salita."
+    },
+    {
+     "title": "La Porta del Cielo",
+     "art": "vngemelle",
+     "base": "quan-ba",
+     "stops": [
+      {
+       "link": "vn-auto-porta-del-cielo",
+       "at": "09:30"
+      },
+      {
+       "block": "vn-quan-ba",
+       "at": "11:00"
+      },
+      {
+       "block": "vn-lung-tam",
+       "at": "14:30"
+      }
+     ],
+     "plan_b": "Se c'è nebbia si fa prima Lung Tam e si torna al punto panoramico il giorno del rientro."
+    },
+    {
+     "title": "Papaveri di pietra e un re",
+     "art": "vnpalazzo",
+     "base": "dong-van",
+     "stops": [
+      {
+       "link": "vn-auto-palazzo",
+       "at": "09:00"
+      },
+      {
+       "block": "vn-palazzo-hmong",
+       "at": "13:00"
+      }
+     ],
+     "plan_b": "Con la nebbia si va piano: il palazzo è in parte al coperto, e a Dong Van si arriva lo stesso prima del buio."
+    },
+    {
+     "title": "Un giorno a Dong Van",
+     "art": "vnmercato",
+     "base": "dong-van",
+     "stops": [
+      {
+       "block": "vn-dong-van",
+       "at": "09:00"
+      },
+      {
+       "block": "vn-lung-cu",
+       "at": "14:00"
+      }
+     ],
+     "plan_b": "Con la pioggia si resta nelle case da tè intorno alla piazza. La torre di Lung Cu solo se il cielo è pulito."
+    },
+    {
+     "title": "Il passo e il fiume verde",
+     "art": "vnpasso",
+     "base": "dong-van",
+     "stops": [
+      {
+       "link": "vn-auto-passo",
+       "at": "09:30"
+      },
+      {
+       "block": "vn-ma-pi-leng",
+       "at": "10:00"
+      },
+      {
+       "block": "vn-meo-vac",
+       "at": "13:00"
+      }
+     ],
+     "plan_b": "Con nebbia fitta si aspetta: spesso si alza a metà mattina. Se no si scambia con il giorno lento a Dong Van."
+    },
+    {
+     "title": "La valle dei fiori e la discesa",
+     "art": "vnpietra",
+     "base": "ha-giang",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "vn-auto-sung-la",
+       "at": "08:30"
+      },
+      {
+       "block": "vn-sung-la",
+       "at": "09:30"
+      },
+      {
+       "link": "vn-auto-sung-la-quan-ba",
+       "at": "10:45"
+      },
+      {
+       "link": "vn-auto-quan-ba-ha-giang",
+       "at": "14:30"
+      }
+     ],
+     "plan_b": "Se una frana chiude la strada l'autista aspetta che la liberino: per questo il giorno dopo è leggero."
+    },
+    {
+     "title": "Riposo a Ha Giang",
+     "art": "vnpalafitta",
+     "base": "ha-giang",
+     "stops": [
+      {
+       "block": "vn-museo-ha-giang",
+       "at": "10:00"
+      }
+     ],
+     "plan_b": "È il giorno di scorta: se si è perso tempo sui passi, lo si recupera qui.",
+     "swappable": [
+      "vn-museo-ha-giang"
+     ]
+    },
+    {
+     "title": "Di nuovo in città",
+     "art": "vnvecchia",
+     "base": "hanoi",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "vn-pullman-ha-giang",
+       "at": "08:30",
+       "back": true
+      }
+     ],
+     "plan_b": "Se il pullman del mattino è pieno si prende quello dopo: la sera a Hanoi non c'è niente di fissato."
+    },
+    {
+     "title": "L'ultimo giorno a Hanoi",
+     "art": "vnpagoda",
+     "base": "hanoi",
+     "stops": [
+      {
+       "block": "vn-tempio-letteratura",
+       "at": "09:30"
+      },
+      {
+       "block": "vn-tran-quoc",
+       "at": "15:00"
+      }
+     ],
+     "plan_b": "Con la pioggia, il museo di etnologia: spiega tutto quello che si è visto sulle montagne.",
+     "swappable": [
+      "vn-tempio-letteratura",
+      "vn-tran-quoc"
+     ]
+    },
+    {
+     "title": "Il volo",
+     "art": "arrivo",
+     "base": null,
+     "kind": "departure",
+     "stops": [
+      {
+       "link": "vn-taxi-aeroporto",
+       "at": "10:00",
+       "back": true
+      }
+     ],
+     "plan_b": "Con un volo la sera resta una mattina per i regali e l'ultima zuppa."
+    }
+   ]
+  }
+ ]
+}

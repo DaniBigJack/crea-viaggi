@@ -2,9 +2,24 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
-## State now (29 December 2026, 00:00 UTC): plan sent, first files written
+## State now (29 December 2026, 00:20 UTC): all files written, photos missing
 
-Branch `claude/vietnam-nord` (from `claude/georgia`). Nothing online, `indice.json` not touched yet.
+Branch `claude/vietnam-nord` (from `claude/georgia`). Nothing online, `indice.json` not touched yet. The validator refuses only the missing photos.
+
+**Trips, low budget, nobody drives, effort 1:**
+| id | days | months | wild | EUR a day, two people |
+|---|---|---|---|---|
+| `vn-barche-e-templi` Hanoi and Ninh Binh | 7 | Oct-May | 2 | about 55 |
+| `vn-isola` Hanoi, Cat Ba island, Ninh Binh | 10 | Oct-May | 3 | about 50 |
+| `vn-altopiano` Ha Giang with a driver | 13 | Oct-Apr | 4 | about 70 |
+
+A fourth, walking trip of 8 days was measured: it fills 0 to 6 answers more, so it is not made.
+
+**Still to do:** climate of Ha Giang, phrases and some coordinates from Wikipedia and Wikivoyage; about 25 photos from Commons; build, tests, look at the app, merge main, report.
+
+**About www.vietnamtourism.com (opened for us on 29 December):** it is a private travel site with affiliate links, not the tourist board (that is `vietnam.travel`). Its articles sometimes disagree. Rule used: the higher price is counted and the note says so. It is not in `official_domains`.
+
+**Prices to read again:** boats of Trang An and Tam Coc, Hoa Lu ticket (20,000 or 100,000 dong), day boat in Lan Ha bay, car with driver in Ha Giang, van to Ha Giang, bus and ferry to Cat Ba. Not known: museum of Ha Giang, Lung Tam, Sung La.
 
 **Plan sent to the lead chat** (28 December, 23:54 UTC), with twelve blocked sites. Three trips, months October to May, low budget, nobody drives:
 1. Hanoi and the boats of Ninh Binh, 7 days, effort 1.
@@ -53,4 +68,4 @@ Written: `mappa.js` (outline from Natural Earth), `disegni.js` (21 drawings). To
 
 ## Siti
 - robots.txt letti: viaggiaresicuri, gov.uk, travel.gc.ca, seat61, roughguides, routard, wander-lush aperti per le pagine usate. **unsplash.com chiude ClaudeBot e Claude-SearchBot: non usato.** **whc.unesco.org chiude ai lettori di Anthropic: non usato.**
-- Non raggiungibili da qui (non nella lista permessa): tabelle ufficiali del clima QCVN 02:2022 (sxd.travinh.gov.vn, ibst.vn), www.vietnamtourism.com, dsvn.vn, baolau.com, 12go.asia.
+- Non raggiungibili da qui (non nella lista permessa): tabelle ufficiali del clima QCVN 02:2022 (sxd.travinh.gov.vn, ibst.vn); dsvn.vn does not answer. baolau.com and 12go.asia are open but most pages are closed by robots.txt.

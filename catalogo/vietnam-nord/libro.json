@@ -1,0 +1,326 @@
+{
+ "format": 2,
+ "style": "hr",
+ "cover": [
+  "Il libro delle storie",
+  "Una tartaruga, un vitello d'oro e una strada fatta a mano: un capitolo per ogni luogo del nord."
+ ],
+ "animal": {
+  "k": "tartaruga",
+  "testo": "Sul retro del libro, la tartaruga: nel lago di Hanoi si riprese una spada, e qui porta sulle spalle le pietre dei saggi."
+ },
+ "plates": {
+  "hoan-kiem": [
+   "vnlago",
+   0
+  ],
+  "quartiere-vecchio": [
+   "vnvecchia",
+   0
+  ],
+  "tempio-letteratura": [
+   "vntempio",
+   0
+  ],
+  "marionette": [
+   "vnmarionette",
+   0
+  ],
+  "tran-quoc": [
+   "vnpagoda",
+   0
+  ],
+  "mausoleo": [
+   "vntempio",
+   1
+  ],
+  "etnologia": [
+   "vnpalafitta",
+   1
+  ],
+  "cattedrale": [
+   "vnvecchia",
+   1
+  ],
+  "trang-an": [
+   "vngrotta",
+   0
+  ],
+  "tam-coc": [
+   "vnbarca",
+   0
+  ],
+  "hoa-lu": [
+   "vnhoalu",
+   0
+  ],
+  "bich-dong": [
+   "vnhoalu",
+   1
+  ],
+  "hang-mua": [
+   "vnscale",
+   0
+  ],
+  "van-long": [
+   "vnlaguna",
+   0
+  ],
+  "bai-dinh": [
+   "vnpagoda",
+   1
+  ],
+  "lan-ha": [
+   "vnbaia",
+   0
+  ],
+  "ospedale": [
+   "vnospedale",
+   0
+  ],
+  "forte": [
+   "vnforte",
+   0
+  ],
+  "cat-co": [
+   "vnspiaggia",
+   0
+  ],
+  "parco-cat-ba": [
+   "vnbaia",
+   1
+  ],
+  "thon-tha": [
+   "vnpalafitta",
+   0
+  ],
+  "museo-ha-giang": [
+   "vnmercato",
+   1
+  ],
+  "quan-ba": [
+   "vngemelle",
+   0
+  ],
+  "lung-tam": [
+   "vnpalafitta",
+   2
+  ],
+  "sung-la": [
+   "vnpietra",
+   0
+  ],
+  "palazzo-hmong": [
+   "vnpalazzo",
+   0
+  ],
+  "dong-van": [
+   "vnmercato",
+   0
+  ],
+  "ma-pi-leng": [
+   "vnpasso",
+   0
+  ],
+  "nho-que": [
+   "vnpasso",
+   1
+  ],
+  "meo-vac": [
+   "vnmercato",
+   2
+  ],
+  "lung-cu": [
+   "vnpietra",
+   1
+  ]
+ },
+ "chapters": {
+  "hoan-kiem": {
+   "t": "La tartaruga che si riprese una spada",
+   "s": "Un pescatore di nome Le Loi trovò una spada magica e per dieci anni combatté gli invasori. Vinse, diventò re, e un giorno uscì in barca sul lago. Una tartaruga d'oro venne a galla: la spada era in prestito. Il re gliela rese, e lei tornò sul fondo.",
+   "f": "Da allora il lago si chiama così: della spada restituita.",
+   "checked": true
+  },
+  "quartiere-vecchio": {
+   "t": "Una strada per ogni mestiere",
+   "s": "Un tempo ogni corporazione aveva la sua strada e il suo tempio. Chi vendeva seta stava con la seta, chi vendeva zucchero con lo zucchero. Le tasse si pagavano sulla facciata, e allora le case diventarono strette davanti e lunghissime dietro, come tubi.",
+   "f": "Le strade sono molte più di 36: ma 36 porta fortuna.",
+   "checked": true
+  },
+  "tempio-letteratura": {
+   "t": "Gli esami più difficili del regno",
+   "s": "Ogni tre anni i migliori studenti del Paese venivano qui a farsi interrogare. Chi superava la prova diventava un uomo del re, e il suo nome finiva su una stele di pietra. A reggere le stele hanno messo le tartarughe, che non hanno mai fretta.",
+   "f": "82 tartarughe, e nessuna ha mai preso un brutto voto.",
+   "checked": true
+  },
+  "marionette": {
+   "t": "Il teatro nato in una risaia",
+   "s": "Quando i campi si allagavano non si poteva lavorare. Qualcuno, nel delta del Fiume Rosso, ebbe un'idea: far ballare le marionette sull'acqua. Chi le muove sta immerso fino alla vita, nascosto dietro una tenda. Il pubblico vede solo il drago.",
+   "f": "È l'unico teatro dove agli attori serve l'asciugamano.",
+   "checked": true
+  },
+  "tran-quoc": {
+   "t": "Il vitello d'oro e la campana",
+   "s": "Un monaco fuse una campana dal suono così puro che si sentì fino in Cina. Un vitello d'oro la prese per la voce della mamma e corse fin qui. Poi la campana tacque, e lui girò e girò in tondo finché scavò un buco enorme. L'acqua lo riempì: ecco il lago.",
+   "f": "C'è chi giura che il vitello sia ancora là sotto.",
+   "checked": true
+  },
+  "mausoleo": {
+   "t": "Un presidente in una casa di legno",
+   "s": "Gli avevano dato un palazzo, ma lui preferì una casetta su pali, come quelle delle montagne. Ho Chi Minh visse lì dal 1958. Aveva chiesto una cosa semplice anche per dopo: niente monumenti. Non lo ascoltarono, e in piazza c'è un mausoleo di granito.",
+   "f": "La casa piccola, dietro, dice di più di quella grande.",
+   "checked": true
+  },
+  "etnologia": {
+   "t": "Cinquantaquattro popoli sotto un tetto",
+   "s": "Il Vietnam non è uno solo: ha 54 popoli, con lingue, case e vestiti diversi. In questo museo ci sono i loro cesti, i flauti, i giochi dei bambini. Si guarda qui con calma, e poi, sulle montagne, si riconosce chi si incontra.",
+   "f": "Portate le domande: qui ci sono quasi tutte le risposte.",
+   "checked": true
+  },
+  "cattedrale": {
+   "t": "Una chiesa pagata con la lotteria",
+   "s": "Negli anni Ottanta dell'Ottocento i francesi volevano una cattedrale come quelle di casa. I soldi non bastavano, e allora organizzarono due lotterie. Le vetrate arrivarono dalla Francia, la pioggia di Hanoi fece il resto: oggi le torri sono grigie e bellissime.",
+   "f": "Non sappiamo che cosa si vinceva.",
+   "checked": true
+  },
+  "trang-an": {
+   "t": "Dove il monte beve il fiume",
+   "s": "Qui il mare se n'è andato e ha lasciato i monti. Il fiume, per passare, li ha bucati: una grotta, una valle, un'altra grotta. Seduti in barca si entra nel buio con la testa bassa e si esce in un posto dove non arriva nessuna strada.",
+   "f": "Un film su King Kong lo hanno girato proprio qui.",
+   "checked": true
+  },
+  "tam-coc": {
+   "t": "Remare con i piedi",
+   "s": "Chi porta le barche a Tam Coc si siede all'indietro, mette i piedi sui remi e pedala, come su una bicicletta. Così le mani sono libere. Si passa sotto tre grotte, la grande, la seconda e la terza: anche i nomi, qui, vanno piano.",
+   "f": "Provateci a casa, in vasca da bagno.",
+   "checked": true
+  },
+  "hoa-lu": {
+   "t": "La capitale dietro ai monti",
+   "s": "Nel 968 un re mise insieme un Paese diviso e cercò un posto sicuro per la capitale. Lo trovò tra queste rocce: bastava chiudere i passaggi e i monti facevano da mura. Poi la corte si spostò a Hanoi. Qui rimasero i templi, i draghi e il silenzio.",
+   "f": "I monti sono ancora di guardia.",
+   "checked": true
+  },
+  "bich-dong": {
+   "t": "Tre pagode e una montagna",
+   "s": "Due monaci, si racconta, videro queste rocce e non vollero più andare via. Ora le pagode sono tre: una sotto, una a metà, una in alto. La seconda è dentro la grotta, dove la luce diventa verde. Si sale un gradino alla volta, senza gara.",
+   "f": "Il nome vuol dire grotta verde.",
+   "checked": true
+  },
+  "hang-mua": {
+   "t": "Il drago che non si alza mai",
+   "s": "Un drago di pietra sta sdraiato sulla cresta e guarda i campi. Per salutarlo si salgono quasi cinquecento gradini. Lui non viene incontro a nessuno. Da lassù il fiume di Tam Coc sembra un nastro caduto tra i monti.",
+   "f": "Chi arriva in cima può fermarsi. Il drago lo fa da anni.",
+   "checked": true
+  },
+  "van-long": {
+   "t": "Le scimmie con i pantaloncini bianchi",
+   "s": "Il langur di Delacour è nero, ma i fianchi sono bianchissimi: sembra uscito di casa in pantaloncini. Vive solo nel nord del Vietnam, e ne restano pochi. Dalla barca, qualche volta, si vede una coda lunga che scende da una roccia.",
+   "f": "Se non si fa vedere, probabilmente vi sta guardando.",
+   "checked": true
+  },
+  "bai-dinh": {
+   "t": "Un corridoio pieno di sguardi",
+   "s": "C'è un vecchio tempio in una grotta, piccolo. E intorno, da pochi anni, il complesso di pagode più grande del Paese. Si cammina lungo un corridoio di statue di pietra, una accanto all'altra, e ognuna ha una faccia diversa.",
+   "f": "Cercate quella che somiglia allo zio.",
+   "checked": true
+  },
+  "lan-ha": {
+   "t": "Trecentosessantasette isole",
+   "s": "Le isole di Cat Ba sono 367, quasi una per ogni giorno dell'anno. Alcune hanno un nome, altre solo una forma: un gallo, un dito, una tartaruga. Tra l'una e l'altra ci sono case che galleggiano, con le reti stese e le ostriche sotto.",
+   "f": "Una al giorno, e vi restano due giorni di riposo.",
+   "checked": true
+  },
+  "ospedale": {
+   "t": "Il letto più al sicuro dell'isola",
+   "s": "Durante la guerra le bombe cadevano anche qui. Allora costruirono un ospedale dentro la montagna: tre piani di stanze nella grotta, e 150 letti. Da fuori non si vedeva niente. Oggi le stanze sono vuote, e si cammina piano.",
+   "f": "Fuori, la luce del sole sembra più forte.",
+   "checked": true
+  },
+  "forte": {
+   "t": "I cannoni che guardano il mare",
+   "s": "Li portarono in cima al monte per difendere il porto. Sono ancora lì, con il muso verso le isole, tra le trincee e l'erba. Adesso da quassù si guarda soltanto: le barche che rientrano, i pescatori, il sole che scende.",
+   "f": "Oggi il cannone serve solo per appoggiarsi.",
+   "checked": true
+  },
+  "cat-co": {
+   "t": "Tre spiagge con lo stesso nome",
+   "s": "Quando scelsero i nomi delle spiagge di Cat Ba non fecero fatica: Cat Co uno, Cat Co due, Cat Co tre. Sono piccole, chiuse tra le rocce. Una leggenda racconta di tre donne arrivate dal mare: anche il nome dell'isola viene da loro.",
+   "f": "Cat Ba, isola delle donne.",
+   "checked": true
+  },
+  "parco-cat-ba": {
+   "t": "La scimmia più timida del mondo",
+   "s": "Su quest'isola, e in nessun altro posto della terra, vive una scimmia con la testa dorata. Sono rimaste in poche decine. Il parco è nato nel 1986 anche per loro. Dalla cima si vede solo bosco, un monte dopo l'altro: è casa loro.",
+   "f": "Meno le disturbiamo, più ce ne saranno.",
+   "checked": true
+  },
+  "thon-tha": {
+   "t": "Una casa con i piedi",
+   "s": "Le case dei Tay stanno in alto, su pali di legno. Sotto passano l'aria, le galline e l'acqua quando piove. Sopra si dorme tutti in una stanza grande, con il tetto di foglie. La mattina arriva l'odore del riso prima della luce.",
+   "f": "Scarpe sotto, calzini sopra.",
+   "checked": true
+  },
+  "museo-ha-giang": {
+   "t": "Il tamburo che chiamava la pioggia",
+   "s": "Nelle montagne intorno a Ha Giang hanno trovato grandi tamburi di bronzo, con cerchi, uccelli e gente che balla. Li usavano per le feste, per i morti e per chiedere la pioggia. Adesso stanno zitti in una vetrina, accanto ai vestiti colorati.",
+   "f": "In certi mesi, forse, hanno funzionato troppo.",
+   "checked": true
+  },
+  "quan-ba": {
+   "t": "La fata e le due colline",
+   "s": "Una fata si innamorò di un ragazzo Hmong e scese sulla terra. Ebbero un bambino. Quando il cielo la richiamò, lei lasciò qui i suoi seni, perché il piccolo avesse sempre latte. Diventarono due colline tonde e verdi.",
+   "f": "Intorno, dicono, il riso cresce più dolce.",
+   "checked": true
+  },
+  "lung-tam": {
+   "t": "Quanto è lungo un vestito",
+   "s": "Prima si semina. Poi si taglia, si strappa la fibra, si annoda, si fila, si tesse. Poi si disegna con la cera e si tinge di blu, e si tinge ancora. Per un vestito di canapa ci vogliono mesi. A Lung Tam un gruppo di donne lo fa insieme, e insieme divide i soldi.",
+   "f": "Toccate la stoffa: è piena di pomeriggi.",
+   "checked": true
+  },
+  "sung-la": {
+   "t": "I fiori nati tra i sassi",
+   "s": "Qui la terra è poca: sta nei buchi tra le rocce, e il mais cresce lì dentro. Eppure Sung La è una valle di fiori. Le rose che si comprano a Hanoi spesso arrivano da qui, e in autunno il grano saraceno copre i sassi di rosa.",
+   "f": "Il deserto di pietra ha un debole per il rosa.",
+   "checked": true
+  },
+  "palazzo-hmong": {
+   "t": "Un re, tre cortili e troppi papaveri",
+   "s": "Lo chiamavano re dei Hmong. Con i soldi dell'oppio si fece un palazzo di pietra e legno, un po' cinese e un po' europeo, e fece scolpire papaveri su porte e colonne. Poi aiutò Ho Chi Minh a cacciare i francesi. Qualcuno della famiglia ha abitato lì davanti.",
+   "f": "Alla fine il fiore è rimasto solo nel legno.",
+   "checked": true
+  },
+  "dong-van": {
+   "t": "La domenica scende la montagna",
+   "s": "Per sei giorni Dong Van è una piazza di pietra con qualche caffè. Il settimo, prima dell'alba, i sentieri si riempiono: donne con le gonne a colori, uomini con un maialino, ragazzi pettinati bene. Si compra poco e si parla molto.",
+   "f": "Qualche fidanzamento, qui, comincia davanti a una zuppa.",
+   "checked": true
+  },
+  "ma-pi-leng": {
+   "t": "La strada fatta con le mani",
+   "s": "Negli anni Sessanta più di mille ragazzi e ragazze salirono quassù con picconi e corde. Dovevano unire l'altopiano al resto del Paese. Sul passo si appesero alla parete per scavare. Venivano da sedici popoli diversi. La chiamarono strada della Felicità.",
+   "f": "Quando si passa, si va piano: è anche un grazie.",
+   "checked": true
+  },
+  "nho-que": {
+   "t": "Il fiume in fondo al taglio",
+   "s": "Dall'alto è un filo verde. Dal basso, invece, sono le pareti a essere immense, e il cielo diventa il filo. Il Nho Que arriva dalla Cina e si è scavato la strada da solo, senza chiedere aiuto ai ragazzi del passo.",
+   "f": "Lui ci ha messo un po' di più.",
+   "checked": true
+  },
+  "meo-vac": {
+   "t": "Il paese in fondo alla tazza",
+   "s": "Meo Vac sta in una conca, con le cime tutte intorno, come il tè in una tazza. La strada del passo finisce qui. La domenica arrivano da tutte le montagne per il mercato: si compra, si mangia, si danno le notizie, e i ragazzi e le ragazze si guardano.",
+   "f": "Qualcuno, alla fine, si saluta anche.",
+   "checked": true
+  },
+  "lung-cu": {
+   "t": "Dove finisce il Vietnam",
+   "s": "In cima a una collina c'è una torre, e sulla torre una bandiera enorme. Da qui in su c'è la Cina. Per arrivare in cima si contano 389 gradini, e poi altri 140 dentro la torre: la bandiera non ha mai sentito parlare di ascensori.",
+   "f": "Tutto il resto del viaggio, da qui, è in discesa.",
+   "checked": true
+  }
+ }
+}
