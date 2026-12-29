@@ -33,11 +33,19 @@
       "w": 1024,
       "h": 768
     },
-    "frutillar-casa": {
-      "author": "payayita",
+    "frutillar-museo": {
+      "author": "Dan Lundberg",
       "licence": "CC BY-SA 2.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "url": "https://www.flickr.com/photos/73669120@N00/381175877/",
+      "url": "https://www.flickr.com/photos/9508280@N07/8520823366/",
+      "w": 1024,
+      "h": 768
+    },
+    "frutillar-teatro": {
+      "author": "Dan Lundberg",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://www.flickr.com/photos/9508280@N07/8519707601/",
       "w": 1024,
       "h": 768
     },

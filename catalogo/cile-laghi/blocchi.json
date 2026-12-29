@@ -96,11 +96,11 @@
       "id": "cl-frutillar-museo",
       "destination": "cile-laghi",
       "base": "puerto-varas",
-      "name": "Le case di legno e il museo dei coloni",
+      "name": "Il museo dei coloni tedeschi",
       "category": "storia",
       "ll": [
-        -41.134096,
-        -73.02892
+        -41.13257,
+        -73.029114
       ],
       "months": [
         3,
@@ -120,7 +120,7 @@
       "cost_eur": 2.8,
       "optional": false,
       "weather": false,
-      "text": "A Frutillar Bajo le case di legno guardano il lago, con i giardini curati e i tetti a punta. Il Museo Colonial Alemán racconta le famiglie arrivate dalla Germania nell'Ottocento, con il mulino ad acqua, la casa del fabbro e il campanile. È la visita giusta per una mattina di pioggia.",
+      "text": "In un parco sopra il lago, cinque edifici di legno raccontano le famiglie arrivate dalla Germania nell'Ottocento: il mulino ad acqua, la casa del fabbro, la casa di campagna con i mobili europei. Il «Campanario» non è un campanile: è un granaio rotondo, dove i cavalli trottavano in cerchio per trebbiare il grano al riparo dalla pioggia. È la visita giusta per una mattina bagnata.",
       "open": [
         "10:00",
         "12:15"
@@ -137,14 +137,13 @@
       "cost_note": "3.000 pesos il museo (registro dei musei del Cile, letto a dicembre 2026).",
       "warning": "Il museo chiude dalle 14 alle 15 e riapre fino alle 18.",
       "art": "clcase",
-      "photo": "frutillar-casa",
+      "photo": "frutillar-museo",
       "chapter": "frutillar-museo",
       "level": "researched",
       "sources": [
         "https://www.registromuseoschile.cl/663/w3-article-50747.html",
-        "https://loslagos.travel/fr/2025/04/01/frutillar-heritage-allemand-lac-llanquihue/",
-        "https://en.wikipedia.org/wiki/Frutillar",
-        "https://es.wikipedia.org/wiki/Anexo:Monumentos_nacionales_de_la_Regi%C3%B3n_de_Los_Lagos"
+        "https://es.wikipedia.org/wiki/Museo_Colonial_Alem%C3%A1n_de_Frutillar",
+        "https://loslagos.travel/fr/2025/04/01/frutillar-heritage-allemand-lac-llanquihue/"
       ],
       "checked_at": "2026-12-29"
     },
@@ -152,8 +151,53 @@
       "id": "cl-frutillar-lungolago",
       "destination": "cile-laghi",
       "base": "puerto-varas",
-      "name": "Il lungolago della musica",
+      "name": "Il lungolago di Frutillar",
       "category": "laghi",
+      "ll": [
+        -41.134096,
+        -73.02892
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "text": "Una spiaggia, un molo e, dietro, le case di legno dei coloni, con i giardini curati e i tetti a punta. Con il cielo chiaro il vulcano Osorno è proprio di fronte, dall'altra parte dell'acqua; con la pioggia si entra in un caffè per la «once», la merenda cilena.",
+      "open": "light",
+      "car_free": true,
+      "art": "cllago",
+      "photo": "frutillar",
+      "chapter": "frutillar-lungolago",
+      "level": "researched",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Frutillar",
+        "https://en.wikivoyage.org/wiki/Frutillar",
+        "https://loslagos.travel/fr/2025/04/01/frutillar-heritage-allemand-lac-llanquihue/",
+        "https://es.wikipedia.org/wiki/Anexo:Monumentos_nacionales_de_la_Regi%C3%B3n_de_Los_Lagos"
+      ],
+      "checked_at": "2026-12-29"
+    },
+    {
+      "id": "cl-frutillar-teatro",
+      "destination": "cile-laghi",
+      "base": "puerto-varas",
+      "name": "Il Teatro del Lago",
+      "category": "storia",
       "ll": [
         -41.1395,
         -73.0254
@@ -172,25 +216,24 @@
         11,
         12
       ],
-      "duration_h": 1.5,
+      "duration_h": 1,
       "difficulty": 1,
       "wild": 1,
       "cost_eur": 0,
       "optional": false,
       "weather": false,
-      "text": "Una spiaggia, un molo e, sulla riva, il Teatro del Lago: ha listelli di legno di tanti colori, come le case di Chiloé. Frutillar è città creativa della musica dell'Unesco dal 2017. Con il cielo chiaro il vulcano Osorno è proprio di fronte; con la pioggia si entra in un caffè per la «once», la merenda cilena.",
+      "text": "Sta sulla riva, coperto di listelli di legno dall'arancio al bruno: l'idea viene dalle case di Chiloé. Dentro c'è una sala per più di mille persone, e dal 2017 Frutillar è città creativa della musica dell'Unesco. Da fuori si guarda sempre; dentro si entra per uno spettacolo o con la visita guidata, circa un'ora al coperto.",
       "open": "light",
       "car_free": true,
-      "warning": "Il teatro apre per gli spettacoli e per visite guidate di circa un'ora, al massimo 20 persone: orari da verificare alla biglietteria.",
+      "cost_note": "Da fuori è gratis. Il prezzo della visita guidata non l'abbiamo trovato.",
+      "warning": "Visita guidata per 20 persone al massimo: orari da verificare alla biglietteria, che vende anche i biglietti.",
       "art": "clfrutillar",
-      "photo": "frutillar",
-      "chapter": "frutillar-lungolago",
+      "photo": "frutillar-teatro",
+      "chapter": "frutillar-teatro",
       "level": "researched",
       "sources": [
-        "https://en.wikipedia.org/wiki/Frutillar",
         "https://es.wikipedia.org/wiki/Teatro_del_Lago",
-        "https://en.wikivoyage.org/wiki/Frutillar",
-        "https://loslagos.travel/fr/2025/04/01/frutillar-heritage-allemand-lac-llanquihue/",
+        "https://en.wikipedia.org/wiki/Frutillar",
         "https://loslagos.travel/2023/08/16/7-cosas-que-puedes-hacer-en-un-dia-de-lluvia-en-la-cuenca-del-lago-llanquihue/"
       ],
       "checked_at": "2026-12-29"
