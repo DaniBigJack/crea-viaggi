@@ -59,6 +59,138 @@
         "https://www.visitcostarica.com/blog/what-you-need-know-discover-corcovado"
       ],
       "checked_at": "2026-12-23"
+    },
+    {
+      "id": "cr-taxi-alajuela",
+      "by": "transfer",
+      "from": "SJO",
+      "to": "alajuela",
+      "both_ways": true,
+      "hours": 0.4,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 2.3,
+      "cost_note": "Circa 5 $ per tutto il taxi fino al centro, divisi per due.",
+      "text": "Dall'aeroporto si prende un taxi ufficiale: è arancione, con la scritta «Taxi Aeropuerto». Il centro di Alajuela è a 2-3 km. Alcuni alberghi hanno una navetta gratis: si chiede quando si prenota.",
+      "warning": "Fuori dall'uscita si dice di no a chi offre un passaggio. Per tornare all'aeroporto il taxi lo chiama l'albergo: in città quelli ufficiali sono rossi e vogliono i colón.",
+      "sources": [
+        "https://en.wikivoyage.org/wiki/Alajuela",
+        "https://en.wikivoyage.org/wiki/San_Jos%C3%A9_(Costa_Rica)",
+        "https://www.viaggiaresicuri.it/"
+      ],
+      "checked_at": "2026-12-29"
+    },
+    {
+      "id": "cr-navetta-fortuna",
+      "by": "transfer",
+      "from": "alajuela",
+      "to": "la-fortuna",
+      "both_ways": true,
+      "hours": 5,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 56.1,
+      "cost_note": "Da 50 a 60 $ a persona secondo Rough Guides, da 30 $ secondo Wikivoyage: contato il prezzo più alto.",
+      "text": "Un pulmino condiviso, prenotato su internet: passa a prendere gli ospiti in albergo o in aeroporto e li lascia in paese. Ci vogliono 4 o 5 ore, con le soste. All'andata si sceglie la corsa della mattina, verso le 9: ce n'è un'altra nel primo pomeriggio. Al ritorno si sceglie una corsa che parte entro mezzogiorno, per arrivare con la luce.",
+      "book_ahead": true,
+      "warning": "Quando si prenota si scrive il nome dell'albergo e si controlla che la corsa si fermi ad Alajuela. L'ora esatta la dice la conferma. Passaporto, soldi e telefono restano addosso, non nella valigia.",
+      "sources": [
+        "https://www.roughguides.com/costa-rica/getting-around/san-jose-to-la-fortuna/",
+        "https://en.wikivoyage.org/wiki/La_Fortuna",
+        "https://www.viaggiaresicuri.it/"
+      ],
+      "checked_at": "2026-12-29"
+    },
+    {
+      "id": "cr-taxi-vulcano",
+      "by": "transfer",
+      "from": "la-fortuna",
+      "to": "cr-mistico",
+      "both_ways": false,
+      "hours": 0.6,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 14,
+      "cost_note": "Circa 15 $ a corsa dal paese al lato ovest del vulcano: contate due corse, andata e ritorno, divise per due. Le attese e i tratti tra un posto e l'altro si concordano, e qui non sono contati.",
+      "text": "Un taxi per la giornata, chiesto in albergo la sera prima: porta ai ponti sospesi, poi al parco del vulcano, a 8 km, e sulla via del ritorno al fiume caldo. Chi vuole spendere meno va solo al parco con l'autobus delle 8 per Tilarán: scende sulla strada e cammina 2 km. Il ritorno passa alle 14 e alle 17.",
+      "warning": "Il prezzo di tutto il giro si scrive prima di partire. Gli orari dell'autobus sono di un foglio del 2023: si richiedono al terminal. A volte un uomo fa scendere i turisti prima, al «Parque Ecológico»: il parco vero è 4 km più avanti.",
+      "sources": [
+        "https://www.roughguides.com/costa-rica/arenal-volcano/",
+        "https://www.visitcostarica.com/sites/default/files/legacy/pdf/18_PN%20Volc%C3%A1n%20Arenal.pdf",
+        "https://en.wikivoyage.org/wiki/La_Fortuna"
+      ],
+      "checked_at": "2026-12-29"
+    },
+    {
+      "id": "cr-taxi-cascata",
+      "by": "transfer",
+      "from": "la-fortuna",
+      "to": "cr-cascata-fortuna",
+      "both_ways": false,
+      "hours": 0.3,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 9.4,
+      "cost_note": "Circa 10 $ a corsa: contate due corse, andata e ritorno, divise per due.",
+      "text": "La cascata è a 5 km dal paese. Si va in taxi e si fissa subito l'ora del ritorno. Le valigie restano in albergo.",
+      "warning": "L'ora di apertura della cascata è da verificare: si chiede in albergo la sera prima. L'ingresso chiude alle 17.",
+      "sources": [
+        "https://www.cataratalafortuna.com/faq",
+        "https://en.wikivoyage.org/wiki/La_Fortuna"
+      ],
+      "checked_at": "2026-12-29"
     }
   ]
 }

@@ -234,7 +234,8 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
         t.days.forEach((g, i) => g.stops.forEach(s => {
           const c = i ? y.airport_out || y.airport : y.airport, senza = !i && s.c === 'volo' && /albergo|corse|come andare da/.test(s.why) || s.id === 'auto-riconsegna', p = porto(c), atteso = Object.hasOwn(CITTA, c) ? CITTA[c] ?? (g.base === 'Stavanger' ? g.base : null) : p.to_town?.includes(g.base) || g.base === p.name ? g.base : undefined, inZona = g.base === p.sleep?.area.split(',')[0] || /aeroporto/.test(g.base);
           if (!senza && !(y.vehicle === 'public' && !i && s.c === 'volo')) return s.mezzi && no('detto dove non serve: ' + s.n);
-          if (inZona) { if (s.mezzi || !/^come andare in albergo/.test(s.why)) no('indicazioni per la città, ma si dorme all\'aeroporto'); return; }
+          // Se il viaggio ha già la sua corsa dall'aeroporto all'albergo, quelle parole non servono: la corsa è lì sotto
+          if (inZona) { if (s.mezzi || !y.days[0].stops?.[0]?.link && !/^come andare in albergo/.test(s.why)) no('indicazioni per la città, ma si dorme all\'aeroporto'); return; }
           if (atteso === undefined) { if (s.mezzi) no('indicazioni per un altro paese: ' + s.mezzi[0]); return; }
           if (!s.mezzi || s.mezzi[1] !== p.to_town || senza && s.s !== 'check') return no('non detto: ' + s.n);
           citta[c] = (citta[c] || 0) + 1;
