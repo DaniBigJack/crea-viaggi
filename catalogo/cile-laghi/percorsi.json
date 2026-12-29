@@ -207,6 +207,147 @@
           ]
         }
       ]
+    },
+    {
+      "id": "cl-vulcano-lago-isola",
+      "name": "Vulcano, lago verde e isola",
+      "text": "Qui piove molto: da 14 a 18 giorni al mese, e una tempesta può fermare gite, battelli e il traghetto per Chiloé. Fino al 31 luglio 2027 c'è l'allerta per l'hantavirus, portato da un roditore di campagna: si dorme in città, in camere pulite, mai in capanne. In otto giorni senza auto: l'Osorno innevato, un lago che si attraversa solo in barca e le case sull'acqua di Castro, da dove si riparte in volo.",
+      "photo": "petrohue",
+      "months": [
+        4,
+        5,
+        7,
+        8,
+        9,
+        10
+      ],
+      "difficulty": 2,
+      "wild": 3,
+      "vehicle": "public",
+      "airport": "PMC",
+      "airport_out": "MHC",
+      "budget_day_eur": null,
+      "budget_note": "Prezzi letti a dicembre 2026. Dentro ci sono la gita al vulcano con il biglietto delle cascate, il battello per Peulla (51.000 pesos) e le due auto degli aeroporti. Dal 7 settembre al 13 aprile il battello chiede anche 7.800 pesos per il parco. Il prezzo dell'autobus per Castro è vecchio e quello per Achao manca: contate uno o due euro in più al giorno.",
+      "days": [
+        {
+          "title": "Arrivo sul lago",
+          "art": "arrivo",
+          "base": "puerto-varas",
+          "kind": "arrival",
+          "plan_b": "Dall'Italia ci vogliono più di 24 ore, con due scali: la prima sera si mangia vicino all'alloggio e si dorme. Se l'autista non si vede, in aeroporto ci sono anche taxi e navette.",
+          "stops": [
+            {
+              "link": "cl-auto-aeroporto-puerto-varas"
+            }
+          ]
+        },
+        {
+          "title": "Un giorno piano in riva al lago",
+          "art": "cllago",
+          "base": "puerto-varas",
+          "keep": "Dopo un volo così lungo serve una giornata leggera, prima delle due gite lunghe.",
+          "plan_b": "Se piove forte: il Museo Pablo Fierro, una casa piena di oggetti che si possono toccare, e poi la «once», tè e torte tedesche al caldo. Orari del museo da chiedere all'ufficio turistico, Del Salvador 320, aperto da lunedì a sabato mattina.",
+          "stops": [
+            {
+              "block": "cl-puerto-varas-lago",
+              "at": "10:30"
+            },
+            {
+              "block": "cl-puerto-varas-chiesa",
+              "at": "15:00"
+            }
+          ]
+        },
+        {
+          "title": "Il vulcano, la laguna verde e le cascate",
+          "art": "clcascata",
+          "base": "puerto-varas",
+          "plan_b": "La gita parte con almeno 4 persone: d'inverno può saltare. Allora si va alle cascate da soli, con il minibus per Petrohué: si parte la mattina, si chiede subito all'autista l'ora del ritorno, e si entra entro le 16:30 (chiude alle 17). Se diluvia: il museo tedesco di Frutillar, al coperto, chiuso il lunedì.",
+          "stops": [
+            {
+              "block": "cl-gita-vulcano",
+              "at": "08:20"
+            }
+          ]
+        },
+        {
+          "title": "Il lago che si attraversa solo in barca",
+          "art": "clbattello",
+          "base": "puerto-varas",
+          "plan_b": "Se il battello non parte per il vento, si scambia con il giorno prima o con un giorno quieto: Frutillar, con il museo e il Teatro del Lago al coperto, oppure Llanquihue. Gli autobus locali passano spesso.",
+          "stops": [
+            {
+              "block": "cl-battello-peulla",
+              "at": "07:30"
+            }
+          ]
+        },
+        {
+          "title": "In autobus sul traghetto, verso Chiloé",
+          "art": "cltraghetto",
+          "base": "castro",
+          "kind": "transfer",
+          "plan_b": "Si parte la mattina, all'ora trovata al terminal il giorno prima. Se una tempesta ferma i traghetti si dorme ancora a Puerto Varas e si parte domani: a Castro resta comunque un giorno intero.",
+          "stops": [
+            {
+              "link": "cl-bus-puerto-varas-castro"
+            }
+          ]
+        },
+        {
+          "title": "Castro, una chiesa gialla e le case sull'acqua",
+          "art": "clpalafitte",
+          "base": "castro",
+          "plan_b": "Con la pioggia: la chiesa e poi il mercato Yumbel, coperto, con le cucine al secondo piano. Vicino alla piazza c'è il museo regionale, Esmeralda 255: orari da verificare. Le palafitte si guardano da un caffè di Gamboa.",
+          "stops": [
+            {
+              "block": "cl-castro-chiesa",
+              "at": "10:30"
+            },
+            {
+              "block": "cl-castro-treni",
+              "at": "12:00"
+            },
+            {
+              "block": "cl-castro-palafitte",
+              "at": "15:00"
+            }
+          ]
+        },
+        {
+          "title": "Un'altra isola, la chiesa più antica",
+          "art": "clachao",
+          "base": "castro",
+          "keep": "È il giorno di riserva prima del volo: se il traghetto di Chacao è rimasto fermo, si arriva a Castro oggi.",
+          "plan_b": "Se il traghetto di Dalcahue è fermo, si resta a Dalcahue: chiesa e cucine sono al coperto. Ad Achao c'è un museo gratis, 10-13 e 14-17, giorni da verificare. Una guida dice che il lunedì la chiesa è chiusa: allora si va solo a Dalcahue.",
+          "stops": [
+            {
+              "link": "cl-bus-castro-achao"
+            },
+            {
+              "block": "cl-achao",
+              "at": "11:30"
+            },
+            {
+              "link": "cl-bus-castro-achao",
+              "back": true
+            }
+          ]
+        },
+        {
+          "title": "Si vola dall'isola",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "plan_b": "Si parte dal piccolo aeroporto di Mocopulli, così non serve il traghetto. Per Santiago non c'è un volo ogni giorno: si guarda prima di scegliere le date, e si prenota con lo stesso biglietto del volo per l'Italia. Se non c'è posto, si torna a Puerto Montt in autobus il giorno prima.",
+          "stops": [
+            {
+              "link": "cl-auto-aeroporto-castro",
+              "back": true
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -110,6 +110,24 @@
         "https://turismo.ptovaras.cl/"
       ],
       "checked_at": "2026-12-29"
+    },
+    {
+      "code": "MHC",
+      "name": "Castro Mocopulli",
+      "ll": [
+        -42.34028,
+        -73.71556
+      ],
+      "before_min": null,
+      "to_town": "Un aeroporto piccolo sull'isola di Chiloé, a una ventina di chilometri da Castro, con voli per Santiago, ma non ogni giorno. Un'auto privata costa in due 45.000 pesos a testa: molto, per una strada corta. Conviene chiedere all'alloggio anche il prezzo di un taxi.",
+      "sleep": null,
+      "sources": [
+        "https://www.nomades.com/castro/transfer-aeropuerto-id1619",
+        "https://en.wikipedia.org/wiki/Mocopulli_Airport",
+        "https://chile.travel/atractivos/ancud-y-castro/",
+        "https://www.routard.com/fr/guide/ameriques/chili/isla-de-chiloe-ile-de-chiloe/castro"
+      ],
+      "checked_at": "2026-12-29"
     }
   ],
   "hubs": [

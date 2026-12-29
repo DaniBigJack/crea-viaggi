@@ -68,6 +68,41 @@
       "checked_at": "2026-12-29"
     },
     {
+      "id": "cl-auto-aeroporto-castro",
+      "by": "transfer",
+      "from": "MHC",
+      "to": "castro",
+      "both_ways": true,
+      "hours": 0.6,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 41.5,
+      "cost_note": "45.000 pesos a testa in due (80.000 da soli, 29.000 in quattro), tariffa letta a dicembre 2026.",
+      "text": "Un'auto prenotata tra l'alloggio di Castro e l'aeroporto di Mocopulli: l'ora la confermano il giorno prima del volo.",
+      "warning": "Si prenota almeno un giorno prima.",
+      "operator": "nomades.com",
+      "book_ahead": true,
+      "book_days_before": 1,
+      "sources": [
+        "https://www.nomades.com/castro/transfer-aeropuerto-id1619",
+        "https://en.wikipedia.org/wiki/Mocopulli_Airport"
+      ],
+      "checked_at": "2026-12-29"
+    },
+    {
       "id": "cl-bus-puerto-varas-ancud",
       "by": "bus",
       "from": "puerto-varas",
@@ -97,6 +132,41 @@
       "sources": [
         "https://turismo.ptovaras.cl/",
         "https://en.wikivoyage.org/wiki/Ancud",
+        "https://busescds.online/",
+        "https://loslagos.travel/en/wild-chiloe/"
+      ],
+      "checked_at": "2026-12-29"
+    },
+    {
+      "id": "cl-bus-puerto-varas-castro",
+      "by": "bus",
+      "from": "puerto-varas",
+      "to": "castro",
+      "both_ways": true,
+      "hours": 4.5,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": true,
+      "cost_eur": 5.5,
+      "cost_note": "Contiamo 6.000 pesos, il prezzo da Puerto Montt nel 2019, traghetto compreso: oggi può essere di più.",
+      "text": "Cruz del Sur parte da San Francisco 1317, ETM da Ramón Ricardo Rosas 1017. Si sale sul traghetto di Chacao senza scendere dall'autobus, poi un'ora e mezza di isola fino al centro di Castro.",
+      "warning": "Orari da verificare al terminal il giorno prima, o su busescds.online: non li abbiamo trovati scritti. Con una tempesta il traghetto può fermarsi.",
+      "operator": "Cruz del Sur",
+      "sources": [
+        "https://turismo.ptovaras.cl/",
+        "https://en.wikivoyage.org/wiki/Castro_(Chile)",
         "https://busescds.online/",
         "https://loslagos.travel/en/wild-chiloe/"
       ],
