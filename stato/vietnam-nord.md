@@ -2,9 +2,9 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
-## State now (29 December 2026, 03:20 UTC): everything is written, only the photos are missing
+## State now (29 December 2026, 03:50 UTC): everything is written, only the photos are missing
 
-**The blocker: photos.** `upload.wikimedia.org` answers 429 "does not comply with our robot policy" at the first picture. It is a refusal: not tried again. The list to download by hand, with links, is in `stato/vietnam-nord-foto.md` (12 pictures for the two cheap trips, 10 more for the mountains, 5 optional).
+**The blocker: photos.** `upload.wikimedia.org` answers 429 "does not comply with our robot policy" at the first picture. It is a refusal: not tried again. The list to download by hand, with links, is in `stato/vietnam-nord-foto.md` (part A, 16 pictures: the 7-day and 10-day trips; part B, 11 more: the mountain trip).
 
 Branch `claude/vietnam-nord` (from `claude/georgia`). Nothing online, `indice.json` not touched yet. The validator refuses only the missing photos.
 
@@ -44,6 +44,22 @@ Written: `mappa.js` (outline from Natural Earth), `disegni.js` (21 drawings). To
 
 # Facts read, with the source
 "Ricerca" = seen only in the result of a search, not on the page.
+
+## The photo step, exactly (tested on a copy with placeholder photos)
+
+Everything needed is in the repository; the scripts of the first chat are not needed. `K` = the key in `stato/vietnam-nord-foto.md`.
+
+1. **Read author and licence** of each picture: from what Daniele copies from the page. Do not ask Wikimedia again. Already read, all CC BY-SA 4.0: `thon-tha` Velvet, `lung-cu` Vuong Tri Binh, `sung-la` NKSTTSSHNVN, `forte` Christophe95. The other 23 are **not read yet**. Only the licences in `licences` of `catalogo/regole.json` are good (no NC, no ND, no GFDL alone).
+2. **Look at every picture**: it must show that very place, no recognisable faces in the foreground, no watermark. `forte` must be the view from Cannon Fort, `ospedale` the inside of the cave. If the first choice is not good use the second.
+3. **Make `catalogo/vietnam-nord/img/K.jpg`**: turn it as its EXIF says, RGB, longest side 1024 px, JPEG quality 82. The original must be at least 800 px on the long side.
+4. **Write `catalogo/vietnam-nord/foto.json`**: `{"format":2,"photos":{"K":{"author","licence","licence_url","url","w","h"}}}`. `url` = the Commons "File:" page, `licence_url` = the creativecommons.org page, `w` and `h` = of the picture made in 3.
+5. **Four places have no picture and are in no trip**: `vn-mausoleo`, `vn-etnologia`, `vn-bai-dinh`, `vn-nho-que`. Move them from `blocks` of `blocchi.json` to `drafts` of `bozze.json`, without the key `photo`, with " Manca una foto con licenza libera." at the end of `cost_note`.
+6. **Only part A arrived?** Then also: the places of part B to `bozze.json`, `vn-altopiano` out of `percorsi.json`, and out of `collegamenti.json` the rides that no trip uses. Keep them in git: they come back with part B. Result on the copy: valid, 16 blocks, 2 routes, 5 links; the validator prints notes "nobody sees it now", which are fine.
+7. **Add `"vietnam-nord"`** at the end of `destinations` in `catalogo/indice.json`.
+8. In this order, with `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1`: `/opt/pwsh/pwsh -NoProfile -File strumenti/tempi.ps1 -Id vietnam-nord`, `python3 strumenti/foto-leggere.py` (makes `foto/vietnam-nord/` and `foto/fonti.json`), `strumenti/build.ps1` (makes `sommario.json` and `sw.js`), `strumenti/valida.ps1`. Expected with 27 pictures: `OK (27 blocks, 4 drafts, 12 links, 3 routes, 27 photos)`.
+9. Merge the latest origin/main, build again, all the tests (four at a time, `prova-pagine` alone), look at the app at 390, 320 and 1440 px. Then `STATO-CATALOGO.md`: 27 places, 4 drafts, and Daniele's yes before anything goes online.
+
+Expected answers with fewer than three proposals: 1,012 -> 813 with all 27 (without a car 3,627 -> 2,867); 871 and 3,057 with part A only.
 
 ## Sicurezza e ingresso
 - viaggiaresicuri.it `schede_paese/pdf/VNM.pdf` (aggiornata 6-7/9/2026, valida al 22/9/2026): nessuna zona del nord sconsigliata. Passaporto valido 6 mesi, in perfette condizioni, almeno una pagina libera; niente visto fino a 45 giorni; le compagnie chiedono il biglietto di ritorno; "occorre altresi' essere in possesso di un'assicurazione sanitaria internazionale".

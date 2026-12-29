@@ -2,9 +2,11 @@
 
 Why: on 29 December 2026 `upload.wikimedia.org` refused the first picture with "Your request does not comply with our robot policy". It is a refusal to programs, so nothing was tried again. A person with a browser can open them.
 
+All 27 are needed: each one is in at least one trip. (An earlier version said that 12 were enough and 5 were optional: wrong, checked with the validator.)
+
 How: open "picture", save it (the name can stay as it is: the name says which place it is). If it is not nice or does not show the place, take the second choice. The pictures were chosen by title and description: **nobody has looked at them yet**. The licence is on "page"; it still has to be read for all but the four marked `read`.
 
-## A. First 12: with these the two cheap trips are complete
+## A. First 16: with all of these the 7-day and the 10-day trip are complete
 
 | Place | What | First choice | Second choice | Licence |
 |---|---|---|---|---|
@@ -20,8 +22,12 @@ How: open "picture", save it (the name can stay as it is: the name says which pl
 | `lan-ha` | Lan Ha bay (cover of trip 2) | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Lan_Ha_Bay-Cat_Ba_Vietnam-Andres_Larin.jpg/1280px-Lan_Ha_Bay-Cat_Ba_Vietnam-Andres_Larin.jpg) · [page](https://commons.wikimedia.org/wiki/File:Lan_Ha_Bay-Cat_Ba_Vietnam-Andres_Larin.jpg) |  |  |
 | `cat-co` | Cat Co beach | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Cat_Co_1_Beach-C%C3%A1t_B%C3%A0_Island-Andres_Larin.jpg/1280px-Cat_Co_1_Beach-C%C3%A1t_B%C3%A0_Island-Andres_Larin.jpg) · [page](https://commons.wikimedia.org/wiki/File:Cat_Co_1_Beach-C%C3%A1t_B%C3%A0_Island-Andres_Larin.jpg) |  |  |
 | `ospedale` | Hospital Cave, Cat Ba | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Main_Corridor,_Cave_Hospital,_Cat_Ba_Island,_Vietnam.jpg/1280px-Main_Corridor,_Cave_Hospital,_Cat_Ba_Island,_Vietnam.jpg) · [page](https://commons.wikimedia.org/wiki/File:Main_Corridor,_Cave_Hospital,_Cat_Ba_Island,_Vietnam.jpg) |  |  |
+| `parco-cat-ba` | Ngu Lam peak, Cat Ba park | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/View_from_Ngu_Lam_Peak,_Cat_Ba_Island,_Vietnam.jpg/1280px-View_from_Ngu_Lam_Peak,_Cat_Ba_Island,_Vietnam.jpg) · [page](https://commons.wikimedia.org/wiki/File:View_from_Ngu_Lam_Peak,_Cat_Ba_Island,_Vietnam.jpg) |  |  |
+| `cattedrale` | St Joseph's cathedral, Hanoi | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/St._Joseph%27s_Cathedral_-_50129345872.jpg/1280px-St._Joseph%27s_Cathedral_-_50129345872.jpg) · [page](https://commons.wikimedia.org/wiki/File:St._Joseph%27s_Cathedral_-_50129345872.jpg) |  |  |
+| `hang-mua` | Dragon stairs, Hang Mua | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Dragon_Mountain_%2829843112887%29.jpg/1280px-Dragon_Mountain_%2829843112887%29.jpg) · [page](https://commons.wikimedia.org/wiki/File:Dragon_Mountain_%2829843112887%29.jpg) |  |  |
+| `forte` | View from Cannon Fort, Cat Ba | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Cat_Ba.jpg/1280px-Cat_Ba.jpg) · [page](https://commons.wikimedia.org/wiki/File:Cat_Ba.jpg) |  | read: Christophe95, CC BY-SA 4.0 |
 
-## B. These 10 complete the mountain trip
+## B. These 11 complete the mountain trip (13 days)
 
 | Place | What | First choice | Second choice | Licence |
 |---|---|---|---|---|
@@ -33,15 +39,6 @@ How: open "picture", save it (the name can stay as it is: the name says which pl
 | `dong-van` | Old quarter of Dong Van | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/A_corner_in_Dong_Van_Market.jpg/1280px-A_corner_in_Dong_Van_Market.jpg) · [page](https://commons.wikimedia.org/wiki/File:A_corner_in_Dong_Van_Market.jpg) | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Ph%E1%BB%97_C%E1%BB%95.jpg/1280px-Ph%E1%BB%97_C%E1%BB%95.jpg) · [page](https://commons.wikimedia.org/wiki/File:Ph%E1%BB%97_C%E1%BB%95.jpg) |  |
 | `meo-vac` | Meo Vac market | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/M%C3%A8o_V%E1%BA%A1c_market_-_01.jpg/1280px-M%C3%A8o_V%E1%BA%A1c_market_-_01.jpg) · [page](https://commons.wikimedia.org/wiki/File:M%C3%A8o_V%E1%BA%A1c_market_-_01.jpg) | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/M%C3%A8o_V%E1%BA%A1c_market_-_02.jpg/1280px-M%C3%A8o_V%E1%BA%A1c_market_-_02.jpg) · [page](https://commons.wikimedia.org/wiki/File:M%C3%A8o_V%E1%BA%A1c_market_-_02.jpg) |  |
 | `sung-la` | Clay house at Lung Cam, Sung La valley | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Nh%C3%A0_tr%C3%ACnh_t%C6%B0%E1%BB%9Dng_%E1%BB%9F_L%C5%A9ng_C%E1%BA%A9m_-_NKS.jpg/1280px-Nh%C3%A0_tr%C3%ACnh_t%C6%B0%E1%BB%9Dng_%E1%BB%9F_L%C5%A9ng_C%E1%BA%A9m_-_NKS.jpg) · [page](https://commons.wikimedia.org/wiki/File:Nh%C3%A0_tr%C3%ACnh_t%C6%B0%E1%BB%9Dng_%E1%BB%9F_L%C5%A9ng_C%E1%BA%A9m_-_NKS.jpg) | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/S%E1%BB%A7ng_L%C3%A0,_%C4%90%E1%BB%93ng_V%C4%83n,_H%C3%A0_Giang,_Vietnam_-_panoramio_%281%29.jpg/1280px-S%E1%BB%A7ng_L%C3%A0,_%C4%90%E1%BB%93ng_V%C4%83n,_H%C3%A0_Giang,_Vietnam_-_panoramio_%281%29.jpg) · [page](https://commons.wikimedia.org/wiki/File:S%E1%BB%A7ng_L%C3%A0,_%C4%90%E1%BB%93ng_V%C4%83n,_H%C3%A0_Giang,_Vietnam_-_panoramio_%281%29.jpg) | read: NKSTTSSHNVN, CC BY-SA 4.0 |
-| `museo-ha-giang` | Museum of Ha Giang | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/S%C3%BAng_th%E1%BA%A7n_c%C3%B4ng_H%C3%A0_Giang.JPG/1280px-S%C3%BAng_th%E1%BA%A7n_c%C3%B4ng_H%C3%A0_Giang.JPG) · [page](https://commons.wikimedia.org/wiki/File:S%C3%BAng_th%E1%BA%A7n_c%C3%B4ng_H%C3%A0_Giang.JPG) | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/H%C3%A0_Giang_City.jpg/1280px-H%C3%A0_Giang_City.jpg) · [page](https://commons.wikimedia.org/wiki/File:H%C3%A0_Giang_City.jpg) |  |
+| `ha-giang` | Museum of Ha Giang | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/S%C3%BAng_th%E1%BA%A7n_c%C3%B4ng_H%C3%A0_Giang.JPG/1280px-S%C3%BAng_th%E1%BA%A7n_c%C3%B4ng_H%C3%A0_Giang.JPG) · [page](https://commons.wikimedia.org/wiki/File:S%C3%BAng_th%E1%BA%A7n_c%C3%B4ng_H%C3%A0_Giang.JPG) | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/H%C3%A0_Giang_City.jpg/1280px-H%C3%A0_Giang_City.jpg) · [page](https://commons.wikimedia.org/wiki/File:H%C3%A0_Giang_City.jpg) |  |
 | `tran-quoc` | Tran Quoc pagoda, Hanoi | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Tran_Quoc_Pagoda,_Hanoi,_Vietnam.jpg/1280px-Tran_Quoc_Pagoda,_Hanoi,_Vietnam.jpg) · [page](https://commons.wikimedia.org/wiki/File:Tran_Quoc_Pagoda,_Hanoi,_Vietnam.jpg) |  |  |
-
-## C. Optional places (without a photo they simply stay out)
-
-| Place | What | First choice | Second choice | Licence |
-|---|---|---|---|---|
-| `hang-mua` | Dragon stairs, Hang Mua | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Dragon_Mountain_%2829843112887%29.jpg/1280px-Dragon_Mountain_%2829843112887%29.jpg) · [page](https://commons.wikimedia.org/wiki/File:Dragon_Mountain_%2829843112887%29.jpg) |  |  |
-| `forte` | View from Cannon Fort, Cat Ba | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Cat_Ba.jpg/1280px-Cat_Ba.jpg) · [page](https://commons.wikimedia.org/wiki/File:Cat_Ba.jpg) |  | read: Christophe95, CC BY-SA 4.0 |
-| `parco-cat-ba` | Ngu Lam peak, Cat Ba park | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/View_from_Ngu_Lam_Peak,_Cat_Ba_Island,_Vietnam.jpg/1280px-View_from_Ngu_Lam_Peak,_Cat_Ba_Island,_Vietnam.jpg) · [page](https://commons.wikimedia.org/wiki/File:View_from_Ngu_Lam_Peak,_Cat_Ba_Island,_Vietnam.jpg) |  |  |
 | `lung-cu` | Flag tower of Lung Cu | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Lung_Cu_flag_tower_of_Ha_Giang_in_2014_04.jpg/1280px-Lung_Cu_flag_tower_of_Ha_Giang_in_2014_04.jpg) · [page](https://commons.wikimedia.org/wiki/File:Lung_Cu_flag_tower_of_Ha_Giang_in_2014_04.jpg) |  | read: Vuong Tri Binh, CC BY-SA 4.0 |
-| `cattedrale` | St Joseph's cathedral, Hanoi | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/St._Joseph%27s_Cathedral_-_50129345872.jpg/1280px-St._Joseph%27s_Cathedral_-_50129345872.jpg) · [page](https://commons.wikimedia.org/wiki/File:St._Joseph%27s_Cathedral_-_50129345872.jpg) |  |  |
