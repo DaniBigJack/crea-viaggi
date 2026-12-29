@@ -131,6 +131,13 @@ Phone screen, processor 4 times slower, network 1.6 Mbps and 150 ms, 15 destinat
 
 ## Last changes
 
+- 29 December 2026, **on `claude/exciting-dijkstra-sf0zc9`, not online, waits for a yes**: **the flow of «Raccontaci il viaggio»** (chapter 1). The first page asks "Che viaggio vuoi fare?"; on the page to check, what is missing comes first and stays in place; the phone reads everyday phrases about money, and a few about weather and being alone. Service, privacy and database: not changed.
+  - **How many sentences** (strict count: a clear thing that got neither an answer nor a mark is a miss): 36 ordinary ones used to correct, 17 before and 31 after. **The honest number:** 30 others, read once with the new code: 17, the old code 12. None read wrongly, before or after. Then those 30 were used to correct too (22): the next honest number needs new ones. They are our sentences, not real people's.
+  - `frasi-racconto.json`: "natura selvaggia" is now also a wish for nature (the expected answer was changed). 28 traps for the new rules added to `frasi-contrari-altre.json`.
+  - **Still wrong, as before:** "mia sorella ha pochi soldi, noi due invece no" = low budget; "mio marito, i bambini, noi due" = 2 people.
+  - **`claude/ai-coraggio` changes `racconto.js` too:** joining it will need care.
+  - Not tried: a real iPhone, Safari's engine, the live AI with the new page.
+
 - 29 December 2026, online together with northern Vietnam, with Daniele's yes: a sentence for who mentions a wheelchair in «Raccontaci il viaggio» («"Per tutti" vuol dire che si cammina poco, non che il viaggio sia adatto a una sedia a rotelle: non lo abbiamo verificato.»). In `verifica.js`, not shown for a pushchair; checked in `prova-pagine`. All the tests passed.
 - 29 December 2026, online. Two things about the evening (chapter 1, "Sleep" and `open: "sunset"`).
   - **Nine hours of rest, always.** With flights or a closed place the app could write a visit at 8:00 after an evening that ends at 23:45. Same rule as before (`rest_h`), now also for a visit moved to the front of a day, for the day before the flight home and when whole days change places. Counted on every trip, month and test flight, and with each place closed in turn (103,053 cases, 903,943 days): nights made too short by the app 104 before, 10 now; 94 cases change. The 10 are `ma-atlante-e-vento`, 8.88 hours already in the catalogue. No visit is lost.
