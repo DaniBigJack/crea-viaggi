@@ -2,6 +2,14 @@
 
 Every change with its measurements, newest first. **Do not read it at the start of a chat.** Search it when you need the reason for something: `grep -n -i 'word' stato/app-storia.md | cut -c1-300`. What is true today: `STATO-APP.md` and `APP-COME-FUNZIONA.md`.
 
+- 30 December 2026: **«Abbiamo tempo»** (chapter 7), the opposite of «Siamo in ritardo». New file `tempo.js`, new test `prova-tempo`, one page in `prova-pagine`. The privacy page does not change: the nearby places are catalogue lines inside the copy of the trip that is already saved.
+  - **Measured before building,** on all 142 routes, one date in each of their months, with and without flight hours: 1,916 trips, 16,630 days. People leave a visit up to one hour early, never before half of it. Road times, opening hours, daylight, closing days, effort, car and the rest of the day all respected.
+  - Something fits on at least one day in **97 routes of 142 (68%)**, 1,207 trips of 1,916 (63%), 3,387 days of 16,630 (20%). With at most half an hour of extra road: 1,144 trips. By car 34 routes of 49, without 62 of 92.
+  - **Most of it is after the last stop of the day:** between two stops of the programme something fits in 732 trips (38%). Also for people exactly on time something fits in 1,147: the days have free hours at the end.
+  - 45 routes never have anything, for example all of Albania and Costa Rica, most of Lofoten and Tromsø: few spare places there, or without hours.
+  - The first count, straight lines only, said 118 of 140.
+  - Found by the test while building: on a last day without the hour of the flight the app took the hour it had calculated as if it were the real one. Now it offers nothing there.
+  - Not tried: a real iPhone, real people.
 - 30 December 2026, online with Daniele's yes: **«Com'è andata?» and «Qualcosa è cambiato?»** (chapter 6), the first word from real travellers. New file `andata.js`, new test `prova-andata`, two pages in `prova-pagine`, one part in `prova-privacy`. Privacy page: one sentence on what stays on the phone, one on the message, and "Solo il messaggio per Daniele contiene il link" is now "Solo il messaggio di «Chiedi a Daniele»".
   - Before, the card «Com'è andata?» only counted the stamps and went to Giochi: the count is now in its second line, and the stamps are still in Giochi.
   - Why not in "Oggi": it has several buttons already. A tap on a stop of "Oggi" opens that stop in its day, where the link is.

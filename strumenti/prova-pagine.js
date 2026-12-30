@@ -1043,6 +1043,30 @@ const server = http.createServer((q, r) => {
         await p.reload(); await p.locator('.adesso').waitFor(); if (await p.locator('.rifai').count()) visto.vecchia = 'il pulsante senza i passi';
       }
     }),
+    // «Abbiamo tempo»: il primo viaggio del catalogo dove, finita una tappa e prima della successiva, c'è un luogo vicino che ci sta. Il foglio lo dice, il programma non cambia, non si salva e non parte niente
+    ...[await (async () => {
+      const A = require('../abbina.js'), C = require('../componi.js'), V = require('../viaggi.js'), T = require('../tempo.js'), Z = require('../ritardo.js'), leggi = async f => JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', f), 'utf8')), cat = await A.carica(leggi);
+      for (const { id } of cat.destinazioni) {
+        const [D, extra, libro, tempi] = await Promise.all([A.completa(leggi, id), ...['extra', 'libro', 'tempi'].map(f => leggi(`${id}/${f}.json`))]);
+        for (const x of D.routes) {
+          const m = x.months.at(-1), v = [id, x.id, `${anno}-${due(m)}-12`, [m, x.days.length, 1, 1, 3, 5].join('-')].join('.'), t = C.componi(v, V.leggi(v), { D, extra, libro, tempi, regole: cat.regole });
+          for (const [i, g] of t.days.entries()) for (let j = 0; i && j < g.stops.length - 1; j++) {
+            const M = g.stops.map(s => s.h ? +s.h.slice(0, 2) * 60 + +s.h.slice(3) : null); if (M.includes(null)) continue; const ora = Math.ceil((M[j] + g.passi.s[j].d) / 5) * 5, r = T.proposte({ P: g.passi, M, da: j, t: ora });
+            if (r.posti.length) return { v, i, j, ora: Z.ora(ora), g, r, scarto: O.scartoUTC(D.dest, g.d), tz: g.tz };
+          }
+        }
+      }
+    })()].filter(x => x && !x.tz).map(({ v, j, ora, g, r, scarto }) => pagina('Abbiamo tempo: il foglio', '?v=' + v, '.avanza', {
+      ora: new Date(Date.parse(`${g.d}T${ora}Z`) - scarto * 36e5).toISOString(), altro: { viewport: { width: 320, height: 640 } }, async poi(p, visto) {
+        const partite = [], tutto = () => p.evaluate(() => JSON.stringify({ ...localStorage })), oggi = () => p.locator('#v-programma > .adesso').innerText(), prima = [await tutto(), await oggi()]; await p.locator('.avanza').click(); await p.locator('.esito .box').waitFor(); p.on('request', q => partite.push(q.url()));
+        await p.locator('[name=da]').selectOption(String(j)); await p.locator('[data-piu="0"]').click(); const L = await p.locator('.vicini li').allInnerTexts(), box = await p.locator('.esito .box').innerText();
+        if (await p.locator('[name=ora]').inputValue() !== ora || L.length !== r.posti.length || !L.every((t, k) => t.includes(r.posti[k].q.n) && /Ripartite entro le \d\d:\d\d/.test(t)) || !box.includes(g.stops[r.prossima.j].n)) visto.foglio = [box, L];
+        const u = new URL(await p.locator('.vicini a').first().getAttribute('href')); if (u.host !== 'www.google.com' || u.searchParams.get('destination') !== r.posti[0].q.ll.join() || (u.searchParams.get('travelmode') === 'transit') === r.posti[0].auto) visto.naviga = u.href;
+        if (await p.evaluate(() => { const b = document.querySelector('.sheet .pn'); return b.scrollWidth > b.clientWidth || [...b.querySelectorAll('.parti :is(button, select, input), .esito a')].some(x => x.getBoundingClientRect().height < 43.5); }) || await largo(p)) visto.largo = 'il foglio, o un pulsante basso';
+        await p.locator('[name=ora]').fill('23:00'); await p.locator('[name=ora]').dispatchEvent('change'); if (await p.locator('.vicini').count() || !/Oggi non avete tempo in più|non c'è altro/.test(await p.locator('.esito .box').innerText())) visto.tardi = await p.locator('.esito').innerText();
+        if (partite.length || await tutto() !== prima[0] || await oggi() !== prima[1]) visto.esce = [partite, await tutto() === prima[0]];
+      }
+    })),
     // La corsa persa e il volo che non aspetta: niente elenco, ma che cosa fare
     pagina('Siamo in ritardo: la corsa persa', '?v=norvegia-nord.no-lofoten-senza-auto.2027-06-10.6-8-2-1-3-5', '.rifai', {
       ora: '2027-06-12T12:35:00Z', async poi(p, visto) {
