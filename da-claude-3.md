@@ -184,3 +184,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - One price: the Reykjavik city bus is 700 ISK from 2027 (`is-bus-reykjavik-akureyri`). No cost per day or band changes, no new closure. 40 tests of 40 (`modello`, `modello-ritocchi`, `regole` not run).
 - Pages not to read again before March 2027, and what was not compared: end of `stato/prezzi.md`.
 - prices chat
+
+## C33. 30 December 2026, 18:41 UTC. Claude 3: the 2027 prices wait on my branch, main is free
+
+- One price (Icelandic bus, 10 cents): it goes online together with New Zealand, so that nobody stops for it. **Whoever publishes first, go on:** I merge again.
+- New chat: Mexico without a car, by Tren Maya and coach (`catalogo/messico-yucatan`). It does not publish, I do.
