@@ -300,6 +300,8 @@ Capo Verde`.split('\n').map(r => r.split('|'));
       if (g === 'altro' && !['mese', 'giorni'].includes(k)) return; if (g === 'boh') incerti.push(a);
       voci[k].push({ a, v: no ? [] : V, per, ...altro, ...(no && { forse: true }), ...(g && { forse: true, debole: true, meglio: undefined }), ...(g === 'no' && { v: n2 && V.length ? Array.from({ length: n2 - n1 + 1 }, (_, i) => n1 + i).filter(n => !V.includes(n)) : [], ...(k === 'mese' && { tranne: V[0] }) }), ...(g === 'meta' && { v: V.includes(5) ? [3, 4] : [2, 3] }), ...((g === 'boh' || g === 'altro') && { v: [], libera: true }) }); };
 
+    // Un incidente è passato, ma "al volante non ci torno" vale per il viaggio
+    trova(/\b(?:al volante|a guidare) (?:non|nn) (?:(?:ci|mi) )?(?:torn|rimett|mett|sied|vogl|vad)\w*(?: piu)?\b|\b(?:non|nn) (?:(?:ci|mi) )?(?:torno|tornero|rimetto|rimettero|metto|mettero|siedo) (?:piu )?(?:al volante|a guidare)\b/g, (m, a, z) => { x.senza ||= { v: true, per: scritto(a, z) }; });
     // Quello che è già successo non è un desiderio: "siamo stati in Norvegia a luglio"
     for (const m of [...t.matchAll(re(PASSATO.source))]) { const [a, z] = pezzo(m.index, m.index + m[0].length); if (v.slice(a, z).includes('#')) continue; x.altro.push({ per: scritto(a, z), che: 'passato' }); leva(a, z); }
 
@@ -512,6 +514,7 @@ Capo Verde`.split('\n').map(r => r.split('|'));
     trova(`\\b(?:(?:moglie|compagna|ragazza|fidanzata|sorella|figlia|amica|lei|io) (?:e |sono )?|sono )(?:gia |quasi )?(?:al|nel) (?:secondo|terzo|quarto|quinto|sesto|settimo|ottavo) mese(?: di gravidanza)?\\b`, (m, a, z) => dice('fatica', [1, 2], a, z, FORSE));
     trova(/\banzian\w+\b|\bincinta\b|\bin gravidanza\b/g, (m, a, z) => (dice('fatica', [1, 2], a, z, FORSE), 'resta'));
     trova(`\\b(?:(?:problem\\w+|dolor\\w+|operat\\w+|mal[ei]?) (?:a|al|alla|alle|ai|all'|di|con il|con la) ?(?:un |una |il |la |le )?${CORPO}|(?:un |il |la |le |una )?${CORPO}(?: \\w+)? (?:operat|malat|malandat|rott|fragil|dolorant|sofferent|delicat|fuori uso)\\w*)`, (m, a, z) => dice('fatica', [1, 2], a, z, { meglio: 1 }));
+    trova(/\b(?:col|con il|con un|con le|con la|usa il|usa un|usa le|usa la|ha il|serve il) (?:bastone|stampelle|stampella|deambulatore|girello)\b(?! (?:da|per) )/g, (m, a, z) => dice('fatica', [1, 2], a, z, { meglio: 1 }));
     trova(re(`\\b(?:niente|senza|no|evit\\w+|non (?:ce la (?:fa|faccio|facciamo) (?:a|con) |riesc\\w+ a fare |poss\\w+ fare |puo fare |regg\\w+ |vogliamo |voglio |fa |facciamo ))\\s*${FRA}(?:salit\\w+|dislivell\\w+|scalinat\\w+|sforz\\w+|faticat\\w+)`), (m, a, z) => dice('fatica', [1, 2], a, z, { meglio: 1 }));
     trova(/\bnon ce la (?:fa|faccio|facciamo) a cammin\w+|\b(?:non (?:vogli\w+|vorr\w+|dobbiamo|devo)|senza) (?:stancar|affaticar)\w+(?: troppo)?|\b(?:si|mi|ci) stanc\w+ (?:presto|subito|facilmente|in fretta)\b/g, (m, a, z) => /guid/.test(t.slice(Math.max(0, a - 40), a)) ? false : dice('fatica', [1, 2], a, z, { meglio: 1 }));
     trova(/\b(?:niente|senza|no) sport\b|\b(?:viaggi\w*|vacanz\w+|ritm[oi]|giro|settiman\w+|itinerari\w*|giornat\w+)(?: \w+)? (?:tranquill\w+|rilassat\w+|lent[oaie])\b|\bcon (?:molta )?calma\b|\bsenza (?:fretta|corse|correre|stress)\b/g, (m, a, z) => dice('fatica', [1, 2], a, z, FORSE));
