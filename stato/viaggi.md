@@ -281,3 +281,5 @@ Every route read day by day with the hours the app really shows, on every start 
 - Zeleni vir: `ll` is the waterfall, so a navigator may choose the closed road from Skrad. Better the car park of Donji Ložac, but no official page gives its coordinates. The `warning` says where to go.
 - `hr-laghi-canyon`, day 4 is called "Grotta, fortezza e l'Occhio della Terra", but the fortress (`hr-nutjak`) is a draft and nobody sees it: finish the place, or change the title.
 - `al-berat` ("Mangalem al tramonto") is at 19:00 also in October, when the sun sets before 18:00: lit windows, no sunset. `"open": "sunset"` would follow the season, but moves the evening of arrival.
+
+**Tests of the re-reading (all four destinations):** `prove.js` 39 of 40, then the wording of the Zeleni vir `warning` was put right (the question test wants "si controlla su zelenivir.com.hr") and `domande`, `abbina`, `controlla`, `parole`, `racconto`, `ritocchi`, `google` pass, 7 of 7. No test was changed. 16 changed days seen at 390x844: no page error, nothing wider than the screen.
