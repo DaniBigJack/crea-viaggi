@@ -828,7 +828,7 @@
           "title": "Il porto, il pesce e l'autobus",
           "art": "oceano",
           "base": "marrakech",
-          "plan_b": "Con pioggia o vento forte si guarda il porto dalla porta e si passa la mattina tra le botteghe coperte e un pranzo lungo. Si lasciano le valigie in albergo e alle 16:30 si è alla stazione. Si arriva a Marrakech alle 20, con il buio: si prende un taxi fino alla medina.",
+          "plan_b": "Con pioggia o vento forte si guarda il porto dalla porta e si passa la mattina tra le botteghe della medina e un pranzo lungo. Si lasciano le valigie in albergo e alle 16:30 si è alla stazione. Si arriva a Marrakech alle 20, con il buio: si prende un taxi fino alla medina.",
           "stops": [
             {
               "block": "ma-essaouira-porto",
