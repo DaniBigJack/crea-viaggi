@@ -32,5 +32,10 @@
 ["vogliamo vedere chiese e palazzi, il mare non ci interessa",{"voglie":"citta"}],
 ["Licia o Creta a maggio, camminate brevi",{"mese":5,"mete":"creta turchia-licia","fatica":2,"voglie":[null,"cammini"]}],
 ["siamo anziani ma in gamba",{"fatica":[null,3]}],
-["in vacanza non vogliamo stancarci",{"fatica":[1,2]}]
+["in vacanza non vogliamo stancarci",{"fatica":[1,2]}],
+["una settimana a maggio, terme e mare",{"mese":5,"giorni":7,"voglie":"mare terme"}],
+["un safari a febbraio",{"mese":2,"voglie":"animali"}],
+["niente terme, solo natura",{"voglie":"natura","resta":true}],
+["siamo allergici agli animali",{"resta":true}],
+["partiamo da Lamezia Terme",{"citta":"lamezia-terme"}]
 ]

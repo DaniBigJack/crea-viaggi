@@ -6,7 +6,7 @@ This repository is **public**: no private details, client names, keys, passwords
 
 ## The product
 
-A web app in Italian. A person answers six questions (month, days, budget, climate, wild or comfortable, effort) and gets up to three trips. They pick one and a start date and receive a **complete travel app** for that trip: programme, map, places, story book, games, practical information, usable offline.
+A web app in Italian. A person answers six questions (month, days, budget, climate, wild or comfortable, effort) and gets up to five trips. They pick one and a start date and receive a **complete travel app** for that trip: programme, map, places, story book, games, practical information, usable offline.
 
 - Trips can be **anywhere in the world**, also where Daniele, the owner, has never been. Their experience adds value where it exists; it is never a filter.
 - Destinations missing from the catalogue will be built on request. Meanwhile the catalogue grows steadily.

@@ -12,7 +12,7 @@ function flessibilePrima(route, D, r, R, dal = 1) {
 function proponiPrima(cat, r, dal) {
   const R = cat.regole.matching, L = cat.destinazioni.flatMap(D => D.routes.map(x => r.mese ? A.valuta(x, D, r, R) : flessibilePrima(x, D, r, R, dal))).filter(Boolean).sort((a, b) => b.punti - a.punti);
   const luoghi = new Map(L.map(o => [o, new Set(o.days.flatMap(d => d.tappe.map(t => t.b.id)))])), scelti = [], comuni = (a, b) => { const [x, y] = [luoghi.get(a), luoghi.get(b)], n = Math.min(x.size, y.size); return n ? [...x].filter(k => y.has(k)).length / n : 0; };
-  const vale = o => o.punti - Math.max(0, ...scelti.map(s => s.D === o.D ? 5 + 10 * comuni(s, o) : 0));
+  const vale = o => o.punti - Math.max(0, ...scelti.map(s => s.D === o.D ? 25 + 10 * comuni(s, o) : 0));   // 5 fino al 30 dicembre 2026, quando le proposte erano tre
   while (L.length && scelti.length < R.options_max) scelti.push(...L.splice(L.reduce((m, o, i) => vale(o) > vale(L[m]) ? i : m, 0), 1));
   return scelti;
 }
@@ -33,7 +33,7 @@ if (!isMainThread) (async () => {
     // I desideri si provano su una parte delle risposte: uno alla volta, due e tutti
     if (x.n % 37 || !T.length) continue;
     const L = cat.destinazioni.flatMap(D => D.routes.map(y => mese ? A.valuta(y, D, r, R) : A.flessibile(y, D, r, R, 12))).filter(Boolean);
-    for (const voglie of [...K.map(k => [k]), [K[x.n % 5], K[(x.n + 1 + x.n % 3) % 5]], K]) {
+    for (const voglie of [...K.map(k => [k]), [K[x.n % K.length], K[(x.n + 1 + x.n % 3) % K.length]], K]) {
       const q = { ...r, voglie }, ora = performance.now(), W = A.proponi(cat, q, 12); x.ms = Math.max(x.ms, performance.now() - ora); x.desideri++;
       no(W.length === T.length && new Set(W.map(o => o.id)).size === W.length, 'quante', q);
       no(W.every(o => L.some(y => y.id === o.id)), 'un viaggio che non andava bene', q); no(abbinati(W, T), 'budget o giorni peggio di prima', q);
@@ -53,6 +53,11 @@ else (async () => {
   // ——— quello che si dice di un viaggio viene dal catalogo ———
   const categorie = [...new Set(cat.destinazioni.flatMap(D => Object.values(D.blocks).map(b => b.category)))], nuove = categorie.filter(c => !A.NESSUNO.has(c) && !Object.values(A.GENERI).some(G => G.has(c)));
   if (nuove.length) console.log('guarda categorie che nessun desiderio conosce (GENERI o NESSUNO in abbina.js): ' + nuove.join(', '));
+  const luoghi = cat.destinazioni.flatMap(D => Object.values(D.blocks)), persi = Object.values(A.ANCHE).flatMap(S => [...S]).filter(id => !luoghi.some(b => b.id === id));
+  prova('ogni luogo scritto a mano per un desiderio (ANCHE) è nel catalogo', !persi.length, persi);
+  // Solo da guardare: il nome fa pensare a un desiderio, ma né la categoria né ANCHE lo dicono
+  const FORSE = { animali: /\b(?:balene|delfini|elefanti|leopardi|pinguini|foche|otarie|tartarughe|coccodrilli|fenicotteri|safari)\b/i, barca: /\bin (?:barca|battello|feluca|zattera|canoa)\b/i, terme: /\b(?:terme|bagni di|acque calde|sauna)\b/i, musei: /\bmuseo\b/i, acqua: /\b(?:lago|laghi|cascat[ae])\b/i, monti: /\b(?:vulcano|ghiacciaio|monte)\b/i, antico: /\b(?:tempio|castello|rovine|fortezza)\b/i };
+  const dubbi = Object.entries(FORSE).flatMap(([k, q]) => luoghi.filter(b => q.test(b.name) && !A.GENERI[k].has(b.category) && !A.ANCHE[k]?.has(b.id)).map(b => `${k}: ${b.id} «${b.name}»`)); if (dubbi.length) console.log('guarda se mancano in ANCHE (abbina.js): ' + dubbi.join(', '));
   prova('nel sommario ogni tappa ha la sua categoria', !categorie.includes(undefined), categorie);
   const b = (category, altro = {}) => ({ b: { id: category, name: category, category, ...altro } }), giro = (giorni, cost = { car_days: 1, min: 0 }) => ({ route: { days: giorni, cost }, days: giorni.map(tappe => ({ tappe })) });
   let o = giro([[b('mare'), b('spiaggia')], [b('citta')], [b('mare', { optional: true })], [b('templi'), b('cascata', { walk: { km: 4 } })], []]);
@@ -70,9 +75,9 @@ else (async () => {
   if (commit) prova(`  e sono quelle di abbina.js del commit ${commit}`, !tutte('vecchie').length, [tutte('vecchie').length, tutte('vecchie').slice(0, 3)]);
   prova(`con i desideri mese, giorni, budget, senza auto e fatica si rispettano come prima, e non si promette quello che non c'è: ${somma('desideri')} prove`, !tutte('rotte').length, [tutte('rotte').length, tutte('rotte').slice(0, 4)]);
   const [pool, prima, dopo, primo, primoDopo, fuori] = ['pool', 'prima', 'dopo', 'primo', 'primoDopo', 'fuori'].map(unisci), per = (x, k) => Math.round(x[k] / pool[k] * 100) + '%';
-  for (const k of K) console.log(`      ${A.VOGLIE[k]}: il primo viaggio ce l'ha ${per(primo, k)} delle volte, con il desiderio ${per(primoDopo, k)}; almeno uno dei tre ${per(prima, k)}, con il desiderio ${per(dopo, k)}`);
+  for (const k of K) console.log(`      ${A.VOGLIE[k]}: il primo viaggio ce l'ha ${per(primo, k)} delle volte, con il desiderio ${per(primoDopo, k)}; almeno uno dei proposti ${per(prima, k)}, con il desiderio ${per(dopo, k)}`);
   // Limite 85%. Il 29 dicembre 2026, con il Cile, le camminate erano scese a 84,7% e il limite, con il sì di Daniele, a 84%; con il Nepal sono all'88% e il limite è tornato a 85%
-  prova('un desiderio che un viaggio adatto può dare di solito si vede fra i tre', K.every(k => dopo[k] >= prima[k] && dopo[k] / pool[k] > .85 && primoDopo[k] >= primo[k]), [pool, dopo]);
+  prova('un desiderio che un viaggio adatto può dare di solito si vede fra i proposti', K.every(k => dopo[k] >= prima[k] && dopo[k] / pool[k] > .85 && primoDopo[k] >= primo[k]), [pool, dopo]);
   console.log(`      la scelta più lenta: ${Math.round(Math.max(...X.map(x => x.ms)))} ms su questo computer`);
   console.log(`${ok} prove su ${ok + ko} superate`); process.exit(ko ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
