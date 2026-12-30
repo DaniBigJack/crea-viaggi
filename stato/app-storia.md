@@ -2,6 +2,13 @@
 
 Every change with its measurements, newest first. **Do not read it at the start of a chat.** Search it when you need the reason for something: `grep -n -i 'word' stato/app-storia.md | cut -c1-300`. What is true today: `STATO-APP.md` and `APP-COME-FUNZIONA.md`.
 
+- 30 December 2026, online (Daniele, away for some hours, left the choice to this chat): **«Che cosa cambieresti?»** (chapter 1), a sentence that changes the proposals on the screen, and places that can really be left out. New files `ritocchi.js`, `strumenti/prova-ritocchi.js`, four lists `frasi-ritocchi*.json`. The switch for no car and the wishes are now closed under «Auto e gusti». Privacy page: "quali posti lasci fuori" in the list of what stays on the phone.
+  - **How good, on sentences written by another chat that had not seen the code, read once:** 58 right of 80 with 9 wrong changes, then, after correcting, 52 right of 80 new and harder ones with 6 wrong changes. Then those were used to correct too (79 and 75 now, one wrong change): the next honest number needs new sentences. Most misses are "not understood", and the app says so. They are our sentences, not real people's.
+  - Why the change is made at once, without the page to check: it is small, it is written under the box, and one tap takes it back.
+  - **«Confronta i 3 viaggi»** (chapter 1) is in the same publication: on a phone the cards are one above the other, and nobody can compare them by memory.
+  - A trap found by `prova-componi`: `(?<!` in `ritocchi.js` would have stopped the whole app on iPhones with iOS 15.
+  - **What rules cannot do:** slang and pictures ("alzate l'asticella", "sudore"). The AI could: it needs a new kind of question in the Worker, and new privacy words, so Daniele decides.
+  - Not tried: a real iPhone, Safari's engine, real people.
 - 30 December 2026, online with Daniele's yes: **«Com'è andata?» and «Qualcosa è cambiato?»** (chapter 6), the first word from real travellers. New file `andata.js`, new test `prova-andata`, two pages in `prova-pagine`, one part in `prova-privacy`. Privacy page: one sentence on what stays on the phone, one on the message, and "Solo il messaggio per Daniele contiene il link" is now "Solo il messaggio di «Chiedi a Daniele»".
   - Before, the card «Com'è andata?» only counted the stamps and went to Giochi: the count is now in its second line, and the stamps are still in Giochi.
   - Why not in "Oggi": it has several buttons already. A tap on a stop of "Oggi" opens that stop in its day, where the link is.

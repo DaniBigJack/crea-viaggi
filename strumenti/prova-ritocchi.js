@@ -1,0 +1,36 @@
+// «Che cosa cambieresti?» (ritocchi.js): che cosa cambia una frase scritta guardando le proposte. node strumenti/prova-ritocchi.js
+// Le frasi sono in frasi-ritocchi.json: [frase, atteso], scritte da chi non aveva visto il codice. Una chiave che manca nell'atteso NON deve cambiare; una lista vuol dire che va bene una qualunque; null, che può restare com'è (o in forse).
+const fs = require('fs'), path = require('path'), R = require('../ritocchi.js'), A = require('../abbina.js'), L_ = require('../racconto.js');
+let ok = 0, ko = 0; const corto = process.argv.includes('--corto'), prova = (nome, bene, visto) => { bene ? ok++ : ko++; if (!bene || !corto) console.log((bene ? 'ok    ' : 'NO    ') + nome + (bene ? '' : '  -> ' + JSON.stringify(visto)?.slice(0, 900))); };
+const cat = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'catalogo', 'sommario.json'), 'utf8')), OGGI = '2026-12-28';
+const BASE = { mese: 5, giorni: 10, budget: 1, clima: 1, selvaggio: 3, fatica: 3 }, viste = ['portogallo-nord', 'andalusia', 'slovenia'].map((id, i) => ({ id: 'v' + i, D: cat.destinazioni.find(D => D.id === id) || cat.destinazioni[i] })), leggi = (f, r = BASE) => R.capisci(f, { cat, r, viste, oggi: OGGI, citta: A.CITTA });
+const ord = L => [...new Set(L)].sort().join(' '), idi = n => { const y = L_.luoghi(cat).find(y => y.n === n.replace(/-/g, ' ')); return cat.destinazioni.some(D => D.id === n) ? [n] : y ? y.ids : [n]; };
+function sbagli(f, atteso, r = BASE) {
+  const x = leggi(f, r), E = [];
+  for (const k of ['mese', 'giorni', 'budget', 'clima', 'selvaggio', 'fatica']) { const c = x.cambi.find(c => c.k === k), v = !c ? null : 'a' in c ? c.a : null, verso = !c ? null : ('a' in c ? c.a - r[k] : c.v) > 0 ? 'su' : 'giu', a = [].concat(k in atteso ? atteso[k] : null); if (!a.some(y => y === null ? !c : y === v && v !== null || y === verso || x.gia.some(c => c.k === k && c.a === y))) E.push([k, verso === null ? 'niente' : v ?? verso, a]); }
+  for (const [k, v] of [['senza', x.senza ? x.senza.v : null], ['altri', x.altri || null]]) { const a = [].concat(k in atteso ? atteso[k] : null); if (!a.includes(v) && !(k === 'altri' && x.via.length)) E.push([k, v, a]); }
+  for (const [k, v] of [['voglie', x.voglie.map(y => y.k)], ['voglie_no', x.voglieNo.map(y => y.k)], ['via', x.via.map(y => y.id)]]) { const a = !(k in atteso) ? [[]] : atteso[k].some(y => y === null || Array.isArray(y)) ? atteso[k].map(y => y || []) : [atteso[k]]; if (!a.some(y => ord(k === 'via' ? y.flatMap(idi) : y) === ord(v))) E.push([k, v, a]); }
+  return E;
+}
+for (const file of [...['frasi-ritocchi.json', 'frasi-ritocchi-altre.json', 'frasi-ritocchi-sigillate.json', 'frasi-ritocchi-sigillate-2.json'].filter(f => fs.existsSync(path.join(__dirname, f)))]) {
+  const L = JSON.parse(fs.readFileSync(path.join(__dirname, file), 'utf8')); let bene = 0, torto = 0;
+  // Le due serie scritte da chi non aveva visto il codice sono difficili apposta: lette la prima volta ne uscivano giuste 58 e 52 su 80. Qui basta non peggiorare, e nessuna può cambiare la cosa sbagliata
+  const minimo = { 'frasi-ritocchi-sigillate.json': 79, 'frasi-ritocchi-sigillate-2.json': 75 }[file];
+  for (const [f, a] of L) { const E = sbagli(f, a), storto = E.some(([k, v]) => v !== null && v !== 'niente' && !(Array.isArray(v) && !v.length)); if (!E.length) bene++; if (storto) torto++; if (minimo == null) prova('«' + f + '»', !E.length, E); else if (E.length && !corto) console.log('      non ancora: «' + f + '»  ' + JSON.stringify(E)); }
+  if (minimo != null) prova(`${file}: almeno ${minimo} giuste, al massimo una con un cambio sbagliato`, bene >= minimo && torto <= 1, [bene, torto]);
+  console.log(`      ${bene} frasi giuste su ${L.length}, ${torto} con un cambio sbagliato: ${file}`);
+}
+
+// ——— applica: i limiti, le risposte aperte, quello che si lascia fuori ———
+const ap = (f, r, v = viste) => R.applica(r, leggi(f, r), { giorni: cat.regole.matching.days, viste: v });
+prova('meno caro con il budget già basso: non cambia, e lo dice', (y => y.r.budget === 0 && y.fermi.length === 1)(ap('meno caro', { ...BASE, budget: 0 })));
+prova('più lungo non supera il massimo', ap('più lungo', { ...BASE, giorni: cat.regole.matching.days[1] }).r.giorni === cat.regole.matching.days[1]);
+prova('una risposta aperta si chiude solo se la frase ne parla', (y => y.r.fatica === 2 && JSON.stringify(y.r.libere) === '{"selvaggio":[]}')(ap('meno faticoso', { ...BASE, libere: { fatica: [], selvaggio: [] } })), ap('meno faticoso', { ...BASE, libere: { fatica: [], selvaggio: [] } }));
+prova('altri: lascia fuori proprio quelli sullo schermo, e si sommano', ap('altri', { ...BASE, via: ['albania'] }).r.via.join() === 'albania,v0,v1,v2');
+prova('non tocca le risposte ricevute', (r => (ap('meno caro, più mare, non in Slovenia', r), JSON.stringify(r) === JSON.stringify(BASE)))({ ...BASE }));
+prova('più mare e poi basta mare: il desiderio si toglie', !ap('niente mare', { ...BASE, voglie: ['mare'] }).r.voglie);
+prova('un mese dopo, a dicembre, è gennaio; senza un mese scelto non si indovina', ap('un mese dopo', { ...BASE, mese: 12 }).r.mese === 1 && ap('un mese dopo', { ...BASE, mese: 0 }).r.mese === 0);
+for (const id of ['slovenia', cat.destinazioni[0].routes[0].id]) prova('lasciato fuori non esce più: ' + id, !JSON.stringify(A.lascia(cat, { via: [id] }).destinazioni.map(D => [D.id, D.routes.map(x => x.id)])).includes(`"${id}"`) && A.lascia(cat, {}) === cat && cat.destinazioni.some(D => D.id === id || D.routes.some(x => x.id === id)));
+for (const f of ['', '   ', '((((', '«»', 'a'.repeat(900), '+++ ---', 'più '.repeat(80), '😀 meno caro 😀', '\n\n']) { let bene = true; try { ap(f, BASE); } catch (e) { bene = e.message; } prova('non si rompe con ' + JSON.stringify(f.slice(0, 12)), bene === true, bene); }
+console.log(`\n${ok} ok, ${ko} no`); if (ko) process.exitCode = 1;
+module.exports = { sbagli, leggi };

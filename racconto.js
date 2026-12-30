@@ -384,7 +384,7 @@ Capo Verde`.split('\n').map(r => r.split('|'));
       if (MAIUSCOLE.has(y.n) && !/\p{Lu}/u.test(vero[da[a]]) && !(y.n === 'usa' && prima(a, 'in|gli|negli'))) return false; if (y.paese === 'Italia' && !prima(a, "in|a|ad|al|alla|alle|sul|sulla|sulle|nel|nella|per|verso|visitare|vedere|la|il|le|l'") && CITTA.some(c => c[1] === y.n)) { x.altro.push({ per: scritto(a, z), che: 'citta' }); leva(a, z); return false; }
       const inizia = a - t.slice(Math.max(0, a - 30), a).match(re(`(?:\\b${PER})?$`, ''))[0].length;
       const [pi, pf] = pezzo(a, z); if (CASA.test(t.slice(pi, pf)) || prima(a, 'a|in') && /^ (?:c'e\b|fa (?:cald|fredd|tropp)|si (?:muore|gela|soffoca|crepa|sta )|e (?:un forno|tropp))/.test(t.slice(z, pf))) { x.altro.push({ per: scritto(a, z), che: 'citta' }); leva(a, z); return false; }
-      if (nega(a) || /^,? (?:no\b|anche no|esclus)/.test(t.slice(z)) || /\bne l?'?$/.test(t.slice(Math.max(0, a - 5), a)) && /né/i.test(vero)) x.altro.push({ per: scritto(a, z), che: 'tranne' }); else posti.push({ y, per: scritto(a, z) }); leva(inizia, z); return false; });
+      if (nega(a) || /^,? (?:no\b|anche no|esclus)/.test(t.slice(z)) || /\bne l?'?$/.test(t.slice(Math.max(0, a - 5), a)) && /né/i.test(vero)) x.altro.push({ per: scritto(a, z), che: 'tranne', ids: y.ids }); else posti.push({ y, per: scritto(a, z) }); leva(inizia, z); return false; });
     const dette = ` ${parole(t)} `; x.luoghi = [...new Set(NOMI.filter(y => dette.includes(` ${y.n} `)).flatMap(y => y.n.split(' ')))];   // i nomi di posti scritti nella frase, anche quelli da evitare: servono ad aggiungi()
     // "Norvegia" e "Tromsø" insieme: vale il posto più preciso
     const precisi = posti.filter(p => p.y.che === 'meta' && !p.y.largo).flatMap(p => p.y.ids);
@@ -600,6 +600,6 @@ Capo Verde`.split('\n').map(r => r.split('|'));
     return y;
   }
 
-  const api = { capisci, conto, aggiungi, nascondi: (s, cat) => nascondi(s, nomi(cat)), parola, CHIAVI, LUNGO };
+  const api = { capisci, conto, aggiungi, nascondi: (s, cat) => nascondi(s, nomi(cat)), luoghi: nomi, parola, CHIAVI, LUNGO };
   if (typeof module === 'object') module.exports = api; else root.Racconto = api;
 })(this);

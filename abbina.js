@@ -247,6 +247,13 @@
     }
     return scelti.map(o => ({ ...o, voto: o.punti + voto.get(o) }));
   }
+  // Il catalogo senza quello che si è lasciato fuori (r.via: destinazioni o viaggi). Serve solo a scegliere le proposte: un viaggio lasciato fuori si apre lo stesso, dalle mete o da un link. Come r.voglie resta sul telefono
+  let ultimo = {};
+  function lascia(cat, r) {
+    const via = Array.isArray(r.via) ? r.via : [], come = via.join(); if (!come) return cat;
+    if (ultimo.cat !== cat || ultimo.come !== come) ultimo = { cat, come, senza: { ...cat, destinazioni: cat.destinazioni.filter(D => !via.includes(D.id)).map(D => D.routes.some(x => via.includes(x.id)) ? { ...D, routes: D.routes.filter(x => !via.includes(x.id)) } : D) } };
+    return ultimo.senza;
+  }
   // I desideri che nessuna delle proposte ha: [{ k, o: il viaggio migliore che ce l'ha, fra quelli adatti rimasti fuori, o null }]
   function senzaVoglia(cat, r, dal, P) {
     const R = cat.regole.matching;
@@ -347,6 +354,6 @@
       places: Object.fromEntries(luoghi.map(p => [p.id, p.name])), ll: Object.fromEntries(luoghi.map(p => [p.id, p.ll])) };
   }
 
-  const api = { MESI, aMese, prepA, clima, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, conosciuti, variante, giorniAuto, VOGLIE, GENERI, NESSUNO, voglie, voglia, senzaVoglia, valuta, riga, adatta, flessibile, uno, libere, chiudi, proponi, risposte, esce, quasi, cambi, carica, completa, nomePassaggio, conRitorno, tieni, figure };
+  const api = { MESI, aMese, prepA, clima, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, conosciuti, variante, giorniAuto, VOGLIE, GENERI, NESSUNO, voglie, voglia, senzaVoglia, valuta, riga, adatta, flessibile, uno, libere, chiudi, lascia, proponi, risposte, esce, quasi, cambi, carica, completa, nomePassaggio, conRitorno, tieni, figure };
   if (typeof module === 'object') module.exports = api; else root.Abbina = api;
 })(this);

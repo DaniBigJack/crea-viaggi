@@ -66,7 +66,7 @@
     const di = che => s.x.altro.filter(y => y.che === che), detti = che => citate(di(che).map(y => y.per)), R = [];
     if (di('servizio').length) R.push(`${detti('servizio')}: questo non si può ancora chiedere.`);
     if (di('zona').length) R.push(`${detti('zona')}: non si può scegliere una zona. Le trovi tutte in <a href="#mete">Tutte le mete</a>.`);
-    if (di('tranne').length) R.push(`${detti('tranne')}: l'app non sa ancora lasciare fuori un posto. Se esce fra le proposte, saltalo.`);
+    for (const [L, t] of [[di('tranne').filter(y => y.ids.length), 'lo lasciamo fuori dalle proposte. Sopra i viaggi puoi rimetterlo.'], [di('tranne').filter(y => !y.ids.length), 'non è fra le nostre mete, quindi non esce.']]) if (L.length) R.push(`${citate(L.map(y => y.per))}: ${t}`);
     if (di('accesso').length) R.push(`${detti('accesso')}: non sappiamo ancora quali tappe siano accessibili. Da verificare prima di scegliere.${di('accesso').some(y => /rotelle|carrozz/i.test(y.per)) ? ' "Per tutti" vuol dire che si cammina poco, non che il viaggio sia adatto a una sedia a rotelle: non lo abbiamo verificato.' : ''}`);
     if (di('mezzo').length) R.push(`${detti('mezzo')}: i viaggi partono con un volo e, dove serve, un'auto a noleggio.`);
     if (di('citta').length) R.push(`${detti('citta')}: la città da cui parti si sceglie dopo, quando apri un viaggio. Fra le mete non c'è.`);
@@ -142,8 +142,8 @@
     else if (k === 'fine') {
       const [m] = mancano(); if (m) { const h = el.querySelector(`[data-riga="${m}"]`); h.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'center' }); return h.querySelector('button').focus({ preventScroll: true }); }
       // Una risposta aperta parte con quelle che la frase fa pensare; il numero è quello di mezzo, e da solo non decide
-      const libere = Object.fromEntries(DOPO.filter(k => risposta(k) == null).map(k => [k, s.x.aperte[k]?.tra || []])), mezzo = T => T.length ? T[T.length >> 1] : 3;
-      p.fine({ ...Object.fromEntries(L.CHIAVI.map(k => [k, k in libere ? mezzo(libere[k]) : risposta(k).v])), ...(Object.keys(libere).length && { libere }), ...(presa('senza') && { senza: true }), ...(s.voglie.length && { voglie: s.voglie }) }, { ...(presa('persone') && { persone: presa('persone').v }), ...(presa('citta') && { citta: presa('citta').v }) });
+      const libere = Object.fromEntries(DOPO.filter(k => risposta(k) == null).map(k => [k, s.x.aperte[k]?.tra || []])), mezzo = T => T.length ? T[T.length >> 1] : 3, via = [...new Set(s.x.altro.filter(y => y.che === 'tranne').flatMap(y => y.ids))].filter(id => !s.x.mete.some(m => m.id === id));
+      p.fine({ ...Object.fromEntries(L.CHIAVI.map(k => [k, k in libere ? mezzo(libere[k]) : risposta(k).v])), ...(Object.keys(libere).length && { libere }), ...(presa('senza') && { senza: true }), ...(s.voglie.length && { voglie: s.voglie }), ...(via.length && { via }) }, { ...(presa('persone') && { persone: presa('persone').v }), ...(presa('citta') && { citta: presa('citta').v }) });
     } else { s.tocchi[k] = Number(v); s.aperto = ''; disegna(`[data-rc="apri"][data-val="${k}"]`); }
   });
   if (window.RACCONTA_IN_PROVA && !window.TRIP) document.getElementById('ttl').textContent = 'Prova accesa';

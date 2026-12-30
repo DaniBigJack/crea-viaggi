@@ -12,7 +12,7 @@ const ore = h => { const m = Math.round(h * 60), o = Math.floor(m / 60), r = m %
 
 const leggi = f => fetch('catalogo/' + f).then(x => { if (!x.ok) throw new Error(f + ' ' + x.status); return x.json(); });
 const oggi = () => new Date().toLocaleDateString('sv-SE');   // aaaa-mm-gg, nell'ora del telefono
-const proponi = () => A.proponi(cat, r, mese0());
+const scelta = () => A.lascia(cat, r), proponi = () => A.proponi(scelta(), r, mese0());   // scelta: il catalogo senza quello che si è lasciato fuori (r.via)
 // "da giugno a settembre", "a maggio e settembre", "da dicembre ad aprile, a settembre e ottobre"; i mesi vanno in tondo: "da novembre a febbraio". Se ne mancano uno o due si dicono quelli: "tutto l'anno tranne aprile"
 function neiMesi(L) {
   if (L.length > 9) return ['tutto l\'anno', A.MESI.filter((_, i) => !L.includes(i + 1)).join(' e ')].filter(Boolean).join(' tranne ');
@@ -28,7 +28,8 @@ const cambi = {};      // «Cambia qualcosa»: per ogni viaggio i cambi accettat
 const varianti = {};   // "Altro aeroporto?": la variante scelta per ogni viaggio. Manca = com'è scritto
 try { r = JSON.parse(localStorage.getItem(K)) || {}; chi = JSON.parse(localStorage.getItem(K_CHI)) || {}; } catch (e) {}
 if (!window.RACCONTA) delete r.voglie;   // i desideri nascono con «Raccontaci il viaggio»: finché è spento non contano, nemmeno se sono rimasti da una prova
-const salva = () => { try { localStorage.setItem(K, JSON.stringify(r)); } catch (e) {} };
+let esito = '';   // che cosa ha fatto l'ultima frase di «Che cosa cambieresti?»: vale finché non si cambia altro
+const salva = () => { esito = ''; try { localStorage.setItem(K, JSON.stringify(r)); } catch (e) {} };
 
 const R = () => cat.regole.matching;
 const FATICA = ['Per tutti', 'Passeggiate facili', 'Mezza giornata a piedi o in acqua', 'Impegnativo', 'Molto impegnativo'];
@@ -243,26 +244,64 @@ const precisa = () => { const L = Q.filter(aperta); return L.length ? `<div clas
 
 // "Solo viaggi senza auto": non è una settima domanda, si accende guardando le proposte. Chi l'ha acceso vede quanti viaggi ci sarebbero se qualcuno guidasse
 function interruttore(quanti) {
-  const n = r.senza ? A.proponi(cat, { ...r, senza: false }, mese0()).length : 0;
+  const n = r.senza ? A.proponi(scelta(), { ...r, senza: false }, mese0()).length : 0;
   return `<button class="solo" type="button" role="switch" aria-checked="${!!r.senza}" data-senza><span><b>Solo viaggi senza auto</b><small>${n > quanti ? `Se qualcuno guida, ${n === 1 ? 'ce n\'è uno adatto' : `ce ne sono ${n} adatti`} a te` : 'Per chi non guida'}</small></span><i aria-hidden="true"></i></button>`;
 }
 // «Che cosa ti piace?»: neanche questa è una domanda. Si tocca e si ritocca qui, che i desideri vengano da una frase o no. Quello che nessuno dei viaggi ha si dice, con il viaggio che ce l'ha se è fra quelli adatti. P vuoto: non c'è nessun viaggio, e non si dice altro
 function gusti(P) {
-  if (!window.RACCONTA) return '';
-  const V = A.voglie(r), no = P.length && V.length ? A.senzaVoglia(cat, r, mese0(), P) : [], uno = P.length === 1;
+  const V = A.voglie(r), no = P.length && V.length ? A.senzaVoglia(scelta(), r, mese0(), P) : [], uno = P.length === 1;
   const ma = o => { const L = [o.scarto && `dura ${o.route.days.length} giorni`, o.dBudget > 0 && 'costa più del budget che hai scelto', o.dClima && `ha un clima ${CLIMA[o.clima].toLowerCase()}`].filter(Boolean); return L.length ? ', ma ' + window.Voli.elenco(L) : ''; };
   const link = o => `<a href="#viaggio-${esc(o.id)}">${esc(o.route.name)}</a>${esc(ma(o))}.`;
   const manca = ({ k, o }) => k === 'guida' ? `In ${uno ? 'questo viaggio' : 'tutti questi viaggi'} si guida in media più di un'ora e mezza al giorno.${o ? ' Si guida meno in ' + link(o) : ''}`
     : o ? `${uno ? 'Questo viaggio non ha' : 'Nessuno di questi viaggi ha'} una ${DESIDERI[k][1]}. Ce l'ha ${link(o)}` : `Fra i viaggi adatti alle tue risposte nessuno ha una ${DESIDERI[k][1]}.`;
-  return `<div class="gusti"><p id="gusti"><b>Che cosa ti piace?</b> <small>${V.length ? 'I viaggi che ne hanno di più vengono prima, ma mese, giorni e budget contano di più.' : 'Se vuoi, tocca: vengono prima i viaggi che ne hanno di più.'}</small></p><div class="chips wrap" role="group" aria-labelledby="gusti">${Object.entries(A.VOGLIE).map(([k, n]) => `<button type="button" data-voglia="${k}" aria-pressed="${V.includes(k)}">${esc(n)}</button>`).join('')}</div>${no.map(x => `<p class="small nota">${manca(x)}</p>`).join('')}</div>`;
+  return [`<div class="gusti"><p id="gusti"><b>Che cosa ti piace?</b> <small>${V.length ? 'I viaggi che ne hanno di più vengono prima, ma mese, giorni e budget contano di più.' : 'Se vuoi, tocca: vengono prima i viaggi che ne hanno di più.'}</small></p><div class="chips wrap" role="group" aria-labelledby="gusti">${Object.entries(A.VOGLIE).map(([k, n]) => `<button type="button" data-voglia="${k}" aria-pressed="${V.includes(k)}">${esc(n)}</button>`).join('')}</div></div>`, no.map(x => `<p class="small nota">${manca(x)}</p>`).join('')];
+}
+// L'interruttore e i desideri stanno chiusi, così i viaggi sono più in alto: si dicono anche a parole. Chi ha acceso qualcosa lo legge senza aprire
+let aperti = false;
+function filtri(P) {
+  if (!window.RACCONTA) return interruttore(P.length);
+  const [G, no] = gusti(P), accesi = [r.senza && 'senza auto', nomiVoglie(r)].filter(Boolean).join(', ');
+  return `<details class="filtri"${aperti ? ' open' : ''}><summary><b>Auto e gusti</b> <span>${esc(accesi || 'scegli, se vuoi')}</span></summary>${interruttore(P.length)}${G}</details>${no}`;
 }
 // Quello che manca nel catalogo si chiede a Daniele, con le sei risposte già scritte
 const manca = titolo => Chiedi.box(titolo, 'Scrivi a Daniele che viaggio vorresti: le destinazioni nuove si preparano su richiesta.',
   `Ciao Daniele! Nella tua app non ho trovato il viaggio che cerco.\nLe mie risposte: ${[...risposteDate().map(q => q.s(r[q.k])), ...(r.senza ? ['senza auto'] : [])].join(', ')}.${A.voglie(r).length ? `\nMi piace: ${nomiVoglie(r)}.` : ''}\n\nMi piacerebbe andare a: `);
-const nomiVoglie = x => A.voglie(x).map(k => A.VOGLIE[k].toLowerCase()).join(', '), stesse = (a, b) => V.numeri(a) === V.numeri(b) && !a.senza === !b.senza && nomiVoglie(a) === nomiVoglie(b) && A.libere(a).join() === A.libere(b).join();   // le stesse risposte, con quello che sta accanto
+const nomiVoglie = x => A.voglie(x).map(k => A.VOGLIE[k].toLowerCase()).join(', '), stesse = (a, b) => V.numeri(a) === V.numeri(b) && !a.senza === !b.senza && nomiVoglie(a) === nomiVoglie(b) && A.libere(a).join() === A.libere(b).join() && String(a.via || '') === String(b.via || '');   // le stesse risposte, con quello che sta accanto
 const TUTTE = '<p class="mete"><b>Sai già dove andare?</b> <a class="btn sec" href="#mete">Tutte le mete</a></p>';
 // Chi ha già le sei risposte non passa più dalla prima domanda, dov'è il riquadro: ci arriva da qui (verifica.js)
 const racconta = () => window.RACCONTA ? '<p class="rc-via"><a class="btn sec" href="#racconta">Racconta con parole tue</a></p>' : '';
+// «Che cosa cambieresti?» (ritocchi.js): una frase scritta guardando le proposte cambia le risposte, e i viaggi si rifanno subito. Quello che si è capito si vede, e si rimette com'era con un tocco. La frase resta sul telefono e non si salva
+const ritocca = () => (window.RACCONTA ? `<form class="ritocca"><label for="rt-t">Che cosa cambieresti?</label><div class="rt"><input id="rt-t" type="text" maxlength="200" autocomplete="off" enterkeyhint="go" placeholder="Meno caro, più mare"><button class="btn" type="submit">Cambia</button></div></form>` : '') + (prima || esito ? `<div class="nota rte" role="status" tabindex="-1">${annulla()}${esito}</div>` : '');
+const ancora = () => window.RACCONTA ? '<p class="rc-via row"><button class="btn sec" type="button" data-ritocca>Che cosa cambieresti?</button><a class="btn ghost" href="#racconta">Racconta un altro viaggio</a></p>' : '';
+// Quello che si è lasciato fuori resta scritto, e si rimette
+function fuori() {
+  const L = Array.isArray(r.via) ? r.via : [], mete = L.map(id => cat.destinazioni.find(D => D.id === id)).filter(Boolean), n = L.length - mete.length; if (!L.length) return '';
+  return `<div class="fuori"><p class="small mute" id="fuori">Lasciati fuori. Tocca per rimettere:</p><div class="chips wrap" role="group" aria-labelledby="fuori">${mete.map(D => `<button type="button" data-rimetti="${esc(D.id)}">${esc(D.dest.name)}</button>`).join('')}${n ? `<button type="button" data-rimetti="viaggi">${n === 1 ? 'Un viaggio già visto' : n + ' viaggi già visti'}</button>` : ''}</div></div>`;
+}
+const cita = L => [...new Set(L.map(y => '«' + esc(y.per || y) + '»'))].join(', ');
+function cambia(frase) {
+  const viste = proponi(), x = Ritocchi.capisci(frase, { cat, r, viste, oggi: oggi(), citta: A.CITTA }), { r: n, fermi } = Ritocchi.applica(r, x, { giorni: R().days, viste }), T = [], cambiato = !stesse(r, n), q = k => Q.find(y => y.k === k), v = r;
+  const gente = { ...(x.persone && { persone: x.persone.v }), ...(x.citta && A.CITTA[x.citta.v] && { citta: x.citta.v }) };
+  for (const c of [...fermi, ...x.gia]) T.push(`${cita([c])}: ${'a' in c ? 'è già così' : c.k === 'giorni' ? `i nostri viaggi vanno da ${R().days.join(' a ')} giorni` : `sei già a «${esc(q(c.k).s(v[c.k]))}», oltre non si va`}.`);
+  const gia = x.voglie.filter(y => A.voglie(v).includes(y.k)); if (gia.length) T.push(`${cita(gia)}: ne teniamo già conto.`);
+  if (x.senza && x.senza.v === !!v.senza) T.push(`${cita([x.senza])}: è già così.`);
+  const no = x.voglieNo.filter(y => !A.voglie(v).includes(y.k)); if (no.length) T.push(`${cita(no)}: da qui non si può togliere. Apri un viaggio e guarda le sue tappe.`);
+  if (gente.persone || gente.citta) T.push(`${cita([x.persone, x.citta].filter(Boolean))}: lo ritrovi quando apri un viaggio.`);
+  if (x.mete.length) T.push(`${cita(x.mete)}: ${x.mete.map(m => `<a href="#mete-${esc(m.id)}">${esc(cat.destinazioni.find(D => D.id === m.id).dest.name)}</a>`).join(', ')}.`);
+  const assenti = [...(x.fuori || []), ...x.altro.filter(y => y.che === 'fuori')]; if (assenti.length) T.push(`${cita(assenti)}: non è fra le nostre mete.`);
+  const nonQui = x.altro.filter(y => !['fuori', 'passato'].includes(y.che)); if (nonQui.length) T.push(`${cita(nonQui)}: questo qui non si può chiedere.`);
+  if (x.domanda) T.push('Qui si cambiano i viaggi: prezzi, strade e consigli li trovi dentro ognuno.');
+  // In forse: si chiede, e si risponde con un tocco
+  const forse = x.forse.flatMap(f => (f.tra || [Math.min(q(f.k).v.at(-1)[0], Math.max(0, n[f.k] + f.verso * (f.k === 'giorni' ? 2 : 1)))]).filter(w => w !== n[f.k] && q(f.k).v.some(([z]) => z === w)).slice(0, 3).map(w => ({ ...f, w })));
+  if (forse.length) T.push(`${cita(forse)}: ${forse.length > 1 ? 'quale vuoi?' : 'lo cambiamo?'} <span class="row">${forse.map(f => `<button class="btn sec" type="button" data-cambi="${esc(JSON.stringify({ [f.k]: f.w }))}">${esc(maiu(q(f.k).s(f.w)))}</button>`).join('')}</span>`);
+  if (x.dubbi.length && !x.domanda) T.push(`Non abbiamo capito: ${cita(x.dubbi)}.`);
+  if (cambiato) { prima = v; chiPrima = null; r = n; posti.proposte = 0; }
+  if (Object.keys(gente).length) { chi = { ...chi, ...gente }; salvaChi(); }
+  salva(); esito = `${cambiato ? '' : `<p><b>Non è cambiato niente.</b>${T.length ? '' : ' Prova con «più corto» o «più mare».'}</p>`}${cambiato && proponi().map(o => o.id).join() === viste.map(o => o.id).join() ? '<p>I viaggi restano gli stessi.</p>' : ''}${T.length ? `<ul>${T.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}`; if (!cambiato) prima = null;
+  proposte(); const e = box.querySelector('.rte'); e.focus({ preventScroll: true }); if (e.getBoundingClientRect().bottom > innerHeight) e.scrollIntoView({ block: 'center' });
+}
+box.addEventListener('toggle', e => { if (e.target.classList.contains('filtri')) aperti = e.target.open; }, true);
+document.addEventListener('submit', e => { if (!e.target.classList.contains('ritocca')) return; e.preventDefault(); const t = e.target.querySelector('input'), v = t.value.trim(); v ? cambia(v) : t.focus(); });
 const RICOMINCIA = '<p class="piede"><button class="btn ghost" type="button" data-ricomincia>Ricomincia da capo</button></p>';
 
 // Un cambio detto a parole: "con 2 giorni in meno", "ad aprile, non a luglio"
@@ -285,25 +324,35 @@ const vicino = ({ cambi, o }) => `<article class="prop vicino"><div class="pfoto
     <button class="btn wide" type="button" data-cambi="${esc(JSON.stringify(cambi))}" data-apri="${esc(o.id)}" aria-label="Cambia e guarda: ${esc(o.route.name)}">Cambia e guarda</button></div></article>`;
 // Le risposte che, cambiate da sole, fanno uscire altri viaggi
 const altre = L => L.length ? `<div class="scelte vie altre">${L.map(({ k, v, n }) => `<button type="button" data-cambi="${esc(JSON.stringify({ [k]: v }))}"><b>${esc(maiu(aParole(k, v)))}</b><small>${viaggi(n)}</small></button>`).join('')}</div>` : '';
+// I viaggi proposti uno accanto all'altro: solo numeri del catalogo e del conto del costo, gli stessi delle schede. Quello che è uguale per tutti sta in una riga sola, sotto: qui si guarda che cosa cambia. Nessun voto: sceglie chi parte
+function confronto(P) {
+  if (P.length < 2) return '';
+  const gg = n => n ? n === 1 ? '1 giorno' : n + ' giorni' : 'nessuno', guida = o => { const h = A.voglia(o, 'guida').ore; return h == null ? 'da verificare' : !h ? 'non si guida' : h < .25 ? 'meno di 15 min' : ore(Math.round(h * 4) / 4); };
+  const RIGHE = [['Durata', o => o.route.days.length + ' giorni'], ['Mese', o => maiu(A.MESI[o.mese - 1])], ['Stima al giorno, a persona', o => o.alGiorno == null ? 'da verificare' : '~' + euro(o.alGiorno) + (fuoriConto(o).length ? ' *' : '')], ['In tutto, a persona', o => o.costo ? '~' + euro(o.costo.persona) + (fuoriConto(o).length ? ' *' : '') : 'da verificare'], ['Al volante, in media al giorno', guida], ['Fatica', o => o.fatica + ' su 5'], ['Massima di giorno', o => o.tmax == null ? 'da verificare' : gradi(o.tmax)],
+    ['Mare o spiaggia', o => gg(A.voglia(o, 'mare').giorni)], ['Natura e panorami', o => gg(A.voglia(o, 'natura').giorni)], ['Città, paesi, storia', o => gg(A.voglia(o, 'citta').giorni)], ['Camminate lunghe', o => gg(A.voglia(o, 'cammini').giorni)]].map(([t, f]) => [t, P.map(f)]);
+  const uguale = L => new Set(L).size === 1, corto = o => o.D.dest.name.split(':')[0], nome = o => P.filter(x => corto(x) === corto(o)).length > 1 ? o.route.name : corto(o), stessi = RIGHE.filter(([, L]) => uguale(L)), n = P.length;
+  return `<details class="confronto"><summary><b>${n === 2 ? 'Confronta i due viaggi' : `Confronta i ${n} viaggi`}</b></summary><table class="cf"><thead><tr>${P.map(o => `<th scope="col"><a href="#viaggio-${esc(o.id)}">${esc(nome(o))}</a></th>`).join('')}</tr></thead>${RIGHE.filter(([, L]) => !uguale(L)).map(([t, L]) => `<tbody><tr><th colspan="${n}" scope="rowgroup">${esc(t)}</th></tr><tr>${L.map(v => `<td>${esc(v)}</td>`).join('')}</tr></tbody>`).join('')}</table>
+    ${stessi.length ? `<p class="small mute"><b>Uguale per ${n === 2 ? 'tutti e due' : 'tutti'}.</b> ${stessi.map(([t, L]) => `${esc(t)}: ${esc(L[0])}`).join('. ')}.</p>` : ''}<p class="small mute">Costi stimati, senza il volo.${P.some(o => fuoriConto(o).length) ? ' * Manca qualche prezzo: sulla scheda c\'è scritto quale.' : ''}</p></details>`;
+}
 let chiPrima = null;   // e in quanti e da dove, se li ha cambiati una frase
 let prima = null;   // le risposte com'erano prima dell'ultimo cambio toccato qui: si possono rimettere
-const annulla = () => prima ? `<p class="small mute annulla">Hai cambiato: ${[...Q.map(q => [prima, r].map(x => A.libere(x).includes(q.k) ? q.k === 'fatica' ? 'fatica da scegliere' : 'selvaggio o comodo da scegliere' : q.s(x[q.k]))).filter(([a, b]) => a !== b), ...(!prima.senza === !r.senza ? [] : [['Solo senza auto', 'Anche in auto']]), ...(nomiVoglie(prima) === nomiVoglie(r) ? [] : [[prima, r].map(x => maiu(nomiVoglie(x) || 'nessun desiderio'))])].map(([a, b]) => `<s>${esc(a)}</s> <b>${esc(b)}</b>`).join(', ')}. <button class="btn ghost" type="button" data-prima>Rimetti com'era</button></p>` : '';
+const annulla = () => prima ? `<p class="small mute annulla">Hai cambiato: ${[...Q.map(q => [prima, r].map(x => A.libere(x).includes(q.k) ? q.k === 'fatica' ? 'fatica da scegliere' : 'selvaggio o comodo da scegliere' : q.s(x[q.k]))).filter(([a, b]) => a !== b), ...(!prima.senza === !r.senza ? [] : [['Solo senza auto', 'Anche in auto']]), ...(nomiVoglie(prima) === nomiVoglie(r) ? [] : [[prima, r].map(x => maiu(nomiVoglie(x) || 'nessun desiderio'))])].map(([a, b]) => `<s>${esc(a)}</s> <b>${esc(b)}</b>`).concat(String(prima.via || '') === String(r.via || '') ? [] : ['<b>i viaggi lasciati fuori</b>']).join(', ')}. <button class="btn ghost" type="button" data-prima>Rimetti com'era</button></p>` : '';
 
 const punteggio = o => o && (o.voto ?? o.punti);   // con i desideri l'ordine lo fanno altri punti
 function proposte() {
   // Chi conosce questi luoghi: se vale la stessa frase per tutti si dice una volta sola, sotto
-  const P = proponi(), max = R().options_max, visti = P.map(o => o.id), N = P.length < max ? A.quasi(cat, r, mese0(), visti).slice(0, P.length ? max - P.length : max) : [], L = P.length < max ? A.cambi(cat, r, mese0(), [...visti, ...N.map(x => x.o.id)]).filter(x => x.c <= 4) : [];   // oltre è un altro viaggio
+  const P = proponi(), max = R().options_max, visti = P.map(o => o.id), N = P.length < max ? A.quasi(scelta(), r, mese0(), visti).slice(0, P.length ? max - P.length : max) : [], L = P.length < max ? A.cambi(scelta(), r, mese0(), [...visti, ...N.map(x => x.o.id)]).filter(x => x.c <= 4) : [];   // oltre è un altro viaggio
   const note = new Set(P.map(conosciuti)), insieme = P.length > 1 && note.size === 1;
   if (P.length) return mostra(`<h2>${A.libere(r).length ? P.length === 1 ? 'Un viaggio per cominciare' : P.length + ' viaggi per cominciare' : P.length === 1 ? 'Un viaggio adatto a te' : P.length + ' viaggi adatti a te'}</h2>
-    <p class="mute small">Tocca una risposta per cambiarla.</p>${riassunto()}${precisa()}${A.libere(r).length ? '' : racconta()}${interruttore(P.length)}${gusti(P)}${annulla()}${daParteHTML()}${miei()}
-    ${P.length < max ? `<p class="small mute">${P.length === 1 ? 'È il più vicino' : 'Sono i più vicini'} a quello che cerchi.</p>` : ''}<div class="proposte">${P.map((o, i) => scheda(o, !i && !A.libere(r).length && punteggio(P[1]) < punteggio(o), !insieme)).join('')}</div>${insieme ? [...note][0] : ''}
-    ${N.length ? `<h2 class="vicini">Se cambi qualcosa</h2><div class="proposte">${N.map(vicino).join('')}</div>${altre(L)}` : ''}${A.libere(r).length ? racconta() : ''}${TUTTE}${manca('Cerchi un altro posto?')}${RICOMINCIA}`);
+    <p class="mute small">Tocca una risposta per cambiarla.</p>${riassunto()}${ritocca()}${fuori()}${precisa()}${filtri(P)}${daParteHTML()}${miei()}
+    ${P.length < max ? `<p class="small mute">${P.length === 1 ? 'È il più vicino' : 'Sono i più vicini'} a quello che cerchi.</p>` : ''}<div class="proposte">${P.map((o, i) => scheda(o, !i && !A.libere(r).length && punteggio(P[1]) < punteggio(o), !insieme)).join('')}</div>${insieme ? [...note][0] : ''}${confronto(P)}
+    ${N.length ? `<h2 class="vicini">Se cambi qualcosa</h2><div class="proposte">${N.map(vicino).join('')}</div>${altre(L)}` : ''}${ancora()}${TUTTE}${manca('Cerchi un altro posto?')}${RICOMINCIA}`);
   const quanti = N.map(x => Object.keys(x.cambi).length);
   mostra(`<h2>Non abbiamo ancora un viaggio così${r.senza ? ' senza auto' : ''}</h2>
-    <p class="mute">${quanti.every(n => n === 1) ? 'Ma ci siamo quasi: basta cambiare una risposta.' : quanti.includes(1) ? 'Questi sono i più vicini a quello che cerchi.' : 'Questi sono i più vicini: cambiano due risposte o più.'}</p>${racconta()}${interruttore(0)}${gusti(P)}${annulla()}
+    <p class="mute">${quanti.every(n => n === 1) ? 'Ma ci siamo quasi: basta cambiare una risposta.' : quanti.includes(1) ? 'Questi sono i più vicini a quello che cerchi.' : 'Questi sono i più vicini: cambiano due risposte o più.'}</p>${ritocca()}${fuori()}${filtri(P)}
     <div class="proposte">${N.map(vicino).join('')}</div>
     <h2 class="vicini">${L.length ? 'Oppure cambia una risposta' : 'Le tue risposte'}</h2>${altre(L)}<p class="small mute">${L.length ? 'Le tue risposte: toccane' : 'Toccane'} una per cambiarla.</p>${riassunto()}${precisa()}
-    ${daParteHTML()}${TUTTE}${miei()}${manca('Vuoi proprio questo viaggio?')}${RICOMINCIA}`);
+    ${daParteHTML()}${racconta()}${TUTTE}${miei()}${manca('Vuoi proprio questo viaggio?')}${RICOMINCIA}`);
 }
 
 // ——— le mete: per chi sa già dove andare, senza domande ———
@@ -704,7 +753,9 @@ document.addEventListener('click', e => {
   else if ('avanti' in b.dataset) rispondi(Number(box.querySelector('input[type=range]').value));
   else if (b.dataset.quando) { const y = scrollY; quando = Number(b.dataset.quando); mete(); scrollTo(0, y); box.querySelector('[data-quando][aria-pressed=true]').focus({ preventScroll: true }); }
   else if (b.dataset.vai) location.hash = b.dataset.vai;
-  else if (b.dataset.cambi) { prima = { ...r }; chiPrima = null; Object.assign(r, JSON.parse(b.dataset.cambi)); salva(); posti.proposte = 0; if (b.dataset.apri) location.hash = 'viaggio-' + b.dataset.apri; else proposte(); }
+  else if (b.dataset.cambi) { prima = { ...r }; chiPrima = null; const x = JSON.parse(b.dataset.cambi); for (const k in x) r = A.chiudi(r, k); Object.assign(r, x); salva(); posti.proposte = 0; if (b.dataset.apri) location.hash = 'viaggio-' + b.dataset.apri; else proposte(); }
+  else if (b.dataset.rimetti) { prima = { ...r }; chiPrima = null; r.via = b.dataset.rimetti === 'viaggi' ? r.via.filter(id => cat.destinazioni.some(D => D.id === id)) : r.via.filter(id => id !== b.dataset.rimetti); if (!r.via.length) delete r.via; salva(); proposte(); }
+  else if ('ritocca' in b.dataset) { const t = box.querySelector('#rt-t'); t.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); t.focus({ preventScroll: true }); }
   else if ('date' in b.dataset) { const f = box.querySelector('[data-parti]'), t = f.querySelector('h2'); f.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); t.tabIndex = -1; t.focus({ preventScroll: true }); }
   else if ('cambia' in b.dataset) { const t = box.querySelector('#cambia'); t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); t.focus({ preventScroll: true }); }
   else if ('senza' in b.dataset) { const y = scrollY; if (r.senza) delete r.senza; else r.senza = true; prima = null; salva(); proposte(); scrollTo(0, y); box.querySelector('[data-senza]').focus({ preventScroll: true }); }
