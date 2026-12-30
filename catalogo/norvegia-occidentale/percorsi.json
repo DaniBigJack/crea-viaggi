@@ -1365,7 +1365,7 @@
           "art": "naeroy",
           "base": "flam",
           "kind": "transfer",
-          "plan_b": "Il battello delle 15:15 arriva a Gudvangen alle 17:15, e il bus delle 17:45 riporta a Flåm. Se non parte (vento), c'è quello delle 9:30 di domani, prima del treno. Con la pioggia si guarda dalle sale a vetri. Coincidenza persa a Myrdal: si arriva a Flåm alle 14:22, ancora in tempo. Ferrovia di Flåm ferma: si scende a Voss, alle 13:00 c'è un bus che arriva a Flåm alle 14:25.",
+          "plan_b": "Il battello delle 15:15 arriva a Gudvangen alle 17:15, e il bus delle 17:45 riporta a Flåm. Se per il vento il battello non parte, c'è quello delle 9:30 di domani, prima del treno. Con la pioggia si guarda dalle sale a vetri. Se si perde la coincidenza a Myrdal si arriva a Flåm alle 14:22, ancora in tempo. Se la ferrovia di Flåm è ferma si scende a Voss: alle 13:00 un bus arriva a Flåm alle 14:25.",
           "stops": [
             {
               "link": "no-treno-bergen-myrdal",

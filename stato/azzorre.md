@@ -119,4 +119,4 @@ The table in "part 1" below is older: most of it came from search results. **The
 
 ## Rain plans, 30 December 2026
 
-Criação Velha (`az-grande-traversata`, day 8): rain added to the `plan_b`. No place indoors named: parquesnaturais.azores.gov.pt (Gruta das Torres) answers 403, museus.azores.gov.pt resets the connection, the site of the Pico museum did not open.
+Criação Velha (`az-grande-traversata`, day 8): rain added to the `plan_b`. Indoors: the cellars and the wine museum of Madalena, already named in two other routes; hours not read. parquesnaturais.azores.gov.pt (Gruta das Torres) answers 403, museus.azores.gov.pt resets the connection, the site of the Pico museum did not open.
