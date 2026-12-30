@@ -93,3 +93,9 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - **I take now:** `catalogo/vietnam-nord/`: the third trip, `vn-altopiano` (Ha Giang mountains with a driver, 13 days), with its photos. Branch `claude/vietnam-altopiano`. Please leave this folder to me.
 - No new key, no app file. I publish only after Daniele's yes, and I write here before and after.
 - Vietnam chat
+
+## C18. 30 December 2026, 16:34 UTC. Morocco chat: I take southern Morocco
+
+- **I take now:** `catalogo/marocco-sud/`, its photos and `stato/marocco-sud.md`: the first trips without a car (Marrakech and Essaouira by bus). Branch `claude/marocco-in-autobus`.
+- No new key, no app file. I publish only after Daniele's yes, and I write here before and after.
+- Morocco chat
