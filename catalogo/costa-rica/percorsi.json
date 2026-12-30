@@ -38,7 +38,7 @@
           "waiting": [
             "cr-sarchi"
           ],
-          "plan_b": "Se si è stanchi del volo la cascata si sposta alla mattina dopo: sono cinquecento gradini.",
+          "plan_b": "Se si è stanchi del volo, o se piove forte, la cascata si sposta a domani, tra il parco e le terme: sono cinquecento gradini, bagnati quando piove. Oggi al suo posto c'è il giro del caffè e del cacao di Don Juan, sotto un tetto di vetro: parte alle 14, dura due ore e si prenota.",
           "stops": [
             {
               "block": "cr-zarcero",
@@ -71,7 +71,7 @@
           "art": "ponti",
           "base": "monteverde",
           "drive_h": 3.5,
-          "plan_b": "L'ultima parte per Monteverde è in salita e a tratti sterrata. Si parte entro le 12, per arrivare con la luce.",
+          "plan_b": "Se piove forte si chiede a Místico di entrare più tardi, oppure si lasciano i ponti. L'ultima parte per Monteverde è in salita e a tratti sterrata: si parte comunque entro le 12, per arrivare con la luce.",
           "stops": [
             {
               "block": "cr-mistico",
@@ -83,7 +83,7 @@
           "title": "Dentro le nuvole",
           "art": "nebbia",
           "base": "monteverde",
-          "plan_b": "Se la riserva di Monteverde è piena si va a Santa Elena la mattina: senza guida non serve prenotare.",
+          "plan_b": "Nebbia e pioggia fina fanno parte della foresta: si va lo stesso, con la giacca impermeabile. Se piove forte si lascia Santa Elena e il pomeriggio si passa in paese, tra caffè e botteghe. Se la riserva di Monteverde è piena si va a Santa Elena la mattina: senza guida non serve prenotare.",
           "stops": [
             {
               "block": "cr-monteverde",
@@ -100,7 +100,7 @@
           "art": "ara",
           "base": "manuel-antonio",
           "drive_h": 4.2,
-          "plan_b": "Se si è stanchi ci si ferma solo al ponte dei coccodrilli e si arriva prima al mare.",
+          "plan_b": "Se piove forte, o se si è stanchi, ci si ferma solo al ponte dei coccodrilli e si arriva prima al mare.",
           "stops": [
             {
               "block": "cr-carara",
@@ -112,7 +112,7 @@
           "title": "Bradipi e spiagge chiare",
           "art": "palme",
           "base": "manuel-antonio",
-          "plan_b": "Il parco chiude un giorno alla settimana. Se capita oggi si sta sulla spiaggia pubblica di Espadilla, fuori dal parco, e si anticipa la visita o si sposta la data del viaggio.",
+          "plan_b": "Il parco chiude un giorno alla settimana. Se capita oggi si sta sulla spiaggia pubblica di Espadilla, fuori dal parco, e si anticipa la visita o si sposta la data del viaggio. Il biglietto ha un'ora: se piove si va lo stesso, con il poncho, si cammina nella foresta e le spiagge si lasciano per ultime.",
           "stops": [
             {
               "block": "cr-manuel-antonio",
@@ -359,7 +359,7 @@
           "art": "quetzal",
           "base": "uvita",
           "drive_h": 3.5,
-          "plan_b": "Se il quetzal non si fa vedere si può riprovare dopo colazione. Si parte comunque entro le 12:30, per arrivare con la luce.",
+          "plan_b": "Se all'alba piove, o se il quetzal non si fa vedere, si può riprovare dopo colazione. Si parte comunque entro le 12:30, per arrivare con la luce.",
           "stops": [
             {
               "block": "cr-san-gerardo",
@@ -438,7 +438,7 @@
           "title": "Bradipi e spiagge chiare",
           "art": "palme",
           "base": "manuel-antonio",
-          "plan_b": "Il parco chiude un giorno alla settimana: se capita oggi si scambia con la spiaggia e si sposta la visita al pomeriggio di ieri o a domani mattina presto.",
+          "plan_b": "Il parco chiude un giorno alla settimana: se capita oggi si scambia con la spiaggia e si sposta la visita al pomeriggio di ieri o a domani mattina presto. Il biglietto ha un'ora: se piove si va lo stesso, con il poncho, si cammina nella foresta e le spiagge si lasciano per ultime.",
           "stops": [
             {
               "block": "cr-manuel-antonio",
@@ -451,7 +451,7 @@
           "art": "ara",
           "base": "monteverde",
           "drive_h": 4.5,
-          "plan_b": "Se si è stanchi ci si ferma solo al ponte dei coccodrilli: la salita a Monteverde si fa con la luce.",
+          "plan_b": "Se piove forte, o se si è stanchi, ci si ferma solo al ponte dei coccodrilli: la salita a Monteverde si fa con la luce.",
           "stops": [
             {
               "block": "cr-carara",
@@ -463,7 +463,7 @@
           "title": "Dentro le nuvole",
           "art": "nebbia",
           "base": "monteverde",
-          "plan_b": "Se la riserva di Monteverde è piena si va a Santa Elena la mattina: senza guida non serve prenotare.",
+          "plan_b": "Nebbia e pioggia fina fanno parte della foresta: si va lo stesso, con la giacca impermeabile. Se piove forte si lascia Santa Elena e il pomeriggio si passa in paese, tra caffè e botteghe. Se la riserva di Monteverde è piena si va a Santa Elena la mattina: senza guida non serve prenotare.",
           "stops": [
             {
               "block": "cr-monteverde",
@@ -480,7 +480,7 @@
           "art": "cascata",
           "base": "la-fortuna",
           "drive_h": 3.5,
-          "plan_b": "Se si arriva tardi la cascata si sposta: chiude le sue scale nel pomeriggio e vuole due ore.",
+          "plan_b": "Se si arriva tardi, o se piove forte, la cascata si sposta a domani, tra il parco e le terme: chiude le sue scale nel pomeriggio e vuole due ore. Con la pioggia, al coperto c'è il giro del caffè e del cacao di Don Juan, sotto un tetto di vetro: parte alle 14 e si prenota.",
           "stops": [
             {
               "block": "cr-cascata-fortuna",
@@ -655,7 +655,7 @@
           "art": "cascata",
           "base": "alajuela",
           "kind": "transfer",
-          "plan_b": "Se il pulmino non ha posto c'è l'autobus diretto delle 12:45: arriva a San José dopo 4 ore, e da lì si va ad Alajuela in taxi. L'orario è del 2023: si ricontrolla al terminal il giorno prima.",
+          "plan_b": "Se piove forte si lascia la cascata, perché i gradini sono bagnati, e si resta in paese fino al pulmino. Se il pulmino non ha posto c'è l'autobus diretto delle 12:45: arriva a San José dopo 4 ore, e da lì si va ad Alajuela in taxi. L'orario è del 2023: si ricontrolla al terminal il giorno prima.",
           "stops": [
             {
               "link": "cr-taxi-cascata",
@@ -919,7 +919,7 @@
           "title": "Cinquecento gradini",
           "art": "cascata",
           "base": "la-fortuna",
-          "plan_b": "Il pomeriggio è libero, dopo il viaggio di ieri. Se la mattina è limpida e si vede il cono, si scambia con il giorno del parco.",
+          "plan_b": "Se la mattina piove forte si va appena smette, entro il primo pomeriggio, e si avvisa il taxi. Oppure c'è il giro del caffè e del cacao di Don Juan, sotto un tetto di vetro, alle 10 o alle 14: si prenota, e si chiede come arrivarci. Se invece è limpida e si vede il cono, si scambia con il giorno del parco.",
           "stops": [
             {
               "link": "cr-taxi-cascata",
@@ -955,7 +955,7 @@
           "title": "Sulla lava dell'Arenal",
           "art": "arenal",
           "base": "la-fortuna",
-          "plan_b": "Se il cono è coperto si cammina lo stesso: la lava è in basso. Il pomeriggio è libero, per preparare la valigia e riposare.",
+          "plan_b": "Se il cono è coperto si cammina lo stesso: la lava è in basso. Se piove forte si parte più tardi: il parco chiude alle 16. Il resto del pomeriggio è libero, per preparare la valigia e riposare.",
           "stops": [
             {
               "link": "cr-taxi-arenal",
@@ -984,7 +984,7 @@
           "title": "Dentro le nuvole",
           "art": "nebbia",
           "base": "monteverde",
-          "plan_b": "Se la riserva è piena si va a quella di Santa Elena: senza guida non serve prenotare. La navetta parte alle 8:30, 10:30 e 12:30, costa circa 2 $ a corsa e si prenota.",
+          "plan_b": "Nebbia e pioggia fina fanno parte della foresta: si va lo stesso, con la giacca impermeabile. Se la riserva è piena si va a quella di Santa Elena: senza guida non serve prenotare. La navetta parte alle 8:30, 10:30 e 12:30, costa circa 2 $ a corsa e si prenota.",
           "stops": [
             {
               "link": "cr-bus-monteverde",
@@ -1013,7 +1013,7 @@
           "title": "Bradipi e spiagge chiare",
           "art": "ara",
           "base": "manuel-antonio",
-          "plan_b": "Il parco chiude un giorno alla settimana. Se capita oggi si sta sulla spiaggia pubblica di Espadilla, fuori dal parco, e si visita domani mattina presto. L'autobus da Quepos passa ogni mezz'ora.",
+          "plan_b": "Il parco chiude un giorno alla settimana. Se capita oggi si sta sulla spiaggia pubblica di Espadilla, fuori dal parco, e si visita domani mattina presto. L'autobus da Quepos passa ogni mezz'ora. Il biglietto ha un'ora: se piove si va lo stesso, con il poncho, si cammina nella foresta e le spiagge si lasciano per ultime.",
           "stops": [
             {
               "block": "cr-manuel-antonio",

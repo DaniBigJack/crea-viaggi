@@ -241,3 +241,10 @@ Two checks failed because the tests were out of date (`prova-voli.js` expected S
 **Trips A and B, corrected with these pages:** B says that the shuttle back leaves at 12:30 and takes about 4 hours (Interbus). A says that some companies go through the dock of Caño Blanco (Caribe Shuttle goes that way and comes back through La Pavona). No price on the page of Caribe Shuttle: "from 68 $" stays.
 
 Measured with A, B and D: 101 answers helped, 87 now have three trips, 5 no longer empty (716 become 629, 25 become 20). All the 21 tests pass. Every day looked at on screen at 390, 320 and 1440.
+
+## Rain plans, 30 December 2026
+
+15 days in 4 routes have a `plan_b` for rain: a waterfall moved to the next day between the park and the hot springs, the Santa Elena reserve left out, a shorter stop at the crocodile bridge, a later start. Nothing about hours was changed.
+- Indoors at La Fortuna: Don Juan coffee and cacao tour, "protected by a glass roof over the foot trails", 10:00 and 14:00, 2 hours (arenal.net, a tour seller, read on 30 December 2026). **Price, address and how to get there not read** (donjuancoffeetour.com did not open): the text says to book, and without a car to ask how to arrive.
+- Manuel Antonio: the ticket has an entry time (manuelantonionationalpark.net, not the official site), so the plan is to go in the rain and not to wait.
+- Read again: Místico still lets people in from 6:00 to 15:50. cataratalafortuna.com gives no hours and says nothing about rain.

@@ -956,10 +956,10 @@ const server = http.createServer((q, r) => {
     }))),
     // Un piano B che non parla del tempo (qui la stanchezza del volo) anche con il temporale resta chiuso, e il tempo non viene dato per colpevole
     pagina('In viaggio, con il temporale e un piano B che parla d\'altro', '?v=' + CODICE, '.pianob', {
-      database: { ...DOC, fields: campi({ dest: 'costa-rica', route: 'cr-vulcano-nuvole-pacifico', start: anno + '-12-12', persone: 3, citta: 'roma', r: { mese: 12, giorni: 8, budget: 2, clima: 1, selvaggio: 3, fatica: 3 } }) },
-      ora: `${anno}-12-13T18:00:00Z`, tempo: { segno: 'heavyrainandthunder', mm: 2, vento: 15 }, async poi(p, visto) {
-        await p.locator('.meteo b').first().waitFor(); const x = await p.locator('.pianob').first().evaluate(b => [b.open, b.firstChild.textContent]);
-        if (x[0] || /tempo non aiuta/.test(x[1])) visto.pianob = x;
+      database: { ...DOC, fields: campi({ dest: 'nuova-zelanda-sud', route: 'nz-alpi-e-fiordi', start: anno + '-12-12', persone: 3, citta: 'roma', r: { mese: 12, giorni: 9, budget: 2, clima: 1, selvaggio: 3, fatica: 3 } }) },
+      ora: `${anno}-12-12T23:00:00Z`, tempo: { segno: 'heavyrainandthunder', mm: 2, vento: 15 }, async poi(p, visto) {
+        await p.locator('.meteo b').first().waitFor(); const x = await p.locator('.pianob').first().evaluate(b => [b.open, b.firstChild.textContent, b.textContent]);
+        if (x[0] || /tempo non aiuta/.test(x[1]) || !/stanchezza del volo/.test(x[2])) visto.pianob = x;
       }
     }),
     // Il treno di notte: di sera si dice che la notte è in viaggio, all'alba che si è ancora a bordo e quando si arriva, e a mattina fatta non se ne parla più. Il primo viaggio del catalogo che ne ha uno con l'ora

@@ -45,3 +45,7 @@ Without the flight and without the visa (about 30 to 36 euros). April and Octobe
 **Tests, 26 December 2026,** with that day's main inside and the real photos: all suites passed (`prova-regole` not run, no change to the database). Both routes and the variant opened at 390 x 844 in three months: no page errors, nothing wider than the screen. Not seen: the live map, a real phone.
 
 **Answers with no trip** (29,700 answers) with Egypt: 493, before 545. Without a car: 3,061, before 3,408. Left without a car, by month: 606 in July, 624 in August; by number of days: 828 with 14, 514 with 13, 438 with 10.
+
+## The felucca without wind, 30 December 2026
+
+The place said that the boatman rows, two routes said that the boat does not go. No source for the oars. pureniletours.com: "if the wind drops, the boat moves slowly, and some captains use a motorboat to tow back". Now the place and both `plan_b` say this.

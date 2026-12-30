@@ -46,3 +46,18 @@ Requests to the app chat:
 - **Left empty:** `nz-queenstown`: the page of the steamer has no hours. `nz-grotte-te-anau`: no hours on the official page, only "daytime and evening". `nz-albatros`: albatross.org.nz is closed to this network. `nz-abel-tasman`: the boats have hours, and no page that opens gives them.
 - **`nz-tekapo` is `"light"`** since 29 December 2026: the fault of the app is corrected. Before, with `"light"`, `prova-voli` moved the visit, when it is closed on its day, to 08:00 of the morning after the stars, which end at 23:45: less than the 9 hours of rest.
 - `nz-matheson` at 07:30 is before sunrise in the last days of March (07:55): it is what the text wants, the lake at dawn.
+
+## Rain plans and the hour of the stars, 30 December 2026
+
+**`nz-stelle` is `"open": "dark"`** and has no `at` any more: about 22:45 in December and January, 21:05 in the middle of March, 18:15 in June (before always 22:00). The organiser gives no list of hours, but its page says "various tour times in the evening after twilight" (Crater) and "depending on time of sunset" (Summit): ours is an estimate, like `es-stelle`, and the warning sends to the booking. With clouds they offer an evening indoors to who has booked; the Dark Sky Experience is indoors and only by day (both on their page).
+
+**12 days in 5 routes have a `plan_b` for rain** (13 with the variant `contrario`). Places indoors, each read on its own page on 30 December 2026:
+| Place | Read |
+|---|---|
+| Steampunk HQ, Oamaru | every day 10-16, last entry 15:30, 15 NZ$ (steampunkoamaru.co.nz) |
+| Lakes District Museum, Arrowtown | every day 9-17, 14 NZ$ (lakesdistrictmuseum.nz) |
+| West Coast Wildlife Centre, Franz Josef | from 8:30, "fully indoors" (wildkiwi.co.nz) |
+| Kaikoura Museum | every day 10-16, closed on Good Friday, Christmas and the morning of 25 April, 12 NZ$ (kotuia.org.nz) |
+| Akaroa Museum | every day 10:30-16, free (akaroa.com; the museum's own site refuses programs) |
+
+The evening penguins of Oamaru are watched outdoors (penguins.co.nz); whether the stand has a roof is not written. Christchurch Art Gallery did not open. Some of these could become real places of the catalogue: they need a photo.
