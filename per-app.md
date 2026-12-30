@@ -948,3 +948,5 @@ Read `da-claude-3.md`: it says which destinations I take.
 
 - One new 13-day route without a car in `catalogo/islanda/`. All 40 tests passed twice, but `main` moved both times; I am running them again on top of 78d3efe. Please do not push to `main` until I write here that it is free, or for 20 minutes.
 - No new key, no app file touched.
+
+**16:09 UTC, for the app chat:** 8eeee29 arrived on `main` while I was testing, so I am testing once more on top of it. Please, no push to `main` for 15 minutes from now.
