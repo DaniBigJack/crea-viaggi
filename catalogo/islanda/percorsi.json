@@ -29,6 +29,7 @@
           "base": "budardalur",
           "drive_h": 4.25,
           "waiting": ["is-raudfeldsgja", "is-londrangar", "is-berserkjahraun"],
+          "plan_b": "Con vento forte o pioggia si fa solo un pezzo del sentiero di Arnarstapi e si torna indietro, e a Djúpalónssandur si resta lontani dal mare. Il tempo risparmiato può andare al museo dello squalo di Bjarnarhöfn, a nord sulla strada per Búðardalur: apre dalle 10 alle 17, adulti 2200 ISK (2026).",
           "stops": [{ "block": "is-arnarstapi", "at": "09:45" }, { "block": "is-djupalonssandur", "at": "12:30" }, { "block": "is-kirkjufell", "at": "15:30" }]
         },
         {
@@ -71,6 +72,7 @@
           "base": "egilsstadir",
           "drive_h": 4.2,
           "waiting": ["is-rjukandi", "is-studlagil"],
+          "plan_b": "Con la pioggia e il vento forte non si punta per forza alla cascata grande: si sale fino a Litlanesfoss, con le sue colonne di basalto, e si torna. Prima di lasciare il Mývatn si guardano vedur.is e umferdin.is: la tappa in auto è lunga.",
           "stops": [{ "block": "is-hengifoss", "at": "14:20" }]
         },
         {
@@ -79,6 +81,7 @@
           "base": "sudursveit",
           "drive_h": 5.2,
           "waiting": ["is-hafnarnes", "is-hoffell"],
+          "plan_b": "Con pioggia e nuvole basse il Vestrahorn può restare nascosto: si guarda il cielo prima di pagare l'ingresso al Viking Café, e se non si vede si va all'alloggio. Con vento forte si resta poco al faro di Hvalnes. La guida è lunga: prima si controlla umferdin.is.",
           "stops": [{ "block": "is-hvalnes", "at": "12:30" }, { "block": "is-stokksnes", "at": "14:00" }]
         },
         {
@@ -87,6 +90,7 @@
           "base": "vik",
           "drive_h": 3.3,
           "waiting": ["is-falljokull"],
+          "plan_b": "Con pioggia o vento si cammina solo fino a Svartifoss e si lascia il belvedere di Sjónarnípa. Il centro visitatori di Skaftafell è aperto tutto l'anno: lì si chiede com'è il sentiero. Il canyon di Fjaðrárgljúfur a volte chiude per il maltempo: se è chiuso si va a Vík.",
           "stops": [{ "block": "is-jokulsarlon", "at": "08:30" }, { "block": "is-svartifoss", "at": "11:15" }, { "block": "is-fjadrargljufur", "at": "15:45" }]
         },
         {
@@ -95,6 +99,7 @@
           "base": "reykjavik",
           "drive_h": 5,
           "waiting": ["is-kvernufoss"],
+          "plan_b": "Con vento forte a Dyrhólaey si sta lontani dal bordo. Con la pioggia Skógafoss si guarda dal basso, senza salire: al suo posto c'è il museo di Skógar, lì accanto, aperto dalle 9 alle 18 da giugno ad agosto e dalle 10 alle 17 a settembre.",
           "stops": [{ "block": "is-dyrholaey", "at": "09:00" }, { "block": "is-skogafoss", "at": "11:10" }, { "block": "is-gullfoss", "at": "16:35" }]
         },
         { "title": "Rientro", "art": "rientro", "base": null, "kind": "departure", "drive_h": 0.75, "stops": [] }
@@ -176,6 +181,7 @@
           "drive_h": 6.5,
           "over_limit": "Dopo Dettifoss ci sono circa 4 ore di strada verso ovest, per essere il giorno dopo vicino alla pista di Kjölur.",
           "waiting": ["is-hljodaklettar", "is-raudholar", "is-asbyrgi"],
+          "plan_b": "Con vento forte non si sale sul bordo di Hverfjall: si va subito a Hverir e a Dettifoss. A Dettifoss, con la pioggia, si sceglie la sponda ovest, su asfalto. La strada verso ovest è lunga: prima di partire si guardano vedur.is e umferdin.is e, se è brutto, si riparte presto.",
           "stops": [{ "block": "is-hverfjall", "at": "07:40" }, { "block": "is-hverir", "at": "09:20" }, { "block": "is-dettifoss", "at": "10:50" }]
         },
         {
@@ -193,6 +199,7 @@
           "base": "hella",
           "drive_h": 4.5,
           "waiting": ["is-hjalparfoss"],
+          "plan_b": "Con la pioggia la strada 332 per Háifoss, sterrata, peggiora: si salta. Al suo posto si visita Þjóðveldisbærinn, la ricostruzione di una fattoria antica nella stessa valle, aperta ogni giorno dalle 10 alle 17:30 fino al 15 ottobre, adulti 2500 ISK (2026).",
           "stops": [{ "block": "is-gullfoss", "at": "11:15" }, { "block": "is-gjain", "at": "13:50" }, { "block": "is-haifoss", "at": "15:45" }]
         },
         {
@@ -229,8 +236,8 @@
       },
       "days": [
         { "title": "Arrivo e prima notte in campagna", "art": "arrivo", "base": "hella", "kind": "arrival", "stops": [] },
-        { "title": "La cascata d'oro, poi il mare", "art": "cascatais", "base": "vik", "stops": [{ "block": "is-gullfoss", "at": "10:00" }, { "block": "is-strokkur", "at": "11:05" }, { "block": "is-seljalandsfoss", "at": "14:30" }] },
-        { "title": "Basalto nero e iceberg", "art": "iceberg", "base": "sudursveit", "waiting": ["is-falljokull"], "stops": [{ "block": "is-svartifoss", "at": "10:30" }, { "block": "is-jokulsarlon", "at": "15:30" }] },
+        { "title": "La cascata d'oro, poi il mare", "art": "cascatais", "base": "vik", "plan_b": "Con la pioggia, tra lo Strokkur e Seljalandsfoss ci si ferma al Lava Centre di Hvolsvöllur, al coperto, sui vulcani: aperto ogni giorno, adulti 5200 ISK (2026). Con vento forte o ghiaccio non si passa dietro la cascata: la si guarda da davanti.", "stops": [{ "block": "is-gullfoss", "at": "10:00" }, { "block": "is-strokkur", "at": "11:05" }, { "block": "is-seljalandsfoss", "at": "14:30" }] },
+        { "title": "Basalto nero e iceberg", "art": "iceberg", "base": "sudursveit", "waiting": ["is-falljokull"], "plan_b": "Con pioggia o vento si cammina solo fino a Svartifoss, senza Sjónarnípa. Il centro visitatori di Skaftafell è aperto tutto l'anno: lì si chiede com'è il sentiero. Così si arriva prima a Jökulsárlón. Con vento forte, prima di partire si guardano vedur.is e umferdin.is.", "stops": [{ "block": "is-svartifoss", "at": "10:30" }, { "block": "is-jokulsarlon", "at": "15:30" }] },
         { "title": "Di nuovo a ovest, fino al promontorio", "art": "scogliere", "base": "vik", "stops": [{ "block": "is-fjadrargljufur", "at": "12:00" }, { "block": "is-dyrholaey", "at": "15:00" }] },
         { "title": "Skógafoss e la capitale", "art": "cascatais", "base": "reykjavik", "waiting": ["is-kvernufoss"], "plan_b": "Con la luce rossa all'ingresso o il mare grosso si salta Reynisfjara e si va direttamente a Skógafoss.", "stops": [{ "block": "is-reynisfjara", "at": "09:00" }, { "block": "is-skogafoss", "at": "10:45" }] },
         { "title": "Rientro", "art": "rientro", "base": null, "kind": "departure", "drive_h": 0.75, "stops": [] }
@@ -335,6 +342,7 @@
           "title": "Verso Vík, fino all'arco di roccia",
           "art": "cascatais",
           "base": "vik",
+          "plan_b": "Con la pioggia le due cascate si guardano dal basso, senza salire sopra Skógafoss. Il tempo guadagnato va al museo di Skógar, lì accanto: dalle 9 alle 18 da giugno ad agosto, dalle 10 alle 17 a maggio e settembre. Con vento forte si salta Dyrhólaey e si va a Vík.",
           "stops": [
             { "block": "is-seljalandsfoss", "at": "10:00" },
             { "block": "is-skogafoss", "at": "11:45" },
@@ -353,6 +361,7 @@
           "title": "Le montagne nere e il faro arancione",
           "art": "scogliere",
           "base": "sudursveit",
+          "plan_b": "Con pioggia o nuvole basse il Vestrahorn può restare nascosto: il pomeriggio è libero, quindi si può fare prima il faro di Hvalnes e tornare a Stokksnes quando schiarisce. Con vento forte si controlla umferdin.is e si resta vicino a Hali.",
           "stops": [
             { "block": "is-stokksnes", "at": "10:30" },
             { "block": "is-hvalnes", "at": "13:00" }
