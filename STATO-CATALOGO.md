@@ -101,6 +101,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | KTEL buses in Crete | after 25 April 2027 |
 | Ferry times of summer 2027 | when they come out |
 | Opening hours: 50 places have no `open` (30 December 2026), why is in "Opening hours in `open`, 29 December 2026" at the end of each state file and of `stato/viaggi.md`. To read first: Loen Skylift for summer, castle of Argirocastro in winter, the road to Zeleni vir (in 2026 on foot only); closed days 2027 of the national museum of San José | March 2027 |
+| Prices of 2027: first pass of 30 December 2026 found one (`stato/prezzi.md`, with the pages not to read again before then, and what was not compared). Funicular of Stary Smokovec: the sales site shows "from 13 euros", ours 17 | March and April 2027 |
 | Holidays that move, and Easter | before 2028 |
 | Transylvania: the list to read again is in its file | when its sites can be read |
 
