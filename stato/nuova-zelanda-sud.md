@@ -62,3 +62,38 @@ Requests to the app chat:
 | Akaroa Museum | every day 10:30-16, free (akaroa.com; the museum's own site refuses programs) |
 
 The evening penguins of Oamaru are watched outdoors (penguins.co.nz); whether the stand has a roof is not written. Christchurch Art Gallery did not open. Some of these could become real places of the catalogue: they need a photo.
+
+## Two trips without a car, 30 December 2026
+
+By coach and city bus, from Christchurch and back. Effort 1, wildness 3.
+
+| Route | Days | Months | Real cost, two people, each a day |
+|---|---|---|---|
+| `nz-autobus-albatri`, "In autobus fino agli albatri" | 10: Christchurch 2 nights, Oamaru 2, Dunedin 3, Christchurch 2 | all | 105 euros, 120 in January |
+| `nz-autobus-stelle`, "In autobus sotto le stelle" | 13: the same, with Lake Tekapo (2 nights) first | January to May, August to December | 115 euros, 130 in January |
+
+**Measured gain** (real cost, 29,700 answers without a car): fewer than three trips 327 to 222, none 9 to 7. Alone, the 10 days give 247 and 7, the 13 days 302 and 9.
+
+**Why the pier is on day 2 and the centre of Christchurch on the last full day:** the visit to the centre cannot start after 14:30, and a day cannot lose its only main visit. With the centre on day 2, a landing at 4 in the morning made the whole trip impossible (`prova-voli`). The pier is short, open all day and `optional`. If it were not `optional`, "Cambia qualcosa" would put it in place of the day in Akaroa in two car trips, a day marked `keep` (`prova-modifiche`).
+
+**Rides, read on 30 December 2026**
+- **InterCity.** `robots.txt` closes `/book/` and help.intercity.co.nz answers 403, so **no fare for a date was read**. From the open route pages: Christchurch 8:00 to Dunedin 14:15, a second one 14:24 to 20:20; Dunedin 13:05 to Christchurch 19:20, daily. The cost is the FlexiPass of 15 hours, 199 NZ$ (about 100 euros), split 40 and 60 on the two rides, about 10.5 hours. **The hour at Oamaru is not on the pages**, only how long it takes (4 h 15 min): the text says so. For Oamaru to Dunedin two pages say 1 h 30 min and 1 h 45 min.
+- **Orbus line 1**, Oamaru 8:27 to Dunedin, every day, 12 NZ$ in cash. Not on 25 December, 26 and 28 March 2027 (`closed_dates`): on those days the InterCity coach goes.
+- **Tekapo Bus**: airport 14:15 to 17:45, Tekapo 9:15 to 12:45, 89 NZ$ and 5 for each booking, only 1 August to 31 May. InterCity goes to Tekapo all year, but its hour is not on an open page: that is why the 13 days skip June and July.
+- **Metro 29**, airport to the centre: 4.20 NZ$ from 15 February 2027, already counted. Bus 5 to New Brighton: 3.20.
+
+**New places**, five, each on its own page: `nz-steampunk` (15 NZ$), `nz-dunedin-stazione` (free; the hours of the hall are not published), `nz-crociera-albatri` (Monarch, City to Sea, 120 NZ$), `nz-museo-otago` (20 NZ$ for who lives abroad), `nz-new-brighton` (free). `open` is our judgement of when to start. The cruise has no `open` and no hour: April to September 13:00 to 17:00, October to March 16:00 to 19:30, and one place cannot say two hours.
+- **Photos** from Google Landmarks v2, looked at one by one. Author and licence come from its list: **not read again on Wikimedia Commons**, which refuses our programs today. The cruise photo shows a shy albatross at Taiaroa Head.
+- Beds, food and `prices.local` (2 euros) are averages, not quotes.
+
+**Left out, and why**
+- Akaroa shuttle: its own page says suspended since March 2020.
+- Kaikoura: coach hours not on an open page; the Coastal Pacific train runs only September to April.
+- TranzAlpine train: has many closed days in 2027 (Easter, 22 to 28 May, 25 to 28 September, 23 to 26 October), and is dear. A good next trip, with the InterCity coach to Greymouth as the other way.
+- Royal Albatross Centre: bus 18 stops far from it. The Monarch tour that includes it has stairs and rough paths: not effort 1.
+
+**Safety, 30 December 2026:** viaggiaresicuri.it and the city council report a **state of emergency for large fires at West Melton, west of Christchurch**, with evacuations and State Highway 73 closed for a stretch; also a warning for a strong El Nino from December to March. Our bus trips do not use that road; the car trips to Arthur's Pass do. Not written in the catalogue, because it changes by the day: **read viaggiaresicuri.it again before pushing these trips.**
+
+**To read again:** InterCity hours (before April and October), Tekapo Bus season and price (July 2027), Orbus holidays of 2028, Monarch hours and price (September 2027), licences of the five photos on Commons.
+
+**Claude 3, before publishing, 30 December 2026:** the fires are still on (cdemcanterbury.govt.nz: local states of emergency in Christchurch City and Selwyn; the PDF of viaggiaresicuri.it is of May). Added as a dated period, 30 December to 31 January, for who sleeps in Christchurch: **take it out when it is over.** The InterCity timetable of 25 December was not found: said in the two `warning`.

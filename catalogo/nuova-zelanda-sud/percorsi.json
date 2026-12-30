@@ -897,6 +897,262 @@
           "stops": []
         }
       ]
+    },
+    {
+      "id": "nz-autobus-albatri",
+      "name": "In autobus fino agli albatri",
+      "text": "Dieci giorni lenti sulla costa est, senza guidare mai. A Oamaru i pinguini blu tornano dal mare la sera, a Dunedin si va in barca tra gli albatri. Una cosa al giorno, due o tre notti nello stesso letto, e va bene tutto l'anno: da maggio a settembre fa freddo e il buio arriva presto, ma le strade della costa restano basse.",
+      "photo": "crociera-albatri",
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "difficulty": 1,
+      "wild": 3,
+      "vehicle": "public",
+      "airport": "CHC",
+      "budget_day_eur": null,
+      "budget_note": "Letti e cibo sono medie di guide per tutta l'isola. Le due corse lunghe in corriera sono contate con la tessera a ore di InterCity: i biglietti singoli cambiano prezzo con la data. Gli spostamenti brevi in città sono una stima.",
+      "days": [
+        {
+          "title": "Arrivo a Christchurch",
+          "art": "arrivo",
+          "base": "christchurch",
+          "kind": "arrival",
+          "plan_b": "Chi arriva la sera tardi, dopo l'ultimo autobus, prende un taxi o dorme in uno degli alberghi accanto all'aeroporto.",
+          "stops": [
+            { "link": "nz-bus-aeroporto", "at": "15:12" }
+          ]
+        },
+        {
+          "title": "Aria di mare, per il fuso",
+          "art": "falesie",
+          "base": "christchurch",
+          "keep": "Dopo il volo lungo e il cambio di fuso serve un giorno leggero: solo mezz'ora di autobus, e tanta luce.",
+          "plan_b": "Con pioggia o vento forte sul molo si sta male: si resta in centro, vicino all'albergo, tra il tram storico e i negozi dell'Arts Centre. Se la stanchezza del volo si fa sentire si dorme di più, e il molo si salta.",
+          "stops": [
+            { "block": "nz-new-brighton", "at": "11:00" }
+          ]
+        },
+        {
+          "title": "In corriera verso sud, fino ai pinguini",
+          "art": "pinguini",
+          "base": "oamaru",
+          "plan_b": "I pinguini si guardano all'aperto, seduti: con la pioggia serve una giacca con il cappuccio. Se piove molto si prenota per domani, che è un giorno senza viaggi. Se la corriera del mattino è piena ce n'è una alle 14:24, e i pinguini sono domani. Sono in fondo al porto, a cinque minuti d'auto dal centro: la sera si torna in taxi, da chiedere in albergo.",
+          "stops": [
+            { "link": "nz-bus-christchurch-oamaru", "at": "08:00" },
+            { "block": "nz-oamaru", "at": "16:30" }
+          ]
+        },
+        {
+          "title": "Le macchine impossibili",
+          "art": "vapore",
+          "base": "oamaru",
+          "plan_b": "Il museo è al chiuso: con pioggia e vento ci si resta di più, e poi si gira tra i magazzini vittoriani, che sono lì accanto. Se ieri sera i pinguini sono saltati, questa è la sera di riserva.",
+          "stops": [
+            { "block": "nz-steampunk", "at": "10:30" }
+          ]
+        },
+        {
+          "title": "Lungo la costa, fino a Dunedin",
+          "art": "castello",
+          "base": "dunedin",
+          "plan_b": "Se piove si va subito dentro la stazione, a guardare il mosaico e le vetrate. Chi perde l'autobus delle 8:27 prenota la corriera InterCity di mezzogiorno: la stazione si vede verso sera o nei prossimi giorni.",
+          "stops": [
+            { "link": "nz-bus-oamaru-dunedin", "at": "08:27" },
+            { "block": "nz-dunedin-stazione", "at": "14:00" }
+          ]
+        },
+        {
+          "title": "Gli albatri, dalla barca",
+          "art": "albatro",
+          "base": "dunedin",
+          "plan_b": "La barca esce anche con la pioggia, e con il vento gli albatri volano meglio. Se il mare è troppo grosso la compagnia sposta l'uscita o restituisce i soldi: allora si va oggi al museo di Otago, al chiuso, e in barca domani.",
+          "stops": [
+            { "block": "nz-crociera-albatri" }
+          ]
+        },
+        {
+          "title": "La balena nel museo",
+          "art": "balena",
+          "base": "dunedin",
+          "keep": "È anche il giorno di riserva per la barca.",
+          "plan_b": "Il museo è al chiuso: con pioggia o vento si resta di più, con il planetario o la foresta tropicale, che si pagano a parte. Se ieri la barca non è uscita, oggi si prova di nuovo e il museo si visita la mattina.",
+          "stops": [
+            { "block": "nz-museo-otago", "at": "10:30" }
+          ]
+        },
+        {
+          "title": "Una mattina lenta, poi la corriera",
+          "art": "pecore",
+          "base": "christchurch",
+          "kind": "transfer",
+          "plan_b": "Se una strada è chiusa per neve o per una frana la corriera può saltare: si dorme ancora a Dunedin e si parte domani, che è un giorno libero apposta. Le strade si guardano su journeys.nzta.govt.nz. Si arriva alle 19:20, d'inverno con il buio: l'albergo si sceglie vicino alla Bus Interchange.",
+          "stops": [
+            { "link": "nz-bus-dunedin-christchurch", "at": "13:05" }
+          ]
+        },
+        {
+          "title": "Il giardino e l'Arts Centre",
+          "art": "giardino",
+          "base": "christchurch",
+          "keep": "È il giorno di margine prima del volo, se una corriera salta.",
+          "plan_b": "Se piove si resta all'Arts Centre, tra i cortili e i negozi, e il giardino si vede quando smette. Se la corriera di ieri è saltata, si viaggia oggi e la visita si salta.",
+          "stops": [
+            { "block": "nz-christchurch", "at": "10:30" }
+          ]
+        },
+        {
+          "title": "Il volo da Christchurch",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "stops": [
+            { "link": "nz-bus-aeroporto", "at": "10:12", "back": true }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nz-autobus-stelle",
+      "name": "In autobus sotto le stelle",
+      "text": "Tredici giorni senza guidare mai. Prima il lago Tekapo, tra le montagne, sotto uno dei cieli più bui del mondo; poi la costa, con i pinguini di Oamaru e gli albatri di Dunedin visti dalla barca. Il ritmo è lento e c'è un giorno di riserva quasi per tutto. A giugno e luglio no: l'autobus per Tekapo è fermo.",
+      "photo": "tekapo",
+      "months": [1, 2, 3, 4, 5, 8, 9, 10, 11, 12],
+      "difficulty": 1,
+      "wild": 3,
+      "vehicle": "public",
+      "airport": "CHC",
+      "budget_day_eur": null,
+      "budget_note": "Letti e cibo sono medie di guide per tutta l'isola. Le due corse lunghe in corriera sono contate con la tessera a ore di InterCity: i biglietti singoli cambiano prezzo con la data. Gli spostamenti brevi in città sono una stima.",
+      "days": [
+        {
+          "title": "Arrivo a Christchurch",
+          "art": "arrivo",
+          "base": "christchurch",
+          "kind": "arrival",
+          "plan_b": "Chi arriva la sera tardi, dopo l'ultimo autobus, prende un taxi o dorme in uno degli alberghi accanto all'aeroporto.",
+          "stops": [
+            { "link": "nz-bus-aeroporto", "at": "15:12" }
+          ]
+        },
+        {
+          "title": "Aria di mare, per il fuso",
+          "art": "falesie",
+          "base": "christchurch",
+          "keep": "Dopo il volo lungo e il cambio di fuso serve un giorno leggero: solo mezz'ora di autobus, e tanta luce.",
+          "plan_b": "Con pioggia o vento forte sul molo si sta male: si resta in centro, vicino all'albergo, tra il tram storico e i negozi dell'Arts Centre. Se la stanchezza del volo si fa sentire si dorme di più, e il molo si salta.",
+          "stops": [
+            { "block": "nz-new-brighton", "at": "11:00" }
+          ]
+        },
+        {
+          "title": "Dentro le montagne, fino al lago Tekapo",
+          "art": "stellesud",
+          "base": "tekapo",
+          "plan_b": "Con neve o ghiaccio l'autobus può non partire: si resta a Christchurch e si riprova domani. Le stelle vogliono il cielo sereno: se è coperto si chiede di spostare la visita a domani sera. In maggio e in agosto fa buio poco dopo l'arrivo: si sceglie il turno più tardi.",
+          "stops": [
+            { "link": "nz-bus-aeroporto", "at": "12:42", "back": true },
+            { "link": "nz-bus-tekapo", "at": "14:15" },
+            { "block": "nz-stelle" }
+          ]
+        },
+        {
+          "title": "Il lago azzurro",
+          "art": "specchio",
+          "base": "tekapo",
+          "keep": "È anche la sera di riserva per le stelle.",
+          "plan_b": "Se piove o c'è vento si va alla Dark Sky Experience, al coperto, in paese, e la chiesetta si guarda quando smette. Se ieri sera c'erano le nuvole, stasera si riprova con le stelle.",
+          "stops": [
+            { "block": "nz-tekapo", "at": "11:00" }
+          ]
+        },
+        {
+          "title": "Ritorno in pianura",
+          "art": "pecore",
+          "base": "christchurch",
+          "kind": "transfer",
+          "plan_b": "Con neve o ghiaccio l'autobus può non partire: si dorme ancora a Tekapo e si sposta di un giorno la corriera per Oamaru, che si cambia fino a due ore prima con la tessera a ore. A Oamaru allora si resta una notte sola.",
+          "stops": [
+            { "link": "nz-bus-tekapo", "at": "09:15", "back": true },
+            { "link": "nz-bus-aeroporto", "at": "13:12" }
+          ]
+        },
+        {
+          "title": "In corriera verso sud, fino ai pinguini",
+          "art": "pinguini",
+          "base": "oamaru",
+          "plan_b": "I pinguini si guardano all'aperto, seduti: con la pioggia serve una giacca con il cappuccio. Se piove molto si prenota per domani, che è un giorno senza viaggi. Se la corriera del mattino è piena ce n'è una alle 14:24, e i pinguini sono domani. Sono in fondo al porto, a cinque minuti d'auto dal centro: la sera si torna in taxi, da chiedere in albergo.",
+          "stops": [
+            { "link": "nz-bus-christchurch-oamaru", "at": "08:00" },
+            { "block": "nz-oamaru", "at": "16:30" }
+          ]
+        },
+        {
+          "title": "Le macchine impossibili",
+          "art": "vapore",
+          "base": "oamaru",
+          "plan_b": "Il museo è al chiuso: con pioggia e vento ci si resta di più, e poi si gira tra i magazzini vittoriani, che sono lì accanto. Se ieri sera i pinguini sono saltati, questa è la sera di riserva.",
+          "stops": [
+            { "block": "nz-steampunk", "at": "10:30" }
+          ]
+        },
+        {
+          "title": "Lungo la costa, fino a Dunedin",
+          "art": "castello",
+          "base": "dunedin",
+          "plan_b": "Se piove si va subito dentro la stazione, a guardare il mosaico e le vetrate. Chi perde l'autobus delle 8:27 prenota la corriera InterCity di mezzogiorno: la stazione si vede verso sera o nei prossimi giorni.",
+          "stops": [
+            { "link": "nz-bus-oamaru-dunedin", "at": "08:27" },
+            { "block": "nz-dunedin-stazione", "at": "14:00" }
+          ]
+        },
+        {
+          "title": "Gli albatri, dalla barca",
+          "art": "albatro",
+          "base": "dunedin",
+          "plan_b": "La barca esce anche con la pioggia, e con il vento gli albatri volano meglio. Se il mare è troppo grosso la compagnia sposta l'uscita o restituisce i soldi: allora si va oggi al museo di Otago, al chiuso, e in barca domani.",
+          "stops": [
+            { "block": "nz-crociera-albatri" }
+          ]
+        },
+        {
+          "title": "La balena nel museo",
+          "art": "balena",
+          "base": "dunedin",
+          "keep": "È anche il giorno di riserva per la barca.",
+          "plan_b": "Il museo è al chiuso: con pioggia o vento si resta di più, con il planetario o la foresta tropicale, che si pagano a parte. Se ieri la barca non è uscita, oggi si prova di nuovo e il museo si visita la mattina.",
+          "stops": [
+            { "block": "nz-museo-otago", "at": "10:30" }
+          ]
+        },
+        {
+          "title": "Una mattina lenta, poi la corriera",
+          "art": "pecore",
+          "base": "christchurch",
+          "kind": "transfer",
+          "plan_b": "Se una strada è chiusa per neve o per una frana la corriera può saltare: si dorme ancora a Dunedin e si parte domani, che è un giorno libero apposta. Le strade si guardano su journeys.nzta.govt.nz. Si arriva alle 19:20, d'inverno con il buio: l'albergo si sceglie vicino alla Bus Interchange.",
+          "stops": [
+            { "link": "nz-bus-dunedin-christchurch", "at": "13:05" }
+          ]
+        },
+        {
+          "title": "Il giardino e l'Arts Centre",
+          "art": "giardino",
+          "base": "christchurch",
+          "keep": "È il giorno di margine prima del volo, se una corriera salta.",
+          "plan_b": "Se piove si resta all'Arts Centre, tra i cortili e i negozi, e il giardino si vede quando smette. Se la corriera di ieri è saltata, si viaggia oggi e la visita si salta.",
+          "stops": [
+            { "block": "nz-christchurch", "at": "10:30" }
+          ]
+        },
+        {
+          "title": "Il volo da Christchurch",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "stops": [
+            { "link": "nz-bus-aeroporto", "at": "10:12", "back": true }
+          ]
+        }
+      ]
     }
   ]
 }
