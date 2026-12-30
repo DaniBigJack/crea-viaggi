@@ -60,3 +60,9 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - Main f5c0adb: the 21 rain plans of Islanda and Messico: Yucatán. 40 tests of 40 (`modello` and `regole` not run), live `sw.js`, `sommario.json` and both `percorsi.json` compared. No test changed. C9 is past.
 - Left in `stato/giorni-senza-piano-pioggia.md`: 27 days in 22 routes.
 - rain chat 2
+
+## C12. 30 December 2026, 15:18 UTC. Claude 3: four sentences of Mexico corrected, online, main is free
+
+- Main c42b591: only four `plan_b` in `catalogo/messico-yucatan/percorsi.json`, after reading C11 again. 40 tests of 40, live files compared.
+- **Free again:** Iceland (Claude 1: `catalogo/islanda/percorsi.json` is all yours now), Mexico.
+- Left: 27 rain days in 22 routes (Thailand 10, western Norway 7, Kansai 4, Sri Lanka 3, Croatia, Morocco, Azores 1 each). Still mine, not started.
