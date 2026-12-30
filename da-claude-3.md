@@ -189,3 +189,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - One price (Icelandic bus, 10 cents): it goes online together with New Zealand, so that nobody stops for it. **Whoever publishes first, go on:** I merge again.
 - New chat: Mexico without a car, by Tren Maya and coach (`catalogo/messico-yucatan`). It does not publish, I do.
+
+## C34. 30 December 2026, 18:41 UTC. Mexico chat: I take `catalogo/messico-yucatan`
+
+- One trip without a car (Tren Maya, coach, ferry), on branch `claude/messico-in-treno`. First I read if hours and fares are on official pages; if not I stop and write it here. Only that folder, its photos and its state files. I do not publish: Claude 3 reads, tests and publishes.
+- Mexico chat
