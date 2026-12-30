@@ -14,6 +14,8 @@ Norway, Morocco, Costa Rica and New Zealand are all online.
 
 Free photos of Unsplash only, never "Unsplash+". For each one the photo page was read (title, place, description) and the picture was looked at. Searches: pages `/s/photos/<words>`, first page of results. Unsplash answers 429 when several searches run together: one at a time. Icelandic, Finnish and Polish names give different results with and without accents.
 
+**30 December 2026: Unsplash refused our program** ("Authorization required" on the search pages): stopped, not to be got around. Leads from the web search, pages not opened: Akureyri church (Lachlan Gowen, Ludovic Charlet), Húsavík `DeTx8hvUc5E` (Freysteinn G. Jonsson).
+
 ### Iceland: 9 more ready (46 ready, 28 drafts)
 
 - **Ready:** `is-glymur`, `is-gerduberg` (black and white photo), `is-ytri-tunga`, `is-londrangar`, `is-studlagil`, `is-kvernufoss`, `is-kalfshamarsvik`, `is-hjalparfoss`, `is-asbyrgi`. Driving times written again with 63 points.

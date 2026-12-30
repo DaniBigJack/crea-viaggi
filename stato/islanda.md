@@ -97,7 +97,7 @@ The other places stay outside the routes: day 1 must not grow, and days 6 and 10
 
 Both KEF - KEF, `vehicle` "public". 11 new places, 3 links (`is-bus-aeroporto`, `is-bus-landeyjahofn`, `is-traghetto-vestmannaeyjar`), base `vestmannaeyjar`, hub `landeyjahofn`, `prices.local`, one period, 10 photos, 10 chapters (one waits for its place), 2 drafts (`is-videy`, `is-eldheimar`). The two day tours are blocks with `pickup` and `guide`: `duration_h` includes the ride.
 
-**Why these.** The boat runs 8 times a day in summer and the bus meets it. Left out after reading the timetables: bus 52 to Vík, Skaftafell and Höfn (4 days a week, one ride), bus 57 to Akureyri (6 h 35), Reykjadalur (the stop is an hour on foot from the start of the path), the highland bus (31,800 ISK).
+**Why these.** The boat runs 8 times a day in summer and the bus meets it. Left out after reading the timetables: bus 52 to Vík, Skaftafell and Höfn (4 days a week, one ride), bus 57 to Akureyri (6 h 35; used since 30 December 2026 in the 13-day trip, see below), Reykjadalur (the stop is an hour on foot from the start of the path), the highland bus (31,800 ISK).
 
 **Six days and not five (decided by the lead chat).** With 5 days a tour ended at 16:30 the evening before the flight, and a take-off at 05:00 had not 9 hours of rest. Day 5 is now easy, free and in town (`is-tjornin`, `is-orto-botanico`), and it is the reserve when wind stops a tour. Tried: take-off at 05:00 and 05:30, landing at 01:30 and 02:00, all work; with the south coast tour stopped on its day the app swaps days 3 and 4, with the Golden Circle stopped it swaps days 4 and 5.
 
@@ -124,6 +124,33 @@ Both KEF - KEF, `vehicle` "public". 11 new places, 3 links (`is-bus-aeroporto`, 
 **Closed to this network:** icelandia.com, flybus.is, vegagerdin.is, sliceoficeland.is, elding.is, hallgrimskirkja.is, reykjavik.is, harpa.is. `airportdirect.is` says no to programs in robots.txt: not opened. `straeto.is` forbids `/api/` and the pages of single stops.
 
 **Next:** 1. in spring the summer timetable of buses 51, 53 and 55, and the fare; 2. a photo for Viðey; 3. the hour of the south coast tour.
+
+## Iceland without a car, third route: the north by bus, 30 December 2026
+
+| Route | Days | Months | Beds | About, for two |
+|---|---|---|---|---|
+| `is-nord-senza-auto` | 13 | June, July, August | Reykjavík 3, Akureyri 1, Húsavík 2, Akureyri 1, Reykjavík 2, Heimaey 2, Reykjavík 1 | 195 € a day each |
+
+KEF - KEF. New: base `akureyri`, 4 bus links, 7 drafts with facts read and no photo (`is-akureyri-chiesa`, `is-akureyri-orto`, `is-akureyri-vecchia`, `is-hrisey`, `is-siglufjordur`, `is-geosea`, `is-museo-balene`). The route uses only places that were already ready.
+
+**The buses exist.** Official sheet, 1 June to 31 August 2026 (visitakureyri.is, `public-transport-summer-2026.pdf`); summer 2027 is not out. Paid on board, no booking.
+
+| Bus | Outward | Back | Fare, ISK |
+|---|---|---|---|
+| 57 Mjódd - Akureyri | 14:48-21:23; Sat 15:02-21:37; Sun 15:02-21:43 | 13:49-20:25; Sat, Sun 14:03-20:39 | 13,200 |
+| 79 Akureyri - Húsavík | Mon-Fri 08:32, 16:32, 19:52; Sun 13:37, 20:17; **no Sat** | Mon-Fri 06:35, 14:35, 17:58 (Goðafoss 07:12, 15:12, 18:35); Sun 11:30, 17:30 (12:07, 18:07) | 3,600; Goðafoss 1,800 |
+| 78 Akureyri - Siglufjörður | Mon-Fri 08:22, 12:22, 16:42; Sun 19:42; **no Sat** | Mon-Fri 06:30, 10:30, 14:45; Sun 17:50 | 3,600; Dalvík 2,400 |
+| 56 Akureyri - Egilsstaðir | 16:35, Goðafoss 17:12, Mývatn 17:57, 20:04 | 08:30, Mývatn 10:36, Goðafoss 11:16, 11:58; both Mon-Fri and Sun | 10,800; Mývatn 3,600 |
+
+The planned timetable file (GTFS, "Based on data from ASHB") has other hours for June 2026: the sheet wins. The winter file confirms bus 57 every day. Hrísey ferry: every two hours, 2,000 ISK return. The fare Húsavík - Goðafoss alone was not found: `null`, and the note says so.
+
+**Days of the week.** Tried with a start on each of the seven days and four pairs of flight hours. Landing on a Tuesday, day 5 falls on a Saturday (no bus 79); on a Sunday, day 7 does. The app says it, and the text of the route too. The other five days need no change.
+
+**What it gave.** Answers without a car with fewer than three trips: 476 to 466 of 29,700, with none 14 as before. The estimate said -82, but it had invented a cheap trip: the real one is in the high band (beds 86, food 54, tickets 49, local 5). It is proposed in 497 answers and first in 184.
+
+**Looked at** at 390x844: the card and a trip made for July, with days 4, 5, 6, 7 and 10 open: no page errors, nothing wider than the screen. Not looked at: the live map, a real phone.
+
+**Next:** 1. in spring the summer 2027 sheet, all four links; 2. photos for the 7 drafts (leads in `stato/foto.md`), first the church and the botanical garden of Akureyri for day 5; 3. `is-earth-lagoon` says 58 €, the 2026 sheet of opening hours (same site, `activities-and-opening-hours-summer-2026.pdf`) says 11,900 ISK, about 88 €. **Do not answer our programs:** wp.straeto.is, whalemuseum.is.
 
 ## Opening hours of Glaumbær, 28 December 2026
 

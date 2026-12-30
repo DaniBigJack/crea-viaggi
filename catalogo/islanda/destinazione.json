@@ -15,7 +15,7 @@
     "sources": ["https://open.er-api.com/v6/latest/EUR"],
     "checked_at": "2026-12-23"
   },
-  "text": "Cascate, vulcani, ghiacciai e sorgenti calde: il giro completo della Ring Road in auto, i Fiordi Occidentali e gli Highlands in 4x4, oppure Reykjavík e le isole Vestmann senza auto.",
+  "text": "Cascate, vulcani, ghiacciai e sorgenti calde: il giro completo della Ring Road in auto, i Fiordi Occidentali e gli Highlands in 4x4, oppure Reykjavík, il nord e le isole Vestmann senza auto.",
   "cover": "jokulsarlon",
   "categories": {
     "cascata": "Cascata",
@@ -257,7 +257,25 @@
         "search": "Vestmannaeyjar, Islanda",
         "sources": ["https://visitwestmanislands.com/general-information/", "https://guidetoiceland.is/travel-iceland/drive/heimaey"],
         "checked_at": "2026-12-26"
-      } }
+      } },
+    {
+      "id": "akureyri",
+      "name": "Akureyri",
+      "ll": [65.683, -18.09],
+      "sleep": {
+        "area": "In centro, vicino a Hafnarstræti e al porto",
+        "why": "Gli autobus di linea si fermano davanti a Hof, sul porto. Chiesa, negozi e ristoranti sono a pochi passi, e l'orto botanico a circa un chilometro e mezzo.",
+        "avoid": null,
+        "parking": null,
+        "busy": [6, 7, 8],
+        "search": "Akureyri, Islanda",
+        "sources": [
+          "https://guidetoiceland.is/travel-iceland/drive/akureyri",
+          "https://en.wikivoyage.org/wiki/Akureyri"
+        ],
+        "checked_at": "2026-12-30"
+      }
+    }
   ],
   "hubs": [{ "id": "landeyjahofn", "name": "Molo di Landeyjahöfn", "kind": "port", "ll": [63.5308, -20.117] }],
   "periods": [

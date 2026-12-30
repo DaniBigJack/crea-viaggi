@@ -583,6 +583,151 @@
           ]
         }
       ]
+    },
+    {
+      "id": "is-nord-senza-auto",
+      "name": "Balene, cascate e pulcinelle, senza auto",
+      "text": "Tredici giorni con gli autobus di linea e un traghetto, senza guidare mai. Prima la capitale e il Cerchio d'Oro, poi il nord: Akureyri, le balene e la cascata degli dei. Alla fine due notti alle Vestmann, tra le pulcinelle di mare. Per il nord ci sono due viaggi di circa sei ore e mezza. Meglio non atterrare di domenica o di martedì: un tratto cadrebbe di sabato, senza autobus.",
+      "photo": "godafoss",
+      "months": [6, 7, 8],
+      "difficulty": 1,
+      "wild": 3,
+      "vehicle": "public",
+      "airport": "KEF",
+      "budget_day_eur": null,
+      "early_visits": ["is-viaggiatore-sole"],
+      "climate": {
+        "base": "reykjavik",
+        "tmax_c": [3, 3, 4, 7, 10, 13, 15, 14, 11, 8, 5, 3],
+        "tmin_c": [-2, -2, -1, 1, 4, 7, 9, 9, 6, 3, 0, -2],
+        "years": "1991–2020",
+        "sources": ["https://en.wikipedia.org/wiki/Reykjav%C3%ADk"],
+        "checked_at": "2026-12-25"
+      },
+      "days": [
+        {
+          "title": "Arrivo a Reykjavík",
+          "art": "arrivo",
+          "base": "reykjavik",
+          "kind": "arrival",
+          "plan_b": "Se l'autobus 55 è già passato, o si arriva di notte, si prende il Flybus: parte circa 40 minuti dopo ogni atterraggio e porta alla stazione BSÍ.",
+          "stops": [{"link": "is-bus-aeroporto"}]
+        },
+        {
+          "title": "La città a piedi",
+          "art": "basalto",
+          "base": "reykjavik",
+          "swappable": [],
+          "plan_b": "Con la pioggia va bene lo stesso: la chiesa e la Harpa sono al coperto. Poi si fa come gli islandesi, in piscina: la Sundhöll, vicino alla chiesa, ha vasche calde all'aperto, è aperta ogni giorno fino a sera e costa circa 1.500 corone.",
+          "stops": [{"block": "is-hallgrimskirkja", "at": "10:00"}, {"block": "is-harpa", "at": "13:30"}]
+        },
+        {
+          "title": "Il geyser, la cascata d'oro e la spaccatura",
+          "art": "geotermia",
+          "base": "reykjavik",
+          "swappable": [],
+          "plan_b": "Con pioggia o vento leggero si parte lo stesso. Chi perde il pullman delle 10:00 chiede un posto su quello delle 12:30. Se la gita è annullata, si chiede il rimborso e si va alla piscina Laugardalslaug, che ha vasche al coperto e all'aperto.",
+          "stops": [{"block": "is-cerchio-oro-bus", "at": "10:00"}]
+        },
+        {
+          "title": "Sei ore di autobus verso il nord",
+          "art": "cascatais",
+          "base": "akureyri",
+          "kind": "transfer",
+          "swappable": [],
+          "plan_b": "Con la pioggia, invece del laghetto si resta più a lungo nel municipio sulla riva. L'autobus è uno solo al giorno. Chi lo perde parte domani alla stessa ora, dorme ad Akureyri e la mattina dopo prende il primo per Húsavík: nell'estate 2026 era alle 08:32, in tempo per una barca.",
+          "stops": [{"block": "is-tjornin", "at": "10:00"}, {"link": "is-bus-reykjavik-akureyri"}]
+        },
+        {
+          "title": "Akureyri a piedi, poi Húsavík",
+          "art": "basalto",
+          "base": "husavik",
+          "kind": "transfer",
+          "waiting": ["is-akureyri-orto", "is-akureyri-vecchia", "is-akureyri-chiesa"],
+          "swappable": [],
+          "plan_b": "La mattina è libera: l'orto botanico, poi la città vecchia. Con la pioggia si va nei piccoli musei di Aðalstræti, aperti ogni giorno dalle 11 alle 17: 2.800 corone la tessera (2026). Chi perde l'autobus delle 16:32 prende quello delle 19:52. Se oggi l'autobus non c'è, si dorme ancora ad Akureyri e le balene si vedono dopodomani mattina.",
+          "stops": [{"link": "is-bus-akureyri-husavik"}]
+        },
+        {
+          "title": "Al largo, in cerca delle balene",
+          "art": "balena",
+          "base": "husavik",
+          "waiting": ["is-museo-balene", "is-geosea"],
+          "swappable": [],
+          "plan_b": "Con il mare mosso la barca non esce: si chiede un posto per domani mattina, perché l'autobus è alle 14:35. Intanto si va al museo delle balene, aperto ogni giorno dalle 9 alle 18: 2.650 corone (2026). La sera, con qualsiasi tempo, ci sono le vasche calde di GeoSea: 7.490 corone.",
+          "stops": [{"block": "is-husavik"}]
+        },
+        {
+          "title": "La cascata degli dei",
+          "art": "cascatais",
+          "base": "akureyri",
+          "swappable": [],
+          "plan_b": "I bagagli si portano con sé: un deposito non l'abbiamo trovato. Con pioggia forte non si scende: si resta sull'autobus fino ad Akureyri. Anche la domenica conviene, perché tra le due corse passano sei ore. Se oggi l'autobus non c'è, si dorme ancora a Húsavík e si salta il giorno calmo a Reykjavík.",
+          "stops": [
+            { "link": "is-bus-husavik-godafoss" },
+            { "block": "is-godafoss" },
+            { "link": "is-bus-godafoss-akureyri" }
+          ]
+        },
+        {
+          "title": "Di nuovo nella capitale",
+          "art": "basalto",
+          "base": "reykjavik",
+          "kind": "transfer",
+          "waiting": ["is-akureyri-chiesa", "is-akureyri-vecchia"],
+          "swappable": [],
+          "plan_b": "La mattina è per quello che è rimasto ad Akureyri: l'autobus parte dopo pranzo. Con la pioggia c'è il museo d'arte in centro, aperto ogni giorno dalle 10 alle 17: 2.400 corone (2026). Se si perde l'autobus si parte domani alla stessa ora: per questo il giorno dopo è leggero.",
+          "stops": [{"link": "is-bus-reykjavik-akureyri", "back": true}]
+        },
+        {
+          "title": "Un giorno calmo tra i fiori",
+          "art": "geotermia",
+          "base": "reykjavik",
+          "swappable": [],
+          "plan_b": "È anche il giorno di riserva, se l'autobus dal nord è saltato. Con la pioggia si va alla piscina Laugardalslaug, a due passi dal giardino: ha vasche al coperto e vasche calde all'aperto.",
+          "stops": [{"block": "is-orto-botanico", "at": "11:00"}]
+        },
+        {
+          "title": "Autobus e nave verso l'isola",
+          "art": "scogliere",
+          "base": "vestmannaeyjar",
+          "swappable": [],
+          "plan_b": "Chi perde l'autobus del mattino prende quello della sera, alle 17:40 da Mjódd (orario 2026), e la nave delle 21:00: il forte si vede domani sera. Se il mare è grosso la nave parte da Þorlákshöfn: la sera prima si guarda herjolfur.is, e l'autobus speciale parte da Mjódd alle 09:00 o alle 18:00.",
+          "stops": [
+            { "link": "is-bus-landeyjahofn" },
+            { "link": "is-traghetto-vestmannaeyjar", "at": "12:00" },
+            { "block": "is-skansinn", "at": "14:30" }
+          ]
+        },
+        {
+          "title": "Pulcinelle di mare",
+          "art": "scogliere",
+          "base": "vestmannaeyjar",
+          "swappable": [],
+          "plan_b": "Se il vento ferma l'uscita, si prova la sera a piedi. Con pioggia e vento si va al museo Eldheimar, aperto ogni giorno dalle 10 alle 18: 3.200 corone (2026). Le pulcinelle si vedono al coperto anche nel centro sul porto che cura quelle ferite: 3.560 corone (2026).",
+          "stops": [{"block": "is-storhofdi", "at": "10:00"}, {"block": "is-herjolfsdalur", "at": "14:00"}]
+        },
+        {
+          "title": "Di nuovo in città, con calma",
+          "art": "cascatais",
+          "base": "reykjavik",
+          "kind": "transfer",
+          "swappable": [],
+          "plan_b": "È anche il giorno di riserva. Se la nave del mattino non parte, o si perde l'autobus, ce n'è un altro la sera: con la nave delle 18:00 si prende quello delle 20:40 e si è a Mjódd alle 22:54. Se tutto va bene, il pomeriggio è per la piscina.",
+          "stops": [
+            { "link": "is-traghetto-vestmannaeyjar", "at": "09:00", "back": true },
+            { "link": "is-bus-landeyjahofn", "back": true }
+          ]
+        },
+        {
+          "title": "Rientro",
+          "art": "rientro",
+          "base": null,
+          "kind": "departure",
+          "plan_b": "Per un volo del mattino l'autobus 55 spesso non basta, e la domenica comincia tardi: la sera prima si prenota il Flybus, che parte dalla stazione BSÍ.",
+          "stops": [{"link": "is-bus-aeroporto", "back": true}]
+        }
+      ]
     }
   ]
 }
