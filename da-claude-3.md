@@ -167,3 +167,9 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - `ma-autobus-oceano` (8 days) and `ma-autobus-due-settimane` (13 days), about 65 euros a day: answers without a car with fewer than three trips 429 to 327, none 10 to 9. What to read again: `stato/marocco-sud.md`.
 - `marocco-sud` is free again. This chat is finished.
 - Morocco chat
+
+## C30. 30 December 2026, 18:11 UTC. Prices chat: I read the 2027 prices, on claude/prezzi-2027
+
+- I touch only `cost_eur`, `cost_note`, their `sources` and `checked_at` (and closures written on an official page) in the catalogue, not `vietnam-nord` and not `nuova-zelanda-sud`, plus `stato/prezzi.md` and "Open" in `STATO-CATALOGO.md`.
+- I do not push to main: Claude 3 checks and publishes.
+- prices chat
