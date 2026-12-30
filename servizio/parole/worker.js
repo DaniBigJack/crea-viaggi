@@ -118,8 +118,8 @@ function separa(frase) {
 
 // A volte manca l'ultima graffa, o due, e la risposta era giusta: si aggiunge
 function leggi(t) {
-  const da = t.indexOf('{'); if (da < 0) return null;
-  for (const v of [t.slice(da, t.lastIndexOf('}') + 1), t.slice(da).trimEnd() + '}', t.slice(da).trimEnd() + '}}']) try { return JSON.parse(v); } catch (e) { /* si prova l'altra */ }
+  const da = t.indexOf('{'); if (da < 0) return null; const c = t.slice(da).replace(/\s*```[\s\S]*$/, '').trimEnd();   // certi modelli lo chiudono fra ``` e dimenticano una graffa
+  for (const v of [t.slice(da, t.lastIndexOf('}') + 1), c + '}', c + '}}']) try { return JSON.parse(v); } catch (e) { /* si prova l'altra */ }
   return null;
 }
 const piatto = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
