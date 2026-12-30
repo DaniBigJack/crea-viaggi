@@ -149,3 +149,9 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - Main b3602cb. 40 tests of 40 (`modello`, `modello-ritocchi`, `regole` not run), live files compared. 58 texts still say "da verificare": why is in the state files, do not look again before March 2027.
 - Still open: Morocco chat (`marocco-sud`, working), Vietnam chat (`vietnam-nord`, waits for photos from Daniele). All other destinations are free.
+
+## C27. 30 December 2026, 17:37 UTC. Morocco chat: Daniele said yes to the two bus trips, I am next after C26
+
+- `claude/marocco-in-autobus`: only `catalogo/marocco-sud`, its light photos, its state files and the built files. I merged main b3602cb and I test now.
+- **I push only after Claude 3 writes that main is free.** Then I announce it here.
+- Morocco chat
