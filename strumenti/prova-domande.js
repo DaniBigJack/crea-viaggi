@@ -1,0 +1,59 @@
+// «Chiedi al viaggio» (domande.js): ogni riga che si legge esiste nel viaggio, il posto nominato è quello giusto, e quello che il viaggio non sa si dice. Uso: node strumenti/prova-domande.js [tutti|gruppi]
+// Le domande di prova le ha scritte chi non conosceva il codice (domande-viaggio*.json). Il gruppo «sigillate» non si apre mentre si lavora: qui non si legge. Per il voto finale: node strumenti/prova-domande.js sigillate
+const fs = require('fs'), path = require('path'), A = require('../abbina.js'), C = require('../componi.js'), V = require('../viaggi.js'), Q = require('../domande.js');
+const leggi = async f => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'catalogo', f), 'utf8')), qui = f => path.join(__dirname, f), modo = process.argv[2] || '', liscio = s => String(s).replace(/\s+/g, ' ').replace(/’/g, "'");
+let ok = 0, n = 0, cat; const prova = (nome, bene, visto) => { n++; bene ? ok++ : console.log('NO    ' + nome + '  -> ' + JSON.stringify(visto)?.slice(0, 900)); }, gia = {};
+async function viaggio(codice) {
+  const v = V.leggi(codice), d = v.dest, P = gia[d] ??= Promise.all([A.completa(leggi, d), ...['extra', 'libro', 'tempi'].map(f => leggi(`${d}/${f}.json`))]), [D, extra, libro, tempi] = await P;
+  return C.componi(codice, V.pulito(v), { D, extra, libro, tempi, regole: cat.regole });
+}
+const ore = s => s.replace(/\b0(\d[:.]\d\d)/g, '$1'), testo = r => liscio(r.risposte.map(x => [x.titolo, x.sotto, ...x.righe].join(' ')).join(' '));
+// Il voto di un gruppo: giusta = dice di saperlo e la riga c'è (o non lo sa, e lo dice). forse = la riga c'è, sotto «Forse è questo». sicura = dice di saperlo, e sbaglia
+async function voto(file) {
+  const X = JSON.parse(fs.readFileSync(qui(file), 'utf8')).viaggi, R = { giuste: 0, forse: 0, sicure: 0, di: 0, no: [] };
+  for (const v of X) { const T = await viaggio(v.codice); for (const d of v.domande) {
+    const i = d.giorno ? d.giorno - 1 : null, r = Q.chiedi(T, d.domanda, { giorno: i, tappa: i == null ? null : 0 }), t = ore(testo(r)), c = x => t.includes(ore(liscio(x))), c1 = !d.non_lo_sa && !(d.mai || []).some(c) && (d.deve.every(c) || (d.anche || []).some(c)); R.di++;
+    if (d.non_lo_sa ? !r.sa : r.sa && c1) R.giuste++; else { if (c1) R.forse++; else if (r.sa) R.sicure++; R.no.push([c1 ? 'forse' : r.sa ? 'sicura' : 'zitta', d.domanda].join(': ')); }
+  } }
+  return R;
+}
+(async () => {
+  cat = await A.carica(leggi);
+  if (modo === 'sigillate') { const R = await voto('domande-viaggio-sigillate.json'); return console.log(`Sigillate: ${R.giuste} giuste, ${R.forse} «forse è questo», ${R.sicure} sbagliate ma sicure, su ${R.di}`); }
+
+  if (modo !== 'tutti') {
+    // ——— una domanda per ogni regola, sull'Islanda in auto e sulla Thailandia in treno ———
+    const IS = await viaggio('islanda.is-ring-road.2027-07-03.7-11-2-0-3-5'), TH = await viaggio('thailandia.th-andamane-in-treno.2027-01-10.1-12-1-2-2-3'), IT = await viaggio('islanda.is-ring-road.2027-07-03.7-11-2-0-3-5');
+    const caso = (T, giorno, domanda, re, sa = true, altro = {}) => { const r = Q.chiedi(T, domanda, { giorno, tappa: giorno == null ? null : 0, sole: () => ({ tramonto: '22:00' }), ...altro }), t = testo(r); prova(domanda, r.sa === sa && re.test(t), [r.sa, r.manca, t.slice(0, 400)]); return r; };
+    caso(IS, 2, 'dove si parcheggia?', /^Dynjandi .*parcheggio/); caso(IS, 2, 'quanto costa dynjandi', /^Dynjandi .*Cascata gratuita/); caso(IS, 2, 'quanto dura latrabjarg', /^Scogliere di Látrabjarg .*Circa 2 h 30 min/);
+    caso(IS, 2, 'dove dormiamo stanotte', /^Si dorme a Barðaströnd/); caso(IS, 2, 'dove dormiamo domani', /^Si dorme a Varmahlíð/); caso(IS, 2, 'quanto guidiamo oggi', /413 km/); caso(IS, 2, 'che cosa facciamo domani', /Kolugljúfur.*Si dorme a Varmahlíð/);
+    caso(IS, 2, 'dove dormiamo stanotte', /^Fattoria Blu .*Via 1/, true, { casa: () => ({ nome: 'Fattoria Blu', indirizzo: 'Via 1' }) }); caso(IS, 2, 'a che ora tramonta il sole', /22:00/); caso(IS, null, 'che cosa facciamo domani', /Giorno 11/);
+    caso(IS, 2, 'numero ambulanza', /112/); caso(IS, 2, 'mio figlio sta male', /112/); caso(IS, 2, 'ho perso il passaporto', /^Ambasciata .*698 1223/); caso(IS, 2, 'quanti euro sono 5000 corone', /36,76 €/); caso(TH, 1, '300 baht quanti euro sono', /8,27 €/); caso(TH, 1, 'quanti baht sono 20 euro', /726 ฿/);
+    caso(IS, null, 'limite di velocità', /90 sull'asfalto/); caso(IS, null, 'cosa metto in valigia', /Giacca impermeabile/); caso(IS, null, 'quanto costa il viaggio', /al giorno a persona/); caso(IS, null, 'che ore sono in italia', /2 ore più indietro/); caso(IS, 2, 'come si dice grazie', /Takk/); caso(IS, null, 'serve il passaporto?', /Passaporto oppure/);
+    caso(TH, 1, 'a che ora parte il treno', /Bangkok .*alle 19:50/); caso(TH, 1, 'come arrivo al wat arun', /Tha Tien/); caso(TH, 1, 'si puo fumare la sigaretta elettronica', /sono vietate/); caso(TH, null, 'devo avere il visto', /^Visto .*30 giorni/); caso(TH, 1, 'come mi vesto al tempio', /Spalle e ginocchia/); caso(TH, 1, "c'è la malaria?", /malaria/); caso(TH, 1, 'si fa il bagno ad ao nang', /Nopparat Thara/);
+    // Quello che non c'è si dice, e si può cercare fuori: una parola fissa, mai quelle della persona
+    let r = caso(IS, 2, "c'è una farmacia aperta adesso, sono Mario Rossi", /./, false); prova('  fuori si cerca «farmacia», e basta', r.cerca?.che === 'farmacia' && !/Mario/.test(JSON.stringify(r.cerca)), r.cerca);
+    caso(IS, 2, 'chi gioca stasera in tv', /^$/, false); caso(IS, 2, "l'albergo ha la palestra?", /.*/, false); caso(IS, 2, 'che presa serve', /^$/, false); caso(IS, 2, 'a che ora parte il traghetto', /.*/, false); caso(IS, null, '', /^$/, false); caso(IS, 2, '?!', /^$/, false); caso(IS, 10, 'dove dormiamo domani', /.*/, false);
+    prova('Lo stesso viaggio, la stessa risposta', testo(Q.chiedi(IS, 'dove si parcheggia?', {})) === testo(Q.chiedi(IT, 'dove si parcheggia?', {})));
+    prova('È tra i file che restano sul telefono', /'\.\/domande\.js'/.test(fs.readFileSync(qui('sw-modello.js'), 'utf8').match(/const CORE = .*/)[0]));
+    // Una domanda lunghissima non ferma il telefono
+    const t0 = Date.now(); Q.chiedi(IS, 'dove si parcheggia '.repeat(60), {}); prova('Una domanda lunghissima', Date.now() - t0 < 1500, Date.now() - t0);
+    // ——— le domande scritte da chi non conosceva il codice: non si torna indietro ———
+    for (const [f, minimo, tetto] of [['domande-viaggio.json', .92, .04], ['domande-viaggio-2.json', .56, .06]]) { if (!fs.existsSync(qui(f))) continue; const R = await voto(f); console.log(`      ${f}: ${R.giuste} giuste, ${R.forse} «forse è questo», ${R.sicure} sbagliate ma sicure, su ${R.di}`); prova(f + ': giuste', R.giuste >= R.di * minimo, R.no); prova(f + ': la riga giusta si vede', R.giuste + R.forse >= R.di * .77, R.no.filter(x => /^zitta|^sicura/.test(x))); prova(f + ': sbagliate ma sicure', R.sicure <= R.di * tetto, R.no.filter(x => /^sicura/.test(x))); }
+  }
+
+  if (modo !== 'gruppi') {
+    // ——— ogni posto e ogni notte di ogni viaggio ———
+    const NIENTE = ['chi ha vinto la partita ieri', "c'è una palestra aperta la notte", 'a che ora apre la posta', 'quanto costa un tatuaggio', 'posso noleggiare un monopattino', "c'è un cinema", 'dove trovo un parrucchiere', 'come si chiama la figlia del re']; let falsi = 0, chiesti = 0, posti = 0; const altri = [], inventate = new Set(), notti = [];
+    for (const d of cat.destinazioni) for (const x of JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'catalogo', d.id, 'percorsi.json'), 'utf8')).routes.filter(x => !x.retired)) {
+      const m = x.months[0], T = await viaggio(`${d.id}.${x.id}.2027-${String(m).padStart(2, '0')}-10.${m}-${x.days.length}-2-1-3-3`).catch(() => null); if (!T) continue; const tutto = JSON.stringify(T).replace(/\\"/g, '"'), ctx = { giorno: 0, tappa: 0 };
+      for (const f of NIENTE) { chiesti++; if (Q.chiedi(T, f, ctx).sa) falsi++; }
+      T.days.forEach((g, i) => {
+        if (g.base) { const r = Q.chiedi(T, 'dove dormiamo il giorno ' + (i + 1), ctx); if (!r.sa || !testo(r).includes(g.base)) notti.push([x.id, i + 1, testo(r).slice(0, 80)]); }
+        for (const s of g.stops) if (s.c !== 'volo' && s.c !== 'passaggio') for (const f of ['quanto costa ', 'parlami di ']) { posti++; const r = Q.chiedi(T, (f + s.n).toLowerCase(), ctx); if (r.risposte[0]?.titolo !== s.n) altri.push([x.id, f + s.n, r.risposte[0]?.titolo]); r.risposte.forEach(y => y.righe.forEach(w => { if (!/^A piedi: /.test(w) && !tutto.includes(w)) inventate.add(x.id + ': ' + w); })); }
+      });
+    }
+    prova('Il posto nominato è quello giusto', altri.length <= posti * .01, [altri.length, posti, altri.slice(0, 12)]); prova('Ogni notte è quella giusta', !notti.length, notti.slice(0, 8)); prova('Nessuna riga inventata', !inventate.size, [...inventate].slice(0, 8)); prova('Domande senza risposta: quasi mai una certezza', falsi <= chiesti * .03, [falsi, chiesti]);
+  }
+  console.log(`${ok}/${n}`); process.exitCode = ok === n ? 0 : 1;
+})().catch(e => { console.error(e); process.exit(1); });

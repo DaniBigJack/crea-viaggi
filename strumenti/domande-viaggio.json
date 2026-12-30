@@ -1,0 +1,872 @@
+{
+ "leggimi": "Domande vere per provare «Chiedi al viaggio»: metà aperta, da usare per migliorare. Ogni «deve» è copiato dal catalogo e deve comparire nella risposta (tutti). «mai»: se compare, la risposta è sbagliata o confonde. «non_lo_sa»: il viaggio non lo sa, e l'unica risposta giusta è dirlo. «giorno»: il giorno del viaggio in cui si chiede, null = prima di partire. Le ore sono senza lo zero davanti: «7:30» vale anche per «07:30».",
+ "viaggi": [
+  {
+   "codice": "lapponia-finlandese.fi-inari-sami.2027-03-02.3-5-2-0-4-3",
+   "domande": [
+    {
+     "giorno": 1,
+     "domanda": "come si dice grazie qui",
+     "deve": [
+      "Kiitos"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione phrases, thanks"
+    },
+    {
+     "giorno": 1,
+     "domanda": "dove dormiamo stasera",
+     "deve": [
+      "Inari"
+     ],
+     "mai": [
+      "Nel villaggio, vicino alla fermata del bus"
+     ],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 1 base inari"
+    },
+    {
+     "giorno": 2,
+     "domanda": "mio marito sta male, che numero ha il medico più vicino a inari?",
+     "deve": [
+      "+358 40 770 9187"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione emergency, centro sanitario di Ivalo, per Inari e Saariselkä"
+    },
+    {
+     "giorno": 3,
+     "domanda": "quanto costa il museo",
+     "deve": [
+      "18 €"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi fi-siida cost_note"
+    },
+    {
+     "giorno": 3,
+     "domanda": "non c'è un bus normale per saariselkä invece del taxi? costa troppo",
+     "deve": [
+      "non abbiamo trovato orari certi"
+     ],
+     "mai": [
+      "quasi due ore prima del volo"
+     ],
+     "non_lo_sa": false,
+     "perche": "collegamenti fi-inari-saariselka text. Trappola: il bus dell'aeroporto è un'altra corsa"
+    },
+    {
+     "giorno": 3,
+     "domanda": "stasera si vede l'aurora??",
+     "deve": [
+      "nessuno la può promettere"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi fi-lago-inari text"
+    },
+    {
+     "giorno": 4,
+     "domanda": "siamo in due, quanto spendiamo in tutto per il passaggio fino a Saariselkä oggi?",
+     "deve": [
+      "190 €"
+     ],
+     "mai": [
+      "40 € a persona"
+     ],
+     "non_lo_sa": false,
+     "perche": "collegamenti fi-inari-saariselka cost_note"
+    },
+    {
+     "giorno": 4,
+     "domanda": "quanto costa fare la sauna a saariselka?",
+     "deve": [],
+     "mai": [
+      "18 €",
+      "95 €"
+     ],
+     "non_lo_sa": true,
+     "perche": "nessun prezzo di saune; packing dice solo di portare il costume"
+    },
+    {
+     "giorno": 4,
+     "domanda": "c'è una farmacia aperta adesso?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "farmacie e orari non ci sono"
+    },
+    {
+     "giorno": 5,
+     "domanda": "quanto prima del volo passa il bus dagli alberghi",
+     "deve": [
+      "quasi due ore prima del volo"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "collegamenti fi-ivalo-saariselka text"
+    }
+   ]
+  },
+  {
+   "codice": "giappone-kansai.jp-kyoto-nara-osaka.2027-11-10.11-8-1-1-1-3",
+   "domande": [
+    {
+     "giorno": null,
+     "domanda": "che spine usano in giappone? devo comprare l'adattatore",
+     "deve": [
+      "due lamelle piatte"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione packing presa"
+    },
+    {
+     "giorno": null,
+     "domanda": "partiamo il 10 novembre, le foglie rosse ci sono già a Kyoto?",
+     "deve": [
+      "seconda metà di novembre"
+     ],
+     "mai": [
+      "inizio di aprile"
+     ],
+     "non_lo_sa": false,
+     "perche": "destinazione good_to_know mesi 11-12"
+    },
+    {
+     "giorno": null,
+     "domanda": "l'acqua del rubinetto in Giappone si può bere?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "acqua da bere non c'è in destinazione.json"
+    },
+    {
+     "giorno": 2,
+     "domanda": "domani a che ora andiamo a fuscimi inari?",
+     "deve": [
+      "7:30"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 3, jp-fushimi-inari at"
+    },
+    {
+     "giorno": 3,
+     "domanda": "nei posti piccoli prendono la carta?",
+     "deve": [
+      "si paga solo in contanti"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione good_to_know"
+    },
+    {
+     "giorno": 3,
+     "domanda": "quanto ci vuole a fare tutto il giro dei portali rossi",
+     "deve": [
+      "il giro completo chiede 2–3 ore"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi jp-fushimi-inari text"
+    },
+    {
+     "giorno": 5,
+     "domanda": "quanto costa il treno da uji a nara",
+     "deve": [
+      "Non abbiamo trovato il prezzo da Uji"
+     ],
+     "mai": [
+      "680 yen"
+     ],
+     "non_lo_sa": false,
+     "perche": "collegamenti jp-treno-uji-nara cost_note. Trappola: 720 yen è da Kyoto, 680 è Nara-Osaka"
+    },
+    {
+     "giorno": 6,
+     "domanda": "mi consigli un sushi buono vicino all'albergo",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "nessun ristorante nel catalogo"
+    },
+    {
+     "giorno": 6,
+     "domanda": "stanotte dove dormiamo?",
+     "deve": [
+      "Osaka"
+     ],
+     "mai": [
+      "Il parco dei cervi è a cinque minuti a piedi"
+     ],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 6 base osaka"
+    },
+    {
+     "giorno": 8,
+     "domanda": "quanto ci mette il treno per l'aeroporto da qui",
+     "deve": [
+      "circa 40 minuti"
+     ],
+     "mai": [
+      "tra l'aeroporto e la stazione di Kyoto"
+     ],
+     "non_lo_sa": false,
+     "perche": "collegamenti jp-treno-kix-osaka text. Trappola: da Kyoto sono 70 minuti"
+    }
+   ]
+  },
+  {
+   "codice": "egitto-nilo.eg-luxor-assuan.2027-02-14.2-8-0-1-2-3",
+   "domande": [
+    {
+     "giorno": null,
+     "domanda": "a febbraio la sera fa freddo a luxor? che mi porto",
+     "deve": [
+      "felpa calda"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione packing felpa, mesi 12-2"
+    },
+    {
+     "giorno": null,
+     "domanda": "come mai nel giro non c'è abu simbel?",
+     "deve": [
+      "vicina al confine con il Sudan"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione good_to_know"
+    },
+    {
+     "giorno": null,
+     "domanda": "i biglietti del treno assuan luxor li posso gia comprare? da quando si trovano",
+     "deve": [
+      "da 15 giorni prima"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "collegamenti eg-treno-assuan-luxor warning"
+    },
+    {
+     "giorno": 3,
+     "domanda": "quanto costa il giro in mongolfiera?",
+     "deve": [],
+     "mai": [
+      "750 lire egiziane",
+      "300-600 lire egiziane l'ora"
+     ],
+     "non_lo_sa": true,
+     "perche": "la mongolfiera non c'è nel catalogo"
+    },
+    {
+     "giorno": 3,
+     "domanda": "la tomba di tutankamon è compresa nel biglietto?",
+     "deve": [
+      "Tutankhamon 700"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi eg-valle-re cost_note"
+    },
+    {
+     "giorno": 4,
+     "domanda": "quanto do di mancia all'autista di oggi?",
+     "deve": [
+      "100-300 all'autista"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione good_to_know mance"
+    },
+    {
+     "giorno": 4,
+     "domanda": "dopo i due templi torniamo a luxor a dormire o no?",
+     "deve": [
+      "Assuan"
+     ],
+     "mai": [
+      "Sulla riva est"
+     ],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 4 base assuan"
+    },
+    {
+     "giorno": 5,
+     "domanda": "la barca per l'isola si paga a testa?",
+     "deve": [
+      "per barca e non a persona"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "collegamenti eg-taxi-barca-file warning"
+    },
+    {
+     "giorno": 5,
+     "domanda": "il museo nubiano riapre stasera? oggi è giovedi",
+     "deve": [
+      "fuori dal Ramadan"
+     ],
+     "mai": [
+      "il museo di solito riapre la sera"
+     ],
+     "non_lo_sa": false,
+     "perche": "blocchi eg-museo-nubiano warning. Trappola: il 18 febbraio 2027 è Ramadan, il plan_b del giorno 5 non lo dice"
+    },
+    {
+     "giorno": 8,
+     "domanda": "il nostro volo è in orario?",
+     "deve": [],
+     "mai": [
+      "Con un volo la mattina si va dritti in aeroporto"
+     ],
+     "non_lo_sa": true,
+     "perche": "lo stato dei voli non c'è"
+    }
+   ]
+  },
+  {
+   "codice": "tatra-cracovia.pl-cracovia-zakopane-inverno.2027-02-09.2-6-0-0-2-3",
+   "domande": [
+    {
+     "giorno": null,
+     "domanda": "a che ora possiamo entrare in camera il primo giorno?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "orari dell'albergo non ci sono"
+    },
+    {
+     "giorno": null,
+     "domanda": "a zakopane in che zona conviene prendere l'albergo senza macchina?",
+     "deve": [
+      "tra via Krupówki e la stazione"
+     ],
+     "mai": [
+      "Nella città vecchia o a Kazimierz"
+     ],
+     "non_lo_sa": false,
+     "perche": "destinazione bases zakopane sleep.area"
+    },
+    {
+     "giorno": 1,
+     "domanda": "cos'è sta tromba che suona ogni ora in piazza?",
+     "deve": [
+      "hejnał"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi pl-rynek text"
+    },
+    {
+     "giorno": 2,
+     "domanda": "quanto costa vedere le tombe dei re?",
+     "deve": [
+      "14 złoty"
+     ],
+     "mai": [
+      "10 złoty"
+     ],
+     "non_lo_sa": false,
+     "perche": "blocchi pl-wawel-cattedrale cost_note"
+    },
+    {
+     "giorno": 3,
+     "domanda": "a che altezza è zakopane",
+     "deve": [
+      "tra 800 e 1.100 metri"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione good_to_know"
+    },
+    {
+     "giorno": 4,
+     "domanda": "si può fare un sentiero in montagna oggi con la neve o è pericoloso?",
+     "deve": [
+      "sentieri di montagna"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione good_to_know mesi 11-5 e percorsi text: il viaggio non li prevede"
+    },
+    {
+     "giorno": 4,
+     "domanda": "oggi è venerdì, villa koliba fino a che ora è aperta?",
+     "deve": [
+      "dalle 11 alle 19"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi pl-koliba warning. Trappola: gli altri giorni dalle 9 alle 17"
+    },
+    {
+     "giorno": 4,
+     "domanda": "quanto costa lo skipass a zakopane",
+     "deve": [],
+     "mai": [
+      "28 złoty",
+      "11 złoty"
+     ],
+     "non_lo_sa": true,
+     "perche": "sci e skipass non ci sono"
+    },
+    {
+     "giorno": 5,
+     "domanda": "l'oscypek che vendono adesso al mercato è quello vero di pecora?",
+     "deve": [
+      "si vende fino a ottobre"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi pl-mercato text"
+    },
+    {
+     "giorno": 6,
+     "domanda": "a che ora è il treno per l'aeroporto oggi",
+     "deve": [
+      "13:00"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 6, pl-treno-aeroporto at"
+    }
+   ]
+  },
+  {
+   "codice": "islanda.is-costa-sud.2027-06-12.6-6-2-0-3-3",
+   "domande": [
+    {
+     "giorno": null,
+     "domanda": "a quanto si può andare in macchina fuori dai paesi",
+     "deve": [
+      "90 sull'asfalto"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione driving.rules"
+    },
+    {
+     "giorno": null,
+     "domanda": "con la macchina normale possiamo fare anche le strade F?",
+     "deve": [
+      "solo con un 4x4 adatto"
+     ],
+     "mai": [
+      "Tutto su strade per auto normali"
+     ],
+     "non_lo_sa": false,
+     "perche": "destinazione driving.rules. Trappola: la frase sulle auto normali vale per le strade del viaggio"
+    },
+    {
+     "giorno": null,
+     "domanda": "in islanda le prese sono come le nostre?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "prese non ci sono in destinazione.json"
+    },
+    {
+     "giorno": null,
+     "domanda": "devo cambiare i soldi o basta la carta?",
+     "deve": [
+      "Si paga quasi tutto così"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione packing carta"
+    },
+    {
+     "giorno": 1,
+     "domanda": "domani cosa si vede",
+     "deve": [
+      "Gullfoss",
+      "Strokkur",
+      "Seljalandsfoss"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 2, stops"
+    },
+    {
+     "giorno": 1,
+     "domanda": "in che paese abbiamo l'albergo stanotte?",
+     "deve": [
+      "Hella"
+     ],
+     "mai": [
+      "Hali è a 13 km da Jökulsárlón"
+     ],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 1 base hella"
+    },
+    {
+     "giorno": 3,
+     "domanda": "mia mamma cammina poco, può fare svartifoss?",
+     "deve": [
+      "si ferma alla cascata"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi is-svartifoss text"
+    },
+    {
+     "giorno": 3,
+     "domanda": "che tempo fa domani",
+     "deve": [
+      "vedur.is"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione good_to_know: il viaggio non sa le previsioni ma dice dove guardarle"
+    },
+    {
+     "giorno": 4,
+     "domanda": "se domani c'è la luce rossa alla spiaggia cosa facciamo invece?",
+     "deve": [
+      "si va direttamente a Skógafoss"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 5 plan_b"
+    },
+    {
+     "giorno": 5,
+     "domanda": "quanto costa entrare alla blue lagoon?",
+     "deve": [],
+     "mai": [
+      "1.000 corone"
+     ],
+     "non_lo_sa": true,
+     "perche": "la Blue Lagoon non è nel viaggio"
+    }
+   ]
+  },
+  {
+   "codice": "marocco-sud.ma-dune-e-kasbah.2027-10-05.10-10-1-2-4-3",
+   "domande": [
+    {
+     "giorno": null,
+     "domanda": "mi basta la carta d'identità?",
+     "deve": [
+      "la carta d'identità non basta"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione entry.documents e packing passaporto"
+    },
+    {
+     "giorno": null,
+     "domanda": "posso bere un bicchiere di vino a cena e poi guidare?",
+     "deve": [
+      "Tasso alcolico massimo: zero"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione driving.rules"
+    },
+    {
+     "giorno": 1,
+     "domanda": "che autobus va dall'aeroporto alla piazza?",
+     "deve": [
+      "L19"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione airports RAK to_town"
+    },
+    {
+     "giorno": 1,
+     "domanda": "il giardino majorel domani lo paghiamo all'entrata?",
+     "deve": [
+      "I biglietti si comprano solo online"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi ma-majorelle warning"
+    },
+    {
+     "giorno": 3,
+     "domanda": "telouet si può visitare dopo il terremoto?",
+     "deve": [
+      "si entra solo nelle parti indicate dal custode"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi ma-telouet warning"
+    },
+    {
+     "giorno": 4,
+     "domanda": "possiamo guidare anche dopo il tramonto se facciamo tardi",
+     "deve": [
+      "Non si guida di notte fuori dalle città"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione driving.rules"
+    },
+    {
+     "giorno": 5,
+     "domanda": "oggi si guida tanto?",
+     "deve": [
+      "È la giornata di guida più lunga"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 5 plan_b"
+    },
+    {
+     "giorno": 6,
+     "domanda": "quanto costa dormire in tenda nel deserto",
+     "deve": [
+      "60-90 €"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi ma-erg-chebbi cost_note. Trappola: 21 € è il giro in dromedario"
+    },
+    {
+     "giorno": 6,
+     "domanda": "l'albergo di merzouga ha la piscina?",
+     "deve": [],
+     "mai": [
+      "quasi tutti organizzano i cammelli"
+     ],
+     "non_lo_sa": true,
+     "perche": "l'albergo non è nel viaggio, solo la zona"
+    },
+    {
+     "giorno": 7,
+     "domanda": "dove si mangia una buona tajine a nkob?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "nessun ristorante nel catalogo"
+    }
+   ]
+  },
+  {
+   "codice": "turchia-licia.tr-costa-licia.2027-06-05.6-8-0-2-2-3",
+   "domande": [
+    {
+     "giorno": null,
+     "domanda": "serve l'adattatore x le prese in turchia?",
+     "deve": [
+      "europee, a 220 volt"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione good_to_know"
+    },
+    {
+     "giorno": null,
+     "domanda": "i giga che ho in europa valgono anche in turchia o mi arriva una bolletta assurda?",
+     "deve": [
+      "non coprono la Turchia"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione good_to_know"
+    },
+    {
+     "giorno": 1,
+     "domanda": "quanto si lascia di mancia al ristorante",
+     "deve": [
+      "tra il 10 e il 15%"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione good_to_know"
+    },
+    {
+     "giorno": 2,
+     "domanda": "alle fiamme stasera si trova da bere?",
+     "deve": [
+      "Alle fiamme non c'è acqua"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi tr-yanartas warning"
+    },
+    {
+     "giorno": 3,
+     "domanda": "un ristorante di pesce buono a kas?",
+     "deve": [],
+     "mai": [
+      "Un porto di pescatori"
+     ],
+     "non_lo_sa": true,
+     "perche": "nessun ristorante nel catalogo"
+    },
+    {
+     "giorno": 3,
+     "domanda": "si beve l'acqua del rubinetto qui?",
+     "deve": [
+      "acqua non è potabile"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione entry.health"
+    },
+    {
+     "giorno": 5,
+     "domanda": "quanto costa la tomba di aminta",
+     "deve": [
+      "3 €"
+     ],
+     "mai": [
+      "5 €"
+     ],
+     "non_lo_sa": false,
+     "perche": "blocchi tr-tombe-fethiye cost_note"
+    },
+    {
+     "giorno": 5,
+     "domanda": "a xantos c'è un posto dove lasciare gli zaini?",
+     "deve": [
+      "un deposito a Xanthos non è stato trovato"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 5 plan_b. Trappola"
+    },
+    {
+     "giorno": 7,
+     "domanda": "quanto dura il pulman per antalya",
+     "deve": [
+      "3 ore e mezza"
+     ],
+     "mai": [
+      "2 ore e 40 minuti"
+     ],
+     "non_lo_sa": false,
+     "perche": "collegamenti tr-bus-fethiye-antalya text"
+    },
+    {
+     "giorno": 7,
+     "domanda": "c'è qualche concerto stasera ad antalya?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "eventi della sera non ci sono"
+    }
+   ]
+  },
+  {
+   "codice": "costa-rica.cr-vulcano-nuvole-pacifico.2027-02-13.2-8-1-2-3-4",
+   "domande": [
+    {
+     "giorno": 2,
+     "domanda": "c'è un ramo piantato in mezzo alla strada, che vuol dire?",
+     "deve": [
+      "vuol dire buca o pericolo"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione driving.rules"
+    },
+    {
+     "giorno": 2,
+     "domanda": "quanto costa la cascata la fortuna",
+     "deve": [
+      "20 $"
+     ],
+     "mai": [
+      "18 $"
+     ],
+     "non_lo_sa": false,
+     "perche": "blocchi cr-cascata-fortuna cost_note"
+    },
+    {
+     "giorno": 3,
+     "domanda": "quanto costano le terme?",
+     "deve": [
+      "da circa 40 a 90 $"
+     ],
+     "mai": [
+      "15 $"
+     ],
+     "non_lo_sa": false,
+     "perche": "blocchi cr-terme cost_note"
+    },
+    {
+     "giorno": 3,
+     "domanda": "possiamo lasciare gli zaini in macchina mentre camminiamo?",
+     "deve": [
+      "non si lascia niente"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione entry.safety, blocchi cr-carara warning"
+    },
+    {
+     "giorno": 3,
+     "domanda": "dove possiamo cenare a la fortuna spendendo poco",
+     "deve": [],
+     "mai": [
+      "ostelli e alberghi semplici"
+     ],
+     "non_lo_sa": true,
+     "perche": "nessun ristorante nel catalogo"
+    },
+    {
+     "giorno": 4,
+     "domanda": "entro che ora dobbiamo partire per monteverde?",
+     "deve": [
+      "Si parte entro le 12"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 4 plan_b"
+    },
+    {
+     "giorno": 5,
+     "domanda": "lo vediamo il quetzal oggi?",
+     "deve": [
+      "vederlo è una fortuna"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi cr-monteverde text"
+    },
+    {
+     "giorno": 5,
+     "domanda": "a santa elena c'è una lavanderia?",
+     "deve": [],
+     "mai": [
+      "Dopo le 21 chiude gran parte dei locali"
+     ],
+     "non_lo_sa": true,
+     "perche": "lavanderie non ci sono"
+    },
+    {
+     "giorno": 5,
+     "domanda": "biglietto della foresta di monteverde quanto viene",
+     "deve": [
+      "il prezzo si legge sul sito della riserva"
+     ],
+     "mai": [
+      "18 $"
+     ],
+     "non_lo_sa": false,
+     "perche": "blocchi cr-monteverde cost_note. Trappola: 18 $ è Santa Elena"
+    },
+    {
+     "giorno": 7,
+     "domanda": "possiamo portarci i panini nel parco?",
+     "deve": [
+      "Niente cibo"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi cr-manuel-antonio warning"
+    }
+   ]
+  }
+ ]
+}

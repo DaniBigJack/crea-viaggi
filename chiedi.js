@@ -19,5 +19,5 @@
     riempi();
   }).catch(e => console.warn(e));
   riempi();
-  window.Chiedi = { box, pulito };
+  window.Chiedi = { box, pulito, riempi };
 })();
