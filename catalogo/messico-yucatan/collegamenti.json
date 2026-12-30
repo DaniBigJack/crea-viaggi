@@ -59,6 +59,34 @@
    "checked_at": "2026-12-30"
   },
   {
+   "id": "mx-taxi-aeroporto-puerto-morelos",
+   "by": "transfer",
+   "from": "CUN",
+   "to": "puerto-morelos",
+   "both_ways": true,
+   "hours": 0.6,
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "weather": false,
+   "cost_eur": 42.3,
+   "cost_note": "Fino a 90 dollari per tutta l'auto (da 60, 2026), circa 85 €: qui è diviso in due. I prezzi vanno a zone e cambiano: si chiede il totale prima di pagare.",
+   "text": "Un taxi autorizzato dell'aeroporto, o un trasferimento prenotato prima, porta fino all'albergo in 20-35 minuti. All'arrivo si paga al banco ufficiale. Al ritorno lo chiama l'albergo.",
+   "warning": "L'autobus ADO ferma sulla strada statale, a circa 3 km dal mare: poi serve comunque un taxi. Non si segue chi offre un passaggio dentro il terminal.",
+   "sources": [
+    "https://socialcarcancun.com/en/blog/cancun-airport-taxi-scams/",
+    "https://visit-caribbean.com/cancun-airport-to-puerto-morelos/",
+    "https://caribemexicano.travel/destinos/puerto-morelos",
+    "https://www.viaggiaresicuri.it/schede_paese/pdf/MEX.pdf"
+   ],
+   "checked_at": "2026-12-30"
+  },
+  {
    "id": "mx-bus-aeroporto-cancun",
    "by": "bus",
    "from": "CUN",

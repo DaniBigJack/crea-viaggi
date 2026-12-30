@@ -23,6 +23,7 @@
    "difficulty": 1,
    "wild": 1,
    "cost_eur": 0,
+   "car_free": true,
    "optional": false,
    "weather": false,
    "open": "any",

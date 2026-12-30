@@ -677,7 +677,7 @@
   {
    "id": "mx-treno-piano",
    "name": "In treno fino a Mérida",
-   "text": "Senza guidare mai: il Tren Maya porta da Cancún a Mérida, e qui si resta sei notti. Un giorno in gita e uno piano: Uxmal, i fenicotteri, la città gialla. Poi il mare di Isla Mujeres. Chichén Itzá non c'è: le gite in giornata da Mérida che abbiamo letto tornano tra le 18:15 e le 19, d'inverno con il buio.",
+   "text": "Senza guidare mai: il Tren Maya porta da Cancún a Mérida, dove si resta cinque notti. Prima un giorno di riposo sul mare di Puerto Morelos. Poi i fenicotteri, la città gialla e Uxmal, e alla fine Isla Mujeres. Chichén Itzá non c'è: le gite in giornata da Mérida che abbiamo letto tornano tra le 18:15 e le 19, d'inverno con il buio.",
    "photo": "celestun",
    "months": [
     11,
@@ -731,15 +731,27 @@
    },
    "days": [
     {
-     "title": "Arrivo a Cancún",
+     "title": "Arrivo sul mare",
      "art": "faro",
-     "base": "cancun",
+     "base": "puerto-morelos",
      "kind": "arrival",
-     "plan_b": "Se si atterra tardi, o con molte valigie, si prende un taxi ufficiale pagato al banco dell'aeroporto. Il treno parte domani: un volo in ritardo non fa perdere niente.",
+     "plan_b": "Se si atterra tardi si va subito in albergo: domani è un giorno libero, e un volo in ritardo non fa perdere niente. Se piove il taxi porta fino alla porta.",
      "stops": [
       {
-       "link": "mx-bus-aeroporto-cancun",
+       "link": "mx-taxi-aeroporto-puerto-morelos",
        "at": "16:00"
+      }
+     ]
+    },
+    {
+     "title": "Un giorno per riposare",
+     "art": "faro",
+     "base": "puerto-morelos",
+     "plan_b": "È un giorno per riprendersi dal volo. Con vento o pioggia si aspetta sotto un tetto vicino alla piazza, e si va al molo quando smette. Con i tuoni si sta lontani dalla spiaggia e dall'acqua.",
+     "stops": [
+      {
+       "block": "mx-puerto-morelos",
+       "at": "10:00"
       }
      ]
     },
@@ -751,8 +763,8 @@
      "plan_b": "A Mérida l'orologio torna indietro di un'ora: c'è ancora luce per una passeggiata in Plaza Grande. Con la pioggia si va dalla stazione all'albergo in taxi. Se il treno è cancellato rendono i soldi: alla stazione degli autobus di Cancún si chiede un ADO di prima classe per Mérida, da 4 a 5 ore di strada, solo se arriva con la luce.",
      "stops": [
       {
-       "link": "mx-bus-aeroporto-cancun",
-       "at": "08:30",
+       "link": "mx-taxi-aeroporto-puerto-morelos",
+       "at": "09:00",
        "back": true
       },
       {
@@ -765,11 +777,15 @@
      "title": "Mérida senza fretta",
      "art": "calesa",
      "base": "merida",
-     "plan_b": "Con la pioggia si guardano i murali nel palazzo del governo, al coperto, e si aspetta sotto i portici della piazza. Nelle ore più calde si riposa in albergo, e si torna fuori verso sera.",
+     "plan_b": "Con la pioggia si guardano i murali nel palazzo del governo e si aspetta sotto i portici; il pomeriggio va bene il museo di Palacio Cantón, al coperto. Il lunedì il museo è chiuso: le ville si guardano da fuori. Nelle ore più calde si riposa in albergo, e si torna fuori più tardi.",
      "stops": [
       {
        "block": "mx-merida",
        "at": "09:30"
+      },
+      {
+       "block": "mx-paseo-montejo",
+       "at": "14:30"
       }
      ]
     },
@@ -781,30 +797,6 @@
      "stops": [
       {
        "block": "mx-gita-celestun",
-       "at": "08:10"
-      }
-     ]
-    },
-    {
-     "title": "Il viale delle ville",
-     "art": "calesa",
-     "base": "merida",
-     "plan_b": "È un giorno di riposo tra due gite. Con la pioggia si resta più a lungo nel museo di Palacio Cantón. Il lunedì il museo è chiuso: si guardano le ville da fuori, la mattina presto, quando fa meno caldo.",
-     "stops": [
-      {
-       "block": "mx-paseo-montejo",
-       "at": "09:30"
-      }
-     ]
-    },
-    {
-     "title": "Le città della pioggia",
-     "art": "mascherone",
-     "base": "merida",
-     "plan_b": "Con la pioggia leggera si parte lo stesso, ma non si sale sui gradini bagnati. Con i tuoni si lasciano le piazze aperte e si ascolta la guida. Di domenica c'è più gente. Chi non ama camminare al sole resta a Mérida.",
-     "stops": [
-      {
-       "block": "mx-gita-uxmal",
        "at": "08:10"
       }
      ]
@@ -827,6 +819,18 @@
        "link": "mx-auto-merida-izamal",
        "at": "13:30",
        "back": true
+      }
+     ]
+    },
+    {
+     "title": "Le città della pioggia",
+     "art": "mascherone",
+     "base": "merida",
+     "plan_b": "Con la pioggia leggera si parte lo stesso, ma non si sale sui gradini bagnati. Con i tuoni si lasciano le piazze aperte e si ascolta la guida. Di domenica c'è più gente. Chi non ama camminare al sole resta a Mérida.",
+     "stops": [
+      {
+       "block": "mx-gita-uxmal",
+       "at": "08:10"
       }
      ]
     },

@@ -82,15 +82,17 @@
     -86.8769
    ],
    "before_min": 180,
-   "to_town": "Per il centro di Cancún c'è l'autobus ADO, 45-65 minuti fino alla stazione. Puerto Morelos è a circa 20 minuti: ci si va con un taxi dell'aeroporto o con un trasferimento privato; in autobus si passa dalla stazione di Cancún, poi si prende un autobus di seconda classe per Playa del Carmen e si chiede di scendere a Puerto Morelos. Il taxi si paga prima, al banco ufficiale dell'aeroporto.",
+   "to_town": "Per il centro di Cancún c'è l'autobus ADO, 45-65 minuti fino alla stazione. Puerto Morelos è a circa 20 minuti: ci si va con un taxi dell'aeroporto o con un trasferimento privato. Alcuni autobus ADO fermano anche lì, circa sei al giorno, ma sulla strada statale, a circa 3 km dal mare: poi serve un taxi. In aeroporto il taxi si paga prima, al banco ufficiale dell'aeroporto.",
    "sources": [
     "https://caribemexicano.travel/destinos/puerto-morelos",
     "https://en.wikivoyage.org/wiki/Puerto_Morelos",
+    "https://visit-caribbean.com/cancun-airport-to-puerto-morelos/",
+    "https://mexicanote.com/estados/quintana-roo/cancun/aeropuerto-al-centro/",
     "https://international.ado.com.mx/ado-bus/cancun-airport-to-valladolid",
     "https://www.viaggiaresicuri.it/schede_paese/pdf/MEX.pdf",
     "https://www.gov.uk/foreign-travel-advice/mexico/safety-and-security"
    ],
-   "checked_at": "2026-12-24"
+   "checked_at": "2026-12-30"
   },
   {
    "code": "MID",
