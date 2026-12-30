@@ -44,16 +44,173 @@
     4
    ],
    "weather": true,
-   "cost_eur": null,
-   "cost_note": "Da 300 a 400 pesos a tratta secondo la fonte: si controlla il prezzo al molo o sul sito della compagnia Ultramar.",
-   "text": "Da Puerto Juárez, a nord del centro di Cancún, il traghetto impiega circa venti minuti. Dal molo dell'isola la spiaggia nord si raggiunge a piedi.",
+   "cost_eur": 20.5,
+   "cost_note": "399 pesos a tratta con Ultramar, dal 26 novembre 2026 (798 andata e ritorno), più circa 37 pesos di tassa del Comune.",
+   "text": "Da Puerto Juárez, a nord del centro di Cancún, il traghetto impiega circa venti minuti e parte circa ogni mezz'ora. Dal molo dell'isola la spiaggia nord si raggiunge a piedi.",
    "warning": "Con vento forte il capitano di porto può fermare le barche: si chiede la sera prima.",
    "sources": [
     "https://en.wikivoyage.org/wiki/Isla_Mujeres",
     "https://caribemexicano.travel/destinos/isla-mujeres",
-    "https://caribemexicano.travel/clima-en-el-caribe-mexicano"
+    "https://caribemexicano.travel/clima-en-el-caribe-mexicano",
+    "https://quintanaroo.heraldodemexico.com.mx/local/2026/12/5/ferry-a-isla-mujeres-y-cozumel-2026-precios-horarios-y-tarifa-para-residentes-17807.html",
+    "https://travelbuddy.mx/how-to-get-to-isla-mujeres-from-cancun-airport-2026-3-ways-compared/",
+    "https://caribemexicano.travel/destinos/cancun"
    ],
-   "checked_at": "2026-12-24"
+   "checked_at": "2026-12-30"
+  },
+  {
+   "id": "mx-taxi-aeroporto-puerto-morelos",
+   "by": "transfer",
+   "from": "CUN",
+   "to": "puerto-morelos",
+   "both_ways": true,
+   "hours": 0.6,
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "weather": false,
+   "cost_eur": 42.3,
+   "cost_note": "Fino a 90 dollari per tutta l'auto (da 60, 2026), circa 85 €: qui è diviso in due. I prezzi vanno a zone e cambiano: si chiede il totale prima di pagare.",
+   "text": "Un taxi autorizzato dell'aeroporto, o un trasferimento prenotato prima, porta fino all'albergo in 20-35 minuti. All'arrivo si paga al banco ufficiale. Al ritorno lo chiama l'albergo, e si dice che si va all'aeroporto.",
+   "warning": "L'autobus ADO ferma sulla strada statale, a circa 3 km dal mare: poi serve comunque un taxi. Non si segue chi offre un passaggio dentro il terminal.",
+   "sources": [
+    "https://socialcarcancun.com/en/blog/cancun-airport-taxi-scams/",
+    "https://visit-caribbean.com/cancun-airport-to-puerto-morelos/",
+    "https://caribemexicano.travel/destinos/puerto-morelos",
+    "https://www.viaggiaresicuri.it/schede_paese/pdf/MEX.pdf"
+   ],
+   "checked_at": "2026-12-30"
+  },
+  {
+   "id": "mx-bus-aeroporto-cancun",
+   "by": "bus",
+   "from": "CUN",
+   "to": "cancun",
+   "both_ways": true,
+   "hours": 1,
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "weather": false,
+   "cost_eur": 6.8,
+   "cost_note": "145 pesos (2026): altre pagine dicono da 98 a 140. Cambia con la data.",
+   "operator": "ADO",
+   "text": "L'autobus ADO va dall'aeroporto alla stazione degli autobus in centro e ritorno, ogni 30-45 minuti. In aeroporto si prende davanti ai terminal 2, 3 e 4. Il biglietto si compra al banco ADO, in aeroporto o in stazione.",
+   "warning": "Al terminal 1 l'autobus non passa: si va al terminal 2. Chi atterra tardi la sera prende un taxi ufficiale dell'aeroporto, pagato prima al banco.",
+   "sources": [
+    "https://flycunairport.com/es/transporte-publico-aeropuerto-de-cancun/",
+    "https://mexicanote.com/estados/quintana-roo/cancun/aeropuerto-al-centro/",
+    "https://caribemexicano.travel/destinos/cancun",
+    "https://www.viaggiaresicuri.it/schede_paese/pdf/MEX.pdf"
+   ],
+   "checked_at": "2026-12-30"
+  },
+  {
+   "id": "mx-treno-cancun-merida",
+   "by": "train",
+   "from": "CUN",
+   "to": "merida",
+   "both_ways": false,
+   "hours": 6.5,
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "weather": false,
+   "cost_eur": 52.7,
+   "cost_note": "1.041 pesos in classe turista: tariffa per stranieri detta dal governo l'8 ottobre 2026, può cambiare con la data. Più 35 pesos di navetta all'aeroporto e 45 (o 40) per il centro di Mérida.",
+   "operator": "Tren Maya",
+   "book_ahead": true,
+   "text": "Dai terminal una navetta porta alla stazione, dietro l'aeroporto. Il treno 304 impiega circa tre ore e mezza e arriva a Mérida-Teya alle 14:19, ora di Mérida. La stazione è fuori città: la navetta Tren Maya Conecta aspetta i treni e va in Plaza Grande; il bus IE-TRAM parte alle 15:00 per il parco La Plancha.",
+   "warning": "La tabella ufficiale dice «10:50» e usa per tutte le stazioni l'ora di Mérida: a Cancún sono le 11:50. Vale l'ora stampata sul biglietto: si è in stazione alle 10 e non si sbaglia. Serve il passaporto. Per i giorni tra Natale e Capodanno si guarda la data sul sito quando si compra.",
+   "sources": [
+    "https://www.trenmaya.gob.mx/horarios.php",
+    "https://www.gob.mx/presidencia/es/articulos/version-estenografica-conferencia-de-prensa-de-la-presidenta-claudia-sheinbaum-pardo-del-08-de-octubre-de-2026",
+    "https://www.trenmaya.gob.mx/images/transparencia/Contrato_Adhesion_2026.pdf",
+    "https://www.trenmaya.gob.mx/preguntas.php",
+    "https://rutasmexico.com.mx/en/blog/tren-maya-2026-rutas-tarifas-horarios",
+    "https://quintanaroo.heraldodemexico.com.mx/local/2026/12/16/tren-maya-en-navidad-y-ano-nuevo-horarios-especiales-del-24-25-31-de-diciembre-y-1-de-enero-18517.html",
+    "https://www.transporteyucatan.org.mx/ietram/horarios",
+    "https://www.transporteyucatan.org.mx/tarifas",
+    "https://yucatan.heraldodemexico.com.mx/nacional/2026/9/14/tren-maya-estrena-ruta-a-chichen-itza-y-conexion-con-el-centro-de-merida-asi-funcionara-6295.html"
+   ],
+   "checked_at": "2026-12-30"
+  },
+  {
+   "id": "mx-treno-merida-cancun",
+   "by": "train",
+   "from": "merida",
+   "to": "CUN",
+   "both_ways": false,
+   "hours": 6.2,
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "weather": false,
+   "cost_eur": 52.7,
+   "cost_note": "1.041 pesos in classe turista: tariffa per stranieri detta dal governo l'8 ottobre 2026, può cambiare con la data. Più 45 pesos di IE-TRAM a Mérida e 35 di navetta all'aeroporto.",
+   "operator": "Tren Maya",
+   "book_ahead": true,
+   "text": "Il bus elettrico IE-TRAM 901 parte dal parco La Plancha alle 8:55 ed è alla stazione di Mérida-Teya alle 9:30. Il treno 305 parte alle 10:45 e arriva a Cancún Aeropuerto dopo circa tre ore e mezza: alle 14:19 di Mérida, le 15:19 di Cancún. Una navetta porta ai terminal.",
+   "warning": "A Cancún l'orologio va avanti di un'ora. Il treno può fare tardi: non si prende mai il giorno del volo. Vale l'ora stampata sul biglietto. Con molte valigie, a Teya si va in taxi. Per i giorni tra Natale e Capodanno si guarda la data sul sito quando si compra.",
+   "sources": [
+    "https://www.trenmaya.gob.mx/horarios.php",
+    "https://www.gob.mx/presidencia/es/articulos/version-estenografica-conferencia-de-prensa-de-la-presidenta-claudia-sheinbaum-pardo-del-08-de-octubre-de-2026",
+    "https://www.trenmaya.gob.mx/images/transparencia/Contrato_Adhesion_2026.pdf",
+    "https://www.trenmaya.gob.mx/preguntas.php",
+    "https://rutasmexico.com.mx/en/blog/tren-maya-2026-rutas-tarifas-horarios",
+    "https://quintanaroo.heraldodemexico.com.mx/local/2026/12/16/tren-maya-en-navidad-y-ano-nuevo-horarios-especiales-del-24-25-31-de-diciembre-y-1-de-enero-18517.html",
+    "https://www.transporteyucatan.org.mx/ietram/horarios",
+    "https://www.transporteyucatan.org.mx/tarifas"
+   ],
+   "checked_at": "2026-12-30"
+  },
+  {
+   "id": "mx-auto-merida-izamal",
+   "by": "transfer",
+   "from": "merida",
+   "to": "mx-izamal",
+   "both_ways": true,
+   "hours": 0.9,
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "weather": false,
+   "cost_eur": 18.8,
+   "cost_note": "Fino a 800 pesos per macchina a tratta (da 500, 2026): qui è diviso in due. L'attesa si concorda prima.",
+   "book_ahead": true,
+   "text": "Una macchina con autista, prenotata dall'albergo, fa la strada in circa 45 minuti. Si concordano prima il prezzo e l'ora del ritorno.",
+   "warning": "Ci sono anche autobus di seconda classe, da 39 pesos, in circa un'ora e mezza. La Farnesina però consiglia di prendere in Messico solo quelli di prima classe.",
+   "sources": [
+    "https://yucatan.guide/es/posts/merida-to-izamal/",
+    "https://ahorrobus.com.mx/tarifas-yucatan",
+    "https://www.viaggiaresicuri.it/schede_paese/pdf/MEX.pdf"
+   ],
+   "checked_at": "2026-12-30"
   }
  ]
 }
