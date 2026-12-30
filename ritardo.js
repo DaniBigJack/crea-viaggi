@@ -15,9 +15,17 @@
   function prepara({ days, G, route, D, tempi, regole, start, VA, VR }) {
     const V = O(), min = V.min, F = regole.flights, strada = V.strade(D, tempi).min, vicino = regole.limits.local_min, IN = route.airport, OUT = route.airport_out || IN, N = days.length;
     const tra = (a, z) => (min(z) - min(a) + GIORNO) % GIORNO, confine = D.dest.entry?.border !== false;
-    return days.map((d, i) => {
+    // Quando si può cominciare una visita quel giorno. at: l'ora scritta nel programma, se c'è. pren: ha un appuntamento
+    const apertura = (q, data, at, pren) => {
+      const dura = Math.round(q.duration_h * 60), S = V.cielo(D, q.id, data), H = Array.isArray(q.open) && q.open.map(min);
+      const W = q.open === 'sunset' && V.alTramonto(S, q), T = W && (!at || min(at) > W[0] - 6 && min(at) < W[1] + 6) ? W : null;   // con un'ora scritta che non è quella del tramonto (contro() in voli.js) vale come una visita di giorno
+      const [t, w] = H ? [H[0] === H[1] ? 'f' : 'o', H] : q.open === 'any' ? ['s'] : q.open === 'light' ? ['l', [S.alba, S.tramonto - dura]] : q.open === 'sunset' && T ? ['l', T] : q.open === 'dark' && S.buio !== Infinity ? ['n', [S.buio, S.chiaro + GIORNO - dura]] : pren ? ['f'] : ['?', [0, S.tramonto - dura]];
+      return { t, ...(w ? { w: w.map(dentro) } : {}) };
+    };
+    const punti = [], minuti = (i, a, z) => { if (a === z || [[a, z], [z, a]].some(([b, c]) => D.blocks[b]?.pickup && D.blocks[b].base === c)) return 0; const m = strada(a, z); return m == null ? null : Math.round(m * F.slow + V.salto(D, a, z, V.piu(start, i))); };
+    const passi = days.map((d, i) => {
       const data = V.piu(start, i), ultimo = i === N - 1, ieri = days[i - 1], notte = ieri && !ieri.base && ieri.programma.at(-1), guida = ['car', '4x4'].includes(G[i].modo);
-      const va = (a, z) => { if (a == null || z == null) return null; if (a === z || [[a, z], [z, a]].some(([b, c]) => D.blocks[b]?.pickup && D.blocks[b].base === c)) return 0; const m = strada(a, z); return m == null ? null : Math.round(m * F.slow + V.salto(D, a, z, data)); };
+      const va = (a, z) => a == null || z == null ? null : minuti(i, a, z);
       const X = [...(i ? [] : [{ volo: IN }]), ...d.programma, ...(ultimo ? [{ volo: OUT }] : [])], P = X.map(x => x.b ? [x.b.id, x.b.id] : x.l ? capi(x) : Array(2).fill(x.volo || (x.auto === 'ritiro' ? IN : OUT)));
       const s = X.map((x, j) => {
         // L'arrivo dura finché si è fuori dall'aeroporto, in auto se si ritira subito. Per il ritorno b dice quanto prima bisogna esserci
@@ -29,17 +37,17 @@
           return { k: 'c', d: dura + V.salto(D, p, z, data), ...(libera ? { l: 1, ...(x.l.by === 'transfer' ? { p: 1 } : {}) } : x.l.every_min ? { g: x.l.every_min, u: R ? min(R[1]) : min(F.base_until) } : {}) };
         }
         if (x.chiuso || !q.months.includes(Number(data.slice(5, 7)))) return { k: 'x', d: dura };
-        const S = V.cielo(D, x.b.id, data), pren = !!(q.guide || q.pickup || q.book_ahead || q.book_days_before || q.book_opens_days), H = Array.isArray(q.open) && q.open.map(min);
-        const W = q.open === 'sunset' && V.alTramonto(S, q), T = W && (!x.at || min(x.at) > W[0] - 6 && min(x.at) < W[1] + 6) ? W : null;   // con un'ora scritta che non è quella del tramonto (contro() in voli.js) vale come una visita di giorno
-        const [t, w] = H ? [H[0] === H[1] ? 'f' : 'o', H] : q.open === 'any' ? ['s'] : q.open === 'light' ? ['l', [S.alba, S.tramonto - dura]] : q.open === 'sunset' && T ? ['l', T] : q.open === 'dark' && S.buio !== Infinity ? ['n', [S.buio, S.chiaro + GIORNO - dura]] : pren ? ['f'] : ['?', [0, S.tramonto - dura]];
-        return { k: 'v', d: dura, t, ...(w ? { w: w.map(dentro) } : {}), ...(pren ? { p: 1 } : {}), ...(x.inPiu ? { z: 1 } : {}) };
+        const pren = !!(q.guide || q.pickup || q.book_ahead || q.book_days_before || q.book_opens_days);
+        return { k: 'v', d: dura, ...apertura(q, data, x.at, pren), ...(pren ? { p: 1 } : {}), ...(x.inPiu ? { z: 1 } : {}) };
       });
-      const da = [i ? ieri.base || (notte?.l ? capi(notte)[1] : null) : d.base, ...P.map(p => p[1])], letto = ultimo ? null : d.base || null;
+      const da = [i ? ieri.base || (notte?.l ? capi(notte)[1] : null) : d.base, ...P.map(p => p[1])], letto = ultimo ? null : d.base || null; punti.push({ P, da, letto });
       const m = da.map((a, r) => [...P.slice(r).map(p => va(a, p[0])), va(a, letto)]);
       // Una gita: si parte e si torna nello stesso posto. Se si salta, si saltano anche le corse
       const g = []; for (let a = 0; a < X.length; a++) if (X[a].l && !X[a].l.overnight) { const z = X.findIndex((y, b) => b > a && y.l && !y.l.overnight && (P[b][1] === P[a][0] || (strada(P[b][1], P[a][0]) ?? Infinity) <= vicino)); if (z > 0) { g.push([a, z]); a = z; } }
       return { s, m, g, sera: min(F.base_until), tr: dentro(V.cielo(D, d.base || (ultimo ? OUT : P.at(-1)[0]), data).tramonto), ...(guida ? { bu: D.dest.driving?.dark || 'avoid' } : {}), ...(letto ? { letto: 1 } : {}), ...(d.bagagli != null ? { bag: d.bagagli + (i ? 0 : 1) } : {}) };
     });
+    // «Abbiamo tempo»: i luoghi vicini che nel viaggio non ci sono
+    return (typeof module === 'object' ? require('./tempo.js') : root.Tempo).prepara({ passi, days, G, route, D, tempi, regole, start, punti, va: minuti, apertura });
   }
 
   // ——— in viaggio ———

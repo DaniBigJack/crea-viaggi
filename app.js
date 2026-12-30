@@ -709,20 +709,26 @@ const rifatta = i => { const x = ls('ritardo'); return x?.f === firma(i) && x.o 
 const siRifa = i => !!DAYS[i].passi && DAYS[i].stops.some((s, j) => (i || j) && !stamp(i, j));
 // Per l'orologio la giornata può essere finita proprio perché si è in ritardo: il pulsante resta, più piccolo
 const rifaiHTML = (i, finite) => `<button class="btn ${finite ? 'ghost' : 'sec'} wide rifai" type="button" data-act="ritardo" data-i="${i}">Siamo in ritardo</button>`;
-function ritardoSheet(i) {
-  const d = DAYS[i], S = d.stops, P = d.passi, M = minuti(i), R = rifatta(i), ora0 = oraDi(i), a = aChePunto(i, ora0, R ? M.map((m, j) => R.o[j] ?? m) : M, R?.no), ieri = DAYS[i - 1], u = S.length - 1;
+// Dove si è adesso, e i posti fra cui scegliere: lo chiedono «Siamo in ritardo» e «Abbiamo tempo». fuori: le tappe già viste e le facoltative scartate
+function doveSiamo(i) {
+  const d = DAYS[i], S = d.stops, M = minuti(i), R = rifatta(i), ora0 = oraDi(i), a = aChePunto(i, ora0, R ? M.map((m, j) => R.o[j] ?? m) : M, R?.no), ieri = DAYS[i - 1], u = S.length - 1;
   // Dove si è, di solito: all'ultima segnata come vista, o a quella cominciata, se no a quella prima. Sull'ultimo volo non si può essere
-  const cominciata = a <= u && (R?.o[a] ?? M[a]) != null && ora0 >= (R?.o[a] ?? M[a]); const segnata = S.findLastIndex((s, j) => stamp(i, j)); let da = Math.min(segnata >= 0 ? segnata : cominciata ? a : a - 1, S[u].c === 'volo' && i ? u - 1 : u); if (!i) da = Math.max(da, 0);
+  const cominciata = a <= u && (R?.o[a] ?? M[a]) != null && ora0 >= (R?.o[a] ?? M[a]); const segnata = S.findLastIndex((s, j) => stamp(i, j)); let da = Math.min(segnata >= 0 ? segnata : cominciata ? a : a - 1, S[u]?.c === 'volo' && i ? u - 1 : u); if (!i) da = Math.max(da, 0);
   const letto = i ? ieri.base : d.base, qui = (s, j) => s.c === 'volo' ? 'In aeroporto' : s.c === 'passaggio' ? `Arrivati: ${s.n}` : s.n;
   const casa_ = letto ? [[-1, `In albergo, ${prepA(letto)} ${letto}`]] : i ? [[-1, 'Appena arrivati']] : [], posti = [...(i ? casa_ : []), ...S.map((s, j) => [j, qui(s, j)]).filter(([j]) => !(j === u && S[u].c === 'volo' && (i || u))), ...(i ? [] : casa_)];
-  const fuori = S.map((s, j) => j).filter(j => S[j].opt && scelta(S[j].opt.id) === 'no' || stamp(i, j)), tieni = [], salta = []; let r, foto = FIGURE[i];
-  sheet('Siamo in ritardo', `<form class="parti ritardo"><label for="ri-da">Dove siete?</label><select id="ri-da" name="da">${posti.map(([j, n]) => `<option value="${j}"${j === da ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>
+  return { M, R, ora0, da, posti, fuori: S.map((s, j) => j).filter(j => S[j].opt && scelta(S[j].opt.id) === 'no' || stamp(i, j)) };
+}
+// Il modulo dei due fogli, e l'ora che c'è scritta. Un'ora molto prima di adesso è quella dopo mezzanotte
+const daDove = (posti, da) => `<form class="parti ritardo"><label for="ri-da">Dove siete?</label><select id="ri-da" name="da">${posti.map(([j, n]) => `<option value="${j}"${j === da ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>
   <label for="ri-ora" id="ri-lora"></label><div class="quanto"><input id="ri-ora" name="ora" type="time" required><div class="pillole piu"><button type="button" data-piu="0">Adesso</button><button type="button" data-piu="30">+30 min</button><button type="button" data-piu="60">+1 ora</button></div></div><p class="small mute">Se siete già in strada, mettete l'ora in cui siete partiti.</p></form>
-  <div class="esito" aria-live="polite"></div>`, {
+  <div class="esito" aria-live="polite"></div>`;
+const oraScritta = (f, ora0) => { const m = inMin(f.elements.ora.value); return m == null ? null : m < ora0 - 720 ? m + 1440 : m; };
+function ritardoSheet(i) {
+  const d = DAYS[i], S = d.stops, P = d.passi, { M, ora0, da: qui, posti, fuori } = doveSiamo(i), tieni = [], salta = []; let r, da = qui, foto = FIGURE[i];
+  sheet('Siamo in ritardo', daDove(posti, da), {
     mount: (b, chiudi) => {
       const f = b.querySelector('form'), esito = b.querySelector('.esito'), adesso = () => Math.ceil(oraDi(i) / 5) * 5, metti = m => { f.elements.ora.value = Ritardo.ora(m); fai(); };
-      // Un'ora molto prima di adesso è quella dopo mezzanotte
-      const quando = () => { const m = inMin(f.elements.ora.value); return m == null ? null : m < ora0 - 720 ? m + 1440 : m; };
+      const quando = () => oraScritta(f, ora0);
       const riga = q => { const s = S[q.j];
         if (s.c === 'volo') return `<li><div class="che"><span><time>${Ritardo.ora(q.h)}</time><b>In aeroporto</b></span>${s.h ? `<small class="orari">Il volo è alle ${esc(s.h)}.</small>` : '<small class="orari">Nel programma manca l\'ora del volo: contate voi quando dovete esserci.</small>'}</div></li>`;
         const dice = q.si ? Ritardo.nota(q) : q.perche ? Ritardo.perche(q, S, P) : '';
@@ -745,6 +751,31 @@ function ritardoSheet(i) {
         if ('usa' in x.dataset) { ls('ritardo', { f: firma(i), alle: Ritardo.ora(quando() ?? oraDi(i)), da, o: Object.fromEntries(r.righe.filter(q => q.si && S[q.j].c !== 'volo').map(q => [q.j, q.h])), no: r.righe.filter(q => !q.si).map(q => q.j) }); chiudi(); resta(renderProg); toast(rifatta(i) ? 'Fatto: Oggi segue le ore nuove' : 'Il telefono non riesce a salvarle'); $('.adesso')?.scrollIntoView({ behavior: morbido(), block: 'center' }); }
       });
       metti(adesso()); vaiA(b.parentNode.querySelector('.hd h3'));   // non sull'ora: sul telefono si aprirebbe l'orologio
+    }
+  });
+}
+// ——— ABBIAMO TEMPO (tempo.js) ———
+// Il contrario: la giornata è andata svelta. Fino a tre luoghi vicini che nel viaggio non ci sono. Propone soltanto: non cambia il programma e non salva niente
+function piuTempo(i, da, t) {
+  const { M, R, fuori } = doveSiamo(i); return Tempo.proposte({ P: DAYS[i].passi, M: R ? M.map((m, j) => R.o[j] ?? m) : M, da, t, fuori: [...fuori, ...(R?.no || [])].filter(j => j > da) });
+}
+// Il pulsante c'è solo se porta a qualcosa: da dove si è adesso, o da una tappa di oggi all'ora in cui finisce. Restituisce quel posto: [numero, nome]
+const siAvanza = i => { const P = DAYS[i].passi; if (!P?.v?.length) return null; const { M, da, posti } = doveSiamo(i), ora = oraDi(i), N = Ritardo.scritte(P, M).N; return posti.find(([j]) => j >= da && piuTempo(i, j, j === da ? ora : Math.max(ora, N[j] == null ? 0 : N[j] + P.s[j].d)).posti.length); };
+const avanzaHTML = i => siAvanza(i) ? `<button class="btn ghost wide avanza" type="button" data-act="tempo" data-i="${i}">Abbiamo tempo</button>` : '';
+function tempoSheet(i) {
+  const d = DAYS[i], { ora0, da, posti } = doveSiamo(i);
+  sheet('Abbiamo tempo', daDove(posti, da), {
+    mount: b => {
+      const f = b.querySelector('form'), esito = b.querySelector('.esito'), metti = m => { f.elements.ora.value = Ritardo.ora(m); fai(); };
+      const riga = x => { const { q } = x; return `<li><h4>${esc(q.n)}</h4><p>${Tempo.righe(x, d.passi).map(esc).join(' ')}</p><p class="small">${esc(q.p)}</p>${q.i ? `<p class="small mute">${esc(q.i)}</p>` : ''}${q.a ? `<p class="small"><b>Attenzione:</b> ${esc(q.a)}</p>` : ''}<a class="btn sec" href="${gnav(q.ll, { piedi: !x.auto })}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(q.n)}">Naviga</a></li>`; };
+      const fai = () => {
+        b.querySelector('#ri-lora').textContent = 'A che ora ripartite?'; const t = oraScritta(f, ora0); if (t == null) return;
+        const r = piuTempo(i, +f.elements.da.value, t), { titolo, sotto } = Tempo.detto(r, d.stops), poi = r.motivo === 'niente' && siAvanza(i);
+        esito.innerHTML = `<div class="box"><b>${esc(titolo)}</b>${sotto ? `<p class="small">${esc(sotto)}</p>` : ''}${poi && poi[0] > +f.elements.da.value ? `<p class="small">Più tardi sì: scegliete qui sopra «${esc(poi[1])}» e l'ora in cui ripartite.</p>` : ''}</div>${r.posti.length ? `<ol class="vicini">${r.posti.map(riga).join('')}</ol><p class="small mute">${esc(Tempo.nota(r))}</p>` : ''}`;
+      };
+      f.onsubmit = e => e.preventDefault(); f.elements.da.onchange = f.elements.ora.onchange = fai;
+      f.addEventListener('click', e => { const x = e.target.closest('[data-piu]'); if (x) metti(Math.ceil(oraDi(i) / 5) * 5 + +x.dataset.piu); });
+      metti(Math.ceil(ora0 / 5) * 5); vaiA(b.parentNode.querySelector('.hd h3'));
     }
   });
 }
@@ -771,7 +802,7 @@ function oggiHTML(i) {
   ${conNote ? noteHTML(i) : ''}
   ${aBordoHTML(i)}
   ${R ? `<div class="box" id="rifatte"><b>Ore nuove, dalle ${esc(R.alle)}</b><p class="small">Valgono solo su questo telefono. Nei giorni qui sotto restano quelle del programma.</p><button class="lnk" type="button" data-act="ritardo-via">Torna alle ore del programma</button></div>` : ''}
-  ${d.stops.length ? `<ol class="adesso">${d.stops.map(riga).join('')}</ol>` : ''}${siRifa(i) ? rifaiHTML(i, finite) : ''}${domandaHTML()}
+  ${d.stops.length ? `<ol class="adesso">${d.stops.map(riga).join('')}</ol>` : ''}${siRifa(i) ? rifaiHTML(i, finite) : ''}${avanzaHTML(i)}${domandaHTML()}
   ${!i && volo(d.stops[0]) && a < 2 ? `<details class="road tardi"><summary>Il volo è in ritardo?</summary><div class="rbody"><p>Avvisate ${d.stops[0].ritiro ? 'chi noleggia l\'auto e ' : ''}l'alloggio di stanotte${d.base ? `, ${prepA(d.base)} ${esc(d.base)}` : ''}: la sera possono chiudere.${d.stops.length > 1 ? ' Se si fa tardi andate dritti a dormire e saltate le altre tappe di oggi.' : ''}${d.stops.length > 1 && d.passi ? ' Con «Siamo in ritardo», qui sopra, vedete che cosa ci sta ancora.' : ''}</p></div></details>` : ''}
   ${finite ? '' : pianoB(i, 'Qualcosa non va? C\'è un piano B')}
   ${!d.base ? (d.notte ? `<div class="stanotte"><span><small>Stanotte</small><b>In viaggio</b></span></div>` : '') : casa?.x ? `<div class="stanotte"><span><small>Stanotte ${prepA(d.base)} ${esc(d.base)}</small><b>${esc(casa.x.nome)}</b>${[esc(casa.x.indirizzo), codiceHTML(casa.x)].filter(Boolean).map(t => `<small>${t}</small>`).join('')}</span><a class="btn sec" href="${esc(casaMaps(casa))}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(casa.x.nome)}">Naviga</a></div>`
@@ -1582,6 +1613,7 @@ document.addEventListener('click', async e => {
     case 'fonte': fonteSheet(DAYS[i].stops[+a.dataset.j]); break;
     case 'costo-fonti': costoSheet(); break;
     case 'ritardo': ritardoSheet(i); break;
+    case 'tempo': tempoSheet(i); break;
     case 'ritardo-via': ls('ritardo', null); resta(renderProg); vaiA($('.rifai')); break;
     case 'stamp': { const k = stopKey(i, +a.dataset.j); Store.get('timbri', k) ? Store.del('timbri', k) : Store.put('timbri', k, { t: Date.now() }); break; }
     case 'opz': scelta(a.dataset.opt) === a.dataset.v ? Store.del('facoltative', a.dataset.opt) : Store.put('facoltative', a.dataset.opt, { v: a.dataset.v }); break;
