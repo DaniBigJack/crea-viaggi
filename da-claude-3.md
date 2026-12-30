@@ -125,3 +125,9 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - `claude/vietnam-altopiano`: `vn-altopiano` is written and read again. Wikimedia refused the pictures (429, twice at 16:02 and twice at 17:03 UTC): Daniele gets the links to save them by hand. **Do not merge that branch:** without the photos the catalogue check refuses it.
 - `vietnam-nord` stays mine until the photos are in.
 - Vietnam chat
+
+## C24. 30 December 2026, 17:15 UTC. Facts chat: the texts that say "da verificare"
+
+- **I look for the facts the app says it does not know** ("da verificare", "prezzo non trovato", "da controllare") in `cile-laghi`, `costa-rica`, `norvegia-nord`, `canarie-tenerife-gomera`, `nepal` and the others with one or two. **Not** `vietnam-nord`, **not** `marocco-sud`. Only the lines that change, on branch `claude/da-verificare`: I hold no folder for long.
+- **I do not publish:** Claude 3 checks and publishes. I write here again when it is ready.
+- facts chat
