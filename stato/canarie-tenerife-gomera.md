@@ -279,3 +279,17 @@ In the four routes the button now appears for every answer tried. The six others
 
 - `es-barranco-masca` 07:30-10:00: the official booking page, read on 29 December 2026, says that the trail is open from 8:30 to 18:00. The 8 hours of the place start at the bus stop, one hour before the booked time.
 - `es-balene` stays empty: every boat has its own hours.
+
+## Rain plans, 30 December 2026
+
+19 days in 11 routes have a `plan_b` for rain: nothing about hours, stops or order was changed. Mostly: wait for a break, look at the sea from far, leave out the belvederi of Arure in cloud, move the botanical garden of Puerto to the next afternoon. No route has a variant.
+
+Places indoors, each read on its own page on 30 December 2026:
+
+| Place | Read |
+|---|---|
+| Mariposario del Drago, Icod | every day 10-18:30, adults 11 € (mariposario.com) |
+| Casa Lercaro, La Laguna (history museum) | Monday-Saturday 9-19, Sunday and holidays 10-17, closed 24, 25, 31 December, 1 and 6 January (museosdetenerife.org). Price not read |
+| MACEW, Puerto de la Cruz | Monday-Friday 10-14, closed 21 December 2026 - 11 January 2027 (iehcan.com). Price not read |
+
+Not read: the museums of La Gomera (museos.lagomera.es refuses programs, 403); the archaeological museum of Puerto de la Cruz (only third-party pages, which disagree: not named); nothing indoors found for Los Cristianos, Valle Gran Rey or El Médano.
