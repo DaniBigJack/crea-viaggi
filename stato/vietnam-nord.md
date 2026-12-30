@@ -2,7 +2,18 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
-## State now (29 December 2026, evening): two trips online, with Daniele's yes
+## The mountain trip, 30 December 2026: written, waits only for 10 photos (branch `claude/vietnam-altopiano`)
+
+`vn-altopiano` (13 days, October to April, about 70 euros a day) is back in `percorsi.json` with its rides and 10 places, in today's format, on the branch only. **The validator refuses the branch until the photos are in `img/` and `foto.json`:** do not merge it into `main` before. Tried on a copy with stand-in photos: valid (27 places with the Hospital Cave, 4 drafts, 12 links, 3 routes), 40 tests of 40, no test changed, all 13 days opened at 390, 320 and 1440.
+
+- **When the photos come:** steps 2, 3, 4, 8 and 9 of "The photo step, exactly". If the one of the Hospital Cave is good: `vn-ospedale` from the drafts to the places, its stop at 10:00 on day 5 of `vn-isola`, a `plan_b` for rain that keeps the cave and leaves the fort, and out of `budget_note` the sentence on the 40,000 dong.
+- **Border permit (changed the text):** checked for real since June 2026. Official fee 10 dollars, 200-300,000 dong with the service; the office can take 5 working days (bekatravel.com quotes the ministry's portal, which does not open from here), other operators say 20 minutes. Counted: 300,000 dong in the first car ride. gov.uk and travel.gc.ca also say that border villages need a permit. Only operators' pages say since when.
+- **Safety:** viaggiaresicuri.it (same sheet, valid at 22 September 2026) advises against no part of the north: rain and landslides June to November, border areas closed where signs say so.
+- **Road QL4C:** 15 places with landslides of 2025 under repair in June 2026 (baotuyenquang.com.vn), works near the Quan Ba pass on 6 October 2026 (senstay.vn). **Nothing found on December 2026:** the text says works and longer times. Read again before every season.
+- **Prices read again:** car with driver 10.5-15.5 million dong for 4 days (highest counted), others from 2.3 million a day; van 320-450,000 dong; Lung Cu 40,000 from 1 January 2026; palace 30,000 (40,000 in one guide, counted); museum 30,000.
+- **Hours:** museum of Ha Giang Tuesday to Sunday 8-11 and 14-17 (one article, vntravellive.com); palace about 7:30-17; Lung Cu 8-17, 839 steps (the old text said 389). The famous photo rock at Ma Pi Leng is closed since 1 July 2026 (check-in-out.com).
+
+## State on `main` (29 December 2026, evening): two trips online, with Daniele's yes
 
 16 places, 15 drafts, 5 rides, 2 routes, 16 photos (Van Long came last, from CommonCatalog, looked at full size). The validator says OK.
 

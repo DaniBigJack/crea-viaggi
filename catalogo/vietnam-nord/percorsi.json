@@ -329,6 +329,286 @@
      "plan_b": "Con un volo la sera resta una mattina per il lago e per i regali."
     }
    ]
+  },
+  {
+   "id": "vn-altopiano",
+   "name": "Ha Giang, l'altopiano di pietra",
+   "text": "Tredici giorni verso il confine con la Cina: case su pali, passi a picco su un fiume verde, villaggi di pietra e un palazzo tra i cipressi. Si cammina poco e si sta molto seduti: sette ore di minivan all'andata e sette al ritorno e, con un autista del posto, fino a cinque ore d'auto al giorno. Serve un permesso, da chiedere con l'auto. Chi arriva a Hanoi di lunedì trova, il settimo giorno, il mercato della domenica.",
+   "photo": "ma-pi-leng",
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12
+   ],
+   "difficulty": 2,
+   "wild": 4,
+   "vehicle": "public",
+   "airport": "HAN",
+   "budget_day_eur": null,
+   "budget_note": "Letti e cibo vengono da medie di guide per tutto il Paese. I cinque giorni con l'autista sono contati con il prezzo più alto letto per l'auto intera, diviso per due: in quattro si spende la metà, da soli il doppio. È contato anche il permesso della zona di confine, 300.000 dong a testa. Le mance no.",
+   "early_visits": [
+    "vn-cattedrale"
+   ],
+   "climate": {
+    "base": "ha-giang",
+    "tmax_c": [
+     19.5,
+     21.1,
+     24.3,
+     28.3,
+     31.5,
+     32.3,
+     32.6,
+     32.8,
+     31.8,
+     28.9,
+     25.3,
+     21.6
+    ],
+    "tmin_c": [
+     13.3,
+     14.9,
+     17.9,
+     21.2,
+     23.4,
+     24.6,
+     24.7,
+     24.5,
+     23.3,
+     21,
+     17.2,
+     14
+    ],
+    "years": "Medie di Ha Giang città, a 118 metri: istituto vietnamita di scienza delle costruzioni, norma del 2022, riportate da Wikipedia",
+    "sources": [
+     "https://en.wikipedia.org/wiki/H%C3%A0_Giang_(city)"
+    ],
+    "checked_at": "2026-12-29"
+   },
+   "days": [
+    {
+     "title": "Arrivo a Hanoi",
+     "art": "arrivo",
+     "base": "hanoi",
+     "kind": "arrival",
+     "stops": [
+      {
+       "link": "vn-taxi-aeroporto",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Chi atterra tardi va dritto a letto: il giorno dopo si comincia con calma. Chi arriva presto fa due passi intorno al lago."
+    },
+    {
+     "title": "Vicoli, lago e marionette",
+     "art": "vnvecchia",
+     "base": "hanoi",
+     "stops": [
+      {
+       "block": "vn-quartiere-vecchio",
+       "at": "10:00"
+      },
+      {
+       "block": "vn-hoan-kiem",
+       "at": "15:30"
+      },
+      {
+       "block": "vn-marionette",
+       "at": "18:30"
+      }
+     ],
+     "plan_b": "Con la pioggia si gira tra il mercato coperto e i caffè; le marionette sono al coperto."
+    },
+    {
+     "title": "Verso nord",
+     "art": "vnpalafitta",
+     "base": "ha-giang",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "vn-pullman-ha-giang",
+       "at": "08:00"
+      }
+     ],
+     "plan_b": "Dopo piogge forti la strada può essere interrotta: si chiede alla compagnia la sera prima. Se è chiusa si resta una notte in più a Hanoi, al coperto, tra caffè e mercato di Dong Xuan, e si avvisano la casa a Thon Tha e l'autista. Il giorno perso si recupera togliendo il riposo del decimo giorno. Niente pullman di notte per guadagnare tempo."
+    },
+    {
+     "title": "Una casa su pali",
+     "art": "vnpalafitta",
+     "base": "ha-giang",
+     "stops": [
+      {
+       "block": "vn-thon-tha",
+       "at": "09:30"
+      }
+     ],
+     "plan_b": "Con la pioggia si resta sotto il tetto di foglie, a guardare come si cucina, e la cascata si lascia: il sentiero è scivoloso e l'acqua sale in fretta. Oppure si va in taxi al museo di Ha Giang, a cinque o sei chilometri: chiude dalle 11 alle 14, e il lunedì tutto il giorno. Con il sole, chi vuole camminare di più chiede alla casa una guida per i villaggi alti."
+    },
+    {
+     "title": "La Porta del Cielo",
+     "art": "vngemelle",
+     "base": "quan-ba",
+     "stops": [
+      {
+       "link": "vn-auto-porta-del-cielo",
+       "at": "09:30"
+      },
+      {
+       "block": "vn-quan-ba",
+       "at": "11:00"
+      },
+      {
+       "block": "vn-lung-tam",
+       "at": "14:30"
+      }
+     ],
+     "plan_b": "Con la nebbia si fa prima Lung Tam, che è al coperto, e la Porta del Cielo si riprova nel pomeriggio o il nono giorno, al ritorno. Se ha piovuto forte e l'autista parla di frane non si parte: si resta un'altra notte a Ha Giang e si toglie il giorno lento a Dong Van."
+    },
+    {
+     "title": "Papaveri di pietra e un re",
+     "art": "vnpalazzo",
+     "base": "dong-van",
+     "stops": [
+      {
+       "link": "vn-auto-palazzo",
+       "at": "09:00"
+      },
+      {
+       "block": "vn-palazzo-hmong",
+       "at": "13:00"
+      }
+     ],
+     "plan_b": "Con la nebbia si parte più tardi e si va piano. Il palazzo è in parte al coperto; se si arriva dopo le 16 si va dritti a Dong Van e lo si visita il nono giorno, perché è sulla strada del ritorno. Se una frana chiude la strada si torna a dormire a Quan Ba e si aspetta che la liberino: niente giri per stradine di montagna."
+    },
+    {
+     "title": "Un giorno a Dong Van",
+     "art": "vnmercato",
+     "base": "dong-van",
+     "stops": [
+      {
+       "block": "vn-dong-van",
+       "at": "09:00"
+      },
+      {
+       "block": "vn-lung-cu",
+       "at": "14:00"
+      }
+     ],
+     "plan_b": "Con pioggia o nebbia si lascia Lung Cu: i gradini sono scivolosi e dall'alto si vede solo bianco. Si resta a Dong Van, nelle case da tè intorno alla piazza e sotto i portici del vecchio mercato. Se le previsioni sono buone oggi e brutte domani si fa oggi il passo di Ma Pi Leng."
+    },
+    {
+     "title": "Il passo e il fiume verde",
+     "art": "vnpasso",
+     "base": "dong-van",
+     "stops": [
+      {
+       "link": "vn-auto-passo",
+       "at": "09:30"
+      },
+      {
+       "block": "vn-ma-pi-leng",
+       "at": "10:00"
+      },
+      {
+       "block": "vn-meo-vac",
+       "at": "13:00"
+      }
+     ],
+     "plan_b": "Con nebbia fitta si aspetta in paese: spesso si alza a metà mattina. Con pioggia forte sul passo non si va, perché possono cadere sassi: si resta a Dong Van, al caldo. Chi non vuole perderlo chiede all'autista una notte in più, che si paga a parte, e toglie il riposo a Ha Giang del decimo giorno."
+    },
+    {
+     "title": "La valle dei fiori e la discesa",
+     "art": "vnpietra",
+     "base": "ha-giang",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "vn-auto-sung-la",
+       "at": "08:30"
+      },
+      {
+       "block": "vn-sung-la",
+       "at": "09:30"
+      },
+      {
+       "link": "vn-auto-sung-la-quan-ba",
+       "at": "10:45"
+      },
+      {
+       "link": "vn-auto-quan-ba-ha-giang",
+       "at": "14:30"
+      }
+     ],
+     "plan_b": "Se una frana chiude la strada si resta un'altra notte a Dong Van, o a Yen Minh se si è già partiti: il giorno dopo è leggero apposta. Con la nebbia si parte quando si vede bene, e si salta la valle di Sung La. Non si scende con il buio per recuperare."
+    },
+    {
+     "title": "Riposo a Ha Giang",
+     "art": "vnpalafitta",
+     "base": "ha-giang",
+     "stops": [
+      {
+       "block": "vn-museo-ha-giang",
+       "at": "08:30"
+      }
+     ],
+     "plan_b": "È il giorno di scorta: se si è perso tempo sui passi, lo si recupera qui. Con la pioggia bastano il museo e il mercato coperto. Il lunedì il museo è chiuso: restano il mercato la mattina presto e il fiume.",
+     "swappable": [
+      "vn-museo-ha-giang"
+     ]
+    },
+    {
+     "title": "Di nuovo in città",
+     "art": "vnvecchia",
+     "base": "hanoi",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "vn-pullman-ha-giang",
+       "at": "08:30",
+       "back": true
+      }
+     ],
+     "plan_b": "Se il pullman del mattino è pieno si prende quello dopo: la sera a Hanoi non c'è niente di fissato. Se la strada è interrotta per la pioggia si resta una notte in più a Ha Giang e si parte quando riapre: domani a Hanoi è un giorno libero, e il volo è dopodomani."
+    },
+    {
+     "title": "L'ultimo giorno a Hanoi",
+     "art": "vnpagoda",
+     "base": "hanoi",
+     "stops": [
+      {
+       "block": "vn-tempio-letteratura",
+       "at": "09:30"
+      },
+      {
+       "block": "vn-tran-quoc",
+       "at": "15:00"
+      }
+     ],
+     "plan_b": "Con la pioggia si va in taxi al museo di etnologia, che spiega quello che si è visto sulle montagne. Il lunedì è chiuso: allora il tempio della letteratura con l'ombrello, e poi un caffè al coperto.",
+     "swappable": [
+      "vn-tempio-letteratura",
+      "vn-tran-quoc"
+     ]
+    },
+    {
+     "title": "Il volo",
+     "art": "arrivo",
+     "base": null,
+     "kind": "departure",
+     "stops": [
+      {
+       "link": "vn-taxi-aeroporto",
+       "at": "10:00",
+       "back": true
+      }
+     ],
+     "plan_b": "Con un volo la sera resta una mattina per i regali e l'ultima zuppa."
+    }
+   ]
   }
  ]
 }

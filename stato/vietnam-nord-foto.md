@@ -2,6 +2,8 @@
 
 State on 29 December 2026: **16 of 27 are here** (`catalogo/vietnam-nord/img/`, credits in `foto.json`). 11 are missing: the Hospital Cave, and 10 for the mountain trip. The 7-day and 10-day trips are complete without them.
 
+**30 December 2026:** `upload.wikimedia.org` answered 429 at the first picture (`ospedale`), four times: twice at 16:02 and twice at 17:03 UTC. Stopped. No picture arrived: they are to be saved by hand from the links below.
+
 ## The 16 that are here
 
 `van-long` came last, from CommonCatalog (`strumenti/foto-comuni.py`): «van long», observingeye, CC BY 2.0, 23 October 2011. Its position is about 19 km from the lagoon, but the title, the shallow water with reeds, the flat bamboo boat and the rocks are those of Van Long.

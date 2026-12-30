@@ -181,6 +181,212 @@
     "https://www.vietnamtourism.com/en/transport/cat-ba-ninh-binh"
    ],
    "checked_at": "2026-12-29"
+  },
+  {
+   "id": "vn-pullman-ha-giang",
+   "by": "bus",
+   "from": "hanoi",
+   "to": "ha-giang",
+   "both_ways": true,
+   "hours": 7,
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12
+   ],
+   "weather": true,
+   "cost_eur": 16.2,
+   "cost_note": "Minivan con i sedili larghi: da 320.000 a 450.000 dong a testa (dicembre 2026). Contato il prezzo più alto. Nel fine settimana e nelle feste può costare di più.",
+   "book_ahead": true,
+   "text": "Trecento chilometri in minivan, da albergo ad albergo: quasi sette ore con una sosta. Prima l'autostrada, poi due ore di curve. Partenze circa ogni ora dalle 6 alle 16. Non ci sono treni né aerei.",
+   "warning": "Si va di giorno: la Farnesina e il governo britannico parlano di molti incidenti, e i pullman di notte arrivano alle quattro del mattino. Cintura allacciata. Dopo piogge forti si chiede se la strada è aperta.",
+   "sources": [
+    "https://www.vietnamtourism.com/en/transport/hanoi-ha-giang",
+    "https://www.vietnamtourism.com/en/hanoi-to-ha-giang-3-routes-compared-sleeper-bus-limousine-van-private-car",
+    "https://www.routard.com/fr/guide/asie/vietnam/hanoi-et-le-nord/ha-giang",
+    "https://check-in-out.com/en/ha-giang-loop-by-car/"
+   ],
+   "checked_at": "2026-12-30"
+  },
+  {
+   "id": "vn-auto-porta-del-cielo",
+   "by": "transfer",
+   "from": "ha-giang",
+   "to": "vn-quan-ba",
+   "both_ways": false,
+   "hours": 1.5,
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12
+   ],
+   "weather": true,
+   "cost_eur": 98.1,
+   "cost_note": "Un'auto da sette posti con autista costa da 10,5 a 15,5 milioni di dong per quattro giorni (dicembre 2026). Qui è contato il prezzo più alto per cinque giorni, uno di attesa, diviso tra quattro tragitti e due persone, più 300.000 dong a testa per il permesso della zona di confine.",
+   "text": "Comincia l'altopiano: 46 chilometri in salita con l'autista, che resta per cinque giorni. Si prenota con una ditta con licenza e un contratto scritto: autista, auto, strada, prezzo di tutta l'auto e permesso di confine. Dopo la Porta del Cielo si va a Lung Tam e a dormire a Nam Dam.",
+   "book_ahead": true,
+   "warning": "Senza il permesso di confine non si parte: si chiede a chi dà l'auto quando si prenota, con una foto del passaporto. Si viaggia solo di giorno. Nel 2026 la strada aveva cantieri per le frane dell'anno prima: qualche tratto di ghiaia e tempi più lunghi. Se ha piovuto forte si aspetta.",
+   "sources": [
+    "https://www.vietnamtourism.com/en/ha-giang-loop-the-honest-2026-guide",
+    "https://www.vietnamtourism.com/en/things-to-do-in-ha-giang-beyond-the-loop",
+    "https://wander-lush.org/ha-giang-tour-itinerary-no-motorbike-yesd-vietnam-review/",
+    "https://check-in-out.com/en/ha-giang-loop-by-car/",
+    "https://hagiangalitravel.com/ha-giang-border-permit/",
+    "https://bekatravel.com/en/ha-giang-loop-permit",
+    "https://baotuyenquang.com.vn/kinh-te/202606/dam-bao-thong-suot-cac-tuyen-duong-huyet-mach-b6a0e95/",
+    "https://senstay.vn/blog/chay-xe-may-len-cong-troi-quan-ba-duong-sua"
+   ],
+   "checked_at": "2026-12-30"
+  },
+  {
+   "id": "vn-auto-palazzo",
+   "by": "transfer",
+   "from": "quan-ba",
+   "to": "vn-palazzo-hmong",
+   "both_ways": false,
+   "hours": 2.8,
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12
+   ],
+   "weather": true,
+   "cost_eur": 87.3,
+   "cost_note": "Un'auto da sette posti con autista costa da 10,5 a 15,5 milioni di dong per quattro giorni (dicembre 2026). Qui è contato il prezzo più alto per cinque giorni, uno di attesa, diviso tra quattro tragitti e due persone.",
+   "text": "Curve e paesi per quasi tre ore, con una sosta a metà a Yen Minh. L'autista aspetta al palazzo, poi si scende a Dong Van.",
+   "warning": "Strada stretta, con qualche cantiere: chi soffre l'auto si siede davanti. Passaporto e permesso di confine a portata di mano.",
+   "sources": [
+    "https://www.vietnamtourism.com/en/ha-giang-loop-the-honest-2026-guide",
+    "https://www.vietnamtourism.com/en/things-to-do-in-ha-giang-beyond-the-loop",
+    "https://wander-lush.org/ha-giang-tour-itinerary-no-motorbike-yesd-vietnam-review/",
+    "https://check-in-out.com/en/ha-giang-loop-by-car/",
+    "https://baotuyenquang.com.vn/kinh-te/202606/dam-bao-thong-suot-cac-tuyen-duong-huyet-mach-b6a0e95/"
+   ],
+   "checked_at": "2026-12-30"
+  },
+  {
+   "id": "vn-auto-passo",
+   "by": "transfer",
+   "from": "dong-van",
+   "to": "vn-ma-pi-leng",
+   "both_ways": true,
+   "hours": 0.6,
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12
+   ],
+   "weather": true,
+   "cost_eur": 87.3,
+   "cost_note": "Un'auto da sette posti con autista costa da 10,5 a 15,5 milioni di dong per quattro giorni (dicembre 2026). Qui è contato il prezzo più alto per cinque giorni, uno di attesa, diviso tra quattro tragitti e due persone.",
+   "text": "Pochi chilometri, i più belli di tutto il viaggio. L'autista si ferma nei punti larghi, prosegue fino a Meo Vac e torna a Dong Van.",
+   "warning": "Con la nebbia fitta o la pioggia forte non si parte: dalla parete possono cadere sassi.",
+   "sources": [
+    "https://www.vietnamtourism.com/en/ha-giang-loop-the-honest-2026-guide",
+    "https://www.vietnamtourism.com/en/things-to-do-in-ha-giang-beyond-the-loop",
+    "https://wander-lush.org/ha-giang-tour-itinerary-no-motorbike-yesd-vietnam-review/",
+    "https://check-in-out.com/en/ha-giang-loop-by-car/"
+   ],
+   "checked_at": "2026-12-30"
+  },
+  {
+   "id": "vn-auto-sung-la",
+   "by": "transfer",
+   "from": "dong-van",
+   "to": "vn-sung-la",
+   "both_ways": false,
+   "hours": 0.9,
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12
+   ],
+   "weather": true,
+   "cost_eur": 87.3,
+   "cost_note": "Un'auto da sette posti con autista costa da 10,5 a 15,5 milioni di dong per quattro giorni (dicembre 2026). Qui è contato il prezzo più alto per cinque giorni, uno di attesa, diviso tra quattro tragitti e due persone.",
+   "text": "Si torna per la stessa strada, con la luce dall'altra parte. La prima sosta è nella valle dei fiori.",
+   "warning": "Si parte la mattina: i passi si fanno con la luce.",
+   "sources": [
+    "https://www.vietnamtourism.com/en/ha-giang-loop-the-honest-2026-guide",
+    "https://www.vietnamtourism.com/en/things-to-do-in-ha-giang-beyond-the-loop",
+    "https://wander-lush.org/ha-giang-tour-itinerary-no-motorbike-yesd-vietnam-review/",
+    "https://check-in-out.com/en/ha-giang-loop-by-car/"
+   ],
+   "checked_at": "2026-12-30"
+  },
+  {
+   "id": "vn-auto-sung-la-quan-ba",
+   "by": "transfer",
+   "from": "vn-sung-la",
+   "to": "quan-ba",
+   "both_ways": false,
+   "hours": 2.4,
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12
+   ],
+   "weather": true,
+   "cost_eur": 0,
+   "cost_note": "Compreso nei cinque giorni d'auto con l'autista.",
+   "text": "Il pezzo più lungo del ritorno, con il pranzo a metà, a Yen Minh.",
+   "sources": [
+    "https://www.vietnamtourism.com/en/ha-giang-loop-the-honest-2026-guide",
+    "https://www.vietnamtourism.com/en/things-to-do-in-ha-giang-beyond-the-loop",
+    "https://wander-lush.org/ha-giang-tour-itinerary-no-motorbike-yesd-vietnam-review/"
+   ],
+   "checked_at": "2026-12-29"
+  },
+  {
+   "id": "vn-auto-quan-ba-ha-giang",
+   "by": "transfer",
+   "from": "quan-ba",
+   "to": "ha-giang",
+   "both_ways": false,
+   "hours": 1.5,
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12
+   ],
+   "weather": true,
+   "cost_eur": 0,
+   "cost_note": "Compreso nei cinque giorni d'auto con l'autista.",
+   "text": "L'ultima discesa, con una sosta alla Porta del Cielo se all'andata c'era nebbia.",
+   "sources": [
+    "https://www.vietnamtourism.com/en/ha-giang-loop-the-honest-2026-guide",
+    "https://www.vietnamtourism.com/en/things-to-do-in-ha-giang-beyond-the-loop",
+    "https://wander-lush.org/ha-giang-tour-itinerary-no-motorbike-yesd-vietnam-review/"
+   ],
+   "checked_at": "2026-12-29"
   }
  ]
 }
