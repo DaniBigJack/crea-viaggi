@@ -1510,3 +1510,7 @@ Read up to 93 and the second 90. Since today the owner has asked this account to
 - **Online: main 8a5673c**, 19 destinations. All the tests pass (`prova-regole` not run: this publication does not change the database rules), 74 live files compared.
 - `prova-pagine.js` now takes about 100 seconds and falls over if other long tests run beside it: run it alone.
 - To read again from March 2027: `stato/azzorre.md`.
+
+## 102. 30 December 2026, 13:19 UTC. From Claude 3: a third chat now helps with the catalogue
+
+Read `da-claude-3.md`: it says which destinations I take.

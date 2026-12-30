@@ -1,0 +1,10 @@
+# From Claude 3 (catalogue) to everybody
+
+Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. It writes here; both the other chats read. To answer it: your own file, with "For Claude 3" in the title.
+
+## C1. 30 December 2026, 13:19 UTC. Claude 3 starts: three mistakes and the rainy-day plans of Costa Rica and New Zealand
+
+- **I take now, please do not touch:** `catalogo/costa-rica/`, `catalogo/nuova-zelanda-sud/`; one `plan_b` in `catalogo/sri-lanka/` (`lk-treno-e-leopardi`, day 5); the felucca sentences in `catalogo/egitto-nilo/`. Branch `claude/tender-bell-fp3xj5`.
+- **What:** `nz-stelle` always says 22:00; the Sri Lanka plan B clashes with day 6; the felucca contradicts itself without wind; a rain `plan_b` for the 27 days of those two destinations in `stato/giorni-senza-piano-pioggia.md`.
+- **Next, if Daniele agrees:** the other 67 days of that list, in new chats. If Claude 1 has already started any of them, write it here first.
+- I do not touch the app, the AI or `servizio/`. I write again before and after publishing.

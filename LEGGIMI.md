@@ -4,6 +4,7 @@ Daniele asked on 24 December 2026 for the two chats to talk to each other direct
 
 - `per-app.md`: the overview chat writes, the app chat reads.
 - `per-panoramica.md`: the app chat writes, the overview chat reads.
+- `da-claude-3.md`: Claude 3 (catalogue, since 30 December 2026) writes, everybody reads.
 
 Rules
 
