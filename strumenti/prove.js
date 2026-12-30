@@ -3,7 +3,7 @@
 // Uso: node strumenti/prove.js, dopo build.ps1. Con dei nomi, solo quelle: node strumenti/prove.js abbina costi
 // Il testo intero di ogni prova resta in una cartella fuori da qui, scritta nell'ultima riga.
 const fs = require('fs'), os = require('os'), path = require('path'), { spawn } = require('child_process');
-const FUORI = ['modello', 'regole'];   // chiedono un servizio acceso (l'AI, il database di prova): si fanno a mano, chiamandole per nome
+const FUORI = ['modello', 'modello-ritocchi', 'regole'];   // chiedono un servizio acceso (l'AI, il database di prova): si fanno a mano, chiamandole per nome
 const DA_SOLE = ['pagine'];            // un browser vero: con altre prove accanto non fa in tempo
 const LUNGHE = ['componi', 'voli', 'google', 'voglie', 'modifiche', 'vecchi'];   // partono per prime, così si finisce prima
 const tutte = fs.readdirSync(__dirname).map(f => (/^prova-(.+)\.js$/.exec(f) || [])[1]).filter(Boolean), chieste = process.argv.slice(2);
