@@ -33,3 +33,7 @@ Good to know:
 ## Idea of 29 December 2026: Marrakech and Essaouira by bus
 
 A slow trip without a car, effort 1, all year, about 72 euros a day (estimate): 8 days would fix about 190 answers, 13 days about 250 (173 with northern Vietnam), measured before the two Thai trips. **Not written:** the hours and prices of the buses must come from ctm.ma or supratours.ma, and both are closed for the network of our environment (also oncf.ma and alsa.ma). It also needs a price for getting around in town.
+
+## Rain plans, 30 December 2026
+
+Ouzoud (`ma-atlante-e-vento`, day 3): with rain the trip is skipped. Dar El Bacha museum: Tuesday to Sunday 10-18, closed Monday (fnm.ma/museums/26, read on 30 December 2026). Prices not read.

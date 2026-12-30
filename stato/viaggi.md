@@ -251,3 +251,7 @@ Moved here from `STATO-CATALOGO.md`.
 **Five more trips without a car, 29 December 2026, online with Daniele's yes.** Tenerife 11 and 5 days, Tatra 8 and 11, southern Sri Lanka 11, all with places and photos already here. Answers without a car (29,700) with fewer than three trips: 3,627 to 1,965; empty: 66 to 45. With `claude/vietnam-nord` too: 1,494 and 40. Details in the three files of `stato/`.
 
 **Gaps of the app, measured on 26 December 2026, night** on all 29,700 answers (4 to 14 days, "any month" left out), after six more routes without a car, all with places already online (`es-bus-tre-montagne`, `es-bus-mare-e-vulcano`, `es-bus-due-settimane`, `pl-valli-e-dunajec`, `pl-re-sale-legno`, `no-pulpito-e-bergen`): **29 without any trip (92 before) and 101 without a trip when people do not want a car (358 before)**. Of these 101: wildness 5 in 77, high budget in 69; August 27, April 20, July 16; 12 days 26, 4 days 24. They are rare mixes of answers (very wild with no effort at all, or a city with hard walks). **More routes in old places do not help much any more:** the next useful work is a new destination, or better places in the ones we have.
+
+## Rain plans, 30 December 2026
+
+Croatia (no state file of its own): `hr-laghi-canyon` day 3 has the rain added to its `plan_b`, only from facts of the catalogue. No web page read.

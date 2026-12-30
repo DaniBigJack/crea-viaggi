@@ -70,6 +70,7 @@
           "title": "Bambù, pietre e oro",
           "art": "bambu",
           "base": "kyoto",
+          "plan_b": "Con la pioggia si va con l'ombrello e si accorcia la passeggiata nel bambù: a Tenryuji si visitano anche le sale, al coperto (300 yen in più), e a Ryoanji si guarda il giardino seduti sulla veranda. Al Kinkakuji si fa il giro e si riparte. Con vento forte si lascia stare il bosco.",
           "stops": [
             {
               "block": "jp-arashiyama",
@@ -264,6 +265,7 @@
           "title": "Il ponte del cielo",
           "art": "pineta",
           "base": "amanohashidate",
+          "plan_b": "Con pioggia, neve o nuvole basse si salta View Land: dall'alto si vedrebbe poco. Invece di attraversare a piedi si può prendere il battello, 12 minuti, se viaggia, e fare solo un pezzo tra i pini. Con vento forte o mare mosso si resta a terra.",
           "stops": [
             {
               "link": "jp-treno-kinosaki-amanohashidate",
@@ -473,6 +475,7 @@
           "title": "La cascata più alta",
           "art": "nachi",
           "base": "katsuura",
+          "plan_b": "Con la pioggia la scalinata di Daimon-zaka si salta: da Kii-Katsuura c'è un autobus che sale fino a Nachisan. Restano dei gradini per santuario e cascata, da fare piano. Con la pioggia molto forte o un temporale si sta poco: si guarda la cascata e si scende con il primo autobus utile.",
           "stops": [
             {
               "link": "jp-bus-hongu-katsuura",
@@ -695,6 +698,7 @@
           "title": "Il bosco di bambù",
           "art": "bambu",
           "base": "kyoto",
+          "plan_b": "Con la pioggia forte si aspetta una pausa: basta cominciare entro le 13:30. La passeggiata nel bambù si accorcia e a Tenryuji si visitano anche le sale, al coperto (300 yen in più), guardando il giardino da lì. Con vento forte si lascia stare il bosco.",
           "stops": [
             { "block": "jp-arashiyama", "at": "09:00" }
           ]

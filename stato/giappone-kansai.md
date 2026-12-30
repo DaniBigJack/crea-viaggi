@@ -50,3 +50,7 @@ Published with Daniele's ok, after the app chat corrected flight times on trips 
 - The same for closed dates (Osaka castle 28 December to 1 January, Himeji 29 and 30 December): `months` is too coarse.
 - `public`: a place up to 40 minutes away by car counts as near, but by bus it can take twice as long (Yunomine, Nachi, stork park). A real time by public transport in the block would help.
 - "Autobus da ... a Amanohashidate" and "si dorme a Amanohashidate" should be "ad" before a word that starts with "a".
+
+## Rain plans, 30 December 2026
+
+4 days have a `plan_b` for rain. Read on 30 December 2026: the bus Kii-Katsuura - Nachisan (tb-kumano.jp/en/?p=391; times not read). The rest comes from the catalogue (halls of Tenryuji, boat at Amanohashidate). No museum looked for.
