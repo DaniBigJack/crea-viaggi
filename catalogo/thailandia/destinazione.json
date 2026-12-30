@@ -629,6 +629,91 @@
     "th-hua-hin"
    ],
    "text": "Al mare si guardano le bandiere: con quella rossa non si entra in acqua. Nel mare delle Andamane di recente ci sono stati annegamenti per correnti e onde improvvise, anche vicino a riva. Se il mare si ritira di colpo o la terra trema forte, si va subito in alto."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Le prese elettriche sono di vari tipi, a 220 volt: molte prendono le spine a due poli, ma non tutte. Serve un adattatore universale."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Con la carta si paga in alberghi, centri commerciali e ristoranti di città. Mercati, taxi e alloggi piccoli vogliono contanti. Ogni prelievo con una carta straniera costa di solito 220-250 baht, a volte di più. La mancia non è un'abitudine, ma fa piacere: dal 5 al 10%, e in taxi si arrotonda."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Si beve solo acqua in bottiglia."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Le offerte per il telefono valide nell'Unione europea non coprono la Thailandia: prima di accendere i dati si chiede il prezzo al proprio operatore. Una SIM del posto si compra già in aeroporto."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Un drone si registra presso le autorità thailandesi prima di usarlo: senza, si rischiano fino a 100.000 baht di multa e il carcere."
   }
  ],
  "packing": [
@@ -719,6 +804,11 @@
    "passaporto",
    "Una fotocopia del passaporto",
    "L'originale si porta con sé, la copia sta in valigia"
+  ],
+  [
+   "adattatore",
+   "Un adattatore universale",
+   "Le prese sono di vari tipi, a 220 volt"
   ]
  ],
  "phrases": [

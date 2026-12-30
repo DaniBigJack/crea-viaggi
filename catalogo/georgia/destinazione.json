@@ -528,7 +528,7 @@
     11,
     12
    ],
-   "text": "I bancomat danno lari in tutte le città. Nei conti dei ristoranti spesso c'è già il servizio, dal 10 al 20%. L'acqua del rubinetto è buona quasi ovunque. Una SIM georgiana costa circa 10 lari, più i dati: basta il passaporto."
+   "text": "I bancomat danno lari in tutte le città. Nei conti dei ristoranti spesso c'è già il servizio, dal 10 al 20%: si guarda prima di lasciare la mancia. L'acqua del rubinetto è buona quasi ovunque. Una SIM georgiana costa circa 10 lari, più i dati: basta il passaporto."
   },
   {
    "months": [
@@ -609,6 +609,57 @@
    "blocks": [
     "ge-batumi-spiaggia"
    ]
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Le prese elettriche sono quelle europee, a 220 volt. Le spine italiane a due poli entrano; per quelle con tre poli in fila serve un adattatore."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Fuori dalle città principali i bancomat mancano e le carte spesso non si usano: si parte con abbastanza lari in contanti."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Un drone con la fotocamera si registra di persona all'agenzia dell'aviazione civile georgiana, prima di farlo volare."
   }
  ],
  "packing": [

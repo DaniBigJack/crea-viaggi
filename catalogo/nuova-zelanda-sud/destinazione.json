@@ -560,7 +560,11 @@
         12
       ],
       "text": "Dal 2026 molti parcheggi del parco si pagano, solo con carta: di solito 2,50 dollari neozelandesi ogni mezz'ora, di più a Milford e nella valle Hooker. I primi minuti sono gratuiti."
-    }
+    },
+    {"months":[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],"text":"In Nuova Zelanda la mancia non si usa. Chi paga con la carta può trovare un piccolo supplemento sul prezzo."},
+    {"months":[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],"text":"L'acqua del rubinetto di città e paesi si beve."},
+    {"months":[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],"text":"Le offerte per il telefono valide nell'Unione europea non coprono la Nuova Zelanda: prima di accendere i dati si chiede il prezzo al proprio operatore."},
+    {"months":[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],"text":"Nei parchi nazionali un drone di qualunque peso vuole un permesso, e nel Fiordland e in quasi tutti gli altri parchi viene rifiutato."}
   ],
   "packing": [
     [

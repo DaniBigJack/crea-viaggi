@@ -455,7 +455,11 @@
         12
       ],
       "text": "Le moschee sono chiuse a chi non è musulmano. Fuori dalle città è meglio coprire spalle e ginocchia, e chiedere sempre prima di fotografare le persone."
-    }
+    },
+    {"months":[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],"text":"Le prese elettriche hanno due poli come quelle europee, a 220 volt: le spine italiane a due poli entrano."},
+    {"months":[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],"text":"Nei centri piccoli i bancomat possono restare vuoti nel fine settimana: i contanti si prelevano prima. Alcuni chiedono circa 30 dirham a prelievo."},
+    {"months":[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],"text":"Le offerte per il telefono valide nell'Unione europea non coprono il Marocco: prima di accendere i dati si chiede il prezzo al proprio operatore. Per comprare una SIM del posto serve un documento."},
+    {"months":[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],"text":"Un drone non si porta senza il permesso dell'aviazione civile marocchina: si rischiano la multa e il sequestro."}
   ],
   "packing": [
     [

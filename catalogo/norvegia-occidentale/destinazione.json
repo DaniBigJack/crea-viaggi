@@ -540,7 +540,11 @@
       "text": "Da settembre molti orari estivi finiscono: le ore di treni, battelli e musei si ricontrollano prima di partire."
     },
     { "months": [9, 10], "car": true, "text": "Da settembre le strade di montagna possono chiudere con la prima neve. Controllare sempre lo stato delle strade." },
-    { "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "blocks": ["no-geirangerfjord", "no-flydalsjuvet", "no-ornesvingen"], "text": "Il traghetto Geiranger-Hellesylt è sospeso dal 4 settembre 2026, fino a nuovo avviso. Il fiordo si vede con i battelli turistici." }
+    { "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "blocks": ["no-geirangerfjord", "no-flydalsjuvet", "no-ornesvingen"], "text": "Il traghetto Geiranger-Hellesylt è sospeso dal 4 settembre 2026, fino a nuovo avviso. Il fiordo si vede con i battelli turistici." },
+    {"months":[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],"text":"Le prese elettriche sono quelle europee, a 230 volt. Le spine italiane a due poli entrano; per quelle con tre poli in fila serve un adattatore."},
+    {"months":[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],"text":"Si paga quasi ovunque con la carta: alcuni posti non prendono contanti, e i bancomat sono pochi. La mancia è libera: di solito si arrotonda, e il 10% è già generoso."},
+    {"months":[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],"text":"La Norvegia non è nell'Unione europea, ma segue le stesse regole. Con un operatore italiano il telefono qui costa come a casa: chiamate, messaggi e internet. L'operatore può mettere un limite ai giga: si controlla prima di partire."},
+    {"months":[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],"text":"Chi porta un drone con la fotocamera si registra una volta sola, nel proprio Paese e prima di partire: la registrazione vale anche in Norvegia. Serve anche un'assicurazione per il drone, e in molte zone è vietato volare."}
   ],
   "packing": [
     [

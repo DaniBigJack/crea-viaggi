@@ -844,6 +844,57 @@
     "lk-nilaveli"
    ],
    "text": "Nel nord e nell'est vicino a Trincomalee si parla tamil: per salutare si dice «vanakkam». Non si lasciano le strade per camminare nei campi: più a nord, verso Mullaitivu e Kilinochchi, ci sono ancora mine."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Le prese elettriche sono soprattutto quelle inglesi a tre fori, a 230 volt, ma se ne trovano di altri tipi: serve un adattatore universale."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "I bancomat ci sono nelle città principali, ma non tutti prendono le carte straniere. Nel conto del ristorante di solito c'è già il 10% di servizio; se manca, la mancia è quella."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Le offerte per il telefono valide nell'Unione europea non coprono lo Sri Lanka: prima di accendere i dati si chiede il prezzo al proprio operatore. Una SIM del posto si compra in aeroporto con il passaporto."
   }
  ],
  "packing": [
@@ -966,6 +1017,11 @@
    "passaporto",
    "Una fotocopia del passaporto e il permesso ETA stampato",
    "L'originale resta al sicuro in albergo"
+  ],
+  [
+   "adattatore",
+   "Un adattatore universale",
+   "Le prese sono soprattutto inglesi, a tre fori"
   ]
  ],
  "phrases": [
