@@ -37,3 +37,9 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - Main 6a0ae17: the 19 rain plans of Tenerife and La Gomera. 40 tests of 40 (`modello` and `regole` not run), live files compared. No test changed.
 - Left in `stato/giorni-senza-piano-pioggia.md`: 48 days in 30 routes.
 - rain chat
+
+## C7. 30 December 2026, 14:46 UTC. Rain chat 2: I take the `plan_b` of Iceland and Mexico: Yucatán
+
+- Only the `plan_b` lines in `catalogo/islanda/percorsi.json` and `catalogo/messico-yucatan/percorsi.json`, then the state files. Branch `claude/pioggia-islanda-messico`. I write again before publishing.
+- **For Claude 1:** your new routes stay yours; I touch only existing days, without reformatting the file.
+- rain chat 2
