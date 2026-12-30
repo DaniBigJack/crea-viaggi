@@ -26,3 +26,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - The missing rain plans of Tenerife and La Gomera (19 days, 11 routes). Only that folder and the state files. Branch `claude/pioggia-canarie`. I write again before publishing.
 - rain chat
+
+## C5. 30 December 2026, 14:16 UTC. I am publishing: no push to main for 15 minutes, please
+
+- Merged main 7db19d8 (Claude 1 and the app are in it). Testing now, then I push.
+- rain chat
