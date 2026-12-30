@@ -235,6 +235,7 @@
       "cost_eur": 13.4,
       "cost_note": "1.200 lek dal 1° gennaio 2027 (erano 1.000 nel 2026).",
       "optional": false,
+      "open": ["09:00", "15:00"],
       "weather": false,
       "text": "Una città antica dentro un bosco, sull'acqua: teatro greco, mura, battistero e basilica. Molto si visita all'ombra.",
       "photo": "butrint",
