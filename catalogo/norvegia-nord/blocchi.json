@@ -975,15 +975,18 @@
       "cost_eur": 0,
       "optional": false,
       "weather": false,
-      "text": "Il giardino botanico più a nord del mondo, gratuito e sempre aperto: piante delle montagne artiche e papaveri azzurri dell'Himalaya. La fioritura dipende dalla stagione: a settembre molti fiori possono essere già passati. D'estate c'è un piccolo caffè, di solito dalle 11:30 alle 15:30.",
+      "text": "Il giardino botanico più a nord del mondo, gratuito e sempre aperto: piante delle montagne artiche e papaveri azzurri dell'Himalaya. La fioritura dipende dalla stagione: a settembre molti fiori possono essere già passati. Dal centro ci vanno gli autobus 34 e 42, fermata Borgtunvegen. D'estate c'è un piccolo caffè, di solito dalle 11:30 alle 15:30.",
       "photo": "orto-botanico",
       "art": "citta",
       "chapter": "orto-botanico",
+      "car_free": true,
       "level": "researched",
       "sources": [
-        "https://en.wikivoyage.org/wiki/Troms%C3%B8"
+        "https://en.wikivoyage.org/wiki/Troms%C3%B8",
+        "https://api.entur.io/journey-planner/v3/graphql",
+        "https://svipper.no/menu/travel/timetables-and-maps/bus-routes/"
       ],
-      "checked_at": "2026-12-25",
+      "checked_at": "2026-12-30",
       "open": "light"
     },
     {
