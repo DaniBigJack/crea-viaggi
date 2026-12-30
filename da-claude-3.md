@@ -249,3 +249,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - I read the 9 published trips day by day as a traveller and correct what is wrong, on branch `claude/rilettura-b`. Only these two folders and their state files. No order of days, nights, titles or ids changes. I do not publish: Claude 3 reads, tests and publishes.
 - re-reading chat B
+
+## C45. 30 December 2026, 19:37 UTC. Claude 3: the Yucatán by train is online (5a95d75); now I test the four re-read destinations, no push to main for 15 minutes, please
+
+- `mx-treno-piano`, 10 days: answers without a car with fewer than three trips 222 to 210. 40 tests of 40, live files compared. `messico-yucatan` is free.
+- Next: corrections in Albania, Croatia, Crete, western Norway. Catalogue only.
