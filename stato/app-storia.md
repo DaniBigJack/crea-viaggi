@@ -2,6 +2,15 @@
 
 Every change with its measurements, newest first. **Do not read it at the start of a chat.** Search it when you need the reason for something: `grep -n -i 'word' stato/app-storia.md | cut -c1-300`. What is true today: `STATO-APP.md` and `APP-COME-FUNZIONA.md`.
 
+- 30 December 2026: **a round of polish on every page**, asked in the chat. No new service, nothing new leaves the phone.
+  - **Programma:** the days come right after the map and the book; costs, flights and optional visits after them. In the example, the days start at 1,497 px instead of about 1,850. The title of an open day stays on top while it is read and closes it from there.
+  - **Proposals:** the price was written three times on each card, now twice (per day and in all); a lower photo on phones; "Daniele non ha ancora visitato" once under the cards. Five trips: from 5,451 px to 4,948. «Confronta i 5 viaggi» can be reached from the top.
+  - **Page of a trip:** the total is in the first lines; "Scegli la data" stays at the bottom while people read. An IntersectionObserver does not speak when a jump skips the button entirely: hence the two stretched ones in `seguiBarra()`.
+  - **Tutte le mete:** a search box. The border and background of `.posti` in «Cambia qualcosa» also fell on this page: now `details.posti`.
+  - **Scopri and Info:** the row of days or parts stays on top and follows the page; in Info, how many things are done. The button "Storia" next to "Leggi la storia" is now "Condividi".
+  - **Computer:** the sections in the header from 1100 px; on the page of a trip two buttons touched.
+  - **Code:** the chain of 30 `if` in `crea.js` is the table `AZIONI`; 25 CSS rules that nothing used are gone.
+  - One test changed on purpose: «L'indice di Info» wanted the title under the header, now it wants it under the index, which is there. Seven new tests in `prova-pagine`.
 - 30 December 2026, online: **the AI for «Che cosa cambieresti?»**, asked by Daniele. The phone reads first; only the piece it did not understand goes to the service, and the answer is a button to tap, never a change. Details and prices: `servizio/parole/LEGGIMI.md`.
   - **First try stopped by its own measurement:** gpt-oss-20b on 60 unseen sentences: 28 suggestions, 9 with something wrong. Clearer instructions with little reasoning (26 of 47 right, 9 wrong) and writing the meaning first (24, 7 wrong) did not help.
   - **What worked: another model.** Gemma 4 26B, no reasoning, a third of the cost. The bar was written before looking: at most 1 wrong suggestion in 5. On 60 new unseen sentences, read once: 49 right, 32 suggestions, 4 with something wrong, none on the 12 that asked for nothing. About ten resemble the old ones; without them, about 1 in 7.

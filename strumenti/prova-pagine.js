@@ -659,7 +659,7 @@ const server = http.createServer((q, r) => {
     // Info è lunga: in cima un pulsante per ogni parte, che ci porta (e apre le liste, chiuse durante il viaggio); "Info" toccato di nuovo torna in cima
     ...[['prima', '2027-02-01T10:00:00Z'], ['in viaggio', '2027-07-06T10:00:00Z']].map(([quando, ora]) => pagina('L\'indice di Info, ' + quando, '?privacy', 'main h2', { async poi(p, visto) {
       await p.clock.setFixedTime(new Date(ora)); await p.goto(U + '?v=islanda.is-ring-road.2027-07-03.7-11-2-0-3-5#info'); await p.locator('#v-info.on .indice').waitFor(); const B = p.locator('.indice button'), n = await B.count(), titoli = await p.locator('#v-info h2[data-s]').count(); if (n < 8 || n !== titoli) visto.voci = [n, titoli];
-      for (let i = 0; i < n; i++) { const v = await B.nth(i).innerText(); await B.nth(i).click(); await p.waitForTimeout(60); const [s, y, vede] = await p.evaluate(() => { const e = document.activeElement; return [e.dataset.s, Math.round(e.getBoundingClientRect().top), !!e.getClientRects().length]; }), fondo = await p.evaluate(() => innerHeight + scrollY >= document.body.scrollHeight - 2); if (s !== v || !vede || !fondo && Math.abs(y - 74) > 6) visto[v] = [s, y, vede]; }
+      for (let i = 0; i < n; i++) { const v = await B.nth(i).innerText(); await B.nth(i).click(); await p.waitForTimeout(60); const [s, y, vede] = await p.evaluate(() => { const e = document.activeElement; return [e.dataset.s, Math.round(e.getBoundingClientRect().top - document.querySelector('.indice').getBoundingClientRect().bottom), !!e.getClientRects().length]; }), fondo = await p.evaluate(() => innerHeight + scrollY >= document.body.scrollHeight - 2); if (s !== v || !vede || !fondo && (y < 0 || y > 30)) visto[v] = [s, y, vede]; }
       await p.locator('nav.tabs a[href="#info"]').click(); await p.waitForTimeout(80); if (await p.evaluate(() => scrollY)) visto.cima = 'non torna in cima';
     } })),
     // Il totale sulla proposta è quello dell'anteprima, e i due punti che parlano di ingressi dicono lo stesso
@@ -709,6 +709,48 @@ const server = http.createServer((q, r) => {
       const [m, g, foto] = await Promise.all(['.hero.vmap', '#acc', '.vcover'].map(x => p.locator(x).first().boundingBox()));
       if (g.x < m.x + m.width || foto.x > 0 || foto.width < 1425) visto.accanto = { m, g, foto };
       await sezioni(p, visto);
+    } }),
+    // Sul computer largo le sezioni stanno nella testata, senza toccare il titolo né gli altri pulsanti
+    pagina('Sul computer: le sezioni nella testata', '?t=albania-sud', '#v-programma .acc', { altro: { viewport: { width: 1100, height: 800 }, isMobile: false, hasTouch: false }, async poi(p, visto) {
+      await p.evaluate(() => { document.getElementById('ttl').textContent = 'Un titolo di viaggio lungo come nessuno ne ha mai scritti 2027'; });
+      const [t, n, b, h] = await Promise.all(['#ttl', 'nav.tabs', '#temabtn', 'header'].map(x => p.locator(x).boundingBox()));
+      if (n.y < h.y || n.y + n.height > h.y + h.height + 1 || t.x + t.width > n.x || n.x + n.width > b.x) visto.testata = { t, n, b, h };
+      await p.locator('nav.tabs a[href="#scopri"]').click(); for (const g of await p.locator('.fissi button').evaluateAll(L => L.slice(0, 3).map(b => b.dataset.i))) { await p.locator(`.fissi [data-i="${g}"]`).click(); await p.waitForTimeout(300); const x = await p.evaluate(() => [document.activeElement.closest('.sc').querySelector('small').textContent, document.querySelector('.fissi [aria-current]')?.dataset.i, document.activeElement.closest('.sc').offsetLeft === document.querySelector('.sc').offsetLeft]); if (!x[0].startsWith(`Giorno ${+g + 1} `) || x[2] && x[1] !== g) (visto.giorni ||= []).push([g, x]); }
+    } }),
+    // «Scegli la data» resta in basso mentre si leggono i giorni: non si vede quando c'è già il pulsante in alto o il modulo in fondo, e porta al modulo
+    pagina('La data sempre a portata', '#viaggio-hr-laghi-canyon', '[data-parti]', { memoria: { [K]: RISPOSTE }, async poi(p, visto) {
+      const c = p.locator('.barra'), stato = async (nome, si) => { try { await c.waitFor({ state: si ? 'visible' : 'hidden', timeout: 2000 }); } catch (e) { visto[nome] = !si; } }, vai = f => p.evaluate(f);
+      await stato('cima', false); await vai(() => scrollTo(0, document.querySelector('.giorni').getBoundingClientRect().top + scrollY)); await stato('giorni', true);
+      await vai(() => scrollTo(0, 1e6)); await stato('fondo', false); await vai(() => scrollTo(0, document.querySelector('.giorni').getBoundingClientRect().top + scrollY)); await stato('risalendo', true); if (await largo(p)) visto.largo = true;
+      await c.locator('button').click(); await stato('modulo', false); if (await p.evaluate(() => document.activeElement.closest('[data-parti]') === null)) visto.fuoco = true;
+    } }),
+    // Tutte le mete: si cerca un posto, un suo luogo o il Paese, dall'inizio delle parole e senza badare agli accenti
+    pagina('Cercare fra le mete', '#mete', '.posti .prop', { async poi(p, visto) {
+      const cerca = async t => { await p.locator('#cm-t').fill(t); return p.locator('.posti .prop:visible').evaluateAll(L => L.map(a => a.dataset.meta)); };
+      const D = POSTI.at(-1), b = Object.values(D.blocks)[0]; if (!(await cerca(D.dest.name.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''))).includes(D.id)) visto.nome = D.id;
+      if (!(await cerca(b.name)).includes(D.id)) visto.luogo = b.name; if (!(await cerca(D.dest.country)).includes(D.id)) visto.paese = D.dest.country;
+      if ((await cerca('zzqx')).length || !/zzqx/.test(await p.locator('#mete-n').innerText())) visto.niente = await p.locator('#mete-n').innerText();
+      await cerca(D.dest.name); await p.locator(`.posti a[href="#mete-${D.id}"]`).click(); await p.locator('.su a').click(); await p.locator('#cm-t').waitFor(); if (await p.locator('#cm-t').inputValue() !== D.dest.name) visto.torna = 'la ricerca si perde';
+      if ((await cerca('')).length !== POSTI.length) visto.tutte = true;
+    } }),
+    pagina('«Confronta» in cima alle proposte apre il confronto', '#proposte', '[data-confronta]', { memoria: { [K]: RISPOSTE }, async poi(p, visto) {
+      await p.locator('[data-confronta]').click(); const y = await p.locator('.confronto').evaluate(e => [e.open, e.getBoundingClientRect().top, document.querySelector('header').getBoundingClientRect().bottom]); if (!y[0] || y[1] < y[2]) visto.confronto = y;
+    } }),
+    // Prima di partire i giorni vengono subito dopo la mappa. Il titolo di un giorno aperto resta in alto, e chiudendolo da lì si resta su quel giorno
+    pagina('Il titolo del giorno resta in vista', '?t=albania-sud', '#v-programma .acc', { async poi(p, visto) {
+      const T = p.locator('#acc [data-act="acc"][data-i="2"]'), alto = () => T.evaluate(e => Math.round(e.getBoundingClientRect().top)); if (await p.locator('.optsum').count() && await p.evaluate(() => document.querySelector('.optsum').getBoundingClientRect().top < document.querySelector('#acc').getBoundingClientRect().top)) visto.ordine = true;
+      await T.click(); await p.locator('#acc [data-act="acc"][data-i="4"]').click(); await p.evaluate(() => scrollBy(0, document.querySelector('#day-2').getBoundingClientRect().top + 300)); const y = await alto(), h = await p.locator('header').evaluate(e => e.getBoundingClientRect().bottom); if (Math.abs(y - h) > 2) visto.fermo = [y, h];
+      await T.click(); await p.waitForTimeout(100); if (Math.abs(await alto() - y) > 2 || await T.getAttribute('aria-expanded') !== 'false') visto.chiuso = [y, await alto()];
+    } }),
+    pagina('Scopri: i giorni in cima', '?t=albania-sud#scopri', '.fissi', { async poi(p, visto) {
+      const g = await p.locator('.fissi button').last().getAttribute('data-i'); await p.locator('.fissi button').last().click(); await p.waitForTimeout(300);
+      const x = await p.evaluate(() => { const s = document.activeElement.closest('.sc'), c = document.querySelector('.fissi'), q = c.querySelector('[aria-current]'); return { giorno: q?.dataset.i, sotto: s && s.getBoundingClientRect().top >= c.getBoundingClientRect().bottom - 2, vista: q && q.getBoundingClientRect().right <= innerWidth }; });
+      if (x.giorno !== g || !x.sotto || !x.vista) visto.giorno = { g, ...x };
+    } }),
+    pagina('Info: l\'indice segue la pagina, e si vede quante cose sono fatte', '?t=albania-sud#info', '#v-info .fissi', { async poi(p, visto) {
+      const ora = () => p.evaluate(() => document.querySelector('#v-info .fissi [aria-current]')?.dataset.k), voci = await p.locator('.indice button').evaluateAll(L => L.map(b => b.dataset.k));
+      for (const k of [voci.at(-1), voci[1]]) { await p.locator(`.indice [data-k="${k}"]`).click(); await p.waitForTimeout(250); const y = await p.evaluate(k => document.querySelector(`#v-info [data-s="${k}"]`).getBoundingClientRect().top - document.querySelector('.indice').getBoundingClientRect().bottom, k); if (await ora() !== k || y < 0) (visto.indice ||= []).push([k, await ora(), y]); }
+      const f = p.locator('.fatte'), prima = await f.innerText(); await p.locator('#v-info [data-lista="todo"]').first().check(); if (!/^0 su \d+/.test(prima) || !/^1 su \d+ fatta/.test(await f.innerText())) visto.fatte = [prima, await f.innerText()];
     } }),
     pagina('Privacy', '?privacy', 'main h2'),
     // iPhone fermi a iOS 16 o prima: non conoscono light-dark() e loader.js riscrive i fogli di stile. Qui si finge uno di quelli: i colori devono essere gli stessi, chiari e scuri
