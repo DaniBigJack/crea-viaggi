@@ -105,3 +105,14 @@ Food 17 a day: the dish prices of a second guide (50 to 300 baht) agree. The cos
 ## Draft of Erawan, 28 December 2026
 
 `th-erawan` (draft): `open` 08:00-12:30. thainationalparks.com, opened on 28 December 2026: 8 to about 16:30, no entry after 15:30; our visit is 4 hours.
+
+## Rain plans, 30 December 2026
+
+The last 10 days have a `plan_b` for rain and thunder. Nothing about hours, stops or order was changed. Mostly: move to the free afternoon or the next morning, go under a roof, take care on wet stones.
+
+| Place named | Read |
+|---|---|
+| Chao Sam Phraya National Museum, Ayutthaya | Tuesday to Sunday 9-16, closed Monday (finearts.go.th/promotion/view/37900-, announcement of December 2022; khaosodenglish.com gave the same on 11 December 2026). The old page on virtualmuseum.finearts.go.th says every day: not followed. Price not written: the pages disagree (150 or 200 THB) |
+| Ramkhamhaeng National Museum, Sukhothai | that it exists (virtualmuseum.finearts.go.th/ramkhamhaeng). Hours not found: the plan says to ask |
+
+Nothing indoors named on Koh Lanta: none looked for.

@@ -28,7 +28,7 @@
           "art": "krka",
           "base": "skradin",
           "stops": [{ "block": "hr-krka", "at": "08:30" }, { "block": "hr-visovac" }],
-          "plan_b": "Se il battello è pieno: si va in auto all'ingresso di Lozovac (parcheggio gratuito) e da lì in navetta o a piedi fino alle cascate."
+          "plan_b": "Se il battello è pieno o fermo per il vento: si va in auto all'ingresso di Lozovac (parcheggio gratuito) e da lì in navetta o a piedi fino alle cascate. Con la pioggia si salta l'isola di Visovac e si cammina piano: le passerelle bagnate scivolano. Con pioggia forte si può scambiare con domani, che comincia in grotta, se l'orario della grotta lo permette."
         },
         {
           "title": "Grotta, fortezza e l'Occhio della Terra",

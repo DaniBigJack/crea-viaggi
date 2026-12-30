@@ -89,7 +89,7 @@
           "title": "Il treno e il fiordo stretto",
           "art": "naeroy",
           "base": "flam",
-          "plan_b": "Se il battello è pieno si inverte il giro: prima il bus fino a Gudvangen, poi il fiordo. Il treno si può spostare a un altro orario.",
+          "plan_b": "Se il battello è pieno si inverte il giro: prima il bus fino a Gudvangen, poi il fiordo. Il treno si può spostare a un altro orario. Con la pioggia si guarda il fiordo dalle sale del battello, che hanno grandi vetrate. Se con il vento non parte, si prova una partenza più tarda o si va al museo della ferrovia, gratis, accanto alla stazione di Flåm.",
           "stops": [
             {
               "block": "no-flamsbana",
@@ -410,7 +410,7 @@
               "title": "Il treno e il fiordo stretto",
               "art": "naeroy",
               "base": "flam",
-              "plan_b": "Se il battello è pieno si inverte il giro: prima il bus fino a Gudvangen, poi il fiordo. Il treno si può spostare a un altro orario.",
+              "plan_b": "Se il battello è pieno si inverte il giro: prima il bus fino a Gudvangen, poi il fiordo. Il treno si può spostare a un altro orario. Con la pioggia si guarda il fiordo dalle sale del battello, che hanno grandi vetrate. Se con il vento non parte, si prova una partenza più tarda o si va al museo della ferrovia, gratis, accanto alla stazione di Flåm.",
               "stops": [
                 {
                   "block": "no-flamsbana",
@@ -538,7 +538,7 @@
           "title": "Il treno e il fiordo stretto",
           "art": "naeroy",
           "base": "flam",
-          "plan_b": "Se il battello è pieno si inverte il giro: prima il bus fino a Gudvangen, poi il fiordo. Il treno si può spostare a un altro orario.",
+          "plan_b": "Se il battello è pieno si inverte il giro: prima il bus fino a Gudvangen, poi il fiordo. Il treno si può spostare a un altro orario. Con la pioggia si guarda il fiordo dalle sale del battello, che hanno grandi vetrate. Se con il vento non parte, si prova una partenza più tarda o si va al museo della ferrovia, gratis, accanto alla stazione di Flåm.",
           "stops": [
             {
               "block": "no-flamsbana",
@@ -907,7 +907,7 @@
               "title": "Il treno e il fiordo stretto",
               "art": "naeroy",
               "base": "flam",
-              "plan_b": "Se il battello è pieno si inverte il giro: prima il bus fino a Gudvangen, poi il fiordo. Il treno si può spostare a un altro orario.",
+              "plan_b": "Se il battello è pieno si inverte il giro: prima il bus fino a Gudvangen, poi il fiordo. Il treno si può spostare a un altro orario. Con la pioggia si guarda il fiordo dalle sale del battello, che hanno grandi vetrate. Se con il vento non parte, si prova una partenza più tarda o si va al museo della ferrovia, gratis, accanto alla stazione di Flåm.",
               "stops": [
                 {
                   "block": "no-flamsbana",
@@ -1007,7 +1007,7 @@
           "title": "Il treno e il fiordo stretto",
           "art": "naeroy",
           "base": "flam",
-          "plan_b": "Se il battello è pieno si inverte il giro: prima il bus fino a Gudvangen, poi il fiordo. Il treno si può spostare a un altro orario.",
+          "plan_b": "Se il battello è pieno si inverte il giro: prima il bus fino a Gudvangen, poi il fiordo. Il treno si può spostare a un altro orario. Con la pioggia si guarda il fiordo dalle sale del battello, che hanno grandi vetrate. Se con il vento non parte, si prova una partenza più tarda o si va al museo della ferrovia, gratis, accanto alla stazione di Flåm.",
           "stops": [
             {
               "block": "no-flamsbana",
@@ -1081,7 +1081,7 @@
       "days": [
         { "title": "Bergen dall'alto", "art": "arrivo", "base": "bergen", "kind": "arrival", "stops": [{ "block": "no-floyen", "at": "17:30" }] },
         { "title": "Dietro la cascata, fino a Flåm", "art": "cascatais", "base": "flam", "waiting": ["no-bordalsgjelet"], "stops": [{ "block": "no-steinsdalsfossen", "at": "10:00" }, { "block": "no-skjervsfossen" }] },
-        { "title": "Il treno e il fiordo stretto", "art": "naeroy", "base": "flam", "plan_b": "Se il battello è pieno si inverte il giro: prima il bus fino a Gudvangen, poi il fiordo. Il treno si può spostare a un altro orario.", "stops": [{ "block": "no-flamsbana" }, { "block": "no-naeroyfjord" }] },
+        { "title": "Il treno e il fiordo stretto", "art": "naeroy", "base": "flam", "plan_b": "Se il battello è pieno si inverte il giro: prima il bus fino a Gudvangen, poi il fiordo. Il treno si può spostare a un altro orario. Con la pioggia si guarda il fiordo dalle sale del battello, che hanno grandi vetrate. Se con il vento non parte, si prova una partenza più tarda o si va al museo della ferrovia, gratis, accanto alla stazione di Flåm.", "stops": [{ "block": "no-flamsbana" }, { "block": "no-naeroyfjord" }] },
         { "title": "La passerella sul vuoto, poi Bergen", "art": "naeroy", "base": "bergen", "stops": [{ "block": "no-stegastein", "at": "09:00" }, { "block": "no-bryggen", "at": "15:30" }] },
         { "title": "Rientro", "art": "rientro", "base": null, "kind": "departure", "stops": [] }
       ]
@@ -1131,7 +1131,7 @@
           "title": "Il fiordo stretto",
           "art": "naeroy",
           "base": "flam",
-          "plan_b": "Se il battello è pieno si inverte il giro: prima il bus fino a Gudvangen, poi il fiordo.",
+          "plan_b": "Se il battello è pieno si inverte il giro: prima il bus fino a Gudvangen, poi il fiordo. Con la pioggia si guarda il fiordo dalle sale del battello, che hanno grandi vetrate. Se con il vento non parte, si prova una partenza più tarda o si va al museo della ferrovia, gratis, accanto alla stazione di Flåm.",
           "stops": [
             { "block": "no-naeroyfjord" }
           ]
@@ -1230,7 +1230,7 @@
           "title": "Il fiordo stretto",
           "art": "naeroy",
           "base": "flam",
-          "plan_b": "Se il battello è pieno si inverte il giro: prima il bus fino a Gudvangen, poi il fiordo.",
+          "plan_b": "Se il battello è pieno si inverte il giro: prima il bus fino a Gudvangen, poi il fiordo. Con la pioggia si guarda il fiordo dalle sale del battello, che hanno grandi vetrate. Se con il vento non parte, si prova una partenza più tarda o si va al museo della ferrovia, gratis, accanto alla stazione di Flåm.",
           "stops": [
             { "block": "no-naeroyfjord" }
           ]
@@ -1365,7 +1365,7 @@
           "art": "naeroy",
           "base": "flam",
           "kind": "transfer",
-          "plan_b": "Il battello delle 15:15 arriva a Gudvangen alle 17:15, e il bus delle 17:45 riporta a Flåm. Se il battello non parte, c'è quello delle 9:30 di domani, prima del treno. Se si perde la coincidenza a Myrdal si arriva a Flåm alle 14:22, ancora in tempo. Se la ferrovia di Flåm è ferma si scende a Voss: alle 13:00 un bus arriva a Flåm alle 14:25.",
+          "plan_b": "Il battello delle 15:15 arriva a Gudvangen alle 17:15, e il bus delle 17:45 riporta a Flåm. Se per il vento il battello non parte, c'è quello delle 9:30 di domani, prima del treno. Con la pioggia si guarda dalle sale a vetri. Se si perde la coincidenza a Myrdal si arriva a Flåm alle 14:22, ancora in tempo. Se la ferrovia di Flåm è ferma si scende a Voss: alle 13:00 un bus arriva a Flåm alle 14:25.",
           "stops": [
             {
               "link": "no-treno-bergen-myrdal",
