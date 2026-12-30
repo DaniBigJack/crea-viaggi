@@ -52,9 +52,9 @@
           "art": "canyon",
           "base": "lokve",
           "drive_h": 2.25,
-          "stops": [{ "block": "hr-zeleni-vir" }],
+          "stops": [{ "block": "hr-zeleni-vir", "at": "11:30" }],
           "waiting": ["hr-kamacnik", "hr-lokve"],
-          "plan_b": "Se il Vražji prolaz è chiuso: si resta alla cascata di Zeleni vir, se la strada è aperta, oppure si va direttamente a Lokve."
+          "plan_b": "Se piove forte o il Vražji prolaz è chiuso: si resta alla cascata di Zeleni vir, se il sentiero è aperto, oppure si va direttamente a Lokve."
         },
         {
           "title": "Zagabria",
@@ -90,7 +90,7 @@
       "days": [
         { "title": "Arrivo e porte di Plitvice", "art": "arrivo", "base": "smoljanac", "kind": "arrival", "drive_h": 2, "stops": [] },
         { "title": "I laghi, poi i mulini", "art": "laghi", "base": "slunj", "plan_b": "Se c'è troppa coda o piove forte: si fa solo il giro dei laghi inferiori (2–3 ore) e si va prima a Rastoke.", "stops": [{ "block": "hr-plitvice", "at": "08:30" }, { "block": "hr-veliki-slap" }, { "block": "hr-rastoke" }] },
-        { "title": "La gola del Diavolo", "art": "canyon", "base": "lokve", "waiting": ["hr-kamacnik", "hr-lokve"], "plan_b": "Se il Vražji prolaz è chiuso: si resta alla cascata di Zeleni vir, se la strada è aperta, oppure si va direttamente a Lokve.", "stops": [{ "block": "hr-zeleni-vir", "at": "11:30" }] },
+        { "title": "La gola del Diavolo", "art": "canyon", "base": "lokve", "waiting": ["hr-kamacnik", "hr-lokve"], "plan_b": "Se piove forte o il Vražji prolaz è chiuso: si resta alla cascata di Zeleni vir, se il sentiero è aperto, oppure si va direttamente a Lokve.", "stops": [{ "block": "hr-zeleni-vir", "at": "11:30" }] },
         { "title": "Zagabria", "art": "zagabria", "base": "zagabria", "drive_h": 1.75, "waiting": ["hr-lokvarka", "hr-tkalciceva"], "stops": [{ "block": "hr-zagabria", "at": "14:00" }] },
         { "title": "Rientro", "art": "rientro", "base": null, "kind": "departure", "drive_h": 0.4, "stops": [] }
       ]

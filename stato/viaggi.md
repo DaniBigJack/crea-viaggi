@@ -259,3 +259,25 @@ Moved here from `STATO-CATALOGO.md`.
 ## Rain plans, 30 December 2026
 
 Croatia (no state file of its own): `hr-laghi-canyon` day 3 has the rain added to its `plan_b`, only from facts of the catalogue. No web page read.
+
+## Read again as a traveller, 30 December 2026: Albania and Croatia
+
+Every route read day by day with the hours the app really shows, on every start date of 2027. Order of days, nights, titles and ids are the same.
+
+**Albania, corrected**
+- `al-osum`: the tour at 35 euros meets at **10:30** at the base in Skrapar, which the organiser puts at 1 hour 45 from Berat (albrafting.org, 30 December 2026); we had 10:00 and nothing about booking. Now `guide`, `open` 10:30 only, 3.5 hours (our estimate, with equipment and minibus), and Bogovë at 15:30.
+- Gjipe at 08:00, not 09:00: the way back, uphill and without shade, fell at 13:00, against our own warning.
+- Butrint at 11:30 in `al-canyon-riviera`: with 11:00 the road from the Blue Eye did not fit (9 minutes short).
+- Vjosa at 14:15 and Bënjë at 17:00: before, 2 minutes for lunch, and at the end of September the baths ended after dark.
+- `al-pietra-e-acqua`, day 3: a `plan_b` for the castle of Argirocastro, closed on Monday in October (the castle on the morning of the last drive).
+- Cold War tunnel in the `plan_b`: guides disagree on the hours, so ask the host and go before the castle.
+
+**Croatia, corrected**
+- `hr-zeleni-vir`: zelenivir.com.hr opens now. In 2026 the access road was closed to **all vehicles** until the works end; people leave the car after Donji Ložac and walk about 30 minutes, or come from Skrad on a harder path. Open 10-17, last ticket 16:00, from 25 April 2026. Visit 2.5 hours with the walk, start 10:00-14:30, and an hour (11:30) also in `hr-laghi-canyon`.
+- `hr-zrmanja`: `guide`, so that the app lists it among the things to book.
+- Read again and right: Krka hours by month. Plitvice: tickets from 7:00 in May and August 2026 (search results from the park's own pages); 8:00 to 15:00 now, in winter.
+
+**Only proposals**
+- Zeleni vir: `ll` is the waterfall, so a navigator may choose the closed road from Skrad. Better the car park of Donji Ložac, but no official page gives its coordinates. The `warning` says where to go.
+- `hr-laghi-canyon`, day 4 is called "Grotta, fortezza e l'Occhio della Terra", but the fortress (`hr-nutjak`) is a draft and nobody sees it: finish the place, or change the title.
+- `al-berat` ("Mangalem al tramonto") is at 19:00 also in October, when the sun sets before 18:00: lit windows, no sunset. `"open": "sunset"` would follow the season, but moves the evening of arrival.
