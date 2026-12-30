@@ -1335,7 +1335,7 @@
       "wild": 1,
       "cost_eur": 9.1,
       "cost_note": "100 DH per gli adulti stranieri. Da fuori si vede bene dalla strada, gratis.",
-      "optional": true,
+      "optional": false,
       "weather": false,
       "text": "Un piccolo padiglione del 1117, il solo edificio religioso degli Almoravidi rimasto a Marrakech. È rimasto mezzo sepolto per secoli. Sotto la cupola ci sono archi intrecciati, foglie e una grande conchiglia scolpita.",
       "photo": "koubba",
