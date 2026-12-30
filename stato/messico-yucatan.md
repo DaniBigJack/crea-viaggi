@@ -59,3 +59,13 @@ Researched on 24 December 2026 on branch `claude/messico-yucatan`. All `research
 ## Opening hours in `open`, 29 December 2026
 
 `mx-rio-lagartos`, `mx-celestun` and `mx-bacalar` stay empty: boats that leave when people arrive or at an hour agreed the day before. No page with hours opened: yucatantoday.com and tourriolagartos.com are closed to this network, and the page of Bacalar on caribemexicano.travel has none.
+
+## Rain plans, 30 December 2026
+
+10 days in the four routes have a `plan_b` for rain (none has a variant): wait out the shower, leave the open squares and the water with thunder, do not climb wet steps, leave out an optional stop. These are cautious advice, not facts read about each place. Nothing about hours, stops or order was changed.
+
+Read on 30 December 2026:
+- Fuerte de San Miguel, Campeche: Tuesday-Sunday 8-17, 145 pesos (inah.gob.mx). **The draft `mx-fuerte-san-miguel` says 08:00-15:30**: read again when it gets a photo.
+- Calakmul: INAH bulletin 578 of 2024 (inah.gob.mx) announces a new site museum and a visitor centre with a display at km 20. No hours read: the text says to ask.
+
+Not read: museo de San Roque, Valladolid (the yucatan.travel address goes to the home page; already named in another `plan_b`), Casa de los Venados (does not open), fort of Bacalar (only the catalogue draft): the texts give no hours and say to ask. The Gran Museo del Mundo Maya page shows old "reopening" hours. Choco Story at Uxmal is a walk outdoors, so it is not a rain plan.

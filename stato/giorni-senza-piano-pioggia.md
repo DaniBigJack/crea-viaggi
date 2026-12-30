@@ -8,21 +8,7 @@ Measured on 30 December 2026 for «Domani piove» (swap a rainy tomorrow with on
 
 "Mostly outdoors": at least 2 hours, and 60% of the visit time, in places outdoors by category, `weather`, difficulty 3 or more, or a walk of 3 km or more; not under a roof (museums, caves, mines). It is a rule, not a reading of every place. After the day: its main outdoor stop (the longest that is not optional). First and last days and variants are not counted.
 
-**Done on 30 December 2026: costa-rica (15 days), nuova-zelanda-sud (12) and canarie-tenerife-gomera (19). Still to write: 48 days in 30 routes.** Whoever finishes a destination takes it off this list. How it went: first the facts already in the catalogue (a visit moved to the next free half day, a stop already marked `optional`), then one place indoors read on its own page. The words "piogg", "piov", "vento", "maltempo" are what `delTempo()` recognises.
-
-## islanda (11)
-
-- `is-ring-road` (5): 2 `is-arnarstapi`, 7 `is-hengifoss`, 8 `is-stokksnes`, 9 `is-svartifoss`, 10 `is-skogafoss`
-- `is-costa-sud` (2): 2 `is-seljalandsfoss`, 3 `is-svartifoss`
-- `is-ghiaccio-piano` (2): 3 `is-skogafoss`, 5 `is-stokksnes`
-- `is-selvaggia` (2): 7 `is-dettifoss`, 9 `is-gjain`
-
-## messico-yucatan (10)
-
-- `mx-giro-dei-maya` (5): 3 `mx-chichen-itza`, 8 `mx-uxmal`, 10* `mx-edzna`, 11* `mx-calakmul`, 12* `mx-becan`
-- `mx-laguna-e-foresta` (2): 3 `mx-coba`, 6 `mx-kohunlich`
-- `mx-valladolid-e-cenote` (2): 3 `mx-chichen-itza`, 5* `mx-ek-balam`
-- `mx-yucatan-piano` (1): 3 `mx-chichen-itza`
+**Done on 30 December 2026: costa-rica (15 days), nuova-zelanda-sud (12) and canarie-tenerife-gomera (19), islanda (11) and messico-yucatan (10). Still to write: 27 days in 22 routes.** Whoever finishes a destination takes it off this list. How it went: first the facts already in the catalogue (a visit moved to the next free half day, a stop already marked `optional`), then one place indoors read on its own page. The words "piogg", "piov", "vento", "maltempo" are what `delTempo()` recognises.
 
 ## thailandia (10)
 
