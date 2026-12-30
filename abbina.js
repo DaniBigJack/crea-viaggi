@@ -122,20 +122,32 @@
 
   // ——— i desideri: che cosa piace a chi parte ———
   // Non sono risposte: non tolgono e non aggiungono viaggi, cambiano solo quali vengono prima (proponi). Stanno in r.voglie, solo sul telefono: mai in un link, in un viaggio creato o nel database.
-  // Le chiavi sono quelle di modifiche.js. Le categorie no: qui ci sono tutte quelle che il catalogo usa per quel genere di luogo, e scambi.js (GUSTI) ne conosce meno
-  const VOGLIE = { mare: 'Mare', natura: 'Natura', citta: 'Città e storia', cammini: 'Camminate', guida: 'Guidare poco' };
+  // mare, natura, citta, cammini e guida hanno le chiavi di modifiche.js; gli altri, più precisi, sono solo qui. Le categorie no: qui ci sono tutte quelle che il catalogo usa per quel genere di luogo, e scambi.js (GUSTI) ne conosce meno
+  const VOGLIE = { mare: 'Mare', natura: 'Natura', monti: 'Montagne e vulcani', acqua: 'Laghi e cascate', animali: 'Animali', barca: 'Gite in barca', citta: 'Città e storia', paesi: 'Paesini e mercati', antico: 'Templi e castelli', musei: 'Musei', terme: 'Terme', cammini: 'Camminate', guida: 'Guidare poco' };
   const GENERI = Object.fromEntries(Object.entries({
     mare: 'mare spiaggia costa faro scogliera',
     natura: 'natura cascata lago vulcano panorama ghiacciaio canyon gola grotta geotermia montagna scogliera neve cenote oasi fiordo fiume sorgente passo deserto battello fauna dunajec strada aurora stelle cielo',
     citta: 'citta villaggio paese mercato kazimierz storia maya tempio templi rovine tombe castello kasbah palazzo museo musei arte sami chiesa abbazia mura legno miniera monumento',
-    cammini: 'cammino trekking escursione'
+    cammini: 'cammino trekking escursione',
+    monti: 'montagna vulcano passo ghiacciaio', acqua: 'lago cascata', animali: 'animali fauna', barca: 'battello', paesi: 'villaggio paese mercato',
+    antico: 'tempio templi maya rovine tombe castello kasbah palazzo mura', musei: 'museo musei', terme: 'terme'
   }).map(([k, s]) => [k, new Set(s.split(' '))]));
   // Le categorie che si sa già che non c'entrano con nessun desiderio. Una che non sta né qui né sopra la dice prova-voglie.js
-  const NESSUNO = new Set('treno funivia giardino terme animali tradizione cinema passeggiate'.split(' '));
+  const NESSUNO = new Set('treno funivia giardino tradizione cinema passeggiate'.split(' '));
+  // Un luogo ha una categoria sola: Phaselis è «storia», ma ha anche le rovine. Qui i luoghi che vanno bene per un desiderio anche se la categoria non lo dice, letti uno a uno nei testi del catalogo
+  const ANCHE = Object.fromEntries(Object.entries({
+    monti: 'al-llogara is-kirkjufell is-landmannalaugar no-loen-skylift no-trollveggen no-trollstigen no-aurlandsfjellet no-funivia-tromso es-alto-garajonay tr-babadag az-montagna cl-gita-vulcano np-nagarkot',
+    acqua: 'is-cerchio-oro-bus no-brekkefossen fi-lago-inari pl-stary-smokovec gr-agios-nikolaos vn-hoan-kiem az-sete-cidades az-lagoa-fogo az-furnas-lago az-caldeiroes az-altopiano lk-ravana lk-kandy-lago tr-duden cl-gita-vulcano',
+    animali: 'no-balene-andenes cr-balene cr-carara cr-tartarughe cr-canali cr-corcovado cr-san-gerardo mx-celestun mx-rio-lagartos ma-souss-massa',
+    barca: 'hr-zrmanja is-husavik cr-balene cr-canali nz-milford-sound nz-balene nz-queenstown es-balene az-balene mx-bacalar mx-celestun mx-rio-lagartos pl-zattere-dunajec tr-kekova eg-feluca cl-battello-peulla np-stupa-pace',
+    paesi: 'nz-arrowtown tr-kas',
+    antico: 'al-butrint ma-tombe-saadiane ma-taroudant cr-guayabo cr-orosi tr-porta-adriano tr-phaselis tr-olympos tr-tombe-fethiye tr-xanthos gr-koules gr-gortina gr-fortezza eg-elefantina lk-galle-mura vn-hoa-lu np-patan np-durbar-bhaktapur np-kali mx-campeche fi-suomenlinna',
+    musei: 'fi-siida cr-museo-oro cl-frutillar-museo np-patan'
+  }).map(([k, s]) => [k, new Set(s.split(' '))]));
   const DOLCE = new Set(['mx-bacalar']);   // nel catalogo la categoria è mare, ma è una laguna d'acqua dolce: il mare non si promette
   // Una camminata è almeno 4 km, o 2 ore se i km non si sanno. In miniera si cammina, ma non è quello che si cerca
   const lunga = w => !!w && (w.km == null ? w.hours >= 2 : w.km >= 4);
-  const piace = (b, k) => k === 'mare' && DOLCE.has(b.id) ? false : GENERI[k].has(b.category) || k === 'cammini' && b.category !== 'miniera' && lunga(b.walk);
+  const piace = (b, k) => k === 'mare' && DOLCE.has(b.id) ? false : GENERI[k].has(b.category) || !!ANCHE[k]?.has(b.id) || k === 'cammini' && b.category !== 'miniera' && lunga(b.walk);
   // Quello che un viaggio dà di un desiderio, con le tappe che restano in quel mese e con quella fatica. Le facoltative non contano: non si promette quello che forse non si fa.
   // { ha, giorni, luoghi } o, per la guida, { ha, ore }: ore al volante al giorno, in media. Fino a un'ora e mezza è poco
   function voglia(o, k) {
@@ -227,8 +239,9 @@
     return [...conta.values()].sort((a, b) => b.n - a.n || b.o.punti - a.o.punti).slice(0, cat.regole.matching.options_max).map(({ o }) => uno(o.route, o.D, r, cat.regole.matching, dal)).filter(Boolean);
   }
 
-  // Quanti punti (su 100) perde un viaggio nello stesso posto di uno già proposto, e quanti in più se i luoghi sono tutti gli stessi
-  const UGUALI = { paese: 5, luoghi: 10 };
+  // Quanti punti (su 100) perde un viaggio nello stesso posto di uno già proposto, e quanti in più se i luoghi sono tutti gli stessi.
+  // Con cinque proposte e 5 punti erano cinque mete diverse il 62% delle volte, con 25 il 90%: di più non serve, e in media i viaggi valgono un punto in meno
+  const UGUALI = { paese: 25, luoghi: 10 };
   function proponi(cat, r, dal) {
     if (libere(r).length) return probabili(cat, r, dal);
     const R = cat.regole.matching;
@@ -354,6 +367,6 @@
       places: Object.fromEntries(luoghi.map(p => [p.id, p.name])), ll: Object.fromEntries(luoghi.map(p => [p.id, p.ll])) };
   }
 
-  const api = { MESI, aMese, prepA, clima, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, conosciuti, variante, giorniAuto, VOGLIE, GENERI, NESSUNO, voglie, voglia, senzaVoglia, valuta, riga, adatta, flessibile, uno, libere, chiudi, lascia, proponi, risposte, esce, quasi, cambi, carica, completa, nomePassaggio, conRitorno, tieni, figure };
+  const api = { MESI, aMese, prepA, clima, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, conosciuti, variante, giorniAuto, VOGLIE, GENERI, NESSUNO, ANCHE, voglie, voglia, senzaVoglia, valuta, riga, adatta, flessibile, uno, libere, chiudi, lascia, proponi, risposte, esce, quasi, cambi, carica, completa, nomePassaggio, conRitorno, tieni, figure };
   if (typeof module === 'object') module.exports = api; else root.Abbina = api;
 })(this);

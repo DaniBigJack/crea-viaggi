@@ -13,7 +13,7 @@
 ["80-100 euro al giorno a persona, 9 giorni a settembre",{"mese":9,"giorni":9,"budget":[null,1]}],
 ["2.500 € in totale per quattro persone, 5 giorni, voli esclusi",{"giorni":5,"persone":4,"budget":1}],
 ["Dal 24 aprile al 3 maggio, partenza da Catania",{"mese":4,"giorni":10,"citta":"catania"}],
-["Mi piacerebbe vedere le balene",{"resta":true}],
+["Mi piacerebbe vedere le balene",{"voglie":"animali"}],
 ["qualcosa tra Marrakech e il deserto, inizio marzo, una settimana",{"mese":3,"giorni":7,"mete":"marocco-sud","voglie":[null,"natura"]}],
 ["Francia o Spagna a giugno, una decina di giorni",{"mese":6,"giorni":10,"fuori":"Francia","mete":"canarie-tenerife-gomera"}],
 ["non ci piace camminare, vogliamo comodità, clima mite, fine settembre",{"mese":9,"fatica":[1,2],"selvaggio":[1,2],"clima":1}],

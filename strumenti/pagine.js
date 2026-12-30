@@ -237,7 +237,7 @@ ${d.entry ? `<h2 id="documenti">Documenti e salute</h2>
 <p class="meno">Per chi ha la cittadinanza italiana, controllato ${esc(giornoMese(d.entry.checked_at))}. Le regole cambiano: prima di prenotare si guarda <a href="https://www.viaggiaresicuri.it/" rel="noopener">viaggiaresicuri.it</a>.</p>` : `<h2 id="documenti">Documenti e salute</h2><p>Le regole d'ingresso si leggono su <a href="https://www.viaggiaresicuri.it/" rel="noopener">viaggiaresicuri.it</a>.</p>`}
 ${porti.some(p => p.to_town) ? `<h2>Dall'aeroporto alla città</h2>\n${porti.filter(p => p.to_town).map(p => `<p><b>${esc(p.name)}.</b> ${esc(p.to_town)}</p>`).join('')}` : ''}
 ${d.driving && viaggi.some(v => v.route.vehicle !== 'public') ? `<h2>Guidare</h2>\n<ul>${d.driving.rules.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-${invito(su, 'Trova il viaggio adatto a te', 'Sei domande e l\'app propone fino a tre viaggi già pronti, di questa destinazione e di altre. Senza iscrizione.')}
+${invito(su, 'Trova il viaggio adatto a te', 'Sei domande e l\'app propone fino a cinque viaggi già pronti, di questa destinazione e di altre. Senza iscrizione.')}
 ${fonti([['Clima', d.climate.sources, d.climate.checked_at], ['Documenti e salute', d.entry?.sources, d.entry?.checked_at], ['Guidare', d.driving?.sources, d.driving?.checked_at], ...porti.filter(p => p.to_town).map(p => ['Aeroporto: ' + p.name, p.sources, p.checked_at])])}` });
 }
 
