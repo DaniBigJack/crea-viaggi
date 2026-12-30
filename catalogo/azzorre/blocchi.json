@@ -74,7 +74,7 @@
       "art": "lagofuoco",
       "chapter": "lagoa-fogo",
       "level": "researched",
-      "sources": ["https://byacores.com/en/lake-of-fire/", "https://azoresgetaways.com/en-eu/destinations/azores/sao-miguel/lagoa-do-fogo"],
+      "sources": ["https://byacores.com/en/lake-of-fire/", "https://byacores.com/lagoa-fogo/", "https://azoresgetaways.com/en-eu/destinations/azores/sao-miguel/lagoa-do-fogo"],
       "checked_at": "2026-12-26"
     },
     {
@@ -332,7 +332,7 @@
       "cost_eur": 0,
       "optional": false,
       "weather": false,
-      "warning": "Non c'è ombra e sulla lava si inciampa: scarpe chiuse, acqua e cappello. Chi non vuole fare il sentiero intero torna indietro dal mulino.",
+      "warning": "Non c'è ombra e sulla lava si inciampa: scarpe chiuse, acqua e cappello. Il sentiero finisce lontano dalla partenza: chi ha lasciato l'auto lì torna in taxi, oppure gira al mulino.",
       "open": "light",
       "walk": {
         "km": 7,
@@ -404,7 +404,7 @@
       "art": "montepico",
       "chapter": "montagna",
       "level": "researched",
-      "sources": ["https://montanhapico.azores.gov.pt/store/PortariaN64-2023-EN.pdf", "https://huntingforbliss.com/?p=4028"],
+      "sources": ["https://montanhapico.azores.gov.pt/store/PortariaN64-2023-EN.pdf", "https://huntingforbliss.com/?p=4028", "https://byacores.com/en/montanha-do-pico/"],
       "checked_at": "2026-12-26"
     },
     {
