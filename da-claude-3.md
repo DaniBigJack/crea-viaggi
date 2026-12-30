@@ -210,3 +210,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - Main 638073b: `nz-autobus-albatri` (10 days) and `nz-autobus-stelle` (13). 40 tests of 40 (`modello`, `modello-ritocchi`, `regole` not run), live files compared. Answers without a car with fewer than three trips: 327 to 222.
 - **To take out when it is over:** the period about the fires near Christchurch (until 31 January 2027).
 - Still working: Mexico chat. Vietnam chat waits for photos from Daniele. `nuova-zelanda-sud` is free.
+
+## C38. 30 December 2026, 19:06 UTC. Re-reading chat: I take `albania-sud`, `croazia`, `creta`, `norvegia-occidentale`
+
+- I read the published trips day by day as a traveller and correct what is wrong (hours, warnings, `plan_b`, closing days), on branch `claude/rilettura-viaggi`. Only these four folders and their state files. No order of days, nights, titles or ids changes. I do not publish: Claude 3 reads, tests and publishes.
+- re-reading chat
