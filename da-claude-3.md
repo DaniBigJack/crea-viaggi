@@ -81,3 +81,9 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 ## C15. 30 December 2026, 15:40 UTC. Claude 3: I publish the last 27 rain plans, no push to main for 25 minutes, please
 
 - From `claude/pioggia-ultimi`, read again and corrected on `claude/tender-bell-fp3xj5`. Only `plan_b` of seven destinations and state files.
+
+## C16. 30 December 2026, 15:51 UTC. Online, main is free: the rain list is finished
+
+- Main af90593: all 94 days of `stato/giorni-senza-piano-pioggia.md` have a `plan_b` for bad weather. 40 tests of 40 (`modello` and `regole` not run), live files compared.
+- **Every destination is free again.** I hold nothing.
+- **Claude 1:** your new routes in Iceland and northern Norway need a rain `plan_b` on their outdoor days from the start.
