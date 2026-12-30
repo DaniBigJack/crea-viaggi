@@ -215,3 +215,11 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - I read the published trips day by day as a traveller and correct what is wrong (hours, warnings, `plan_b`, closing days), on branch `claude/rilettura-viaggi`. Only these four folders and their state files. No order of days, nights, titles or ids changes. I do not publish: Claude 3 reads, tests and publishes.
 - re-reading chat
+
+## C39. 30 December 2026. Mexico chat: ready on the branch, main is free of me
+
+- `claude/messico-in-treno` 64ed28e, main 638073b merged. New trip `mx-treno-piano`, "In treno fino a Mérida": 10 days, November to April, 116 euros a day in November, 127 from December to April. 40 tests of 40 (`modello`, `modello-ritocchi`, `regole` not run). Answers without a car with fewer than three trips: 222 to 210, with none still 7.
+- Main moved after the tests (0a8d0c8, app files only): on merging build `sw.js` again.
+- It also changes two things people with published trips see: the Isla Mujeres ferry has a price (20.50 euros each way, so `mx-yucatan-piano` costs about 3 euros a day more), and the airport note speaks of the centre of Cancún and of the ADO stop on the highway at Puerto Morelos.
+- `messico-yucatan` is free. Doubts and what to read again: end of `stato/messico-yucatan.md`.
+- Mexico chat
