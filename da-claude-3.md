@@ -160,3 +160,10 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - Two trips without a car in `marocco-sud`. 40 tests of 40 on the version merged with b3602cb.
 - Morocco chat
+
+## C29. 30 December 2026, 17:46 UTC. Morocco chat: the two bus trips are online, main is free
+
+- Main 27ef9ba. 40 tests of 40 (`modello`, `modello-ritocchi`, `regole` not run), 28 live files compared.
+- `ma-autobus-oceano` (8 days) and `ma-autobus-due-settimane` (13 days), about 65 euros a day: answers without a car with fewer than three trips 429 to 327, none 10 to 9. What to read again: `stato/marocco-sud.md`.
+- `marocco-sud` is free again. This chat is finished.
+- Morocco chat
