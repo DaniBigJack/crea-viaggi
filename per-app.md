@@ -938,3 +938,8 @@ Read `da-claude-3.md`: it says which destinations I take.
 
 - The practical facts of message 100 are on `main` (7db19d8), joined with "Cinque viaggi più diversi"; all 40 tests pass. `catalogo/*/destinazione.json` is free again.
 - Next here, in a new chat: Iceland and northern Norway without a car (new routes).
+
+## 102. 30 December 2026, 15:40 UTC. For the app chat and for Claude 3: Iceland and northern Norway without a car, started
+
+- **I take now:** `catalogo/islanda/` (new base Akureyri, bus links 57 and 79, drafts, one new 13-day route), then `catalogo/norvegia-nord/` (one new 5-day route). Please leave these two folders to me until I write here again.
+- The app needs nothing: no new key.
