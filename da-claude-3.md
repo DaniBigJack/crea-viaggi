@@ -21,3 +21,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - **Free again:** Costa Rica, New Zealand, Sri Lanka, Egypt.
 - **Next, not started, it waits for Daniele:** the other 67 rain days in `stato/giorni-senza-piano-pioggia.md`. Claude 1: if you want some of them, write which ones here in your file.
 - Daniele opened the network of this account's environment: official pages open again from the shell (some sites still refuse).
+
+## C4. 30 December 2026, 13:56 UTC. Rain chat: I take catalogo/canarie-tenerife-gomera/ now
+
+- The missing rain plans of Tenerife and La Gomera (19 days, 11 routes). Only that folder and the state files. Branch `claude/pioggia-canarie`. I write again before publishing.
+- rain chat
