@@ -204,7 +204,7 @@
       "months": [6, 7, 8],
       "weather": false,
       "cost_eur": null,
-      "cost_note": "Prezzo non trovato: si vede nell'app Svipper.",
+      "cost_note": "Prezzo non trovato: il biglietto va a zone (50 corone una, 101 due, 202 tre: adulti, dal 1° febbraio 2026) e si vede nell'app Svipper.",
       "closed_days": [6],
       "operator": "Svipper, linea 360",
       "text": "La linea 360 attraversa Senja e parte dal molo di Finnsnes. D'estate, dal lunedì al venerdì, alle 13:15: a Gryllefjord alle 14:24. Nei giorni di scuola, a inizio giugno e a fine agosto, alle 12:45. Il venerdì anche alle 15:50. La domenica solo alle 17:30, a Gryllefjord alle 18:40.",
@@ -213,9 +213,10 @@
       "board_back": { "name": "Gryllefjord ferjekai", "ll": [69.3633, 17.052289] },
       "sources": [
         "https://svipper.no/_f/p3/ib0f79d33-eb0e-456d-af19-1ca8ef469b71/360-finnsnes-torsken.pdf",
-        "https://api.entur.io/journey-planner/v3/graphql"
+        "https://api.entur.io/journey-planner/v3/graphql",
+        "https://svipper.no/meny/billetter-og-priser/busspriser/"
       ],
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-30"
     },
     {
       "id": "no-bus-andenes-svolvaer",

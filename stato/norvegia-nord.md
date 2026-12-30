@@ -128,3 +128,9 @@ TOS - EVE. New: link `no-battello-tromso-harstad`. `no-orto-botanico` is now `ca
 **Left out:** Sommarøy by bus 420. In the school holidays the last bus back leaves before the one from Tromsø arrives, on Saturday there is none, on Sunday there are 24 minutes there.
 
 **What it gave.** Answers without a car with fewer than three trips: 466 to 429 of 29,700, with none 14 to 10. The estimate said -64 and 15 of the empty ones. It is proposed in 609 answers and first in 242.
+
+## Facts that said "da verificare", 30 December 2026 (facts chat)
+
+- Found: Polaria 395 NOK and 10-17 every day (polaria.no/en/practical-information/): `cost_eur` 37, `open` 10:00-15:30. War museum of Svolvaer 150 NOK, evenings only from 16 August to 31 December 2026 (museumnord.no). Haukland car park is paid, EasyPark 49710 (vestvagoy.kommune.no), price not there. Svipper zone fares (svipper.no), written for bus 360.
+- **Cost a day, one / two / four people:** `no-tromso-inverno` 270/175/175 -> 280/185/185 (April 190/135/135 -> 200/145/145); `no-tromso-aurora` 325/220/220 -> 330/230/230.
+- Not found: Reis zone fares to the places (only "from 45 NOK"), airport bus of Harstad (flybussen.no is a search form), number of zones Finnsnes-Gryllefjord. `strumenti/domande-viaggio-2.json` still expects "Prezzo da controllare" for Polaria: app chat's file, not changed.

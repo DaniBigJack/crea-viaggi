@@ -107,3 +107,7 @@ Good to know:
 ## Rain plans, 30 December 2026
 
 7 days (and 2 days in variants) have the rain added to their `plan_b`: what was written before stays. That the boats of the Nærøyfjord have indoor lounges with large windows: norwaysbest.com, fjord cruise Nærøyfjord, read on 30 December 2026; the same page says the company may change boat for weather. The railway museum of Flåm was already named in the catalogue; its hours were not read.
+
+## Facts that said "da verificare", 30 December 2026 (facts chat)
+
+- Briksdalsbreen parking and troll car: briksdalsbre.no robots.txt answers 429: stopped. Unchanged.

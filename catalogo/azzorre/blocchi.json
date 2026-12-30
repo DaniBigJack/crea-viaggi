@@ -168,7 +168,7 @@
       "difficulty": 2,
       "wild": 3,
       "cost_eur": 3,
-      "cost_note": "Zona delle fumarole: circa 3 € a persona, da verificare. A piedi dal lago è gratis.",
+      "cost_note": "Zona delle fumarole: 3 € a persona, gratis sotto i 12 anni (sito del comune di Povoação, dicembre 2026). A piedi dal lago è gratis.",
       "optional": false,
       "weather": false,
       "warning": "Per mangiare il cozido si prenota il giorno prima in uno dei ristoranti del paese. Vicino alle fumarole il terreno scotta.",
@@ -186,9 +186,10 @@
       "sources": [
         "https://fullsuitcase.com/furnas-azores/",
         "https://guidekin.com/journal/sao-miguel-azores-guide/",
-        "https://trails.visitazores.com/en/trails-of-azores/sao-miguel/lagoa-das-furnas"
+        "https://trails.visitazores.com/en/trails-of-azores/sao-miguel/lagoa-das-furnas",
+        "https://www.cm-povoacao.pt/index.php/servicos-municipais/lagoa-das-furnas/acerca-da-lagoa-das-furnas"
       ],
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-30"
     },
     {
       "id": "az-terra-nostra",

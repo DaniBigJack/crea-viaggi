@@ -293,3 +293,7 @@ Places indoors, each read on its own page on 30 December 2026:
 | MACEW, Puerto de la Cruz | Monday-Friday 10-14, closed 21 December 2026 - 11 January 2027 (iehcan.com). Price not read |
 
 Not read: the museums of La Gomera (museos.lagomera.es refuses programs, 403); the archaeological museum of Puerto de la Cruz (only third-party pages, which disagree: not named); nothing indoors found for Los Cristianos, Valle Gran Rey or El Médano.
+
+## Facts that said "da verificare", 30 December 2026 (facts chat)
+
+- Looked for, nothing on an official page: pools of Puerto de la Cruz (webtenerife and puertodelacruz.es give no price; lagomartianez.es says it is not official), Torre del Conde and Abrante hours and prices (hellocanaryislands.com, lagomera.travel give none). Whales and Punta del Hidalgo pools: not tried again. Texts unchanged.

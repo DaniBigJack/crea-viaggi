@@ -82,14 +82,14 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | What | When |
 |---|---|
 | Vilnius, Riga and Tallinn: summer times of all the trains (works between Tapa and Tartu), Riga-Sigulda trains and Turaida bus, beds in July and August: `stato/baltici.md` | March and May 2027 |
-| Chile, the lakes and Chiloé: fares of the local buses and of Puerto Varas-Ancud, winter hours of the churches (source of 2023), train to Llanquihue, days of the flights from Mocopulli; five places without a photo: `stato/cile-laghi.md` | March 2027 |
+| Chile, the lakes and Chiloé: fares and hours of the local buses and of Puerto Varas-Ancud (looked for again on 30 December: not published), winter hours of the churches (source of 2023), train to Llanquihue, days of the flights from Mocopulli; five places without a photo: `stato/cile-laghi.md` | March 2027 |
 | Northern Vietnam: two trips online since 29 December 2026. The mountain trip needs 10 more photos, the Hospital Cave one (`stato/vietnam-nord-foto.md`). To read again: boat, car and van prices: `stato/vietnam-nord.md` | photos now, prices September 2027 |
 | Georgia: online since 29 December 2026. Open: Svaneti (no source for the temperatures), minibus law, Vardzia, bus hours from Batumi: `stato/georgia.md` | Spring 2027 |
 | Sri Lanka: online since 28 December 2026, with Daniele's yes. Open: Tickets, trains and parks on the official pages (the sites do not open from here), beds, train Nanu Oya to Ella: `stato/sri-lanka.md` | January 2027 |
-| Costa Rica without a car (three trips online since 29 December 2026): prices of three shuttles and of Monteverde, noon boat from Tortuguero, if Interbus stops in Alajuela, bus hours of the 2023 leaflet: `stato/costa-rica.md` | before December 2027 |
+| Costa Rica without a car (three trips online since 29 December 2026): prices of three shuttles and of Monteverde (not on their pages), noon boat from Tortuguero, if Interbus stops in Alajuela, bus hours of the 2023 leaflet: `stato/costa-rica.md` | before December 2027 |
 | Azores: Caldeira Velha closed for storm damage until early April 2027 (`closed_dates` in `az-caldeira-velha`): read the parks page again, then take the dates and the sentence away | end of March 2027 |
 | Azores: summer ferry times, dates of the shuttle at Lagoa do Fogo, two places that wait for a photo: `stato/azzorre.md` | March to June 2027 |
-| Slovenia without a car: online since 28 December 2026, with Daniele's yes. Open: hours of the bus from Trieste airport, three places without a photo: `stato/slovenia.md` | prices and dates of 2027 in March and April 2027 |
+| Slovenia without a car: online since 28 December 2026, with Daniele's yes. Open: hours of the bus from Trieste airport (not on the pages, 30 December), three places without a photo: `stato/slovenia.md` | prices and dates of 2027 in March and April 2027 |
 | Turkish coast without a car, online since 28 December 2026: read all its bus hours again, first the official page of Muttas line 3-44. `tr-letoon` and `tr-saklikent` wait for an app correction: `stato/turchia-licia.md` | April 2027 |
 | Grand Palace of Bangkok, days of closing; INAH ticket prices for 2027 | mid January 2027 |
 | `pl-bus-zakopane` hours (read again on 26 December 2026, now in the text) | before June 2027 |
@@ -103,7 +103,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | Holidays that move, and Easter | before 2028 |
 | Transylvania: the list to read again is in its file | when its sites can be read |
 
-Without a date: car hire that ends in another town, the one-way fee is missing for `no-fiordi-grande-traversata`, `no-bergen-alesund`, `no-fiordi-piano`, `no-fiordi-due-settimane`, `nz-alpi-e-fiordi`. Prices of the Lofoten buses. Beds of Thailand rest on one guide. Simena castle 5 or 15 euros. Greek bus stops (`board`). Scotland: all its sites are closed to this network.
+Without a date: car hire that ends in another town, the one-way fee is missing for `no-fiordi-grande-traversata`, `no-bergen-alesund`, `no-fiordi-piano`, `no-fiordi-due-settimane`, `nz-alpi-e-fiordi`. Prices of the Lofoten buses (Reis shows only "from 45 NOK"). Beds of Thailand rest on one guide. Simena castle 5 or 15 euros. Greek bus stops (`board`). Scotland: all its sites are closed to this network.
 
 ## Kept decisions, do not ask again
 
