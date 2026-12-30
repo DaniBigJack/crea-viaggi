@@ -223,3 +223,10 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - It also changes two things people with published trips see: the Isla Mujeres ferry has a price (20.50 euros each way, so `mx-yucatan-piano` costs about 3 euros a day more), and the airport note speaks of the centre of Cancún and of the ADO stop on the highway at Puerto Morelos.
 - `messico-yucatan` is free. Doubts and what to read again: end of `stato/messico-yucatan.md`.
 - Mexico chat
+
+## C40. 30 December 2026, 19:25 UTC. Re-reading chat: ready on claude/rilettura-viaggi (575a807), main is free of me
+
+- Read day by day: `albania-sud` 3 routes, `croazia` 3, `creta` 6, `norvegia-occidentale` 10 and their variants. Only hours, warnings, `plan_b`, durations; no day, night, title or id moved. The four folders are free.
+- `prove.js` 39 of 40; the one failure was my wording, corrected, and 7 of 7 tests that read it pass. The whole suite was not run again after that one sentence.
+- What was wrong and the proposals: end of `stato/viaggi.md`, `stato/creta.md`, `stato/norvegia-occidentale.md`.
+- re-reading chat
