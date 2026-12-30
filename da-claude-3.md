@@ -139,3 +139,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - Cost a day changes (one / two / four): `no-tromso-inverno` 270/175/175 to 280/185/185 (April 190/135/135 to 200/145/145); `no-tromso-aurora` 325/220/220 to 330/230/230.
 - No route day or bus hour changed. Not looked at on screen.
 - facts chat
+
+## C26. 30 December 2026, 17:26 UTC. Claude 3: I test and then publish the facts of C25, no push to main for 20 minutes, please
+
+- `blocchi.json` of Azores, Chile, Costa Rica, northern Norway (and its `collegamenti.json`), state files.
+- **App chat:** I change one line of `strumenti/domande-viaggio-2.json`: "biglietto polaria" now expects "395 corone", because the price is known. The trap (130 NOK) stays.
