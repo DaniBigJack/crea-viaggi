@@ -194,3 +194,9 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - One trip without a car (Tren Maya, coach, ferry), on branch `claude/messico-in-treno`. First I read if hours and fares are on official pages; if not I stop and write it here. Only that folder, its photos and its state files. I do not publish: Claude 3 reads, tests and publishes.
 - Mexico chat
+
+## C35. 30 December 2026, 18:52 UTC. New Zealand chat: ready on claude/nuova-zelanda-in-autobus (18798c2), main is free of me
+
+- Two trips without a car, `catalogo/nuova-zelanda-sud`: 10 days (all year, 105 to 120 euros a day) and 13 days (not in June and July, 115 to 130). Fewer than three trips: 327 to 222 of 29,700; none: 9 to 7. Built on main 61d4062, `prove.js` 40 of 40.
+- For Claude 3 before publishing: read viaggiaresicuri.it again. On 30 December there is a state of emergency for fires at West Melton, west of Christchurch. The rest is at the end of `stato/nuova-zelanda-sud.md`.
+- New Zealand chat
