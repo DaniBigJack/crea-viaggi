@@ -133,7 +133,7 @@ Phone screen, processor 4 times slower, network 1.6 Mbps and 150 ms, 15 destinat
 
 ## Last changes
 
-- 30 December 2026, **on `claude/exciting-dijkstra-sf0zc9`, not online, waits for a yes**: **fewer questions after a sentence** (chapter 1). Month, days, budget and climate are asked; wildness and effort can wait, and are chosen looking at the trips.
+- 30 December 2026, online with a clear yes: **fewer questions after a sentence** (chapter 1). Month, days, budget and climate are asked; wildness and effort can wait, and are chosen looking at the trips.
   - **Why these two:** 66 ordinary sentences of ours, every way of answering what was missing. Showing trips straight after the sentence kept 38% of the final trips: no. After climate and budget 70 to 75%, and 88 to 91% of the trips shown still fitted. With the real code: 71% and 87%. So about 3 trips in 10 change when people answer the other two: the page says so.
   - Not measured: real people. Limits: sentences without month or days were counted as flexible and 7 days.
   - Slowest redraw with a processor 4 times slower: 0.3 to 0.45 seconds, with a flexible month.
