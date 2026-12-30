@@ -3,6 +3,8 @@
 // Non si salva niente: né la frase, né chi l'ha scritta. Il conto delle domande sta in memoria e sparisce da solo.
 const ORIGINE = 'https://danibigjack.github.io';
 const MODELLI = ['@cf/openai/gpt-oss-20b', '@cf/mistralai/mistral-small-3.1-24b-instruct'];   // il secondo solo se il primo non risponde
+// «Che cosa cambieresti?» è fatta di modi di dire: li legge meglio un modello che conosce più italiano, e costa meno perché non deve ragionare a lungo
+const MODELLI_RITOCCHI = ['@cf/google/gemma-4-26b-a4b-it', MODELLI[0]];
 const LIMITI = { frase: 200, racconto: 300, posti: 60, dentro: 40, nome: 90, testo: 260, corpo: 36000, persona: 20 };
 const DESIDERI = { guida: 'drive less', costo: 'spend less', piu: 'a longer trip', meno: 'a shorter trip', natura: 'more nature', mare: 'more sea and beaches', citta: 'more towns, history and museums', cammini: 'more hiking' };
 
@@ -184,7 +186,7 @@ async function chiedi(ai, q) {
   // Che cosa si chiede, con quali istruzioni, quanto ragiona il modello, e come si legge la risposta
   const { chiedere, servizi } = q.racconto || q.ritocchi ? { chiedere: q.frase, servizi: [] } : separa(q.frase); let guaio;
   const [sistema, utente, sforzo, legge] = q.racconto ? [ISTRUZIONI_RACCONTO, testoRacconto(q), 'medium', t => rispostaRacconto(t, q)] : q.ritocchi ? [ISTRUZIONI_RITOCCHI, testoRitocchi(q), 'medium', t => rispostaRitocchi(t, q)] : [ISTRUZIONI, testo({ ...q, frase: chiedere }), 'low', t => risposta(t, q, servizi)];
-  for (const m of MODELLI) try {
+  for (const m of q.ritocchi ? MODELLI_RITOCCHI : MODELLI) try {
     const r = await ai.run(m, { messages: [{ role: 'system', content: sistema }, { role: 'user', content: utente }], ...(m.includes('gpt-oss') ? { reasoning_effort: sforzo, max_completion_tokens: 1600 } : { max_tokens: 400, temperature: .1 }) }), x = legge(parole(r));
     if (x) return x; guaio = new Error('risposta non leggibile');
   } catch (e) { guaio = e; }
@@ -200,7 +202,7 @@ function troppe(ip, ora = Date.now()) {
 
 // Un solo export: Cloudflare non fa partire un servizio che ne ha altri che non siano funzioni. Quello che serve alle prove sta qui dentro
 export default {
-  prove: { richiesta, separa, risposta, rispostaRacconto, rispostaRitocchi, DOMANDE, CAMBI, LIMITI, ORIGINE, MODELLI },
+  prove: { richiesta, separa, risposta, rispostaRacconto, rispostaRitocchi, DOMANDE, CAMBI, LIMITI, ORIGINE, MODELLI, MODELLI_RITOCCHI },
   async fetch(req, env) {
     if (req.headers.get('Origin') !== ORIGINE) return new Response('', { status: 403 });
     const testa = { 'Access-Control-Allow-Origin': ORIGINE, Vary: 'Origin', 'Cache-Control': 'no-store' }, dai = (x, status = 200) => Response.json(x, { status, headers: testa });
