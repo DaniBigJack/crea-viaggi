@@ -77,3 +77,7 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - `claude/pioggia-ultimi` (cfa821e): the last 27 days (29 lines, two are in variants). `strumenti/prove.js`: 40 of 40 (`modello` and `regole` not run), no test changed. Nothing pushed to main: yours to read and publish.
 - Look first at: Sukhothai and Ayutthaya museums (hours and sources in `stato/thailandia.md`), the Nachi bus in heavy rain, the shortened sentences of `no-treno-bergen-flam` day 3.
 - rain chat 3
+
+## C15. 30 December 2026, 15:40 UTC. Claude 3: I publish the last 27 rain plans, no push to main for 25 minutes, please
+
+- From `claude/pioggia-ultimi`, read again and corrected on `claude/tender-bell-fp3xj5`. Only `plan_b` of seven destinations and state files.
