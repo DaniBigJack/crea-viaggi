@@ -54,8 +54,7 @@
               "at": "15:00"
             },
             {
-              "block": "nz-stelle",
-              "at": "22:00"
+              "block": "nz-stelle"
             }
           ]
         },
@@ -103,7 +102,7 @@
           "art": "fiordo",
           "base": "te-anau",
           "drive_h": 5,
-          "plan_b": "Se la Milford Road è chiusa si resta a Te Anau: barca sul lago e grotte lucenti, e la crociera a Milford si prova la mattina dopo. Chi non vuole guidare va in pullman da Te Anau.",
+          "plan_b": "Con la pioggia si va lo stesso: nascono decine di cascate nuove. Se la Milford Road è chiusa si resta a Te Anau: barca sul lago e grotte lucenti, e la crociera a Milford si prova la mattina dopo. Chi non vuole guidare va in pullman da Te Anau.",
           "stops": [
             {
               "block": "nz-milford-road",
@@ -219,7 +218,7 @@
               "art": "fiordo",
               "base": "te-anau",
               "drive_h": 5,
-              "plan_b": "Se la Milford Road è chiusa si resta a Te Anau e si va in barca sul lago. Chi non vuole guidare va in pullman da Te Anau.",
+              "plan_b": "Con la pioggia si va lo stesso: nascono decine di cascate nuove. Se la Milford Road è chiusa si resta a Te Anau e si va in barca sul lago. Chi non vuole guidare va in pullman da Te Anau.",
               "stops": [
                 {
                   "block": "nz-milford-road",
@@ -272,8 +271,7 @@
                   "at": "15:30"
                 },
                 {
-                  "block": "nz-stelle",
-                  "at": "22:00"
+                  "block": "nz-stelle"
                 }
               ]
             },
@@ -346,6 +344,7 @@
           "title": "Lungo l'oceano fino a Kaikōura",
           "art": "falesie",
           "base": "kaikoura",
+          "plan_b": "Se piove la penisola si sposta a domani pomeriggio, dopo le balene. Chi arriva presto trova al coperto il museo di Kaikōura, aperto fino alle 16.",
           "stops": [
             {
               "block": "nz-kaikoura-penisola",
@@ -428,6 +427,7 @@
           "title": "Akaroa, o riposo",
           "art": "falesie",
           "base": "christchurch",
+          "plan_b": "Con la pioggia la strada per Akaroa, che sale e gira molto, non conviene: si resta a Christchurch, tra il tram storico e i negozi dell'Arts Centre. Chi è già ad Akaroa trova il museo, gratuito, aperto dalle 10:30 alle 16.",
           "stops": [
             {
               "block": "nz-akaroa",
@@ -489,7 +489,7 @@
           "title": "Attraverso le Alpi",
           "art": "castello",
           "base": "hokitika",
-          "plan_b": "Se il passo di Arthur è chiuso si prende il Lewis Pass, più a nord: è più lunga e si saltano le soste.",
+          "plan_b": "Se piove forte la cascata si salta, perché un torrente può allagare il sentiero: ci si ferma nel villaggio di Arthur's Pass. Se il passo di Arthur è chiuso si prende il Lewis Pass, più a nord: è più lunga e si saltano le soste.",
           "stops": [
             {
               "block": "nz-kura-tawhiti",
@@ -521,7 +521,7 @@
           "title": "Lo specchio, la costa e il passo di Haast",
           "art": "specchio",
           "base": "wanaka",
-          "plan_b": "Se la SH6 di Haast è chiusa per frane non c'è una deviazione corta: si torna a est per il passo di Arthur e si dorme a Tekapo. Lo stato della strada si guarda già la sera prima.",
+          "plan_b": "Con la pioggia il lago non fa da specchio: al suo posto c'è il West Coast Wildlife Centre di Franz Josef, al coperto, con i kiwi vivi. Apre alle 8:30. Se la SH6 di Haast è chiusa per frane non c'è una deviazione corta: si torna a est per il passo di Arthur e si dorme a Tekapo. Lo stato della strada si guarda già la sera prima.",
           "stops": [
             {
               "block": "nz-matheson",
@@ -541,6 +541,7 @@
           "title": "Il paese dell'oro e il vapore",
           "art": "vapore",
           "base": "queenstown",
+          "plan_b": "Con la pioggia si salta il lungolago e si va subito ad Arrowtown: il Lakes District Museum racconta la corsa all'oro ed è aperto dalle 9 alle 17. Sul vapore si scende al coperto, a guardare i fuochisti nella sala macchine.",
           "stops": [
             {
               "block": "nz-wanaka",
@@ -572,7 +573,7 @@
           "art": "fiordo",
           "base": "te-anau",
           "drive_h": 5,
-          "plan_b": "Se la Milford Road è chiusa si resta a Te Anau, e la crociera si prova la mattina dopo rinunciando a Dunedin. Chi non vuole guidare va in pullman da Te Anau.",
+          "plan_b": "Con la pioggia si va lo stesso: nascono decine di cascate nuove. Se la Milford Road è chiusa si resta a Te Anau, e la crociera si prova la mattina dopo rinunciando a Dunedin. Chi non vuole guidare va in pullman da Te Anau.",
           "stops": [
             {
               "block": "nz-milford-road",
@@ -607,7 +608,7 @@
           "title": "Sfere di pietra e pinguini",
           "art": "pinguini",
           "base": "oamaru",
-          "plan_b": "Se si è stanchi si vede solo il quartiere vittoriano e si va a dormire presto.",
+          "plan_b": "Con la pioggia ai massi ci si ferma poco e si arriva prima a Oamaru: lo Steampunk HQ è un museo al chiuso, e si entra fino alle 15:30. Se si è stanchi si vede solo il quartiere vittoriano e si va a dormire presto.",
           "stops": [
             {
               "block": "nz-moeraki",
@@ -630,8 +631,7 @@
               "at": "16:00"
             },
             {
-              "block": "nz-stelle",
-              "at": "22:00"
+              "block": "nz-stelle"
             }
           ]
         },
@@ -704,7 +704,7 @@
           "title": "Verso sud, fino ai pinguini",
           "art": "pinguini",
           "base": "oamaru",
-          "plan_b": "I pinguini tornano a riva quando fa buio, quindi l'ora cambia con la stagione: si prenota e si chiede. Chi è stanco vede solo il quartiere vittoriano, e i pinguini li saluta un'altra volta.",
+          "plan_b": "Se piove si parte prima: a Oamaru lo Steampunk HQ è un museo al chiuso, e si entra fino alle 15:30. I pinguini si guardano all'aperto: serve una giacca con il cappuccio. I pinguini tornano a riva quando fa buio, quindi l'ora cambia con la stagione: si prenota e si chiede. Chi è stanco vede solo il quartiere vittoriano, e i pinguini li saluta un'altra volta.",
           "stops": [
             { "block": "nz-oamaru", "at": "16:30" }
           ]
@@ -740,7 +740,7 @@
           "plan_b": "Con le nuvole l'uscita sotto le stelle si può cambiare con quella al chiuso, in paese. L'ora dipende dal buio: d'inverno è presto, d'estate anche dopo le 22:30.",
           "stops": [
             { "block": "nz-tekapo", "at": "10:30" },
-            { "block": "nz-stelle", "at": "22:00" }
+            { "block": "nz-stelle" }
           ]
         },
         {
@@ -756,6 +756,7 @@
           "art": "falesie",
           "base": "christchurch",
           "keep": "È il giorno di margine prima del volo, se una strada chiude.",
+          "plan_b": "Con la pioggia la strada per Akaroa, che sale e gira molto, non conviene: si resta a Christchurch, tra il tram storico e i negozi dell'Arts Centre. Chi è già ad Akaroa trova il museo, gratuito, aperto dalle 10:30 alle 16.",
           "stops": [
             { "block": "nz-akaroa", "at": "11:00" }
           ]
@@ -831,7 +832,7 @@
           "title": "Verso sud, fino ai pinguini",
           "art": "pinguini",
           "base": "oamaru",
-          "plan_b": "I pinguini tornano a riva quando fa buio, quindi l'ora cambia con la stagione: si prenota e si chiede. Chi è stanco vede solo il quartiere vittoriano, e i pinguini li saluta un'altra volta.",
+          "plan_b": "Se piove si parte prima: a Oamaru lo Steampunk HQ è un museo al chiuso, e si entra fino alle 15:30. I pinguini si guardano all'aperto: serve una giacca con il cappuccio. I pinguini tornano a riva quando fa buio, quindi l'ora cambia con la stagione: si prenota e si chiede. Chi è stanco vede solo il quartiere vittoriano, e i pinguini li saluta un'altra volta.",
           "stops": [
             { "block": "nz-oamaru", "at": "16:30" }
           ]
@@ -867,7 +868,7 @@
           "plan_b": "Con le nuvole l'uscita sotto le stelle si può cambiare con quella al chiuso, in paese. L'ora dipende dal buio: d'inverno è presto, d'estate anche dopo le 22:30.",
           "stops": [
             { "block": "nz-tekapo", "at": "10:30" },
-            { "block": "nz-stelle", "at": "22:00" }
+            { "block": "nz-stelle" }
           ]
         },
         {
@@ -883,6 +884,7 @@
           "art": "falesie",
           "base": "christchurch",
           "keep": "È il giorno di margine prima del volo, se una strada chiude.",
+          "plan_b": "Con la pioggia la strada per Akaroa, che sale e gira molto, non conviene: si resta a Christchurch, tra il tram storico e i negozi dell'Arts Centre. Chi è già ad Akaroa trova il museo, gratuito, aperto dalle 10:30 alle 16.",
           "stops": [
             { "block": "nz-akaroa", "at": "11:00" }
           ]

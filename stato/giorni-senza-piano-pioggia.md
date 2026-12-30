@@ -8,20 +8,7 @@ Measured on 30 December 2026 for «Domani piove» (swap a rainy tomorrow with on
 
 "Mostly outdoors": at least 2 hours, and 60% of the visit time, in places outdoors by category, `weather`, difficulty 3 or more, or a walk of 3 km or more; not under a roof (museums, caves, mines). It is a rule, not a reading of every place. After the day: its main outdoor stop (the longest that is not optional). First and last days and variants are not counted.
 
-## costa-rica (15)
-
-- `cr-da-un-parco-all-altro` (5): 3* `cr-san-gerardo`, 8* `cr-manuel-antonio`, 9* `cr-carara`, 10* `cr-monteverde`, 11* `cr-cascata-fortuna`
-- `cr-vulcano-nuvole-pacifico` (5): 2* `cr-cascata-fortuna`, 4* `cr-mistico`, 5* `cr-monteverde`, 6* `cr-carara`, 7* `cr-manuel-antonio`
-- `cr-foreste-vulcano-mare-senza-auto` (4): 5* `cr-cascata-fortuna`, 7* `cr-arenal`, 9* `cr-monteverde`, 11* `cr-manuel-antonio`
-- `cr-fortuna-senza-auto` (1): 4* `cr-cascata-fortuna`
-
-## nuova-zelanda-sud (12)
-
-- `nz-grande-giro` (5): 3* `nz-kura-tawhiti`, 5* `nz-matheson`, 6 `nz-wanaka`, 8* `nz-milford-sound`, 11* `nz-oamaru`
-- `nz-balene-e-baie` (2): 3 `nz-kaikoura-penisola`, 10 `nz-akaroa`
-- `nz-balene-tutto-anno` (2): 6* `nz-oamaru`, 12 `nz-akaroa`
-- `nz-stelle-e-pinguini` (2): 3* `nz-oamaru`, 9 `nz-akaroa`
-- `nz-alpi-e-fiordi` (1): 7* `nz-milford-sound`
+**Done on 30 December 2026: costa-rica (15 days) and nuova-zelanda-sud (12 days). Still to write: 67 days in 41 routes.** Whoever finishes a destination takes it off this list. How it went: first the facts already in the catalogue (a visit moved to the next free half day, a stop already marked `optional`), then one place indoors read on its own page. The words "piogg", "piov", "vento", "maltempo" are what `delTempo()` recognises.
 
 ## islanda (11)
 

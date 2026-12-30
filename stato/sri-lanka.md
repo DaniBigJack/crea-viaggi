@@ -110,3 +110,7 @@ The three routes are among the proposals in 2,319 answers and first in 898 (with
 ## Opening hours in `open`, 29 December 2026
 
 `lk-ruwanwelisaya`, `lk-jetavana` and `lk-abhayagiri` stay empty: the hours in search results disagree, and ccf.gov.lk, ouratravel.com and amazinglanka.com are closed to this network.
+
+## Plan B of `lk-treno-e-leopardi`, day 5, 30 December 2026
+
+A safari moved to dawn (5:00 to 10:00) clashed with the car of day 6 at 7:00. The `plan_b` now also moves the car to after the safari (2.6 hours to Galle) and takes the train of 14:50, already in `lk-treno-colombo-galle`.
