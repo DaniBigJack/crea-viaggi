@@ -116,3 +116,7 @@ The table in "part 1" below is older: most of it came from search results. **The
 | 8 days | all year | 33 | 0 |
 
 **Proposed:** 13 days, March to November like `az-tre-isole` (in winter wind stops the ferry and the flights), then 5 days on São Miguel all year. Not the 8 days.
+
+## Rain plans, 30 December 2026
+
+Criação Velha (`az-grande-traversata`, day 8): rain added to the `plan_b`. No place indoors named: parquesnaturais.azores.gov.pt (Gruta das Torres) answers 403, museus.azores.gov.pt resets the connection, the site of the Pico museum did not open.

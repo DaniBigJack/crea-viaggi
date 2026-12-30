@@ -323,7 +323,7 @@
        "at": "10:15"
       }
      ],
-     "plan_b": "Con molto caldo si torna in albergo a mezzogiorno e si riesce verso le 16. In bicicletta le distanze sono brevi; chi non pedala prende un tuk-tuk a ore.",
+     "plan_b": "Con molto caldo si torna in albergo a mezzogiorno e si riesce verso le 16. In bicicletta le distanze sono brevi; chi non pedala prende un tuk-tuk a ore. Con pioggia o tuoni si va al museo nazionale Chao Sam Phraya (martedì-domenica, basta cominciare entro le 15); i templi si vedono quando smette, o domattina prima del treno delle 11:55.",
      "waiting": [
       "th-chaiwatthanaram",
       "th-yai-chai-mongkhon"
@@ -446,7 +446,7 @@
        "at": "10:15"
       }
      ],
-     "plan_b": "Con molto caldo ci si ferma a mezzogiorno e si riesce verso le 16.",
+     "plan_b": "Con molto caldo ci si ferma a mezzogiorno e si riesce verso le 16. Con pioggia o tuoni non si sta tra le rovine: si va al museo nazionale Chao Sam Phraya (da martedì a domenica; basta cominciare entro le 15) e si torna ai templi quando smette, cominciando entro le 17. Le pietre bagnate scivolano.",
      "waiting": [
       "th-chaiwatthanaram",
       "th-yai-chai-mongkhon"
@@ -487,7 +487,7 @@
        "at": "15:30"
       }
      ],
-     "plan_b": "Con troppo sole ci si ferma dalle 11 alle 15. Chi non va in bicicletta prende il trenino elettrico o un tuk-tuk.",
+     "plan_b": "Con troppo sole ci si ferma dalle 11 alle 15. Chi non va in bicicletta prende il trenino elettrico o un tuk-tuk. Con la pioggia meglio loro della bici, e attenzione alle pietre scivolose. Con un temporale si lascia il parco aperto e si va al museo nazionale Ramkhamhaeng (l'orario si chiede), poi si riprende quando smette.",
      "waiting": [
       "th-museo-sukhothai",
       "th-si-satchanalai"
@@ -736,7 +736,7 @@
        "at": "16:30"
       }
      ],
-     "plan_b": "Se c'è coda al traghetto si arriva più tardi: il tramonto a Phra Ae c'è anche domani."
+     "plan_b": "Se c'è coda al traghetto si arriva più tardi: il tramonto a Phra Ae c'è anche domani. Con la pioggia il tramonto non si vede: ci si riposa e si torna a Phra Ae domani, nel pomeriggio libero. Con i tuoni si sta fuori dall'acqua e via dalla spiaggia."
     },
     {
      "title": "Il villaggio sulle palafitte",
@@ -763,7 +763,7 @@
        "at": "09:30"
       }
      ],
-     "plan_b": "Con la bandiera rossa si resta a riva: la spiaggia è larga e buona per camminare."
+     "plan_b": "Con la bandiera rossa si resta a riva: la spiaggia è larga e buona per camminare. Se piove si aspetta una pausa, o si sta nei ristoranti dietro la spiaggia. Con un temporale niente bagno e niente passeggiate sulla sabbia aperta: si sta al coperto."
     },
     {
      "title": "Verso il treno della notte",
@@ -890,7 +890,7 @@
        "at": "16:30"
       }
      ],
-     "plan_b": "Se si perde il treno ce ne sono altri alle 11:15 e alle 12:00. Chi arriva tardi, o è stanco, vede un tempio solo: sono vicini, e chiudono alle 18."
+     "plan_b": "Se si perde il treno ce ne sono altri alle 11:15 e alle 12:00. Chi arriva tardi, o è stanco, vede un tempio solo: sono vicini, e chiudono alle 18. Con pioggia o tuoni prima il museo nazionale Chao Sam Phraya, al coperto (martedì-domenica, basta cominciare entro le 15), poi un tempio quando smette. Attenzione alle pietre scivolose."
     },
     {
      "title": "Verso Sukhothai",
@@ -927,7 +927,7 @@
        "at": "15:30"
       }
      ],
-     "plan_b": "Con troppo sole ci si ferma dalle 11 alle 15. Chi non va in bicicletta prende il trenino elettrico o un tuk-tuk.",
+     "plan_b": "Con troppo sole ci si ferma dalle 11 alle 15. Chi non va in bicicletta prende il trenino elettrico o un tuk-tuk. Con la pioggia meglio loro della bici, e attenzione alle pietre scivolose. Con un temporale si lascia il parco aperto e si va al museo nazionale Ramkhamhaeng (l'orario si chiede), poi si riprende quando smette.",
      "waiting": [
       "th-museo-sukhothai",
       "th-si-satchanalai"
@@ -1282,7 +1282,7 @@
        "at": "16:30"
       }
      ],
-     "plan_b": "Se c'è coda al traghetto si arriva più tardi: il tramonto a Phra Ae c'è anche domani."
+     "plan_b": "Se c'è coda al traghetto si arriva più tardi: il tramonto a Phra Ae c'è anche domani. Con la pioggia il tramonto non si vede: ci si riposa e si torna a Phra Ae domani, nel pomeriggio libero. Con i tuoni si sta fuori dall'acqua e via dalla spiaggia."
     },
     {
      "title": "Il villaggio sulle palafitte",
@@ -1306,7 +1306,7 @@
        "at": "09:30"
       }
      ],
-     "plan_b": "Con la bandiera rossa si resta a riva: la spiaggia è larga e buona per camminare."
+     "plan_b": "Con la bandiera rossa si resta a riva: la spiaggia è larga e buona per camminare. Se piove si aspetta una pausa, o si sta nei ristoranti dietro la spiaggia. Con un temporale niente bagno e niente passeggiate sulla sabbia aperta: si sta al coperto."
     },
     {
      "title": "Verso il treno della notte",
@@ -1698,7 +1698,7 @@
      "title": "Torri di mattoni, uno stagno e il fiume",
      "art": "thchedi",
      "base": "ayutthaya",
-     "plan_b": "A mezzogiorno si torna in albergo e si riesce verso le 16, quando fa meno caldo. In bicicletta le distanze sono brevi; chi non pedala prende un tuk-tuk a ore.",
+     "plan_b": "A mezzogiorno si torna in albergo e si riesce verso le 16, quando fa meno caldo. In bicicletta le distanze sono brevi; chi non pedala prende un tuk-tuk a ore. Con pioggia o tuoni si va al museo nazionale Chao Sam Phraya (martedì-domenica, basta cominciare entro le 15). Il Wat Chaiwatthanaram può passare a domattina, dalle 8:30, prima del treno.",
      "stops": [
       {
        "block": "th-si-sanphet",

@@ -114,3 +114,7 @@ The three routes are among the proposals in 2,319 answers and first in 898 (with
 ## Plan B of `lk-treno-e-leopardi`, day 5, 30 December 2026
 
 A safari moved to dawn (5:00 to 10:00) clashed with the car of day 6 at 7:00. The `plan_b` now also moves the car to after the safari (2.6 hours to Galle) and takes the train of 14:50, already in `lk-treno-colombo-galle`.
+
+## Rain plans, 30 December 2026
+
+3 days have rain added to their `plan_b`: tuk-tuk, short stops, shelter with thunder. No place indoors named: ccf.gov.lk, the site of the ruins and of their museums, resets the connection from here (robots.txt included).
