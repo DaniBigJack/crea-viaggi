@@ -185,17 +185,28 @@ const server = http.createServer((q, r) => {
   }
 
   // La pagina: racconta tutti i servizi e i link di qui sopra
+  // «Com'è andata?» e «Qualcosa è cambiato?»: parte solo con un tocco, e nel messaggio non c'è chi viaggia, né il link del viaggio
+  async function andata() {
+    const { p, usciti, errori, resta, chiudi } = await telefono({ ...SCRITTI, [DEL + 'cambiato']: { 'is-dynjandi': { id: 'is-dynjandi', n: 'Dynjandi', che: ['prezzo'], testo: 'Parolamia' } } }, { ora: '2027-07-20T09:30:00Z' });
+    await p.goto(U + '?v=' + CODICE + '#creatore=' + CHIAVE); await p.locator('.conto[data-act=andata]').click(); await p.locator('[data-voto="is-godafoss"][data-v="si"]').click({ force: true }); await p.locator('#va-testo').fill('Altraparola'); await p.locator('#va-testo').blur();
+    const a = p.locator('.va-manda a'); await a.waitFor(); const u = new URL(await a.getAttribute('href')), t = u.searchParams.get('text');
+    prova('«Com\'è andata?»: il messaggio ha la meta, il mese e i luoghi, non il link, la chiave, le date, i voli, chi viaggia, gli alloggi, le note o le spese', u.hostname === 'wa.me' && /Islanda, luglio 2027/.test(t) && /Goðafoss/.test(t) && /Parolamia/.test(t) && /Altraparola/.test(t) && !SEGRETI.test(t) && ![CODICE, CHIAVE, 'http', '2027-07', '13 luglio', 'persone', 'Roma'].some(x => t.includes(x)) && !voliIn(t), t);
+    await p.waitForTimeout(400); prova('  e da solo non parte niente', !usciti.some(x => /Parolamia|Altraparola|wa\.me/.test(x.url + x.corpo + x.da)) && !errori.length, errori);
+    await p.locator('.sheet [data-x]').click(); await vai(p, 'info'); await tocca(p, 'togli'); await p.locator('.sheet [data-ok]').click(); await p.waitForURL(U); prova('  e «Togli da questo telefono» lo toglie', !/Parolamia|Altraparola/.test(JSON.stringify(await resta())));
+    await chiudi();
+  }
   async function pagina() {
     const { p, usciti, errori, chiudi } = await telefono(); await p.goto(U + '?privacy'); await p.locator('.privacy').waitFor(); const t = await p.locator('.privacy').innerText();
     const mancano = [...Object.values(SERVIZI), ...Object.values(LINK)].filter(n => !t.includes(n)); prova('La pagina della privacy nomina ogni servizio e ogni sito', !mancano.length && !/undefined|null|\$\{/.test(t), mancano);
     prova('  e dice che cosa c\'è nel PDF e nel calendario', /PDF contiene[^.]*in quanti siete, da dove partite e gli orari dei voli/.test(t) && /calendario contiene[^.]*orari dei voli, ma non il link/.test(t));
     prova('  e dice dove stanno i viaggi messi da parte e le risposte degli amici', /metti da parte con il cuore[^.]*\. Con «Manda l'elenco»[^.]*noi non li riceviamo\. Restano sul telefono anche il nome che hai scritto e le risposte degli amici/.test(t));
     prova('  e le ore nuove di una giornata in ritardo', /Spunte[^.]*le ore nuove di una giornata in ritardo/.test(t));
+    prova('  e che cosa c\'è nel messaggio di «Com\'è andata?»', /Le risposte di «Com'è andata\?» e «Qualcosa è cambiato\?»/.test(t) && /Manda a Daniele apre WhatsApp[^:]*non il link del viaggio/.test(t));
     prova('  e aprirla non chiama nessuno', !usciti.length && !errori.length, [usciti, errori]);
     await chiudi();
   }
 
-  const lavori = [giro, cancellato(false), cancellato(true), niente, chiaveTardi, ricordo, insieme, pagina];
+  const lavori = [giro, cancellato(false), cancellato(true), niente, chiaveTardi, ricordo, insieme, andata, pagina];
   await Promise.all(lavori.map(f => f().catch(e => prova((f.name || 'cancellato') + ': si è fermata', false, e.message.slice(0, 600)))));
   await browser.close(); server.close();
   console.log(`\n${ok} prove su ${ok + ko} superate`);

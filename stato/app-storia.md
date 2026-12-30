@@ -2,6 +2,12 @@
 
 Every change with its measurements, newest first. **Do not read it at the start of a chat.** Search it when you need the reason for something: `grep -n -i 'word' stato/app-storia.md | cut -c1-300`. What is true today: `STATO-APP.md` and `APP-COME-FUNZIONA.md`.
 
+- 30 December 2026: **«Com'è andata?» and «Qualcosa è cambiato?»** (chapter 6), the first word from real travellers. New file `andata.js`, new test `prova-andata`, two pages in `prova-pagine`, one part in `prova-privacy`. Privacy page: one sentence on what stays on the phone, one on the message, and "Solo il messaggio per Daniele contiene il link" is now "Solo il messaggio di «Chiedi a Daniele»".
+  - Before, the card «Com'è andata?» only counted the stamps and went to Giochi: the count is now in its second line, and the stamps are still in Giochi.
+  - Why not in "Oggi": it has several buttons already. A tap on a stop of "Oggi" opens that stop in its day, where the link is.
+  - Why Yes and No with words: thumbs or stars need explaining, and a scale would ask for a judgement that nobody uses.
+  - Why the ids in the last line: the catalogue chat finds the line to correct. Only for the places where something changed: for the others the name and the route are enough.
+  - **Its limit:** nobody is reminded after coming home. People must open the app again, or do it on the last evening. Not tried: a real iPhone, a real person.
 - 30 December 2026, online with Daniele's yes: **«Chiedi al viaggio»** (chapter 7): one box where people ask the trip in their own words, also without a network. No AI, no new service, nothing saved. New file `domande.js`, new test `prova-domande`; also in `prova-pagine` (`Chiedi al viaggio`). Two sentences more on the privacy page.
   - **How good:** 320 questions written by another chat that had not seen the code, with traps and slang. On the 180 read to correct it, 142 right. **The honest number, on 140 whose text was never read while correcting: 75 right, 101 with the right line on the screen, 15 that show something else as if it were the answer.** Plain questions ("dove si parcheggia?", "a che ora parte il treno?") are nearly always right. Slang is not: that would need the AI to choose the line, not decided.
   - For the catalogue: power plugs are missing in 21 destinations of 26, tips in 23. Not tried: a real iPhone, real people.

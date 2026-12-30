@@ -35,6 +35,7 @@ ${lista([
   'Le spese in comune: i nomi di chi le divide, chi ha pagato, che cosa, quanto e quando. Non vanno nel database, nel PDF o nel calendario. Con «Manda agli altri» prepari un messaggio con tutte le spese, i nomi e il link del viaggio: decidi tu a chi mandarlo, e noi non lo riceviamo.',
   'Spunte, scelte, timbri, giochi, le ore nuove di una giornata in ritardo, tema chiaro o scuro e le ultime previsioni del tempo.',
   'Quello che scrivi in «Chiedi al viaggio»: risponde il telefono, anche senza rete. La domanda non parte, e si perde quando chiudi la pagina.',
+  'Le risposte di «Com\'è andata?» e «Qualcosa è cambiato?»: quali luoghi valevano la pena, che cosa era diverso o chiuso, e quello che scrivi. Daniele le riceve solo se tocchi «Manda a Daniele» e poi mandi il messaggio.',
   'Il numero WhatsApp di Daniele, e una copia di pagine, foto e mappe già viste, per usare l\'app senza rete.'
 ])}
 <p>Da qui non esce niente da solo: le risposte e i dettagli vanno nel database solo se crei un viaggio, come è scritto più sotto, e il resto parte solo se lo mandi tu. «Togli da questo telefono», in fondo a Info, cancella un viaggio e quello che ci hai fatto. Se invece un viaggio lo cancella per tutti chi l'ha creato, gli alloggi, le note e le spese che avevi scritto restano sul tuo telefono finché non li togli.${GITHUB ? '' : ' Se usavi l\'app al vecchio indirizzo, danibigjack.github.io, quello che avevi salvato è rimasto anche lì: per toglierlo cancella i dati di quel sito.'}</p>
@@ -67,12 +68,13 @@ ${lista([
 ])}</ul>
 
 <h3>I link che apri tu</h3>
-<p>Partono solo quando li tocchi. Nell'indirizzo c'è quello che serve alla ricerca, mai il codice del viaggio. Solo il messaggio per Daniele contiene il link del viaggio, se scrivi da lì:</p>
+<p>Partono solo quando li tocchi. Nell'indirizzo c'è quello che serve alla ricerca, mai il codice del viaggio. Solo il messaggio di «Chiedi a Daniele» contiene il link del viaggio, se scrivi da lì:</p>
 ${lista([
   P.volo.attivo && '<b>Cerca i voli</b> apre Google Voli con gli aeroporti e le date.',
   P.hotel.attivo && '<b>Cerca dove dormire</b> apre Google Hotel con la zona e le date.',
   '<b>Naviga</b> e gli altri pulsanti con la mappa aprono Google Maps con i posti del programma o, se hai salvato un alloggio, con il suo indirizzo o il suo nome. Quando in «Chiedi al viaggio» cerchi una cosa che il viaggio non ha, un pulsante apre Google Maps con una parola scelta da noi e il nome del posto, come «farmacia vicino a Dynjandi»: mai con la tua domanda.',
   '<b>Chiedi a Daniele</b> apre WhatsApp con un messaggio già scritto. Nel messaggio ci sono le tue risposte o, se scrivi da un viaggio, le date, in quanti siete, da dove partite e il link: puoi cambiarlo prima di mandarlo. Se lo mandi, Daniele vede il tuo numero, e il nome e la foto del tuo profilo se li mostri, e cancella la chat 12 mesi dopo l\'ultimo messaggio.',
+  '<b>Manda a Daniele</b> apre WhatsApp con le risposte di «Com\'è andata?» o di «Qualcosa è cambiato?». Nel messaggio ci sono la meta, il percorso, il mese, i luoghi e quello che hai scritto, non il link del viaggio: puoi cambiarlo prima di mandarlo. Daniele lo usa per correggere i viaggi, e non pubblica quello che hai scritto. Per il tuo numero e la chat vale quello che è scritto per «Chiedi a Daniele».',
   'In un viaggio ci sono anche i link alle pagine dove abbiamo letto prezzi e orari: siti di musei, parchi, autobus, enti del turismo e simili. Si aprono solo se li tocchi, e a quelle pagine non diciamo da dove arrivi.',
   'Gli altri link aprono le pagine degli autori e delle licenze delle foto e della mappa, di Viaggiare Sicuri (Ministero degli Esteri) e di MET Norway.'
 ])}

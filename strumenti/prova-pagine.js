@@ -990,6 +990,38 @@ const server = http.createServer((q, r) => {
         await chiedi('serve il passaporto?'); await R.locator('[data-act="info-apri"]').first().click(); await p.waitForFunction(() => /^Entrare in/.test(document.activeElement.innerText)); if (!await p.locator('#liste[open]').count()) visto.info = 'la lista è chiusa';
       }
     }),
+    // In viaggio: il cambiamento si scrive alla tappa, resta sul telefono, e in WhatsApp c'è già scritto. Le tappe di domani non lo chiedono
+    pagina('Qualcosa è cambiato: dalla tappa al messaggio', '?v=' + CODICE, '#day-2 .va-link', {
+      database: DOC, ora: `${anno}-07-05T15:30:00Z`, altro: { viewport: { width: 320, height: 640 } }, async poi(p, visto) {
+        const L = p.locator('#day-2 .va-link'), testo = () => p.locator('.va-manda [data-wa]').getAttribute('data-wa'), foglio = () => p.evaluate(() => { const b = document.querySelector('.sheet .pn'); return b.scrollWidth > b.clientWidth; });
+        if (await L.count() !== 3) visto.tappe = await L.count();
+        await L.first().click(); await p.locator('[data-che]').first().waitFor(); if (await p.locator('.va-manda').isVisible()) visto.vuoto = 'si può mandare senza aver scritto niente'; if (await p.evaluate(() => document.activeElement.tagName) === 'TEXTAREA') visto.tastiera = 'si apre da sola';
+        await p.locator('[data-che="prezzo"]').click(); await p.locator('#va-che').fill('Costa 1.200 corone'); await p.locator('#va-che').blur();
+        const t = await testo(); if (!/^Ciao Daniele!.*«.+» \(Islanda, luglio \d{4}\)/.test(t) || !/\nDynjandi: prezzo diverso\. Costa 1\.200 corone\n/.test(t) || !/islanda, is-ring-road, is-dynjandi$/.test(t) || t.includes(CODICE) || /http/.test(t)) visto.testo = t;
+        await p.locator('.va-leggi summary').click(); if (await p.locator('.va-leggi p').innerText() !== t) visto.leggi = await p.locator('.va-leggi p').innerText(); if (await foglio()) visto.largo = 'il foglio';
+        // Chiuso subito dopo l'ultima lettera: non si perde
+        await p.locator('#va-che').fill('Costa 1.300 corone'); await p.locator('.sheet [data-x]').click(); await p.reload(); await L.first().waitFor(); if (!/Avete segnato/.test(await L.first().innerText())) visto.segnato = await L.first().innerText();
+        await L.first().click(); if (await p.locator('#va-che').inputValue() !== 'Costa 1.300 corone' || await p.locator('[data-che="prezzo"]').getAttribute('aria-pressed') !== 'true') visto.ritrova = await p.locator('#va-che').inputValue();
+        await p.locator('[data-che="prezzo"]').click(); await p.locator('#va-che').fill(''); await p.locator('.sheet [data-x]').click(); await p.waitForFunction(() => /cambiato\?/.test(document.querySelector('#day-2 .va-link').innerText));
+        await p.locator('#acc .acc').nth(3).locator('> button').click(); await p.locator('#day-3').waitFor(); if (await p.locator('#day-3 .va-link').count()) visto.domani = 'si chiede prima di esserci';
+      }
+    }),
+    // A viaggio finito: prima i luoghi visti, un tocco per ognuno, quello che era cambiato, e un messaggio solo. Senza il numero di Daniele niente si perde
+    pagina('Com\'è andata: dalla scheda al messaggio', '?v=' + CODICE, '.conto[data-act="andata"]', {
+      database: DOC, ora: `${anno}-07-20T09:00:00Z`, altro: { viewport: { width: 320, height: 640 } }, memoria: { [`trip:${CODICE}:timbri`]: { 'is-dynjandi': { id: 'is-dynjandi', t: 1 }, 'is-godafoss': { id: 'is-godafoss', t: 1 } }, [`trip:${CODICE}:cambiato`]: { 'is-hverir': { id: 'is-hverir', n: 'Hverir', che: ['orari'], testo: '' }, 'is-sparito': { id: 'is-sparito', n: 'Un posto tolto', che: ['chiuso'], testo: '' } } }, async poi(p, visto) {
+        const carta = p.locator('.conto[data-act="andata"]'), voto = (k, v) => p.locator(`[data-voto="${k}"][data-v="${v}"]`), testo = () => p.locator('.va-leggi p').textContent();
+        if (await p.locator('.conto', { hasText: 'Com\'è andata?' }).count() !== 1) visto.schede = 'il nome c\'è due volte';
+        await carta.click(); await p.locator('.va-luoghi').first().waitFor(); if (await p.locator('.bdy > .va-luoghi li').count() !== 2) visto.visti = await p.locator('.bdy > .va-luoghi li').count();
+        await voto('is-dynjandi', 'no').click(); await voto('is-dynjandi', 'si').click(); await voto('is-godafoss', 'no').click(); await p.locator('.va-altri summary').click(); await voto('is-dettifoss', 'si').click(); await voto('is-dettifoss', 'si').click();
+        await p.locator('#va-dove').selectOption('is-stokksnes'); await p.locator('.va-fatto').waitFor(); await p.locator('[data-che="chiuso"]').click(); await p.locator('.va-fatto').click(); await p.locator('#va-testo').fill('Il terzo giorno era pieno'); await p.locator('#va-testo').blur();
+        const t = await testo(); if (!/pena:\n- Dynjandi\n\nNon ne valeva la pena:\n- Goðafoss\n\nChe cosa era cambiato:\n- Hverir: orari diversi\n- Un posto tolto: era chiuso\n- Stokksnes[^\n]*: era chiuso\n\nIl terzo giorno era pieno\n\n/.test(t) || /Dettifoss|http/.test(t) || t.includes(CODICE)) visto.testo = t;
+        if (await p.evaluate(() => { const b = document.querySelector('.sheet .pn'); return b.scrollWidth > b.clientWidth; })) visto.largo = 'il foglio';
+        // Il numero può mancare: si dice, e quello che si è scritto resta
+        const manda = p.locator('.va-manda a'), senza = p.locator('.va-senza'), numero = await manda.isVisible(); if (numero === await senza.isVisible()) visto.numero = 'pulsante e spiegazione insieme, o nessuno dei due';
+        await p.evaluate(() => { document.querySelector('.va-manda [data-wa]').hidden = true; }); if (!await senza.isVisible()) visto.senza = 'non si dice niente';
+        await p.locator('.sheet [data-x]').click(); await p.reload(); await carta.click(); await p.locator('.va-luoghi').first().waitFor(); if (await testo() !== t) visto.dopo = await testo();
+      }
+    }),
     // Dove non c'è rete il viaggio si apre dalla copia salvata: i passi sono lì dentro. Una copia di prima non li ha, e il pulsante non c'è
     pagina('Siamo in ritardo: senza rete', '?v=' + CODICE, '.rifai', {
       database: DOC, ora: `${anno}-07-05T15:40:00Z`, async poi(p, visto) {

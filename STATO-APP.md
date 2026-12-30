@@ -65,6 +65,7 @@ Write down the link, the phone and what is on the screen. Then run the tests of 
 | A note missing, or in the wrong day | `note.js`; Safari may have deleted it, or it was saved in Safari and not in the icon | `prova-componi`, `prova-pagine nota` | 6 |
 | "Siamo in ritardo" says something wrong, or the button is missing | `ritardo.js`, `ritardoSheet()` in `app.js`; the hours (`open`) and `tempi.json` of the place; the button needs one opening with a network | `prova-ritardo`, `prova-pagine 'Siamo in ritardo'` | 7 |
 | «Chiedi al viaggio» answers something else, or says that the trip does not know | the line is missing in the catalogue, or `TEMI`, `GRUPPI`, `pronte()` in `domande.js`. Correct in general, never for one sentence only | `prova-domande`, `prova-pagine 'Chiedi al viaggio'` | 7 |
+| «Com'è andata?» or «Qualcosa è cambiato?»: an answer lost, a wrong message, no button | `andata.js`, `andataSheet()` and `cambiatoSheet()` in `app.js`; no button = the number is missing (`pubblico/contatto`) | `prova-andata`, `prova-pagine 'andata'`, `prova-pagine 'Qualcosa è cambiato'`, `prova-privacy` | 6 |
 | Saved trips: a heart that does not stay, a list or an answer that does not open | `salvati.js`, "messi da parte" in `crea.js`; Safari may have deleted them, or a chat cut the link | `prova-salvati`, `prova-pagine 'Messi da parte'` | 1 |
 | Shared expenses: wrong accounts, or two phones that disagree | `spese.js`, the sheets in `app.js`; perhaps a message not opened by everybody | `prova-spese`, `prova-pagine spese` | 6 |
 | Ticks or stamps lost | `archivio.js`, `riporta()` in `viaggi.js` | `prova-componi` | 6 |
@@ -135,6 +136,7 @@ Phone screen, processor 4 times slower, network 1.6 Mbps and 150 ms, 15 destinat
 
 The full history, with the measurements, is in `stato/app-storia.md`: search it, do not read it all. Before each publication add the new entry at the top **there**, and here change only the lines that are no longer true. Here: one line each, the last five at most.
 
+- 30 December 2026: «Com'è andata?» and «Qualcosa è cambiato?»: what travellers found, in a WhatsApp message to Daniele that they read and send themselves.
 - 30 December 2026: «Chiedi al viaggio», one box where people ask a created trip in their own words, without AI and without a network. 75 of 140 hard questions right; slang is its limit.
 - 29 December 2026: «Raccontaci il viaggio» is on for everybody, with a first page that asks one question and shows first what is missing.
 - 29 December 2026: nine hours of rest always, `open: "sunset"`, and the new days of «Cambia qualcosa» look at the sunset.

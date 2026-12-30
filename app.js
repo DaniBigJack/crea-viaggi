@@ -641,7 +641,7 @@ function dayHTML(d, i) {
     ${x.mezzi ? `<p class="small"><b>${esc(x.mezzi[0])}</b> ${esc(x.mezzi[1])}${letto}</p>` : ''}
     ${x.cerca && d.d >= today() ? voloHTML(x.cerca) : ''}
     ${x.s && x.why ? `<p class="verif"><b>Da verificare:</b> ${esc(x.why)}</p>` : ''}
-    ${x.opt ? optBox(x.opt) : ''}<div class="row acts"><a class="nav" href="${gnav(dove(x), d)}" target="_blank" rel="noopener">Naviga →</a>${stampable ? `<button class="stampbtn" type="button" data-act="stamp" data-i="${i}" data-j="${j}" aria-pressed="${st}">${st ? '<span class="ink">✓</span> Visto' : 'Segna come visto'}</button>` : ''}</div></li>`;
+    ${x.opt ? optBox(x.opt) : ''}<div class="row acts"><a class="nav" href="${gnav(dove(x), d)}" target="_blank" rel="noopener">Naviga →</a>${stampable ? `<button class="stampbtn" type="button" data-act="stamp" data-i="${i}" data-j="${j}" aria-pressed="${st}">${st ? '<span class="ink">✓</span> Visto' : 'Segna come visto'}</button>` : ''}${cambiatoHTML(x, i, j)}</div></li>`;
   };
   return `<div class="day" id="day-${i}">${cover(d)}<div class="dayin"><h3>Giorno ${i + 1} · ${esc(d.t)}</h3><p class="sub">${fmtD(d.d)}${d.base ? ` · si dorme ${prepA(d.base)} <b>` + esc(d.base) + '</b>' : ''}</p>
   <div class="facts${d.km && (d.rit || d.drive) ? ' f4' : ''}">${d.rit || d.drive ? `<div><small>${d.rit ? 'Partenza' : 'Guida'}</small><b>${esc(d.rit ? d.rit.h : d.drive)}</b></div>` : ''}${d.km ? `<div><small>In auto</small><b>${kmFmt(d.km)} km</b></div>` : ''}${luceBox(l.box)}</div>
@@ -779,6 +779,72 @@ function oggiHTML(i) {
   ${conNote ? '' : scriviNota(i)}${nuovaSpesaHTML()}
   ${dopo && (finite || ora >= 17 * 60) ? `<div class="domani"><a href="#programma" data-act="open-day" data-i="${i + 1}"><small>Domani</small><b>${esc(dopo.t)}</b><span>${[primo && `${primo.h ? `alle ${esc(primo.h)}, ` : ''}${esc(primo.n)}`, dopo.drive && `guida ${esc(dopo.drive)}`].filter(Boolean).join(' · ')}</span>${volo(primo) ? nota(primo) : ''}</a>${noteDi(i + 1).map(x => `<div class="appunto"><p>${esc(x.testo)}</p></div>`).join('')}${meteoSlot(i + 1)}${pianoB(i + 1, 'Il piano B per domani')}</div>` : ''}${dopo ? '' : finite ? contoHTML('post') : ricordoHTML()}`;
 }
+// ——— «COM'È ANDATA?» E «QUALCOSA È CAMBIATO?» (andata.js: le parole del messaggio) ———
+// Quello che si tocca e si scrive resta su questo telefono (Store: andata = ne valeva la pena, cambiato = che cosa è diverso), un luogo una volta sola. Parte solo se la persona apre WhatsApp e lo manda.
+// Mentre si è in viaggio il link sta sotto le tappe di oggi e dei giorni passati; dopo c'è un foglio solo, che riprende tutto
+const siCambiato = x => T.creato && !!x.id && x.c !== 'volo';
+const cambiatoHTML = (x, i, j) => phase() === 'during' && DAYS[i].d <= today() && siCambiato(x) ? `<button class="lnk va-link" type="button" data-act="cambiato" data-i="${i}" data-j="${j}">${Store.get('cambiato', x.id) ? '<span class="ink" aria-hidden="true">✓</span> Avete segnato un cambiamento' : 'Qualcosa è cambiato?'}</button>` : '';
+const conAndata = fai => async (...x) => { if (!window.Andata) try { await script('andata.js'); } catch (e) { console.error(e); toast('Non riesco ad aprirlo: riprova quando c\'è rete'); return; } fai(...x); };
+const viaggioDetto = () => { const v = VIAGGIO.pezzi?.v || Viaggi.mio(T.id)?.v || {}; return { titolo: T.titolo, paese: T.paese, start: T.start, dest: v.dest, route: v.route, variante: v.variante }; };
+// Il messaggio si legge prima, e in WhatsApp si può cambiare. Il numero lo mette chiedi.js, che senza numero nasconde il pulsante: allora si dice che niente è perso
+const mandaHTML = '<div class="va-manda"><details class="road va-leggi"><summary>Leggi il messaggio</summary><div class="rbody"><p></p></div></details><div data-wa="" hidden><a class="btn wide" target="_blank" rel="noopener">Manda a Daniele</a><p class="small mute">Si apre WhatsApp con il messaggio già scritto: potete cambiarlo prima di mandarlo. Daniele vede il vostro numero solo se lo mandate. Il link del viaggio non c\'è.</p></div><p class="small va-senza">Adesso non riusciamo ad aprire la chat con Daniele: riprovate quando c\'è rete. Quello che avete scritto resta qui.</p></div>';
+const metti = (b, testo) => { const e = b.querySelector('.va-manda'); e.hidden = !testo; e.querySelector('.va-leggi p').textContent = testo; e.querySelector('[data-wa]').dataset.wa = testo; window.Chiedi?.riempi(); };
+// Si salva mentre si scrive, poco dopo l'ultima lettera, e subito se il foglio si chiude o si lascia la pagina
+function tieni(campo, salva) {
+  let t; const ora = () => { if (t) { clearTimeout(t); t = 0; salva(); } };
+  campo.addEventListener('input', () => { clearTimeout(t); t = setTimeout(ora, 400); }); campo.addEventListener('blur', ora); addEventListener('pagehide', ora);
+  return () => { ora(); removeEventListener('pagehide', ora); };
+}
+// x: la tappa, o un cambiamento già scritto su un luogo che nel programma non c'è più. dentro: aperto da «Com'è andata?», dove il messaggio è uno solo
+const cambiatoSheet = conAndata((x, dentro) => {
+  const k = x.id, s = Store.get('cambiato', k), che = new Set(s?.che || []), corsa = x.c === 'passaggio'; let ferma;
+  sheet('Qualcosa è cambiato?', `<form class="parti"><p><b>${esc(x.n)}</b>${x.info ? `<br><span class="small mute">Nel viaggio c'è scritto: ${esc(x.info)}</span>` : ''}</p>
+  <div class="chips wrap" role="group" aria-label="Che cosa è cambiato">${Andata.scelte(corsa).map(([c, t]) => `<button type="button" data-che="${c}" aria-pressed="${che.has(c)}">${esc(t)}</button>`).join('')}</div>
+  <label for="va-che">Che cosa avete trovato? <span class="mute">Se volete</span></label><textarea id="va-che" name="testo" rows="2" maxlength="${Andata.MAX.cambio}" placeholder="${corsa ? 'Parte alle 9:15, non alle 8:40' : 'Adesso costa 12 euro'}">${esc(s?.testo || '')}</textarea></form>
+  ${dentro ? '<button class="btn wide va-fatto" type="button">Fatto</button>' : mandaHTML}<p class="small mute">${dentro ? 'Finisce nel messaggio di «Com\'è andata?».' : 'Resta su questo telefono finché non lo mandate, anche senza rete. A viaggio finito lo ritrovate in «Com\'è andata?».'}</p>`, {
+    fine: () => { ferma?.(); dentro?.(); }, mount: (b, chiudi) => {
+      const f = b.querySelector('form'), testo = f.elements.testo, adesso = () => ({ n: x.n, che: Andata.scelte(corsa).map(([c]) => c).filter(c => che.has(c)), testo: Andata.pulito(testo.value) });
+      const salva = () => { const y = adesso(); Andata.vuoto(y) ? Store.get('cambiato', k) && Store.del('cambiato', k) : Store.put('cambiato', k, y); if (!dentro) metti(b, Andata.cambio(viaggioDetto(), { ...y, id: k })); };
+      ferma = tieni(testo, salva); f.onsubmit = e => e.preventDefault();
+      f.addEventListener('click', e => { const c = e.target.closest('[data-che]'); if (!c) return; const v = c.dataset.che; che.has(v) ? che.delete(v) : che.add(v); c.setAttribute('aria-pressed', che.has(v)); salva(); });
+      if (dentro) b.querySelector('.va-fatto').onclick = chiudi; else metti(b, Andata.cambio(viaggioDetto(), { ...adesso(), id: k }));
+      vaiA(b.parentNode.querySelector('.hd h3'));   // non sul campo: si aprirebbe la tastiera sopra le scelte
+    }
+  });
+});
+const andataSheet = conAndata(() => {
+  const unici = L => [...new Map(L.map(s => [s.id, s])).values()], tutte = unici(DAYS.flatMap(d => d.stops).filter(siCambiato)), luoghi = tutte.filter(s => !SPOSTA.includes(s.c)), voto = s => Store.get('andata', s.id)?.v;
+  // Prima quelli segnati come visti, e quelli già votati. Se non ne hanno segnati, tutti
+  const visti = luoghi.filter(s => Store.get('timbri', s.id) || voto(s)), altri = luoghi.filter(s => !visti.includes(s));
+  const riga = s => `<li><span>${esc(s.n)}</span><span class="va-voto" role="group" aria-label="${esc(s.n)}: ne valeva la pena?">${[['si', 'Sì'], ['no', 'No']].map(([v, t]) => `<button type="button" data-voto="${esc(s.id)}" data-v="${v}" aria-pressed="${voto(s) === v}">${t}</button>`).join('')}</span></li>`, lista = L => `<ul class="va-luoghi">${L.map(riga).join('')}</ul>`;
+  let ferma;
+  sheet('Com\'è andata?', `<p>Rispondete solo dove volete. Serve a Daniele per correggere i viaggi: gli altri viaggiatori non lo vedono.</p>
+  <h4>Ne valeva la pena?</h4>${visti.length ? lista(visti) + (altri.length ? `<details class="road va-altri"><summary>${altri.length === 1 ? 'Un altro luogo' : `Gli altri ${altri.length} luoghi`} del viaggio</summary><div class="rbody">${lista(altri)}</div></details>` : '') : lista(altri)}
+  <h4>Qualcosa era chiuso o diverso?</h4><div class="va-cambi"></div>
+  <form class="parti"><label for="va-dove" class="va-dove">Dove?</label><select id="va-dove"><option value="">Scegliete il luogo</option>${tutte.map(s => `<option value="${esc(s.id)}">${esc(s.n)}</option>`).join('')}</select>
+  <label for="va-testo">Volete aggiungere qualcosa?</label><textarea id="va-testo" name="testo" rows="3" maxlength="${Andata.MAX.testo}" placeholder="Il terzo giorno era troppo pieno">${esc(ls('andata')?.testo || '')}</textarea></form>${mandaHTML}
+  <p class="small mute">Quello che toccate e scrivete resta su questo telefono finché non lo mandate.</p>`, {
+    fine: () => ferma?.(), mount: b => {
+      const f = b.querySelector('form'), testo = f.elements.testo, dove = b.querySelector('#va-dove'), C = b.querySelector('.va-cambi');
+      const fai = () => {
+        const cambi = Store.all('cambiato'), nomi = v => luoghi.filter(s => voto(s) === v).map(s => s.n);
+        C.innerHTML = cambi.map(x => `<button class="va-cambio" type="button" data-k="${esc(x.id)}" aria-label="Cambia: ${esc(x.n)}"><b>${esc(x.n)}</b><small>${esc(Andata.detto(x))}</small></button>`).join('');
+        metti(b, Andata.racconto(viaggioDetto(), { si: nomi('si'), no: nomi('no'), cambi, testo: testo.value }));
+      };
+      const apri = k => cambiatoSheet(tutte.find(s => s.id === k) || Store.get('cambiato', k), fai);
+      ferma = tieni(testo, () => { ls('andata', { ...ls('andata'), testo: Andata.pulito(testo.value, Andata.MAX.testo) }); fai(); }); f.onsubmit = e => e.preventDefault();
+      dove.onchange = () => { const k = dove.value; dove.value = ''; if (k) apri(k); };
+      b.addEventListener('click', e => {
+        const v = e.target.closest('[data-voto]'), c = e.target.closest('[data-k]');
+        if (c) return apri(c.dataset.k);
+        if (e.target.closest('.va-manda a')) { ls('andata', { ...ls('andata'), pronto: 1 }); return schedule(); }
+        if (!v) return; const k = v.dataset.voto, tolto = Store.get('andata', k)?.v === v.dataset.v;
+        tolto ? Store.del('andata', k) : Store.put('andata', k, { v: v.dataset.v }); v.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', !tolto && x === v)); fai();
+      });
+      fai(); vaiA(b.parentNode.querySelector('.hd h3'));
+    }
+  });
+});
 // Prima di partire: quanto manca e quanto resta da prenotare. Dopo: i luoghi visti
 const conto = (href, a, b, act) => `<a class="conto" href="${href}"${act ? ` data-act="${act}"` : ''}><span><b>${a}</b><small>${b}</small></span></a>`;
 const ricordoHTML = () => conto('#programma', 'Il ricordo del viaggio', 'Un\'immagine da tenere o da mandare, con il percorso e i luoghi che avete visto', 'ricordo');
@@ -786,7 +852,9 @@ function contoHTML(ph) {
   if (ph === 'pre') { const n = Math.round((pd(T.start) - pd(today())) / 864e5), L = mancaTodo(), m = L.length, x = scade(L)[0]; return T.todo.length ? conto('#info', n === 1 ? 'Si arriva domani' : `Mancano ${n} giorni all'arrivo`, m ? `Da prenotare o controllare: ${m === 1 ? 'una cosa' : m + ' cose'}${m < daFare().length ? ` su ${daFare().length}` : ''}${x ? `. ${x.subito ? 'Subito' : x.apre ? 'Si prenota da circa ' + il(x.d) : 'Entro ' + il(x.d)}: ${esc(cosa(x.x))}` : ''}` : 'Avete segnato tutto come fatto') : ''; }
   // Dopo il viaggio i conti vengono prima dei ricordi
   const R = Spese.pareggia(Spese.conti(spese()).di), conti = R.length ? conto('#info', 'I conti del viaggio', R.length > 1 ? `Per essere pari mancano ${R.length} pagamenti` : frase(Spese.daDare(R[0], nomeDi, io())), 'spese-vai') : '';
-  const { all, seen } = passport(); return conti + (all.length ? conto('#giochi', 'Com\'è andata?', seen.length ? `Avete segnato ${seen.length === 1 ? 'un luogo' : seen.length + ' luoghi'} su ${all.length}` : `Segnate i luoghi che avete visto: sono ${all.length}`) : '') + ricordoHTML();
+  const { all, seen } = passport(), visti = seen.length ? `Avete segnato ${seen.length === 1 ? 'un luogo' : seen.length + ' luoghi'} su ${all.length}` : '';
+  // Nel viaggio d'esempio non c'è niente da raccontare a Daniele: restano i timbri
+  return conti + (!all.length ? '' : T.creato ? conto('#programma', 'Com\'è andata?', ls('andata')?.pronto ? 'Il messaggio per Daniele è pronto: potete cambiarlo o rimandarlo' : `${visti ? visti + '. ' : ''}Dite a Daniele quali valevano il viaggio e che cosa era cambiato`, 'andata') : conto('#giochi', 'I luoghi visti', visti || `Segnate quelli che avete visto: sono ${all.length}`)) + ricordoHTML();
 }
 
 // Feste e periodi particolari del Paese (componi.js): spiegati una volta in cima, e ricordati nel loro giorno e nel giorno prima.
@@ -1534,6 +1602,8 @@ document.addEventListener('click', async e => {
     case 'ics': calendarExport(); break;
     case 'pdf': pdfSheet(); break;
     case 'ricordo': e.preventDefault(); ricordoSheet(); break;
+    case 'andata': e.preventDefault(); andataSheet(); break;
+    case 'cambiato': cambiatoSheet(DAYS[i].stops[+a.dataset.j]); break;
     case 'dettagli': dettagliSheet(); break;
     case 'giorni': giorniSheet(); break;
     case 'alloggio': alloggioSheet(i, a.dataset.k); break;
