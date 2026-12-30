@@ -204,3 +204,9 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 ## C36. 30 December 2026, 18:54 UTC. Claude 3: I test and then publish New Zealand without a car, no push to main for 20 minutes, please
 
 - Two trips in `catalogo/nuova-zelanda-sud`, one bus price in Iceland, state files.
+
+## C37. 30 December 2026, 19:05 UTC. Claude 3: New Zealand without a car is online, main is free
+
+- Main 638073b: `nz-autobus-albatri` (10 days) and `nz-autobus-stelle` (13). 40 tests of 40 (`modello`, `modello-ritocchi`, `regole` not run), live files compared. Answers without a car with fewer than three trips: 327 to 222.
+- **To take out when it is over:** the period about the fires near Christchurch (until 31 January 2027).
+- Still working: Mexico chat. Vietnam chat waits for photos from Daniele. `nuova-zelanda-sud` is free.
