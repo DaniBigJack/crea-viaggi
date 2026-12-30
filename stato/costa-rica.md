@@ -52,6 +52,7 @@ The hours were only in the texts, and «Aggiungi un posto» proposed closed plac
 - **From a source:** `cr-marino-ballena` 07:00-13:30. visitcostarica.com, read on 29 December 2026: 7 to 18 on the page of the park, 7 to 16 in the list of all the parks. The shorter one is kept. The low tide still decides the hour, as its warning says.
 - **`"light"`, our judgement:** `cr-baia-drake` and `cr-puerto-viejo`: free beaches and an open road, and their own warnings say to be back with the light.
 - **Left empty:** `cr-terme` (the river only by day, the paid baths also later: one key cannot say both); `cr-cascata-fortuna` and `cr-orosi` (hours only in search results, and they disagree); `cr-santa-elena` (its page has no hours; 7-16 only in search results); `cr-san-gerardo`, `cr-balene`, `cr-corcovado`, `cr-tartarughe` (guide or boat, no hour read).
+- **30 December 2026, hours chat:** `cr-cascata-fortuna` still empty. cataratalafortuna.com has no opening hours; its booking page offers entries at 7, 9, 11, 13 and 15, under a footer of 2019/2020 (07:00-15:00 would fit all the trips, if we accept it). `cr-orosi` still empty: visitcostarica.com has no hours.
 
 ## Trips without a car, part 1: the facts (29 December 2026)
 

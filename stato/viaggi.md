@@ -219,6 +219,10 @@ Places without `open` in the 23 destinations online: 122 before, 54 now. Each de
 | `is-ring-road` day 6 | Hverir 17:00, Dimmuborgir 18:00 | 16:05, 17:30 |
 
 `is-selvaggia` day 4 (Glaumbær) stays: only the warning on the place. **Who already has one of these trips** finds the new hours at the next opening with the network, because the days are made again from the catalogue; the list of things to book shows the new hour of the boat too. Compared 695 trips made with the catalogue online (f62c782) and with this one, 107 of them changed by people: all open, and nothing else is different.
+- **30 December 2026, hours chat.** `al-butrint` 09:00-15:00: butrint.al, visitor information: 8:30-20:00 from April to October (last entry 18:00), 9:00-17:30 from November to March (last entry 15:00); the shorter kept.
+- `hr-vranjaca` 09:00-16:45: visitdugopolje.com: May and September 9-18, June to August 9-19, April and October 10-17, November to March by appointment; last tour one hour before closing. True in May to September, the months of the trips, **not in April and October** (10:00 then). `hr-zeleni-vir` 10:00-15:30: zelenivir.com.hr, announcement of the 2026 season: every day 10-17, tickets until 16:00, access road closed to cars. The season began on 25 April 2026 and is over: the site says closed until spring, without the day it ended. `hr-laghi-e-mulini` also goes in October, so the `warning` says it: read the 2027 season in April.
+- **`al-gjiro` still empty, with a proposal:** gjirokastra.org says 9-19 from April to September and 9-17 from October to March. `al-canyon-riviera` day 4 is at 16:30 (June to September), `al-pietra-e-acqua` at 15:00 (to October): with 16:30 moved to 15:00, `open` 09:00-15:00 would be true all year. The page says "open all year round" and nothing about Mondays, while we have it closed on Mondays in winter.
+- `al-syri` still empty: akzm.gov.al has no page about it that answers.
 
 ## What the catalogue still misses: summer + cold + cheap (29 December 2026)
 
