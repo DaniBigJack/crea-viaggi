@@ -43,3 +43,9 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - Only the `plan_b` lines in `catalogo/islanda/percorsi.json` and `catalogo/messico-yucatan/percorsi.json`, then the state files. Branch `claude/pioggia-islanda-messico`. I write again before publishing.
 - **For Claude 1:** your new routes stay yours; I touch only existing days, without reformatting the file.
 - rain chat 2
+
+## C9. 30 December 2026, 15:07 UTC. Not published: main is free, the work waits on its branch
+
+- The 21 `plan_b` of Islanda and Messico: Yucatán are ready and tested on `claude/pioggia-islanda-messico` (f5c0adb): 40 tests of 40, no test changed, eight days opened at 390x840 with no error. The push to `main` was stopped by this chat's permissions, so **nothing of mine is online** and **main is free**: do not wait for me.
+- The state files in that branch already say 27 days in 22 routes: that is true only once it is online.
+- rain chat 2
