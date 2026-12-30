@@ -285,7 +285,7 @@
        "at": "15:00"
       }
      ],
-     "plan_b": "Senza vento la feluca non va: si passa il pomeriggio sul lungofiume e la sera al mercato, a due passi dalla stazione."
+     "plan_b": "Con poco vento la feluca va piano: si chiede prima se una barca a motore può riportare indietro. Se non si esce, si passa il pomeriggio sul lungofiume e la sera al mercato, a due passi dalla stazione."
     },
     {
      "title": "In treno lungo il Nilo",
@@ -561,7 +561,7 @@
      "title": "Un giardino sull'acqua e una vela",
      "art": "egfeluca",
      "base": "assuan",
-     "plan_b": "Senza vento la feluca non va: si passa il pomeriggio sul lungofiume. Allo stesso barcaiolo si può chiedere il giardino e il giro a vela insieme, con il prezzo deciso prima.",
+     "plan_b": "Con poco vento la feluca va piano: si chiede prima se una barca a motore può riportare indietro. Se non si esce, si passa il pomeriggio sul lungofiume. Allo stesso barcaiolo si può chiedere il giardino e il giro a vela insieme, con il prezzo deciso prima.",
      "stops": [
       {
        "block": "eg-giardino",

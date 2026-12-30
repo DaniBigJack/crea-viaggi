@@ -13,7 +13,7 @@ Owner: the app chat. Update it before every publication: short and true. Rules: 
 
 ## In one minute
 
-A static site, no framework: HTML, CSS and JavaScript, published by GitHub Pages at every push to `main`. Six questions, up to three trips from the catalogue, a date, and the trip becomes an app with its own link. Everything is calculated on the phone. The database (Firestore) holds only which route, the date and the answers. `strumenti/build.ps1` writes the generated files (`sw.js`, `catalogo/sommario.json`).
+A static site, no framework: HTML, CSS and JavaScript, published by GitHub Pages at every push to `main`. Six questions, up to five trips from the catalogue, a date, and the trip becomes an app with its own link. Everything is calculated on the phone. The database (Firestore) holds only which route, the date and the answers. `strumenti/build.ps1` writes the generated files (`sw.js`, `catalogo/sommario.json`).
 
 **Online:** everything in `APP-COME-FUNZIONA.md`, unless it says "switched off".
 
@@ -68,6 +68,7 @@ Write down the link, the phone and what is on the screen. Then run the tests of 
 | «Abbiamo tempo» offers a wrong place, or the button is missing | `tempo.js`, `tempoSheet()` in `app.js`; `open`, `car_free` and `tempi.json` of the place; the button is there only when something fits | `prova-tempo`, `prova-pagine 'Abbiamo tempo'` | 7 |
 | «Chiedi al viaggio» answers something else, or says that the trip does not know | the line is missing in the catalogue, or `TEMI`, `GRUPPI`, `pronte()` in `domande.js`. Correct in general, never for one sentence only | `prova-domande`, `prova-pagine 'Chiedi al viaggio'` | 7 |
 | «Com'è andata?» or «Qualcosa è cambiato?»: an answer lost, a wrong message, no button | `andata.js`, `andataSheet()` and `cambiatoSheet()` in `app.js`; no button = the number is missing (`pubblico/contatto`) | `prova-andata`, `prova-pagine 'andata'`, `prova-pagine 'Qualcosa è cambiato'`, `prova-privacy` | 6 |
+| «I tuoi viaggi»: the list does not open, a trip does not go away or comes back | `miei()`, `toglieMio()` in `crea.js`; `dimentica()` in `viaggi.js` | `prova-pagine 'tuoi viaggi'` | 1 |
 | Saved trips: a heart that does not stay, a list or an answer that does not open | `salvati.js`, "messi da parte" in `crea.js`; Safari may have deleted them, or a chat cut the link | `prova-salvati`, `prova-pagine 'Messi da parte'` | 1 |
 | Shared expenses: wrong accounts, or two phones that disagree | `spese.js`, the sheets in `app.js`; perhaps a message not opened by everybody | `prova-spese`, `prova-pagine spese` | 6 |
 | Ticks or stamps lost | `archivio.js`, `riporta()` in `viaggi.js` | `prova-componi` | 6 |
@@ -143,8 +144,8 @@ Phone screen, processor 4 times slower, network 1.6 Mbps and 150 ms, 15 destinat
 
 The full history, with the measurements, is in `stato/app-storia.md`: search it, do not read it all. Before each publication add the new entry at the top **there**, and here change only the lines that are no longer true. Here: one line each, the last five at most.
 
-- 30 December 2026: «Che cosa cambieresti?», one line above the proposals: a sentence changes the trips at once, and a place can be left out. Of 80 hard sentences never seen before, 52 read right, 6 with a wrong change. Also «Confronta i 3 viaggi».
+- 30 December 2026: five trips instead of three, nearly always in five different places; eight more tastes (animals, spas, boat trips…); «I tuoi viaggi» closes and each trip can be taken away; «Che cosa cambieresti?» under the trips; the button «Pianifica».
+- 30 December 2026: «Che cosa cambieresti?», one line with the proposals: a sentence changes the trips at once, and a place can be left out. Of 80 hard sentences never seen before, 52 read right, 6 with a wrong change; the same day 9 more kinds of wrong change were removed. Also «Confronta i 3 viaggi».
 - 30 December 2026: «Abbiamo tempo», the opposite of «Siamo in ritardo»: up to three places near people that are not in their trip, and until when they can stay.
 - 30 December 2026: «Com'è andata?» and «Qualcosa è cambiato?»: what travellers found, in a WhatsApp message to Daniele that they read and send themselves.
 - 30 December 2026: «Chiedi al viaggio», one box where people ask a created trip in their own words, without AI and without a network. 75 of 140 hard questions right; slang is its limit.
-- 30 December 2026: fewer questions after a sentence: month, days, budget and climate are asked; wildness and effort can wait. About 3 trips in 10 change when people answer those two.

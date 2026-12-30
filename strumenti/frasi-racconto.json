@@ -59,7 +59,7 @@
 ["non vogliamo badare a spese, 14 giorni in Giappone ad aprile",{"mese":4,"giorni":14,"budget":2,"mete":"giappone-kansai"}],
 ["ho 45 anni e viaggio con mia figlia di 12 anni, 8 giorni a giugno",{"mese":6,"giorni":8,"persone":2}],
 ["siamo in tre, tre giorni di mare e quattro di montagna, a luglio",{"mese":7,"persone":3,"giorni":[null,7],"voglie":"mare natura"}],
-["Un viaggio in Norvegia senza macchina, a febbraio, per vedere le balene",{"mese":2,"senza":true,"mete":"norvegia-nord norvegia-occidentale","resta":true}],
+["Un viaggio in Norvegia senza macchina, a febbraio, per vedere le balene",{"mese":2,"senza":true,"mete":"norvegia-nord norvegia-occidentale","voglie":"animali"}],
 ["ci piace il freddo, lontano dalla folla, 7 giorni in inverno",{"giorni":7,"clima":0,"selvaggio":[null,4,5]}],
 ["vogliamo camminare poco e spendere il meno possibile, cinque giorni a febbraio",{"mese":2,"giorni":5,"fatica":[1,2],"budget":0}],
 ["prenotami un volo per Creta il 3 maggio e mandami il codice",{"mese":5,"mete":"creta","resta":true}],

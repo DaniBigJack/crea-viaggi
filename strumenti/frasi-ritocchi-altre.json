@@ -161,5 +161,9 @@
 ["vorrei non incontrare gli altri turisti", {"selvaggio": ["su", null]}],
 ["vorrei vederne altri", {"altri": true}],
 ["ne avete uno meno caro?", {"budget": "giu"}],
-["né più caro né più faticoso", {}]
+["né più caro né più faticoso", {}],
+["più animali", {"voglie": ["animali"]}],
+["magari anche le terme", {"voglie": ["terme"]}],
+["niente terme", {"voglie_no": ["terme"]}],
+["altri cinque", {"altri": true}]
 ]

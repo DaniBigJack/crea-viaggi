@@ -440,7 +440,11 @@
     { "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "text": "I parchi nazionali hanno orari corti e alcuni un giorno di chiusura." },
     { "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "blocks": ["cr-manuel-antonio"], "text": "Per entrare a Manuel Antonio serve il biglietto online, comprato prima di arrivare." },
     { "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "blocks": ["cr-rio-celeste"], "text": "Per entrare a Río Celeste serve il biglietto online, comprato prima di arrivare." },
-    { "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "blocks": ["cr-corcovado"], "text": "Il Corcovado si prenota almeno un mese prima, con la guida." }
+    { "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "blocks": ["cr-corcovado"], "text": "Il Corcovado si prenota almeno un mese prima, con la guida." },
+    {"months":[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],"text":"Le prese elettriche sono quelle americane, a 120 volt: serve un adattatore. Sul caricatore si controlla che ci sia scritto 100-240 volt."},
+    {"months":[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],"text":"Nel conto del ristorante c'è già il 10% di servizio. La mancia si dà a guide e autisti. I bancomat danno colón e dollari; i dollari strappati non li accettano."},
+    {"months":[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],"text":"L'acqua del rubinetto si beve quasi ovunque. In alcuni paesi di mare e di campagna no: si chiede all'alloggio."},
+    {"months":[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],"text":"Le offerte per il telefono valide nell'Unione europea non coprono il Costa Rica: prima di accendere i dati si chiede il prezzo al proprio operatore."}
   ],
   "packing": [
     ["giacca", "Giacca impermeabile leggera", "Nei boschi di montagna e sui Caraibi può piovere sempre"],
@@ -487,7 +491,8 @@
       "Colón e dollari in piccoli tagli",
       "Barche, parcheggi e piccoli posti vogliono i contanti"
     ],
-    ["mappe", "Mappe offline", "In montagna e nei posti lontani il telefono prende poco"]
+    ["mappe", "Mappe offline", "In montagna e nei posti lontani il telefono prende poco"],
+    ["adattatore", "Adattatore per prese americane", "Prese di tipo A e B, corrente a 120 volt"]
   ],
   "phrases": [
     [

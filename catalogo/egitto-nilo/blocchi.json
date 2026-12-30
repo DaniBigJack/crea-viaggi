@@ -732,7 +732,7 @@
    "cost_eur": 7.9,
    "optional": false,
    "weather": true,
-   "text": "Una barca di legno con una vela sola, senza motore. Si passa tra le isole, le dune e le rocce di granito lisce come dorsi di animali. Si sente solo l'acqua. Se il vento manca, il barcaiolo prende i remi.",
+   "text": "Una barca di legno con una vela sola, senza motore. Si passa tra le isole, le dune e le rocce di granito lisce come dorsi di animali. Si sente solo l'acqua. Se il vento cala si va piano, e qualche barcaiolo si fa trainare al ritorno da una barca a motore.",
    "open": "light",
    "art": "egfeluca",
    "car_free": true,
@@ -743,6 +743,7 @@
    "level": "researched",
    "sources": [
     "https://tourguidesegypt.com/blog/felucca-ride-aswan-price/",
+    "https://pureniletours.com/felucca-ride-nile/",
     "https://cairo-calling.com/en/blog/aswan-travel-guide",
     "https://the-nile.org/aswan/"
    ],

@@ -976,7 +976,7 @@
         -44.0033,
         170.478
       ],
-      "open": ["22:00", "22:00"], "months": [
+      "open": "dark", "months": [
         1,
         2,
         3,
@@ -996,10 +996,10 @@
       "cost_eur": 70,
       "cost_note": "Crater Experience, 75 minuti: 139 NZ$ per adulto. La Summit Experience, in cima al Mount John, parte da 239 NZ$.",
       "optional": true,
-      "alternative": "Con le nuvole: la Dark Sky Experience al chiuso, in paese, sull'astronomia māori. Oppure si guarda il cielo da soli, dalla riva.",
+      "alternative": "Se le nuvole fermano la visita, chi ha prenotato può fare una serata al chiuso, in paese. Di giorno c'è la Dark Sky Experience, al coperto, sull'astronomia māori. Oppure si guarda il cielo da soli, dalla riva.",
       "weather": true,
       "guide": true,
-      "warning": "L'ora dipende dal buio: d'estate anche dopo le 22:30, d'inverno molto prima delle 22:00. Quella giusta è sulla prenotazione. Di notte fa freddo tutto l'anno: pile e berretto.",
+      "warning": "L'ora del programma è quella in cui fa buio: d'estate tardi, d'inverno presto. Quella giusta è sulla prenotazione. Di notte fa freddo tutto l'anno: pile e berretto.",
       "text": "Uno dei posti migliori al mondo per guardare le stelle, dentro una riserva internazionale del cielo buio. Una guida indica la Croce del Sud e le nuvole di Magellano, che dall'Italia non si vedono, e poi si guarda nei telescopi. Si raccontano anche le stelle dei Māori.",
       "photo": "stelle",
       "art": "stellesud",
@@ -1008,6 +1008,7 @@
       "sources": [
         "https://www.darkskyproject.co.nz/experiences/crater-experience/",
         "https://www.darkskyproject.co.nz/experiences/the-summit-experience/",
+        "https://www.darkskyproject.co.nz/plan/faqs/",
         "https://en.wikipedia.org/wiki/Mount_John_University_Observatory"
       ],
       "checked_at": "2026-12-23"

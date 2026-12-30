@@ -46,6 +46,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | `prezzi.md` | cost per day, how it was put right, prices checked again on 26 December 2026 |
 | `viaggi.md` | routes added to old places, first visits for who lands early and the routes that still miss one |
 | `voli-e-notti.md` | flights, nights near the airport, booking links |
+| `dati-pratici.md` | plugs, tips, tap water, cards, phone and drones in every destination (30 December 2026): sources, what is missing. **A new destination has these lines too** |
 | `foto.md` | photos from Unsplash and Wikimedia, searches without success: **read it before you look for a photo** |
 | `app.md` | old requests to the app chat, all sent. New ones go in the mailbox |
 
@@ -90,6 +91,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | Azores: summer ferry times, dates of the shuttle at Lagoa do Fogo, two places that wait for a photo: `stato/azzorre.md` | March to June 2027 |
 | Slovenia without a car: online since 28 December 2026, with Daniele's yes. Open: hours of the bus from Trieste airport, three places without a photo: `stato/slovenia.md` | prices and dates of 2027 in March and April 2027 |
 | Turkish coast without a car, online since 28 December 2026: read all its bus hours again, first the official page of Muttas line 3-44. `tr-letoon` and `tr-saklikent` wait for an app correction: `stato/turchia-licia.md` | April 2027 |
+| Rain: 67 mostly outdoor days still have no plan B for bad weather (Costa Rica and New Zealand done on 30 December 2026). One or two destinations for each chat, Sonnet is enough: `stato/giorni-senza-piano-pioggia.md` | any day |
 | Grand Palace of Bangkok, days of closing; INAH ticket prices for 2027 | mid January 2027 |
 | `pl-bus-zakopane` hours (read again on 26 December 2026, now in the text) | before June 2027 |
 | Trains of Romania (orartren.ro opens with the web reader; what we wrote holds until 18 January 2027) | after 18 January 2027 |

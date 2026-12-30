@@ -466,10 +466,12 @@
     {
      "giorno": null,
      "domanda": "in islanda le prese sono come le nostre?",
-     "deve": [],
+     "deve": [
+      "europee, a 230 volt"
+     ],
      "mai": [],
-     "non_lo_sa": true,
-     "perche": "prese non ci sono in destinazione.json"
+     "non_lo_sa": false,
+     "perche": "destinazione good_to_know"
     },
     {
      "giorno": null,

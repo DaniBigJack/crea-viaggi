@@ -195,6 +195,12 @@ const server = http.createServer((q, r) => {
         await p.locator('.prop').first().waitFor(); if (!await p.locator('.prop h3').count()) visto.proposte = 0;
       }
     }),
+    // Da tre viaggi in su l'elenco è chiuso; ognuno si toglie, con quello che ci si è scritto sopra, e gli altri restano
+    pagina('I tuoi viaggi: chiusi sotto una riga, e si tolgono uno alla volta', '', '.tuoi', { memoria: { 'crea-viaggi:viaggi': VIAGGI.slice(0, 3), [`trip:${VIAGGI[0].id}:note`]: { a: { t: 'nota' } }, [`trip:${VIAGGI[1].id}:note`]: { a: { t: 'nota' } } }, async poi(p, visto) {
+      const quanti = () => p.locator('.miei li').count(), resta = () => p.evaluate(() => [JSON.parse(localStorage.getItem('crea-viaggi:viaggi')).map(x => x.id), Object.keys(localStorage).filter(k => k.endsWith(':note'))]); if (await p.locator('.miei a').first().isVisible() || !/3/.test(await p.locator('.tuoi summary').innerText())) visto.chiusi = true;
+      await p.locator('.tuoi summary').click(); await p.locator('.miei a').first().waitFor(); if (await largo(p)) visto.largo = true; let detto = ''; p.once('dialog', d => { detto = d.message(); d.dismiss(); }); const x = p.locator(`[data-via-mio="${VIAGGI[0].id}"]`); await x.click(); if (!/^Togliere «/.test(detto) || await quanti() !== 3 || (await resta())[0].length !== 3) visto.no = [detto, await resta()];
+      p.on('dialog', d => d.accept()); await x.click(); await x.waitFor({ state: 'detached' }); const [L, N] = await resta(); if (await quanti() !== 2 || L.join() !== [VIAGGI[1].id, VIAGGI[2].id].join() || N.join() !== `trip:${VIAGGI[1].id}:note` || !/2/.test(await p.locator('.tuoi summary').innerText())) visto.tolto = [L, N];
+      for (let i = 2; i; i--) { await p.locator('[data-via-mio]').first().click(); await p.waitForFunction(n => document.querySelectorAll('.miei li').length === n, i - 1); } if (await p.locator('.tuoi').count()) visto.vuoto = true; await p.reload(); await p.locator('.scelte').waitFor(); if (await p.locator('.tuoi').count()) visto.torna = true; } }),
     pagina('Prima pagina con un viaggio nell\'elenco', '', '.miei a', { memoria: { 'crea-viaggi:viaggi': VIAGGI.slice(0, 2) } }),
     pagina('Proposte', '#proposte', '.prop', { memoria: { [K]: RISPOSTE } }),
     // Ogni viaggio dice se serve qualcuno che guidi. Con "Solo viaggi senza auto" quelli in auto spariscono, anche dopo aver riaperto l'app; spento torna tutto com'era
@@ -505,7 +511,7 @@ const server = http.createServer((q, r) => {
       const controlla = async (p, visto, che) => { for (const [k, v] of Object.entries(che)) { const n = val(p, k), t = await n.count() ? await n.innerText() : ''; if (t !== v) (visto.risposte ||= {})[k] = t || 'aperta'; } };
       const nomi = p => p.locator('.proposte').first().locator('h3').allInnerTexts().then(L => L.map(x => x.replace(/\s+/g, ' ').trim())), titoli = P => P.map(o => o.route.name);
       // Risposte con cui il mare cambia le proposte, e risposte con cui il mare non c'è: si cercano nel catalogo di oggi
-      const DES = COMBINAZIONI.map(r => ({ r, k: 'mare', prima: titoli(A.proponi(cat, r)), dopo: titoli(A.proponi(cat, { ...r, voglie: ['mare'] })) })).find(x => x.prima.length === 3 && x.prima[0] !== x.dopo[0]), MANCA = COMBINAZIONI.map(r => ({ r, P: A.proponi(cat, { ...r, voglie: ['mare'] }) })).find(({ r, P }) => P.length && A.senzaVoglia(cat, { ...r, voglie: ['mare'] }, undefined, P).some(x => !x.o));
+      const MAX = cat.regole.matching.options_max, DES = COMBINAZIONI.map(r => ({ r, k: 'mare', prima: titoli(A.proponi(cat, r)), dopo: titoli(A.proponi(cat, { ...r, voglie: ['mare'] })) })).find(x => x.prima.length === MAX && x.prima[0] !== x.dopo[0]), MANCA = COMBINAZIONI.map(r => ({ r, P: A.proponi(cat, { ...r, voglie: ['mare'] }) })).find(({ r, P }) => P.length && A.senzaVoglia(cat, { ...r, voglie: ['mare'] }, undefined, P).some(x => !x.o));
       const ESEMPIO = 'una settimana a maggio in due, mare e paesini, senza guidare tanto, circa 900 euro'; return [
       pagina('Racconta il viaggio, spento: non si vede niente, e l\'indirizzo porta alla prima domanda', '#racconto', '.scelte', { config: SPENTO, async poi(p, visto) { if (await p.locator('#rc-t, .racconto').count()) visto.riquadro = true; if (!p.url().endsWith('#1')) visto.indirizzo = p.url(); if (/Prova accesa/.test(await p.locator('#ttl').textContent())) visto.titolo = true; } }),
       pagina('Racconta il viaggio, in prova: con ?prova si accende solo in quella pagina, e un viaggio creato non cambia', '?prova', '#rc-t', { config: SPENTO, database: DOC, async poi(p, visto) {
@@ -544,8 +550,8 @@ const server = http.createServer((q, r) => {
       pagina('Racconta il viaggio: con mese, giorni, budget e clima si vedono i primi viaggi, e selvaggio e fatica si scelgono dopo', '', '#rc-t', { config: RACC, async poi(p, visto) {
         await scrivi(p, 'siamo in due, una settimana a settembre, caldo, budget medio, mare'); if (await p.locator('.rch').first().innerText() !== 'Abbiamo capito' || await p.locator('.racconto .tag').count()) visto.controllo = await tutto(p);
         await p.locator('[data-rc=fine]').click(); await p.locator('.precisa').waitFor(); const r = await salvate(p, K); if (JSON.stringify(r.libere) !== '{"selvaggio":[],"fatica":[]}') visto.salvate = r; if (await largo(p)) visto.largo = true;
-        const attese = titoli(A.proponi(cat, r)); if (attese.length !== 3 || (await nomi(p)).join() !== attese.join()) visto.proposte = [await nomi(p), attese];
-        const t = await p.locator('main').innerText(); if (!/3 viaggi per cominciare/.test(t) || !/Sono le prime proposte\. Con altre due risposte possono cambiare\./.test(t) || /più adatto a te|vicino a quello che cerchi|di quanto hai chiesto/i.test(t) || await p.locator('.risposte button').count() !== 4) visto.testo = t.slice(0, 700);
+        const attese = titoli(A.proponi(cat, r)); if (attese.length !== MAX || (await nomi(p)).join() !== attese.join()) visto.proposte = [await nomi(p), attese];
+        const t = await p.locator('main').innerText(); if (!t.includes(MAX + ' viaggi per cominciare') || !/Sono le prime proposte\. Con altre due risposte possono cambiare\./.test(t) || /più adatto a te|vicino a quello che cerchi|di quanto hai chiesto/i.test(t) || await p.locator('.risposte button').count() !== 4) visto.testo = t.slice(0, 700);
         // Il cuore e il viaggio aperto non portano con sé niente di aperto
         const codice = await p.locator('.prop .cuore').first().getAttribute('data-cuore'); if (!/^[a-z0-9-]+\.9-7-1-2-[1-5]-[1-5]$/.test(codice)) visto.codice = codice;
         await p.locator('.prop .btn.wide').first().click(); await p.locator('.anteprima .foglio, #crea .giorni, #crea [data-crea], #crea .acc').first().waitFor(); if (!/#viaggio-/.test(p.url())) visto.apre = p.url(); await p.goBack(); await p.locator('.precisa').waitFor();
@@ -594,7 +600,16 @@ const server = http.createServer((q, r) => {
         if (/via|\*/.test(await p.locator('.proposte [data-cuore]').first().getAttribute('data-cuore').then(c => c.replace(/^[^.]+/, '')))) visto.codice = true;
         await di('fammene vedere altri'); y = await salvate(p, K); if (!ora.every(id => y.via.includes(id)) || (await link()).some(id => ora.includes(id))) visto.altri = [y, await link()];
         while (await p.locator('[data-rimetti]').count()) await p.locator('[data-rimetti]').first().click(); if ('via' in await salvate(p, K) || (await link()).join() !== prima.join()) visto.rimessi = [await salvate(p, K), await link()];
-        await p.locator('[data-ritocca]').click(); if (await p.evaluate(() => document.activeElement.id) !== 'rt-t') visto.sotto = true; } }),
+        // Il riquadro sta sotto i viaggi; che cosa è cambiato si legge sopra, quello che non ha cambiato niente resta accanto al riquadro
+        const alto = s => p.locator(s).first().evaluate(e => e.getBoundingClientRect().top), sotto = async () => await alto('.ritocca') > await p.locator('.proposte').first().evaluate(e => e.getBoundingClientRect().bottom); if (!await sotto()) visto.sotto = 'il riquadro non è sotto i viaggi';
+        await di('meno caro'); if (await alto('.rte') > await alto('.proposte') || !await p.locator('.rte').evaluate(e => { const q = e.getBoundingClientRect(); return q.top >= 0 && q.bottom <= innerHeight; })) visto.sopra = true; await p.locator('.annulla button').click(); await p.locator('.rte').waitFor({ state: 'detached' });
+        await di('non troppo caro'); if (await alto('.rte') < await alto('.ritocca')) visto.accanto = true; } }),
+      pagina('I desideri più precisi: si toccano, la scheda dice perché, e nel confronto c\'è la loro riga', '#proposte', '.filtri', { config: RACC, memoria: { [K]: RISPOSTE }, async poi(p, visto) {
+        await p.locator('.filtri summary').click(); const T = p.locator('.gusti [data-voglia]'); if ((await T.evaluateAll(L => L.map(b => b.dataset.voglia))).join() !== Object.keys(A.VOGLIE).join()) visto.tasti = await T.allInnerTexts(); if (await largo(p)) visto.largo = true;
+        for (const k of ['monti', 'acqua', 'animali', 'barca', 'paesi', 'antico', 'musei', 'terme']) {
+          await p.locator(`.gusti [data-voglia=${k}]`).click(); const P = A.proponi(cat, { ...RISPOSTE, voglie: [k] }), t = await p.locator('.proposte').first().innerText(); if ((await nomi(p)).join() !== titoli(P).join()) (visto.nomi ||= {})[k] = await nomi(p); if (P.some(o => !A.voglia(o, k).ha) !== t.includes(`Nessuna tappa dedicata per «${A.VOGLIE[k]}»`) || /undefined/.test(await p.locator('main').innerText())) (visto.detto ||= {})[k] = t.slice(0, 500);
+          await p.locator('.confronto summary').click(); const n = P.map(o => A.voglia(o, k).giorni); if (new Set(n).size > 1 && (await p.locator('.cf tbody', { hasText: A.VOGLIE[k] }).locator('td').allInnerTexts()).map(x => parseInt(x) || 0).join() !== n.join()) (visto.righe ||= {})[k] = n; await p.locator(`.gusti [data-voglia=${k}]`).click();
+        } } }),
       pagina('Confronto: i viaggi uno accanto all\'altro, con gli stessi numeri delle schede', '#proposte', '.confronto', { memoria: { [K]: RISPOSTE }, async poi(p, visto) {
         await p.locator('.confronto summary').click(); const n = await p.locator('.proposte').first().locator('.prop').count(), T = await p.locator('.confronto').innerText(), riga = async t => p.locator('.cf tbody', { hasText: t }).locator('td').allInnerTexts(), schede = await p.locator('.proposte').first().locator('.prop').evaluateAll(L => L.map(x => ({ id: x.querySelector('.pfoto').hash, costo: x.querySelector('.facts')?.innerText.match(/~[\d.]+\s€/)?.[0] })));
         if ((await p.locator('.cf thead a').evaluateAll(L => L.map(a => a.hash))).join() !== schede.map(x => x.id).join()) visto.nomi = schede; const costi = await riga('Stima al giorno'); if (costi.length && costi.some((c, i) => schede[i].costo && c.replace(' *', '') !== schede[i].costo)) visto.costi = [costi, schede];
@@ -626,7 +641,7 @@ const server = http.createServer((q, r) => {
         await p.locator('.annulla button').click(); await p.locator('.annulla').waitFor({ state: 'detached' }); await uguali('rimettendole'); await p.goto(U + '#racconto'); await p.reload(); await p.locator('#rc-t').waitFor(); if (!p.url().endsWith('#racconta')) visto.ricarica = p.url(); await uguali('ricaricando'); } }),
       pagina('Racconta il viaggio, con l\'AI: parte solo il pezzo non capito, entra solo quello che è negli elenchi, e chi ha già scelto vince', '', '#rc-t', { config: FINTA, async poi(p, visto) {
         const chiesti = []; let apri, giu = false; await p.context().route('**/ai-finta', async r => { chiesti.push(r.request().postDataJSON()); if (giu) return r.fulfill({ status: 400, json: { errore: 'richiesta' } }); await new Promise(f => { apri = f; }); await r.fulfill({ json: { risposte: { fatica: { v: 1, per: 'siamo a pezzi' }, clima: { v: 0, per: 'siamo a pezzi' }, selvaggio: { v: 9, per: 'siamo a pezzi' }, mese: { v: 1, per: 'siamo a pezzi' }, budget: { v: 2, per: 'siamo ricchi' } }, posti: ['Bali'] } }); });
-        if (!/intelligenza artificiale: non scrivere nomi/.test(await p.locator('.racconta').textContent())) visto.avviso = true;
+        if (await p.locator('.racconta button').innerText() !== 'Pianifica' || await p.locator('.racconta p').count()) visto.riquadro = await p.locator('.racconta').innerText();
         await scrivi(p, 'Siamo io e Giulia Bianchi, siamo a pezzi, una settimana a giugno da Milano'); await p.locator('.stato', { hasText: 'sta leggendo' }).waitFor(); await controlla(p, visto, { mese: 'Giugno', giorni: '7 giorni', clima: '' }); await tocca(p, 'clima', 2); apri();
         await val(p, 'fatica').waitFor(); await controlla(p, visto, { mese: 'Giugno', clima: 'Caldo', fatica: 'Per tutti', selvaggio: '', budget: '' }); if (!/Letto dall'intelligenza artificiale in «siamo a pezzi»\. Controlla/.test(await riga(p, 'fatica').innerText())) visto.scritta = await riga(p, 'fatica').innerText(); if (await p.locator('.stato').isVisible() || /Bali/.test(await tutto(p))) visto.dopo = true;
         if (chiesti.length !== 1 || /giulia|bianchi|milano|giugno/i.test(JSON.stringify(chiesti)) || Object.keys(chiesti[0]).join() !== 'tipo,frase,mancano') visto.parte = chiesti;
@@ -953,10 +968,10 @@ const server = http.createServer((q, r) => {
     }))),
     // Un piano B che non parla del tempo (qui la stanchezza del volo) anche con il temporale resta chiuso, e il tempo non viene dato per colpevole
     pagina('In viaggio, con il temporale e un piano B che parla d\'altro', '?v=' + CODICE, '.pianob', {
-      database: { ...DOC, fields: campi({ dest: 'costa-rica', route: 'cr-vulcano-nuvole-pacifico', start: anno + '-12-12', persone: 3, citta: 'roma', r: { mese: 12, giorni: 8, budget: 2, clima: 1, selvaggio: 3, fatica: 3 } }) },
-      ora: `${anno}-12-13T18:00:00Z`, tempo: { segno: 'heavyrainandthunder', mm: 2, vento: 15 }, async poi(p, visto) {
-        await p.locator('.meteo b').first().waitFor(); const x = await p.locator('.pianob').first().evaluate(b => [b.open, b.firstChild.textContent]);
-        if (x[0] || /tempo non aiuta/.test(x[1])) visto.pianob = x;
+      database: { ...DOC, fields: campi({ dest: 'nuova-zelanda-sud', route: 'nz-alpi-e-fiordi', start: anno + '-12-12', persone: 3, citta: 'roma', r: { mese: 12, giorni: 9, budget: 2, clima: 1, selvaggio: 3, fatica: 3 } }) },
+      ora: `${anno}-12-12T23:00:00Z`, tempo: { segno: 'heavyrainandthunder', mm: 2, vento: 15 }, async poi(p, visto) {
+        await p.locator('.meteo b').first().waitFor(); const x = await p.locator('.pianob').first().evaluate(b => [b.open, b.firstChild.textContent, b.textContent]);
+        if (x[0] || /tempo non aiuta/.test(x[1]) || !/stanchezza del volo/.test(x[2])) visto.pianob = x;
       }
     }),
     // Il treno di notte: di sera si dice che la notte è in viaggio, all'alba che si è ancora a bordo e quando si arriva, e a mattina fatta non se ne parla più. Il primo viaggio del catalogo che ne ha uno con l'ora
