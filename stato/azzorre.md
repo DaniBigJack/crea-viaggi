@@ -124,3 +124,22 @@ Criação Velha (`az-grande-traversata`, day 8): rain added to the `plan_b`. Ind
 ## Facts that said "da verificare", 30 December 2026 (facts chat)
 
 - Found: Furnas fumaroles 3 euros, under 12 free (cm-povoacao.pt, page of the Lagoa das Furnas). Text only, the price was already counted. Taxi of the vineyards: not looked for, no official fare.
+
+## Read again as a traveller, 30 December 2026 (re-reading chat A)
+
+All 7 routes, on every start date of 2027.
+
+**Corrected**
+- Whales, last full day of `az-tre-isole` and `az-grande-traversata`: the `plan_b` said "swap with tomorrow", but tomorrow is the flight home (in `az-pico-faial` the ferry). Now it says to look at the forecast on arrival at Horta and swap with Capelinhos.
+- Fog at Lagoa do Fogo (4 routes): the `plan_b` moved the bath of Caldeira Velha, which has a booked turn, and until 31 March is closed. Now: wait at Ribeira Grande, go up again after the bath. With the road closed: free car park at Caldeira Velha, shuttle, about an hour.
+- Shuttle: it runs also in the school holidays of Easter 2027, 9 to 18 (byacores.com/lagoa-fogo, read today; exact dates not published). The note was shown only in August and September: now also in March and April.
+- Museums sent to when shut: whale factory of Porto Pim, closed on Saturday and Sunday (explorefaialisland.com; a 2018 leaflet of the parks says Monday to Friday in winter), wine museum of Madalena, closed on Monday (byacores.com/museu-do-vinho-pico).
+- Without a car: "swap with yesterday" (lakes of Pico), Sunday at Capelinhos "swap with tomorrow" when Monday is closed too, change of bus at Várzea not guaranteed, other hours of the Pico bus in July and August.
+- Vineyards: the path is one way, who leaves the car at the start comes back by taxi. Natural pools of Madalena only with a calm sea. "Belvedere" of the Furnas day, which is not in the programme: said another way.
+- Climb of Pico: the date can be changed up to two hours before (byacores.com/en/montanha-do-pico).
+
+**Looked at, right:** the house on Pico is open 24 hours from 1 May to 30 September, so 7:30 is fine; the closed trails on trails.visitazores.com/en/alerts today are none of ours (Sanguinho, near Furnas, is closed; São Jorge is in no route); phone of the ferry; light, meals, last nights.
+
+**Only proposals**
+- `az-tre-isole` in March and November and `az-grande-traversata` in April and October are never offered: the whale day (and the climb) is alone on its day and has no place in those months. Adding `az-porto-pim` to the whale day of `az-tre-isole` would open March and November; or take those months out.
+- Not read: parquesnaturais, montanhapico and turismo.azores.gov.pt (403), atlanticoline.pt (its robots.txt shuts out our programs, do not try).
