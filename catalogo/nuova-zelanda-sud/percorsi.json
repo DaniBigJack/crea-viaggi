@@ -704,7 +704,7 @@
           "title": "Verso sud, fino ai pinguini",
           "art": "pinguini",
           "base": "oamaru",
-          "plan_b": "Se piove si parte prima: a Oamaru lo Steampunk HQ è un museo al chiuso, e si entra fino alle 15:30. I pinguini si guardano all'aperto: serve una giacca con il cappuccio. I pinguini tornano a riva quando fa buio, quindi l'ora cambia con la stagione: si prenota e si chiede. Chi è stanco vede solo il quartiere vittoriano, e i pinguini li saluta un'altra volta.",
+          "plan_b": "Se piove si parte prima: a Oamaru lo Steampunk HQ è un museo al chiuso, e si entra fino alle 15:30. I pinguini si guardano all'aperto: serve una giacca con il cappuccio. Tornano a riva quando fa buio, quindi l'ora cambia con la stagione: si prenota e si chiede. Chi è stanco vede solo il quartiere vittoriano, e i pinguini li saluta un'altra volta.",
           "stops": [
             { "block": "nz-oamaru", "at": "16:30" }
           ]
@@ -832,7 +832,7 @@
           "title": "Verso sud, fino ai pinguini",
           "art": "pinguini",
           "base": "oamaru",
-          "plan_b": "Se piove si parte prima: a Oamaru lo Steampunk HQ è un museo al chiuso, e si entra fino alle 15:30. I pinguini si guardano all'aperto: serve una giacca con il cappuccio. I pinguini tornano a riva quando fa buio, quindi l'ora cambia con la stagione: si prenota e si chiede. Chi è stanco vede solo il quartiere vittoriano, e i pinguini li saluta un'altra volta.",
+          "plan_b": "Se piove si parte prima: a Oamaru lo Steampunk HQ è un museo al chiuso, e si entra fino alle 15:30. I pinguini si guardano all'aperto: serve una giacca con il cappuccio. Tornano a riva quando fa buio, quindi l'ora cambia con la stagione: si prenota e si chiede. Chi è stanco vede solo il quartiere vittoriano, e i pinguini li saluta un'altra volta.",
           "stops": [
             { "block": "nz-oamaru", "at": "16:30" }
           ]
