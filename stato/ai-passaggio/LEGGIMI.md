@@ -50,3 +50,17 @@ Finished on 29 December 2026, no answer lost to an error. Every answer is in `40
 - They fail in different ways. gpt-oss leaves things open: 8 times against 4. Gemma answers more and is wrong more: 6 times against 3. A wrong answer is worse than an open one, because the person then gets trips for something they did not say; an open one only means one more question.
 - gpt-oss costs about 60 neurons a sentence (measured on the last 10), Gemma about 21.
 - So the reason to go to Gemma is the cost, and only if `gemma-2-istruzioni-nuove.patch.md` takes away the meanings read backwards.
+
+## 30 December 2026: the final comparison is done. Gemma stays out of «Raccontaci il viaggio»
+
+The rule, fixed before opening the sealed sentences: change only if Gemma gives more right answers **and** no more wrong ones. `strumenti/frasi-gemma-sigillate.json` has now been read: good for practice, no longer for a judgement.
+
+| 60 sealed sentences | sentences right | its own answers: right | wrong | left open though clear |
+|---|---|---|---|---|
+| Today's gpt-oss, today's instructions | 42 | 28 | **8** | 11 |
+| Gemma, new instructions | 44 | 29 | **9** | 9 |
+
+- One run each, compressed copies on this computer, no answer lost to an error. The two are practically equal; Gemma did not pass the rule, so today's model stays. What Gemma would really bring is cost (about 9 neurons a sentence against 30, tokens counted here and prices from Cloudflare's list) and speed, not better answers.
+- The new instructions are in `gemma-3-provata-non-passata.patch.md` (never published). On the 66 practice sentences they went from 37 to 54 right, on the sealed ones to 44 of 60: practice sentences flatter a lot. What helped most: asking for "per" before "v", a "conto" for the people, and accepting an answer that is only the number when the sentence is short.
+- Of the mistakes, several were the phone's, the same with both models. Those are corrected in `racconto.js` (see `app-storia.md`), and what other people tell ("un collega mi racconta…") no longer goes to the AI.
+- To try again: 60 new sentences, written by someone who has not read these instructions.

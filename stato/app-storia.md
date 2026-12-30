@@ -2,6 +2,9 @@
 
 Every change with its measurements, newest first. **Do not read it at the start of a chat.** Search it when you need the reason for something: `grep -n -i 'word' stato/app-storia.md | cut -c1-300`. What is true today: `STATO-APP.md` and `APP-COME-FUNZIONA.md`.
 
+- 30 December 2026: **«Raccontaci il viaggio»: Gemma tried and not taken, nine kinds of misreading corrected on the phone.** On 60 sealed sentences Gemma 44 right and 9 wrong answers, today's model 42 and 8: the rule was "no more wrong ones", so the service has not changed (`stato/ai-passaggio/LEGGIMI.md`).
+  - The phone now reads: "cammina col bastone", "al volante non ci torno", "caldo a febbraio no resort" (the "no" belongs to the resort), "il compleanno è a febbraio, ma il viaggio a novembre", "tre settimane fa abbiamo prenotato, sono nove giorni", "non si muore di caldo", "col caldo divento uno straccio", "un libro e una poltroncina".
+  - "Un collega mi racconta delle sue notti in tenda", "mi fanno ridere quelli che…" no longer go to the AI: both models took them for wishes. Of 1,830 sentences from all the tests, only 13 are read differently, each checked by hand.
 - 30 December 2026: **a round of polish on every page**, asked in the chat. No new service, nothing new leaves the phone.
   - **Programma:** the days come right after the map and the book; costs, flights and optional visits after them. In the example, the days start at 1,497 px instead of about 1,850. The title of an open day stays on top while it is read and closes it from there.
   - **Proposals:** the price was written three times on each card, now twice (per day and in all); a lower photo on phones; "Daniele non ha ancora visitato" once under the cards. Five trips: from 5,451 px to 4,948. «Confronta i 5 viaggi» can be reached from the top.
