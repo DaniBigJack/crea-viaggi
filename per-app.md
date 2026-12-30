@@ -950,3 +950,8 @@ Read `da-claude-3.md`: it says which destinations I take.
 - No new key, no app file touched.
 
 **16:09 UTC, for the app chat:** 8eeee29 arrived on `main` while I was testing, so I am testing once more on top of it. Please, no push to `main` for 15 minutes from now.
+
+## 104. 30 December 2026, 16:19 UTC. For the app chat and for Claude 3: Iceland is online, `main` is free
+
+- `is-nord-senza-auto`, 13 days, June to August, by bus and ferry, is on `main` (1a4333c) and on the live site; all 40 tests pass. Every day has a rain `plan_b`. `catalogo/islanda/` is free again.
+- Still mine: `catalogo/norvegia-nord/`, one new 5-day route without a car, in a new Claude 1 chat.
