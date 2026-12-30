@@ -23,7 +23,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | Messico: Yucatán | `messico-yucatan` | 32 | 14 | 4 (0) |
 | Norvegia del nord | `norvegia-nord` | 24 | 17 | 10 (6) |
 | Norvegia dei fiordi | `norvegia-occidentale` | 35 | 6 | 10 (4) |
-| Nuova Zelanda, Isola del Sud | `nuova-zelanda-sud` | 27 | 12 | 5 (0) |
+| Nuova Zelanda, Isola del Sud | `nuova-zelanda-sud` | 32 | 12 | 7 (2) |
 | Slovenia | `slovenia` | 18 | 8 | 3 (3) |
 | Cracovia e i Tatra | `tatra-cracovia` | 34 | 12 | 12 (12) |
 | Sri Lanka | `sri-lanka` | 25 | 12 | 4 (4) |
@@ -75,7 +75,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 
 **Not Peru, not Bolivia:** viaggiaresicuri.it asks people to avoid the inner parts of the country (stopped on 28 and again on 29 December 2026). **Before a new destination read the table in `stato/viaggi.md`, "What the catalogue still misses", and the branches that already exist.**
 
-**Next: trips without a car where we already have places and photos.** Costa Rica done (5, 5 and 13 days): 716 to 629 of 29,700 answers without a car with fewer than three trips, 25 to 20 with none. Azores done (13 days from March to November, 100 to 120 euros a day; 5 days all year, 95 to 105): 629 to 476, 20 to 14 with none. Iceland done (13 days, June to August, 195 euros a day): only 476 to 466, none still 14, because the estimate (-82) had invented a cheap trip: **measure with the real cost.** Northern Norway done (5 days, June to August, 143 euros a day, under the limit of 150): 466 to 429, 14 to 10 with none. Southern Morocco done (8 and 13 days, January, March to May, October to December, about 65 euros a day): 429 to 327, 10 to 9 with none. Most gaps left are low budget and cool weather, July and August, 4 to 6 days: they need a cheaper country.
+**Next: trips without a car where we already have places and photos.** Of 29,700 answers without a car, those with fewer than three trips and with none, after each: Costa Rica 629 and 20, Azores 476 and 14, Iceland 466 and 14, Northern Norway 429 and 10, Southern Morocco 327 and 9, New Zealand (10 days all year, 105 to 120 euros a day; 13 days not in June and July, 115 to 130) **222 and 7**. **Measure with the real cost:** for Iceland the estimate had invented a cheap trip. Most gaps left are low budget and cool weather, July and August, 4 to 6 days: they need a cheaper country.
 
 **Online since 29 December 2026, all without a car:** Nepal (8 days, about 53 euros a day, October to April; 12 days, about 50, October to March: read the state of the road to Pokhara again before every season), Chile (13 and 8 days), northern Vietnam (7 and 10), five cheap winter trips (Baltic capitals, Nile, Thailand), five more (Tenerife, Tatra, Sri Lanka). Prices, months and measures: `stato/viaggi.md`, "Trips of 29 December 2026", and the file of each destination.
 
@@ -84,6 +84,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | Vilnius, Riga and Tallinn: summer times of all the trains (works between Tapa and Tartu), Riga-Sigulda trains and Turaida bus, beds in July and August: `stato/baltici.md` | March and May 2027 |
 | Chile, the lakes and Chiloé: fares and hours of the local buses and of Puerto Varas-Ancud (looked for again on 30 December: not published), winter hours of the churches (source of 2023), train to Llanquihue, days of the flights from Mocopulli; five places without a photo: `stato/cile-laghi.md` | March 2027 |
 | Northern Vietnam: two trips online since 29 December 2026. The mountain trip needs 10 more photos, the Hospital Cave one (`stato/vietnam-nord-foto.md`). To read again: boat, car and van prices: `stato/vietnam-nord.md` | photos now, prices September 2027 |
+| New Zealand by bus: InterCity hours and fares (booking pages closed to programs), Tekapo Bus season, five photo licences on Commons: `stato/nuova-zelanda-sud.md` | April and July 2027 |
 | Georgia: online since 29 December 2026. Open: Svaneti (no source for the temperatures), minibus law, Vardzia, bus hours from Batumi: `stato/georgia.md` | Spring 2027 |
 | Sri Lanka: online since 28 December 2026, with Daniele's yes. Open: Tickets, trains and parks on the official pages (the sites do not open from here), beds, train Nanu Oya to Ella: `stato/sri-lanka.md` | January 2027 |
 | Costa Rica without a car (three trips online since 29 December 2026): prices of three shuttles and of Monteverde (not on their pages), noon boat from Tortuguero, if Interbus stops in Alajuela, bus hours of the 2023 leaflet: `stato/costa-rica.md` | before December 2027 |
@@ -100,7 +101,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | Teide rules; summer buses in Turkey; summer timetables of Norway and Iceland (buses 51, 53, 55) | April 2027 |
 | KTEL buses in Crete | after 25 April 2027 |
 | Ferry times of summer 2027 | when they come out |
-| Opening hours: 50 places have no `open` (30 December 2026), why is in "Opening hours in `open`, 29 December 2026" at the end of each state file and of `stato/viaggi.md`. To read first: Loen Skylift for summer, castle of Argirocastro in winter, the road to Zeleni vir (in 2026 on foot only); closed days 2027 of the national museum of San José | March 2027 |
+| Opening hours: 51 places have no `open` (30 December 2026), why is in "Opening hours in `open`, 29 December 2026" at the end of each state file and of `stato/viaggi.md`. To read first: Loen Skylift for summer, castle of Argirocastro in winter, the road to Zeleni vir (in 2026 on foot only); closed days 2027 of the national museum of San José | March 2027 |
 | Prices of 2027: first pass of 30 December 2026 found one (`stato/prezzi.md`, with the pages not to read again before then, and what was not compared). Funicular of Stary Smokovec: the sales site shows "from 13 euros", ours 17 | March and April 2027 |
 | Holidays that move, and Easter | before 2028 |
 | Transylvania: the list to read again is in its file | when its sites can be read |

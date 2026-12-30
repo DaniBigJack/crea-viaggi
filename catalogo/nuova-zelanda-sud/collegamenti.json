@@ -1,4 +1,214 @@
 {
   "format": 2,
-  "links": []
+  "links": [
+    {
+      "id": "nz-bus-aeroporto",
+      "by": "bus",
+      "from": "CHC",
+      "to": "christchurch",
+      "both_ways": true,
+      "hours": 0.75,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 2.2,
+      "cost_note": "4,20 NZ$ dal 15 febbraio 2027; prima 3 NZ$. Si paga con la carta contactless.",
+      "operator": "Metro",
+      "text": "L'autobus 29 va dall'aeroporto alla Bus Interchange, in centro, in circa 30 minuti; nel tempo c'è anche l'attesa. Di giorno passa ogni mezz'ora, più di rado la sera e la domenica mattina. Ci sono anche il 3 e l'8, più frequenti.",
+      "warning": "La stessa carta si appoggia quando si sale e quando si scende. I contanti non si accettano più. Il 25 dicembre le corse finiscono alle 18.",
+      "runs": [
+        "07:12",
+        "22:32"
+      ],
+      "runs_back": [
+        "07:12",
+        "22:02"
+      ],
+      "board_back": {
+        "name": "Bus Interchange, Lichfield Street",
+        "ll": [
+          -43.53426,
+          172.63767
+        ]
+      },
+      "sources": [
+        "https://www.metroinfo.co.nz/timetables/29-city-airport/",
+        "https://www.christchurchairport.co.nz/travellers/parking-and-transport/public-transport/",
+        "https://www.metroinfo.co.nz/payments-and-fares/fares/",
+        "https://www.metroinfo.co.nz/news/greater-christchurch-metro-bus-and-ferry-fares-to-increase-on-15-february-2027/"
+      ],
+      "checked_at": "2026-12-30"
+    },
+    {
+      "id": "nz-bus-christchurch-oamaru",
+      "by": "bus",
+      "from": "christchurch",
+      "to": "oamaru",
+      "both_ways": false,
+      "hours": 4.25,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 40,
+      "cost_note": "Tessera FlexiPass da 15 ore, 199 NZ$: basta per questa corsa e per quella da Dunedin. Qui ne contiamo la parte di questa. Il biglietto singolo ha un prezzo che cambia con la data, e può costare meno.",
+      "operator": "InterCity",
+      "book_ahead": true,
+      "text": "La corriera della mattina per Dunedin: parte ogni giorno alle 8:00 e in circa 4 ore e un quarto è a Oamaru, con una pausa per strada. Si scende in Eden Street, in centro.",
+      "warning": "L'azienda scrive la durata, non l'ora precisa a Oamaru: quella giusta è sul biglietto. L'orario si ricontrolla quando si prenota: quello del 25 dicembre non l'abbiamo trovato.",
+      "board": {
+        "name": "Bus Interchange, Lichfield Street",
+        "ll": [
+          -43.53426,
+          172.63767
+        ]
+      },
+      "sources": [
+        "https://www.intercity.co.nz/south-island-buses/bus-christchurch-to-dunedin",
+        "https://www.intercity.co.nz/south-island-buses/bus-christchurch-to-oamaru",
+        "https://www.intercity.co.nz/bus-pass/flexipass-buy-pass"
+      ],
+      "checked_at": "2026-12-30"
+    },
+    {
+      "id": "nz-bus-oamaru-dunedin",
+      "by": "bus",
+      "from": "oamaru",
+      "to": "dunedin",
+      "both_ways": false,
+      "hours": 2,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 6,
+      "cost_note": "12 NZ$ in contanti a chi guida; 10 con la Bee Card, che però costa altri 5.",
+      "operator": "Orbus, linea 1",
+      "closed_dates": [
+        "12-25",
+        "2027-03-26",
+        "2027-03-28"
+      ],
+      "text": "L'autobus della regione, elettrico, una volta al giorno, tutta la settimana. Ferma in Eden Street, a Oamaru, alle 8:27, segue la costa e arriva al Bus Hub, nel centro di Dunedin, tra le 10:10 e le 10:30.",
+      "warning": "Le carte di credito non si accettano: servono contanti. Se lo si perde, verso mezzogiorno passa la corriera InterCity per Dunedin, da prenotare; con quella si viaggia anche nei giorni in cui questo autobus è fermo.",
+      "sources": [
+        "https://www.orc.govt.nz/media/r4ebmkin/route-1-oamaru-palmerston-city-timetable.pdf",
+        "https://www.orc.govt.nz/orbus/fares",
+        "https://www.orc.govt.nz/orbus/travel-with-us/using-the-bus/public-holidays"
+      ],
+      "checked_at": "2026-12-30"
+    },
+    {
+      "id": "nz-bus-dunedin-christchurch",
+      "by": "bus",
+      "from": "dunedin",
+      "to": "christchurch",
+      "both_ways": false,
+      "hours": 6.25,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 60,
+      "cost_note": "L'altra parte della tessera FlexiPass da 15 ore, 199 NZ$ in tutto. Il biglietto singolo ha un prezzo che cambia con la data, e può costare meno.",
+      "operator": "InterCity",
+      "book_ahead": true,
+      "text": "La corriera parte ogni giorno alle 13:05 dal 331 di Moray Place, davanti al supermercato, e arriva a Christchurch alle 19:20, alla Bus Interchange. Segue la costa e fa le sue pause.",
+      "warning": "È un pomeriggio intero seduti: acqua, qualcosa da mangiare e un maglione. L'orario si ricontrolla quando si prenota: quello del 25 dicembre non l'abbiamo trovato.",
+      "sources": [
+        "https://www.intercity.co.nz/south-island-buses/bus-queenstown-to-christchurch",
+        "https://www.intercity.co.nz/south-island-buses/bus-dunedin-to-christchurch",
+        "https://www.intercity.co.nz/bus-pass/flexipass-buy-pass"
+      ],
+      "checked_at": "2026-12-30"
+    },
+    {
+      "id": "nz-bus-tekapo",
+      "by": "bus",
+      "from": "CHC",
+      "to": "tekapo",
+      "both_ways": true,
+      "hours": 3.5,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": true,
+      "cost_eur": 46,
+      "cost_note": "89 NZ$ per adulto, 71 fino a 12 anni, più 5 NZ$ a prenotazione.",
+      "operator": "Tekapo Bus",
+      "book_ahead": true,
+      "closed_dates": [
+        "06-01/07-31"
+      ],
+      "text": "Un autobus piccolo, una volta al giorno. Dall'aeroporto di Christchurch parte alle 14:15 e arriva a Tekapo alle 17:45; da Tekapo parte alle 9:15 e arriva alle 12:45. C'è una pausa a Geraldine.",
+      "warning": "Viaggia dal 1° agosto al 31 maggio. Si prenota e si paga solo online, e il biglietto non si rimborsa. Con neve o ghiaccio può non partire. In aeroporto si aspetta fuori dagli arrivi internazionali, zona A, dieci minuti prima.",
+      "board_back": {
+        "name": "Dark Sky Project, 1 Motuariki Lane",
+        "ll": [
+          -44.004,
+          170.4775
+        ]
+      },
+      "sources": [
+        "https://tekapobus.co.nz/timetable/",
+        "https://tekapobus.co.nz/faq/",
+        "https://tekapobus.co.nz/terms/"
+      ],
+      "checked_at": "2026-12-30"
+    }
+  ]
 }
