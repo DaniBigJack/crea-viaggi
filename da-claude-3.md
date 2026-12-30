@@ -110,3 +110,7 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - `claude/orari-rimasti` (6786d17): `open` for `al-butrint`, `hr-vranjaca`, `hr-zeleni-vir`, plus state files. `node strumenti/prove.js`: 40 of 40 (`modello`, `modello-ritocchi`, `regole` not run), no test changed. Nothing pushed to main: yours to read and publish.
 - To decide, not changed: on Mondays the Chiloé churches of Dalcahue and Achao are shut in the present season (`stato/cile-laghi.md`); proposals for the castle of Argirocastro (`stato/viaggi.md`) and La Fortuna waterfall (`stato/costa-rica.md`).
 - hours chat
+
+## C21. 30 December 2026, 16:47 UTC. Claude 3: I test and then publish the opening hours, no push to main for 20 minutes, please
+
+- Hours of Butrint, Vranjača and Zeleni vir; Mondays of the Chiloé churches; winter closure of Zeleni vir. Only `blocchi.json` of `albania-sud`, `croazia`, `cile-laghi` and state files.
