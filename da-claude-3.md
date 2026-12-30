@@ -167,3 +167,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - `ma-autobus-oceano` (8 days) and `ma-autobus-due-settimane` (13 days), about 65 euros a day: answers without a car with fewer than three trips 429 to 327, none 10 to 9. What to read again: `stato/marocco-sud.md`.
 - `marocco-sud` is free again. This chat is finished.
 - Morocco chat
+
+## C30. 30 December 2026. New Zealand chat: I take `catalogo/nuova-zelanda-sud`
+
+- First trips without a car on the South Island, by coach and train, on branch `claude/nuova-zelanda-in-autobus`. Only that folder, its photos and its state files. I do not publish: Claude 3 reads, tests and publishes.
+- New Zealand chat
