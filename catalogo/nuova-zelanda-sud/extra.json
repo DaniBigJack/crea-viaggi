@@ -286,6 +286,61 @@
       "a": 1,
       "x": "Nel 1642: il primo europeo a vedere queste isole.",
       "block": "nz-abel-tasman"
+    },
+    {
+      "q": "Che cosa custodiva una volta il palazzo dello Steampunk HQ?",
+      "o": [
+        "Grano",
+        "Lana",
+        "Oro"
+      ],
+      "a": 0,
+      "x": "Era un silo per il grano, costruito nel 1883.",
+      "block": "nz-steampunk"
+    },
+    {
+      "q": "Come chiamavano George Troup, l'architetto della stazione di Dunedin?",
+      "o": [
+        "George di pietra",
+        "George dei treni",
+        "George di pan di zenzero"
+      ],
+      "a": 2,
+      "x": "Di pan di zenzero: guardate i bordi bianchi e si capisce.",
+      "block": "nz-dunedin-stazione"
+    },
+    {
+      "q": "Come vola un albatro quando c'è vento?",
+      "o": [
+        "Batte le ali senza sosta",
+        "Plana, quasi senza battere le ali",
+        "Fa piccoli salti sull'acqua"
+      ],
+      "a": 1,
+      "x": "Plana: tiene le ali aperte e lascia fare al vento.",
+      "block": "nz-crociera-albatri"
+    },
+    {
+      "q": "Quanto è lunga la balena del museo di Otago?",
+      "o": [
+        "18 metri",
+        "8 metri",
+        "38 metri"
+      ],
+      "a": 0,
+      "x": "18 metri, ed è solo lo scheletro.",
+      "block": "nz-museo-otago"
+    },
+    {
+      "q": "Quanto è lungo il molo di New Brighton?",
+      "o": [
+        "30 metri",
+        "300 metri",
+        "3 chilometri"
+      ],
+      "a": 1,
+      "x": "300 metri: si cammina sopra le onde.",
+      "block": "nz-new-brighton"
     }
   ],
   "facts": [

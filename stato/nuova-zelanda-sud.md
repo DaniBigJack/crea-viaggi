@@ -74,6 +74,8 @@ By coach and city bus, from Christchurch and back. Effort 1, wildness 3.
 
 **Measured gain** (real cost, 29,700 answers without a car): fewer than three trips 327 to 222, none 9 to 7. Alone, the 10 days give 247 and 7, the 13 days 302 and 9.
 
+**Why the pier is on day 2 and the centre of Christchurch on the last full day:** the visit to the centre cannot start after 14:30, and a day cannot lose its only main visit. With the centre on day 2, a landing at 4 in the morning made the whole trip impossible (`prova-voli`). The pier is short, open all day and `optional`. If it were not `optional`, "Cambia qualcosa" would put it in place of the day in Akaroa in two car trips, a day marked `keep` (`prova-modifiche`).
+
 **Rides, read on 30 December 2026**
 - **InterCity.** `robots.txt` closes `/book/` and help.intercity.co.nz answers 403, so **no fare for a date was read**. From the open route pages: Christchurch 8:00 to Dunedin 14:15, a second one 14:24 to 20:20; Dunedin 13:05 to Christchurch 19:20, daily. The cost is the FlexiPass of 15 hours, 199 NZ$ (about 100 euros), split 40 and 60 on the two rides, about 10.5 hours. **The hour at Oamaru is not on the pages**, only how long it takes (4 h 15 min): the text says so. For Oamaru to Dunedin two pages say 1 h 30 min and 1 h 45 min.
 - **Orbus line 1**, Oamaru 8:27 to Dunedin, every day, 12 NZ$ in cash. Not on 25 December, 26 and 28 March 2027 (`closed_dates`): on those days the InterCity coach goes.

@@ -922,13 +922,13 @@
           ]
         },
         {
-          "title": "Giornata leggera, per il fuso",
-          "art": "giardino",
+          "title": "Aria di mare, per il fuso",
+          "art": "falesie",
           "base": "christchurch",
-          "keep": "Dopo il volo lungo e il cambio di fuso serve un giorno senza viaggi.",
-          "plan_b": "Se piove si resta all'Arts Centre, tra i cortili e i negozi, e il giardino si vede quando smette. Se la stanchezza del volo si fa sentire si dorme di più e si salta la visita.",
+          "keep": "Dopo il volo lungo e il cambio di fuso serve un giorno leggero: solo mezz'ora di autobus, e tanta luce.",
+          "plan_b": "Con pioggia o vento forte sul molo si sta male: si resta in centro, vicino all'albergo, tra il tram storico e i negozi dell'Arts Centre. Se la stanchezza del volo si fa sentire si dorme di più, e il molo si salta.",
           "stops": [
-            { "block": "nz-christchurch", "at": "10:30" }
+            { "block": "nz-new-brighton", "at": "11:00" }
           ]
         },
         {
@@ -990,13 +990,13 @@
           ]
         },
         {
-          "title": "Il molo sull'oceano",
-          "art": "falesie",
+          "title": "Il giardino e l'Arts Centre",
+          "art": "giardino",
           "base": "christchurch",
           "keep": "È il giorno di margine prima del volo, se una corriera salta.",
-          "plan_b": "Con pioggia o vento forte sul molo si sta male: si resta in centro, tra il tram storico e i negozi dell'Arts Centre. Se la corriera di ieri è saltata, si viaggia oggi e il molo si salta.",
+          "plan_b": "Se piove si resta all'Arts Centre, tra i cortili e i negozi, e il giardino si vede quando smette. Se la corriera di ieri è saltata, si viaggia oggi e la visita si salta.",
           "stops": [
-            { "block": "nz-new-brighton", "at": "11:00" }
+            { "block": "nz-christchurch", "at": "10:30" }
           ]
         },
         {
@@ -1034,13 +1034,13 @@
           ]
         },
         {
-          "title": "Giornata leggera, per il fuso",
-          "art": "giardino",
+          "title": "Aria di mare, per il fuso",
+          "art": "falesie",
           "base": "christchurch",
-          "keep": "Dopo il volo lungo e il cambio di fuso serve un giorno senza viaggi.",
-          "plan_b": "Se piove si resta all'Arts Centre, tra i cortili e i negozi, e il giardino si vede quando smette. Se la stanchezza del volo si fa sentire si dorme di più e si salta la visita.",
+          "keep": "Dopo il volo lungo e il cambio di fuso serve un giorno leggero: solo mezz'ora di autobus, e tanta luce.",
+          "plan_b": "Con pioggia o vento forte sul molo si sta male: si resta in centro, vicino all'albergo, tra il tram storico e i negozi dell'Arts Centre. Se la stanchezza del volo si fa sentire si dorme di più, e il molo si salta.",
           "stops": [
-            { "block": "nz-christchurch", "at": "10:30" }
+            { "block": "nz-new-brighton", "at": "11:00" }
           ]
         },
         {
@@ -1134,13 +1134,13 @@
           ]
         },
         {
-          "title": "Il molo sull'oceano",
-          "art": "falesie",
+          "title": "Il giardino e l'Arts Centre",
+          "art": "giardino",
           "base": "christchurch",
           "keep": "È il giorno di margine prima del volo, se una corriera salta.",
-          "plan_b": "Con pioggia o vento forte sul molo si sta male: si resta in centro, tra il tram storico e i negozi dell'Arts Centre. Se la corriera di ieri è saltata, si viaggia oggi e il molo si salta.",
+          "plan_b": "Se piove si resta all'Arts Centre, tra i cortili e i negozi, e il giardino si vede quando smette. Se la corriera di ieri è saltata, si viaggia oggi e la visita si salta.",
           "stops": [
-            { "block": "nz-new-brighton", "at": "11:00" }
+            { "block": "nz-christchurch", "at": "10:30" }
           ]
         },
         {
