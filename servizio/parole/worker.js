@@ -187,7 +187,7 @@ async function chiedi(ai, q) {
   const { chiedere, servizi } = q.racconto || q.ritocchi ? { chiedere: q.frase, servizi: [] } : separa(q.frase); let guaio;
   const [sistema, utente, sforzo, legge] = q.racconto ? [ISTRUZIONI_RACCONTO, testoRacconto(q), 'medium', t => rispostaRacconto(t, q)] : q.ritocchi ? [ISTRUZIONI_RITOCCHI, testoRitocchi(q), 'medium', t => rispostaRitocchi(t, q)] : [ISTRUZIONI, testo({ ...q, frase: chiedere }), 'low', t => risposta(t, q, servizi)];
   for (const m of q.ritocchi ? MODELLI_RITOCCHI : MODELLI) try {
-    const r = await ai.run(m, { messages: [{ role: 'system', content: sistema }, { role: 'user', content: utente }], ...(m.includes('gpt-oss') ? { reasoning_effort: sforzo, max_completion_tokens: 1600 } : { max_tokens: 400, temperature: .1 }) }), x = legge(parole(r));
+    const r = await ai.run(m, { messages: [{ role: 'system', content: sistema }, { role: 'user', content: utente }], ...(m.includes('gpt-oss') ? { reasoning_effort: sforzo, max_completion_tokens: 1600 } : { max_tokens: 400, temperature: .1, ...(m.includes('gemma') && { chat_template_kwargs: { enable_thinking: false } }) }) }), x = legge(parole(r));
     if (x) return x; guaio = new Error('risposta non leggibile');
   } catch (e) { guaio = e; }
   throw guaio;
