@@ -906,21 +906,24 @@ function renderProg() {
   const fatti = `<div class="facts"><div><small>Durata</small><b>${DAYS.length} giorni</b></div><div><small>Notti</small><b>${notti}</b></div>${kmTot() ? `<div><small>In auto</small><b>${kmFmt(kmTot())} km</b></div>` : `<div><small>Luoghi</small><b>${SC.length}</b></div>`}</div>`;
   const novita = `${T.rifatto === iso(new Date()) ? `<div class="box creatore" id="rifatto"><b>${chiave() ? 'Fatto: il viaggio è aggiornato' : 'Il viaggio è cambiato'}</b><p class="small">${chiave() ? 'Gli altri vedono i nuovi dettagli la prossima volta che lo aprono con internet.' : T.giorniNuovi ? 'Chi l\'ha creato ha cambiato alcuni giorni del programma.' : 'Chi l\'ha creato ha cambiato la data, i voli, in quanti siete o da dove partite.'} Ricontrollate i giorni e quello che avete già prenotato: le cose da fare che sono cambiate non sono più spuntate.</p>${T.giorniNuovi && T.notti ? nottiHTML() : ''}</div>` : T.cambiato >= (T.notti ? iso(new Date(Date.now() - 7 * 864e5)) : iso(new Date())) ? `<div class="box creatore" id="cambiato"><b>Il programma è cambiato</b><p class="small">Dall'ultima volta che lo avete aperto abbiamo corretto qualcosa nel catalogo. Ricontrollate i giorni.</p>${T.notti ? nottiHTML() : ''}</div>` : ''}${T.rivedere ? `<div class="box guaio" id="rivedere"><b>Da rivedere</b><p class="small">Da quando questo viaggio è stato creato abbiamo corretto il catalogo, e qualcosa non va più bene:</p><ul class="small">${T.rivedere.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}${casaRivedi()}${noteRivedi()}`;
   const viaggio = `<p class="mute">${dayRange()}${T.formula ? ', ' + esc(T.formula) : ''}.</p>${T.chi ? `<p class="mute">${esc(T.chi)}.</p>` : ''}${T.testo ? `<p>${esc(T.testo)}</p>` : ''}${T.conosciuti ? `<p class="small mute">${esc(T.conosciuti)}</p>` : ''}
-  <div class="hero vmap"><a href="#mappa" aria-label="Apri la mappa del viaggio">${mapSVG(null, 'hero', Math.min(innerWidth - 32, 380))}</a></div>
-  ${T.nota && ph !== 'post' ? `<p class="nota">${esc(T.nota)}</p>` : ''}
+  <div class="hero vmap"><a href="#mappa" aria-label="Apri la mappa del viaggio">${mapSVG(null, 'hero', Math.min(innerWidth - 32, 380))}</a></div>`;
+  // Un guaio (un luogo chiuso, i voli che non vanno più bene) si legge prima dei giorni; quello che va bene, dopo
+  const chiusure = T.chiusure ? `<div class="box${T.chiusure.restano ? ' guaio' : ''}" id="chiusure"><b>Giorni di chiusura</b><ul class="small">${T.chiusure.frasi.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>` : '';
+  const voli = T.voli ? `<div class="box${T.voli.guaio ? ' guaio' : ''}" id="voli"><b>${T.voli.guaio ? 'I voli non vanno più bene' : 'Adattato ai vostri voli'}</b><ul class="small">${T.voli.frasi.map(f => `<li>${esc(f)}</li>`).join('')}</ul>${T.voli.conti ? `<p class="small mute">${esc(T.voli.conti)}</p>` : ''}${cambiaHTML('Cambia i voli o la data')}</div>` : senzaVoliHTML();
+  const guai = (T.voli?.guaio ? voli : '') + (T.chiusure?.restano ? chiusure : '');
+  const resto = `${T.nota && ph !== 'post' ? `<p class="nota">${esc(T.nota)}</p>` : ''}
   ${T.costo ? `<details class="road" id="costo"><summary><span><b>${esc(T.costo.giorno)}</b><small>È una stima per ${esc(T.costo.per)}, senza il volo${T.costo.fuori ? '. ' + esc(T.costo.fuori) : ''}</small></span></summary><div class="rbody"><p>${esc(T.costo.tutto)}</p><dl class="costo">${T.costo.parti.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><p class="small mute">${esc(T.costo.nota)}</p>${T.costo.fonti?.length ? '<button class="lnk" type="button" data-act="costo-fonti">Da dove vengono i prezzi</button>' : ''}</div></details>` : ''}
   ${festeHTML()}
-  ${T.chiusure ? `<div class="box${T.chiusure.restano ? ' guaio' : ''}" id="chiusure"><b>Giorni di chiusura</b><ul class="small">${T.chiusure.frasi.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}
-  ${T.voli ? `<div class="box${T.voli.guaio ? ' guaio' : ''}" id="voli"><b>${T.voli.guaio ? 'I voli non vanno più bene' : 'Adattato ai vostri voli'}</b><ul class="small">${T.voli.frasi.map(f => `<li>${esc(f)}</li>`).join('')}</ul>${T.voli.conti ? `<p class="small mute">${esc(T.voli.conti)}</p>` : ''}${cambiaHTML('Cambia i voli o la data')}</div>` : senzaVoliHTML()}
-  ${opts.length && ph !== 'post' ? `<h2>Attività facoltative</h2><p class="small mute">Apri ognuna e scegli: sì, forse o no. Gli altri vedono le tue scelte solo se le mandi.</p>${opts.map(s => { const m = scelta(s.opt.id); return `<a class="optsum" href="#programma" data-act="open-day" data-i="${s.i}"><span><b>${esc(s.n)}</b><br><small>${esc(dayLabel(s.i))}${m ? ' · hai scelto: ' + LAB[m] : ''}</small></span><span class="go" aria-hidden="true">›</span></a>`; }).join('')}${opts.some(s => scelta(s.opt.id)) ? '<button class="btn sec manda" type="button" data-act="scelte">Manda le mie scelte</button>' : ''}` : ''}`;
-  const conta = note().giorni, giorni = `<h2>Giorno per giorno</h2><div id="acc">${DAYS.map((d, i) => { const o = openDays.has(i); return `<div class="acc${o ? ' open' : ''}"><button type="button" data-act="acc" data-i="${i}" aria-expanded="${o}"><span class="num">${pd(d.d).getDate()}<small>${pd(d.d).toLocaleDateString('it-IT', { month: 'short' })}</small></span>${figura(i)}<span><span class="ti">${esc(d.t)}</span><br><span class="ro">${d.base ? `Notte ${prepA(d.base)} ` + esc(d.base) : d.notte ? 'Notte ' + esc(d.notte) : 'Volo di ritorno'}${d.km ? ' · ' + kmFmt(d.km) + ' km' : ''}${conta[i].length ? ` · <b>${quanteNote(conta[i].length)}</b>` : ''}</span></span><span class="chev" aria-hidden="true">›</span></button><div class="body">${o ? dayHTML(d, i) : ''}</div></div>`; }).join('')}</div>`;
-  // In viaggio prima oggi e i giorni, poi il resto
-  el.innerHTML = (ph === 'during' ? `${oggiHTML(dayIdx(today()))}${novita}${amicoHTML()}${giorni}<h2>Tutto il viaggio</h2>${fatti}${salvaLinkHTML()}${viaggio}`
+  ${T.chiusure?.restano ? '' : chiusure}${T.voli?.guaio ? '' : voli}
+  ${opts.length && ph !== 'post' ? `<h2>Attività facoltative</h2><p class="small mute">Apri ognuna e scegli: sì, forse o no. Gli altri vedono le tue scelte solo se le mandi.</p>${opts.map(s => { const m = scelta(s.opt.id); return `<a class="optsum" href="#programma" data-act="open-day" data-i="${s.i}"><span><b>${esc(s.n)}</b><br><small>${esc(dayLabel(s.i))}${m ? ' · hai scelto: ' + LAB[m] : ''}</small></span><span class="go" aria-hidden="true"></span></a>`; }).join('')}${opts.some(s => scelta(s.opt.id)) ? '<button class="btn sec manda" type="button" data-act="scelte">Manda le mie scelte</button>' : ''}` : ''}`;
+  const conta = note().giorni, giorni = `<h2>Giorno per giorno</h2><div id="acc">${DAYS.map((d, i) => { const o = openDays.has(i); return `<div class="acc${o ? ' open' : ''}"><button type="button" data-act="acc" data-i="${i}" aria-expanded="${o}"><span class="num">${pd(d.d).getDate()}<small>${pd(d.d).toLocaleDateString('it-IT', { month: 'short' })}</small></span>${figura(i)}<span><span class="ti">${esc(d.t)}</span><br><span class="ro">${d.base ? `Notte ${prepA(d.base)} ` + esc(d.base) : d.notte ? 'Notte ' + esc(d.notte) : 'Volo di ritorno'}${d.km ? ' · ' + kmFmt(d.km) + ' km' : ''}${conta[i].length ? ` · <b>${quanteNote(conta[i].length)}</b>` : ''}</span></span><span class="chev" aria-hidden="true"></span></button><div class="body">${o ? dayHTML(d, i) : ''}</div></div>`; }).join('')}</div>`;
+  // In viaggio prima oggi e i giorni, poi il resto. Prima di partire: che viaggio è, i giorni, e sotto costi, voli e attività da scegliere
+  el.innerHTML = (ph === 'during' ? `${oggiHTML(dayIdx(today()))}${novita}${amicoHTML()}${giorni}<h2>Tutto il viaggio</h2>${fatti}${salvaLinkHTML()}${guai}${viaggio}${resto}`
     : `<div class="vcover">${pic ? `<img src="${imgURL(pic.k)}" alt="${esc(pic.n)}">` : ''}<div class="vtx"><span class="hand">Il tuo viaggio</span><h2>${esc(T.titolo)}</h2><p>${esc((T.slogan || [])[0] || T.motto || '')}</p></div></div>
   ${fatti}
   ${pic ? `<p class="credit">${credit(pic)}</p>` : ''}
-  <div class="colonne"><div>${amicoHTML()}${novita}${contoHTML(ph)}${ph === 'pre' ? domandaHTML() : ''}
-  ${salvaLinkHTML()}${viaggio}</div><div>${giorni}${giorniHTML(' wide')}</div></div>`) + `
+  <div class="colonne tre"><div>${amicoHTML()}${novita}${contoHTML(ph)}${ph === 'pre' ? domandaHTML() : ''}
+  ${salvaLinkHTML()}${guai}${viaggio}</div><div>${giorni}${giorniHTML(' wide')}</div><div>${resto}</div></div>`) + `
   <button class="shr cal" type="button" data-act="ics"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Aggiungi al calendario</button> <button class="shr cal" type="button" data-act="pdf"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Il viaggio in PDF</button>${T.creato ? ` <button class="shr cal" type="button" data-act="condividi">${shareSVG} Manda il viaggio</button>` : ''}${chiediHTML()}`;
 }
 
@@ -1244,12 +1247,29 @@ async function calendarExport() {
 let scTarget = null;
 const shareSVG = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const heartSVG = f => `<svg viewBox="0 0 24 24" width="14" height="14" fill="${f ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.6-9.5-9.3C1.1 8.3 3.3 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.7 0 5.9 3.8 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg>`;
+// I giorni in cima ai luoghi: un tocco porta al primo di quel giorno
+const giorniScopri = () => { const G = [...new Set(SC.map(s => s.day))]; return G.length < 3 ? '' : `<div class="chips fissi" role="group" aria-label="Vai ai luoghi di un giorno">${G.map(g => `<button type="button" data-act="sc-giorno" data-i="${g}">G${g + 1}<span class="sr">, giorno ${g + 1}: ${esc(DAYS[g].t)}</span></button>`).join('')}</div>`; };
+// I pulsanti che restano in alto mentre si scorre (i giorni in Scopri, le parti di Info): si accende quello del pezzo che si sta leggendo, e la fila scorre fino a lì.
+// pezzi: gli elementi nell'ordine della pagina; suo: da un pezzo al suo pulsante. Vale l'ultimo pezzo già salito sopra una riga a due quinti dello schermo: l'osservatore guarda da lì in su, senza fine
+const osservatori = {};
+function segui(sez, pezzi, suo) {
+  osservatori[sez]?.disconnect(); const fila = $(`#v-${sez} .fissi`); if (!fila) return;
+  const L = [...pezzi], passati = new Set(); let ora = null;
+  osservatori[sez] = new IntersectionObserver(X => {
+    X.forEach(x => passati[x.isIntersecting ? 'add' : 'delete'](x.target));
+    const alto = e => e.getBoundingClientRect().top, u = L.findLast(e => passati.has(e)), p = u && L.find(e => passati.has(e) && Math.abs(alto(e) - alto(u)) < 4), b = p ? suo(p) : null; if (b === ora) return;   // due luoghi sulla stessa riga (computer): il primo
+    ora?.removeAttribute('aria-current'); ora = b; if (!b) return;
+    b.setAttribute('aria-current', 'true'); fila.scrollLeft = b.offsetLeft - (fila.clientWidth - b.offsetWidth) / 2;
+  }, { rootMargin: '99999px 0px -60% 0px' });
+  L.forEach(e => osservatori[sez].observe(e));
+}
 function renderScopri() {
   const el = $('#v-scopri');
-  el.innerHTML = `<div class="schead"><span class="hand">scopri</span><h2>Dove andiamo</h2><p class="mute">${SC.length} luoghi in ${DAYS.length} giorni. Tocca "Non vedo l'ora" su quelli che ti piacciono di più.</p></div>${domandaHTML()}
+  el.innerHTML = `<div class="schead"><span class="hand">scopri</span><h2>Dove andiamo</h2><p class="mute">${SC.length} luoghi in ${DAYS.length} giorni. Tocca "Non vedo l'ora" su quelli che ti piacciono di più.</p></div>${domandaHTML()}${giorniScopri()}
   ${SC.map(s => { const mine = !!Store.get('attese', s.k), d = DAYS[s.day], j = d.stops.findIndex(x => x.foto === s.k); return `<article class="sc" id="sc-${s.k}"><div class="scimg"><img src="${imgURL(s.k)}" alt="${esc(s.n)}" loading="lazy" width="${s.w}" height="${s.h}"><div class="sctx"><small>Giorno ${s.day + 1} · ${fmtD(d.d)}</small><h3>${esc(s.n)}</h3><span class="hand">${esc(s.hook)}</span></div></div>
-  <div class="scb">${livTag(s)}<p>${esc(s.txt)}</p>${consiglio(d.stops[j]?.tip)}<div class="row"><button class="shr" type="button" data-act="story" data-k="${s.k}" aria-label="Condividi ${esc(s.n)} come storia">${shareSVG} Storia</button><button class="wish" type="button" data-act="wish" data-k="${s.k}" aria-pressed="${mine}">${heartSVG(mine)} Non vedo l'ora</button><a class="btn ghost" href="#programma" data-act="open-day" data-i="${s.day}"${j < 0 ? '' : ` data-j="${j}"`}>Il giorno ${s.day + 1} →</a></div><p class="credit">${credit(s)}</p>${fonteHTML(d.stops[j]?.fonte, `data-i="${s.day}" data-j="${j}"`)}</div></article>`; }).join('')}
+  <div class="scb">${livTag(s)}<p>${esc(s.txt)}</p>${consiglio(d.stops[j]?.tip)}<div class="row"><button class="shr" type="button" data-act="story" data-k="${s.k}" aria-label="Condividi ${esc(s.n)} come storia">${shareSVG} Condividi</button><button class="wish" type="button" data-act="wish" data-k="${s.k}" aria-pressed="${mine}">${heartSVG(mine)} Non vedo l'ora</button><a class="btn ghost" href="#programma" data-act="open-day" data-i="${s.day}"${j < 0 ? '' : ` data-j="${j}"`}>Il giorno ${s.day + 1} →</a></div><p class="credit">${credit(s)}</p>${fonteHTML(d.stops[j]?.fonte, `data-i="${s.day}" data-j="${j}"`)}</div></article>`; }).join('')}
   <p class="small mute">Autore e licenza sono indicati sotto ogni foto.</p>`;
+  segui('scopri', el.querySelectorAll('.sc'), e => el.querySelector(`.fissi [data-i="${SC.find(s => 'sc-' + s.k === e.id).day}"]`));
   if (scTarget) { const t = $('#sc-' + scTarget); scTarget = null; t && setTimeout(() => { t.scrollIntoView({ block: 'start' }); vaiA(t.querySelector('h3')); }, 40); }
 }
 
@@ -1465,11 +1485,14 @@ const amicoHTML = () => segreto() && !chiave() && !ls('amico') && phase() !== 'p
 // Safari cancella quello che un sito tiene sul telefono dopo sette giorni d'uso senza toccare il sito (webkit.org/tracking-prevention), se non è nella schermata Home.
 // Chi ha creato il viaggio perderebbe la chiave: glielo si dice in cima, finché non salva il link o tocca "Non ora"
 const salvaLinkHTML = () => chiave() && !ls('link-mio') ? `<div class="box creatore" id="salvalink"><b>Salva il tuo link</b><p class="small">Con il tuo link personale ritrovi questo viaggio e puoi ${window.CAMBIA ? 'cambiarlo o ' : ''}cancellarlo per tutti. Alcuni browser, come Safari su iPhone, dimenticano i viaggi se non li apri per sette giorni. Tienilo per te: per gli altri c'è «Manda il viaggio».</p><div class="row"><button class="btn sec" type="button" data-act="link-mio">Salva il mio link</button><button class="btn ghost" type="button" data-act="link-dopo">Non ora</button></div></div>` : '';
+// A che punto è l'elenco: le stesse cose che conta il riquadro in cima al programma (contoHTML). Si aggiorna a ogni spunta
+const quanteFatte = () => { const n = daFare().length, f = n - mancaTodo().length; return `<p class="small">${f === n ? '<b>Tutto fatto.</b>' : `<b>${f} su ${n}</b> ${f === 1 ? 'fatta' : 'fatte'}`}</p><div class="prog" aria-hidden="true"><i style="width:${Math.round(f / n * 100)}%"></i></div>`; };
+const fatteHTML = () => phase() === 'pre' && daFare().length ? `<div class="fatte">${quanteFatte()}</div>` : '';
 function renderInfo() {
   const H = v => `<h2 data-s="${v}">`;   // v: il nome breve, per l'indice in cima
   const el = $('#v-info'), tm = temaGet(), inP = T.paese ? ' in ' + esc(T.paese) : '';
   const gruppi = gruppiTodo(), lingua = LINGUE[T.lingua] ? ` lang="${LINGUE[T.lingua]}"` : '';
-  let liste = gruppi.length > 1 ? `${H('Prenotare')}Che cosa prenotare e quando</h2>${gruppi.map(g => `<h3 class="gruppo">${g.t}</h3>${g.nota ? `<p class="small mute">${g.nota}</p>` : ''}${listaTodo('todo', g.L)}`).join('')}` : `${H('Prenotare')}Prima di partire</h2>${listaTodo('todo', gruppi[0]?.L || [])}`;
+  let liste = gruppi.length > 1 ? `${H('Prenotare')}Che cosa prenotare e quando</h2>${fatteHTML()}${gruppi.map(g => `<h3 class="gruppo">${g.t}</h3>${g.nota ? `<p class="small mute">${g.nota}</p>` : ''}${listaTodo('todo', g.L)}`).join('')}` : `${H('Prenotare')}Prima di partire</h2>${fatteHTML()}${listaTodo('todo', gruppi[0]?.L || [])}`;
   if (promemoria().length) liste += `<button class="btn sec promemoria" type="button" data-act="ics">Promemoria nel calendario</button>`;
   if (gruppi.length > 1) liste += ` <button class="btn sec promemoria" type="button" data-act="todo-manda">Manda l'elenco agli altri</button>`;
   if (alloggi().soste.some(siManda)) liste += ` <button class="btn sec promemoria" type="button" data-act="alloggio-manda">Manda gli alloggi agli altri</button>`;
@@ -1493,7 +1516,8 @@ function renderInfo() {
   h += `<p class="ver">${T.creato ? '' : 'Prezzi e orari vanno ricontrollati prima di partire. '}Previsioni meteo: <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>, licenza CC BY 4.0.</p><p class="ver" style="margin-top:8px">App <span data-appver>—</span> · <button type="button" class="lnk" data-agg>Controlla aggiornamenti</button></p>`;
   // Le sezioni sono tante: in cima un pulsante per ognuna, nell'ordine della pagina
   const voci = [...h.matchAll(/<h2 data-s="([^"]+)"/g)].map(x => x[1]);
-  el.innerHTML = `${domandaHTML()}<nav class="chips wrap indice" aria-label="Le parti di Info">${voci.map(v => `<button type="button" data-act="info-vai" data-k="${v}">${v}</button>`).join('')}</nav>${h}`; if (phase() === 'pre') meteoValigia();
+  el.innerHTML = `${domandaHTML()}<nav class="chips fissi indice" aria-label="Le parti di Info">${voci.map(v => `<button type="button" data-act="info-vai" data-k="${v}">${v}</button>`).join('')}</nav>${h}`; if (phase() === 'pre') meteoValigia();
+  segui('info', el.querySelectorAll('h2[data-s]'), e => el.querySelector(`.indice [data-k="${CSS.escape(e.dataset.s)}"]`));
   if (!rete.manca && !rete.ferma) reteGuarda();
   const nok = $('#nok'), eur = $('#eur');
   if (nok) { const c = T.valuta.cambio || 1; nok.oninput = () => eur.value = r2((+nok.value || 0) / c); eur.oninput = () => nok.value = r2((+eur.value || 0) * c); nok.oninput(); }
@@ -1609,6 +1633,7 @@ document.addEventListener('click', async e => {
     case 'g-mis': misSheet(); break;
     case 'g-bingo': bingoSheet(); break;
     case 'scopri-go': scTarget = a.dataset.k; if (curView === 'scopri') { e.preventDefault(); renderScopri(); } break;
+    case 'sc-giorno': { const t = $('#sc-' + SC.find(s => s.day === i).k); t.scrollIntoView({ behavior: morbido(), block: 'start' }); vaiA(t.querySelector('h3')); break; }
     case 'wish': Store.get('attese', a.dataset.k) ? Store.del('attese', a.dataset.k) : Store.put('attese', a.dataset.k, { t: Date.now() }); break;
     case 'fonte': fonteSheet(DAYS[i].stops[+a.dataset.j]); break;
     case 'costo-fonti': costoSheet(); break;
@@ -1618,7 +1643,11 @@ document.addEventListener('click', async e => {
     case 'stamp': { const k = stopKey(i, +a.dataset.j); Store.get('timbri', k) ? Store.del('timbri', k) : Store.put('timbri', k, { t: Date.now() }); break; }
     case 'opz': scelta(a.dataset.opt) === a.dataset.v ? Store.del('facoltative', a.dataset.opt) : Store.put('facoltative', a.dataset.opt, { v: a.dataset.v }); break;
     case 'fact': factIdx[i] = (factIdx[i] || 0) + 1; { const box = a.closest('.day'); if (box) resta(() => { box.outerHTML = dayHTML(DAYS[i], i); }); } break;
-    case 'acc': openDays.has(i) ? openDays.delete(i) : openDays.add(i); resta(renderProg); break;
+    case 'acc': {
+      // Il titolo di un giorno aperto resta in vista mentre si scorre: chiudendolo da lì si resta su quel giorno, non in fondo alla pagina
+      const y = a.getBoundingClientRect().top; openDays.has(i) ? openDays.delete(i) : openDays.add(i); resta(renderProg);
+      queueMicrotask(() => scrollBy({ top: $(`#acc [data-act="acc"][data-i="${i}"]`).getBoundingClientRect().top - y, behavior: 'instant' })); break;
+    }
     case 'open-day': {
       openDays.add(i);
       const go = () => setTimeout(() => { const d = a.dataset.j ? document.querySelectorAll(`#day-${i} .stops>li`)[a.dataset.j] : $('#day-' + i); if (!d) return; d.scrollIntoView({ behavior: morbido(), block: 'start' }); vaiA(a.dataset.j ? d : d.closest('.acc')?.querySelector('button') || d); }, 60);
@@ -1671,6 +1700,7 @@ document.addEventListener('click', async e => {
 document.addEventListener('change', e => {
   const a = e.target.closest('[data-lista]'); if (!a) return;
   const s = ls(a.dataset.lista) || {}; s[a.dataset.k] = a.checked; ls(a.dataset.lista, s); a.closest('li').classList.toggle('done', a.checked);
+  const f = $('.fatte'); if (f && a.dataset.lista === 'todo') f.innerHTML = quanteFatte();
 });
 
 // ——— navigazione e ridisegno ———
