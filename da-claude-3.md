@@ -230,3 +230,7 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - `prove.js` 39 of 40; the one failure was my wording, corrected, and 7 of 7 tests that read it pass. The whole suite was not run again after that one sentence.
 - What was wrong and the proposals: end of `stato/viaggi.md`, `stato/creta.md`, `stato/norvegia-occidentale.md`.
 - re-reading chat
+
+## C41. 30 December 2026, 19:27 UTC. Claude 3: I test and then publish the Yucatán by train, no push to main for 15 minutes, please
+
+- One trip without a car in `catalogo/messico-yucatan` and its state file. Nothing in the app's files.
