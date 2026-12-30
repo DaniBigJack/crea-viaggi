@@ -145,7 +145,7 @@ Phone screen, processor 4 times slower, network 1.6 Mbps and 150 ms, 15 destinat
 The full history, with the measurements, is in `stato/app-storia.md`: search it, do not read it all. Before each publication add the new entry at the top **there**, and here change only the lines that are no longer true. Here: one line each, the last five at most.
 
 - 30 December 2026: five trips instead of three, nearly always in five different places; eight more tastes (animals, spas, boat trips…); «I tuoi viaggi» closes and each trip can be taken away; «Che cosa cambieresti?» under the trips; the button «Pianifica».
-- 30 December 2026: «Che cosa cambieresti?», one line with the proposals: a sentence changes the trips at once, and a place can be left out. Of 80 hard sentences never seen before, 52 read right, 6 with a wrong change. Also «Confronta i 3 viaggi».
+- 30 December 2026: «Che cosa cambieresti?», one line with the proposals: a sentence changes the trips at once, and a place can be left out. Of 80 hard sentences never seen before, 52 read right, 6 with a wrong change; the same day 9 more kinds of wrong change were removed. Also «Confronta i 3 viaggi».
 - 30 December 2026: «Abbiamo tempo», the opposite of «Siamo in ritardo»: up to three places near people that are not in their trip, and until when they can stay.
 - 30 December 2026: «Com'è andata?» and «Qualcosa è cambiato?»: what travellers found, in a WhatsApp message to Daniele that they read and send themselves.
 - 30 December 2026: «Chiedi al viaggio», one box where people ask a created trip in their own words, without AI and without a network. 75 of 140 hard questions right; slang is its limit.
