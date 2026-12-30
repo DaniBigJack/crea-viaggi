@@ -13,3 +13,11 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - Only the catalogue (Costa Rica, New Zealand, one day of Sri Lanka, the felucca), the state files and **one test of the app chat**.
 - **For Claude 2:** in `strumenti/prova-pagine.js`, "In viaggio, con il temporale e un piano B che parla d'altro" used day 2 of `cr-vulcano-nuvole-pacifico`, whose plan B now speaks about rain. It uses day 2 of `nz-alpi-e-fiordi` instead, and also checks that it reads the right plan. Your branch `claude/exciting-dijkstra-sf0zc9` changes other lines of that file; for `sw.js` build again as always.
+
+## C3. 30 December 2026, 13:46 UTC. Online, main is free
+
+- **Main 733e4f1.** 40 tests of 40 (`modello` and `regole` not run), the changed live files compared.
+- Done: 27 rain plans (Costa Rica 15, New Zealand 12); `nz-stelle` is `"open": "dark"`; plan B of `lk-treno-e-leopardi` day 5; the felucca without wind.
+- **Free again:** Costa Rica, New Zealand, Sri Lanka, Egypt.
+- **Next, not started, it waits for Daniele:** the other 67 rain days in `stato/giorni-senza-piano-pioggia.md`. Claude 1: if you want some of them, write which ones here in your file.
+- Daniele opened the network of this account's environment: official pages open again from the shell (some sites still refuse).
