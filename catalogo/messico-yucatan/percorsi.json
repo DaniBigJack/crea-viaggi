@@ -57,7 +57,7 @@
      "waiting": [
       "mx-xkeken"
      ],
-     "plan_b": "La pioggia qui è spesso un rovescio breve: si aspetta. Con i tuoni si lasciano le piazze aperte, e niente bagno al cenote Zací finché non smette. Nel pomeriggio, al suo posto, si gira il centro di Valladolid con il museo di San Roque: l'orario si chiede sul posto.",
+     "plan_b": "Con un rovescio si aspetta che passi. Con i tuoni si lasciano le piazze aperte, e niente bagno al cenote Zací finché non smette. Nel pomeriggio, al suo posto, si gira il centro di Valladolid con il museo di San Roque: l'orario si chiede sul posto.",
      "stops": [
       {
        "block": "mx-chichen-itza",
@@ -178,7 +178,7 @@
      "title": "Calakmul",
      "art": "giungla",
      "base": "conhuas",
-     "plan_b": "Si parte da Conhuás alle 7 con pieno, pranzo e acqua: lungo la strada non c'è niente. Con pioggia forte si va piano, con i tuoni non si sale sulle strutture: si aspetta al museo del sito o al centro visitatori del chilometro 20 (chiedere se sono aperti). Si esce dal sito entro le 14.",
+     "plan_b": "Si parte da Conhuás alle 7 con pieno, pranzo e acqua: lungo la strada non c'è niente. Con pioggia forte si va piano, con i tuoni non si sale sulle strutture: si aspetta al museo del sito o al centro visitatori del chilometro 20 (chiedere se sono aperti). Si esce dal sito entro le 14, per arrivare con la luce.",
      "stops": [
       {
        "block": "mx-calakmul",
@@ -292,7 +292,7 @@
      "title": "Chichén Itzá all'apertura",
      "art": "piramide",
      "base": "valladolid",
-     "plan_b": "La giornata è tutta per Chichén Itzá: con la pioggia forte al mattino si aspetta in città che passi e si va più tardi, perché si entra fino alle 14. Con i tuoni si lasciano le piazze aperte. In caso di rovesci lunghi, a Valladolid c'è il museo di San Roque (orario da chiedere).",
+     "plan_b": "La giornata è tutta per Chichén Itzá: con la pioggia forte al mattino si aspetta in città che passi e si va più tardi: basta cominciare la visita entro le 14. Con i tuoni si lasciano le piazze aperte. In caso di rovesci lunghi, a Valladolid c'è il museo di San Roque (orario da chiedere).",
      "stops": [
       {
        "block": "mx-chichen-itza",
@@ -473,7 +473,7 @@
      "title": "In bicicletta tra le piramidi",
      "art": "piramide",
      "base": "tulum",
-     "plan_b": "Con la pioggia del mattino si parte più tardi: il pomeriggio è libero, e a Cobá l'ingresso è fino alle 13:30. Con la scala bagnata non si sale sulla Nohoch Mul, e invece della bicicletta si prende il triciclo con autista. Con i tuoni si aspetta fuori dalle zone aperte.",
+     "plan_b": "Con la pioggia del mattino si parte più tardi: il pomeriggio è libero, e a Cobá basta cominciare entro le 13:30. Con la scala bagnata non si sale sulla Nohoch Mul, e invece della bicicletta si prende il triciclo con autista. Con i tuoni si aspetta fuori dalle zone aperte.",
      "stops": [
       {
        "block": "mx-coba",
