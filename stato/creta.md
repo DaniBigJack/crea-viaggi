@@ -73,3 +73,4 @@ Euros per person per day, without the flight, exact numbers before the rounding 
 ## Opening hours in `open`, 29 December 2026
 
 `gr-fortezza` stays empty: read again, the guides still disagree and the page of incrediblecrete.gr has no hours.
+- **30 December 2026, hours chat:** `gr-fortezza` still empty: rethymno.gr opens, but we found no page with the hours of the fortress.

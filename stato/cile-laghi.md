@@ -305,3 +305,8 @@ List with authors and licences: `stato/cile-laghi-foto.md` on branch `claude/ins
 
 At the first check, outside the allowed network (many were opened later the same day): pasesparques.cl, chileatiende.gob.cl, theclinic.cl, meteored.cl, openstreetmap.org and its services, wikidata.org, whc.unesco.org, loslagos.travel, chile.travel, registromuseoschile.cl, iglesiaschiloe.cl, ine.gob.cl. Still closed: www.efe.cl (train), www.dtpr.gob.cl, latercera.com, www.busescruzdelsur.cl. Closed by their own robots.txt: ellanquihue.cl. Wikipedia and Wikivoyage answer 429 to two pages in a row: 25 seconds between pages. On 29 December in the afternoon they refused twice: we stopped there.
 Positions: es.wikipedia.org, "Anexo:Monumentos nacionales de la Región de Los Lagos" gives the point of the churches, the forts and the old quarters (Page).
+
+## Opening hours in `open`, 30 December 2026
+
+- **30 December 2026, hours chat: `cl-castro-chiesa`, `cl-dalcahue`, `cl-achao` stay empty.** iglesiaschiloe.cl/horarios-de-apertura gives only spring-summer 2026/2027, and the trips also go in April, May and July to September. In that season: Castro Monday 16-19, Tuesday to Saturday 10-12:30 and 16-20:30, Sunday 9-12; Dalcahue Tuesday to Saturday 9:30-13 and 15-19, Sunday 14-18; Achao Tuesday to Sunday 11-16.
+- **To decide:** on a Monday Dalcahue and Achao are shut, and Castro opens only at 16:00 (trips at 10:30 and 11:30; October is in that season). No `closed_days` added: the page does not say which months the season is. Read the winter hours in March 2027.
