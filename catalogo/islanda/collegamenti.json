@@ -83,8 +83,8 @@
       "hours": 7.5,
       "months": [6, 7, 8],
       "weather": false,
-      "cost_eur": 97.1,
-      "cost_note": "13.200 corone a tratta (estate 2026), più 690 per l'autobus di città fino a Mjódd.",
+      "cost_eur": 97.2,
+      "cost_note": "13.200 corone a tratta (estate 2026), più 700 per l'autobus di città fino a Mjódd (dal 2027).",
       "book_ahead": false,
       "board": { "name": "Stazione Mjódd", "ll": [64.109604, -21.842849] },
       "board_back": { "name": "Akureyri, Hof", "ll": [65.68395, -18.08767] },
@@ -94,6 +94,7 @@
       "sources": [
         "https://www.visitakureyri.is/static/files/2012-VISIT/pdf/public-transport-summer-2026.pdf",
         "https://www.straeto.is/en/fares/pricing",
+        "https://www.straeto.is/en/news/breytingar-a-gjaldskra-straeto-4-januar-2027",
         "https://opendata.straeto.is/"
       ],
       "checked_at": "2026-12-30"
