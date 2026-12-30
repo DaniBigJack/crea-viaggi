@@ -32,15 +32,16 @@
     return { tra: a.tra, testo: a.contro ? `${d}: non vanno d'accordo. Quale vale?` : `${d}: ${{ mese: 'quale mese?', giorni: 'quanti in tutto?', budget: 'quanto, più o meno?', clima: 'che clima, allora?', selvaggio: 'quanto?', fatica: 'quanta fatica?' }[k]}` };
   }
   const servonoPersone = () => !presa('persone') && s.x.soldi && !['notte', 'volo'].includes(soldi()?.manca) && risposta('budget') == null && s.x.soldi.per !== 'testa';
-  const mancano = () => L.CHIAVI.filter(k => risposta(k) == null);
+  // Queste due si possono lasciare aperte: cambiano meno le proposte, e si scelgono anche dopo, guardandole (A.libere)
+  const DOPO = ['selvaggio', 'fatica'], mancano = () => L.CHIAVI.filter(k => !DOPO.includes(k) && risposta(k) == null);
 
   // ——— una riga per domanda ———
   const scelte = (k, V, tra, v) => `<div class="chips wrap" role="group" aria-label="${esc(NOMI[k])}">${V.map(([x, nome, intero]) => `<button type="button" data-rc="${k}" data-val="${x}" aria-pressed="${x === v}"${intero || tra.includes(x) ? ` aria-label="${esc((intero || nome) + (tra.includes(x) ? ', forse' : ''))}"` : ''}${tra.includes(x) ? ' class="forse"' : ''}>${esc(nome)}</button>`).join('')}</div>`;
   const VALORI = k => k === 'persone' ? Array.from({ length: 12 }, (_, i) => [i + 1, String(i + 1), i ? `${i + 1} persone` : 'Una persona']) : p.Q.find(q => q.k === k).v.map(([v, n, d, intero]) => [v, k === 'budget' ? maiu(d) : n, intero || (k === 'budget' || k === 'clima' ? `${n}: ${d}` : '')]);
   const detta = (k, v) => k === 'persone' ? v === 1 ? 'Una persona' : v + ' persone' : k === 'budget' ? p.Q.find(q => q.k === k).s(v).replace('Budget ', '').replace(/^./, c => c.toUpperCase()) + ': ' + VALORI(k)[v][1].toLowerCase() : k === 'fatica' ? VALORI(k)[v - 1][1] : p.Q.find(q => q.k === k).s(v);
   function riga(k) {
-    const y = risposta(k), a = y ? null : k === 'persone' ? { tra: [], testo: 'Serve per il budget, che è a persona.' } : aperta(k), apre = !y || s.aperto === k;
-    return `<section class="rc${y ? apre ? '' : ' detta' : ' manca'}" data-riga="${k}"><div class="su2"><div><h4>${esc(NOMI[k])}</h4>${y ? `<p class="val">${esc(detta(k, y.v))}</p>` : ''}<p class="small mute">${y ? y.mio ? 'L\'hai scelto tu.' : `${y.ai ? 'Letto dall\'intelligenza artificiale in ' : 'Da '}${cita(y.per)}${y.nota ? ': ' + esc(y.nota) : ''}${y.ai ? '. Controlla.' : ''}` : a.testo}</p></div>${y ? `<button class="btn ghost" type="button" data-rc="apri" data-val="${k}" aria-expanded="${apre}" aria-label="Cambia: ${esc(NOMI[k])}">${apre ? 'Chiudi' : 'Cambia'}</button>` : k === 'persone' ? '' : '<span class="tag">Manca</span>'}</div>${apre ? scelte(k, VALORI(k), a?.tra || [], y?.v) : ''}</section>`;
+    const y = risposta(k), a = y ? null : k === 'persone' ? { tra: [], testo: 'Serve per il budget, che è a persona.' } : aperta(k), poi = !y && DOPO.includes(k), detto = poi && !!s.x.aperte[k], apre = s.aperto === k || !y && (!poi || detto);
+    return `<section class="rc${y || poi ? apre ? '' : ' detta' : ' manca'}" data-riga="${k}"><div class="su2"><div><h4>${esc(NOMI[k])}</h4>${y ? `<p class="val">${esc(detta(k, y.v))}</p>` : ''}<p class="small mute">${y ? y.mio ? 'L\'hai scelto tu.' : `${y.ai ? 'Letto dall\'intelligenza artificiale in ' : 'Da '}${cita(y.per)}${y.nota ? ': ' + esc(y.nota) : ''}${y.ai ? '. Controlla.' : ''}` : a.testo}</p></div>${y || poi && !detto ? `<button class="btn ghost" type="button" data-rc="apri" data-val="${k}" aria-expanded="${apre}" aria-label="${y ? 'Cambia' : 'Scegli'}: ${esc(NOMI[k])}">${apre ? 'Chiudi' : y ? 'Cambia' : 'Scegli'}</button>` : poi || k === 'persone' ? '' : '<span class="tag">Manca</span>'}</div>${apre ? scelte(k, VALORI(k), a?.tra || [], y?.v) : ''}</section>`;
   }
   // Città e «senza auto» si possono solo togliere: la città si sceglie dopo, nel viaggio, e l'auto sopra le proposte
   function extra(k) {
@@ -76,10 +77,10 @@
   const nonCapito = () => s.x.dubbi.length && s.ai !== 'aspetta' ? `<b>Non abbiamo capito:</b> ${citate(s.x.dubbi)}.` : '';
   // Prima quello che manca, poi quello che si è capito: chi legge non deve cercare che cosa resta da fare
   function gruppi(chiedePersone, M) {
-    const prime = L.CHIAVI.flatMap(k => !s.prime.includes(k) ? [] : k === 'budget' && (chiedePersone || s.prime.includes('persone')) ? ['persone', k] : [k]), poi = L.CHIAVI.filter(k => !s.prime.includes(k)).flatMap(k => k === 'budget' && !prime.includes('persone') && (chiedePersone || presa('persone')) ? ['persone', k] : [k]);
+    const prime = L.CHIAVI.flatMap(k => !s.prime.includes(k) ? [] : k === 'budget' && (chiedePersone || s.prime.includes('persone')) ? ['persone', k] : [k]), poi = L.CHIAVI.filter(k => !s.prime.includes(k) && !s.dopo.includes(k)).flatMap(k => k === 'budget' && !prime.includes('persone') && (chiedePersone || presa('persone')) ? ['persone', k] : [k]);
     if (!prime.includes('persone') && !poi.includes('persone') && presa('persone')) poi.push('persone');
     const altre = poi.map(riga).join('') + extra('citta') + extra('senza'), n = nonCapito();
-    return `<div class="rcs">${prime.length ? `<h3 class="rch">${M.length ? M.length === 1 ? 'Manca una risposta' : `Mancano ${M.length} risposte` : 'Non manca più niente'}</h3><div class="gr">${prime.map(riga).join('')}</div>${n ? `<p class="small rcn">${n} Se conta per una di queste domande, scegli tu.</p>` : ''}` : ''}${altre ? `<h3 class="rch">Abbiamo capito</h3><div class="gr">${altre}</div>` : ''}${gusti()}</div>`;
+    return `<div class="rcs">${prime.length ? `<h3 class="rch">${M.length ? M.length === 1 ? 'Manca una risposta' : `Mancano ${M.length} risposte` : 'Non manca più niente'}</h3><div class="gr">${prime.map(riga).join('')}</div>${n ? `<p class="small rcn">${n} Se conta per una delle domande, scegli tu.</p>` : ''}` : ''}${altre ? `<h3 class="rch">Abbiamo capito</h3><div class="gr">${altre}</div>` : ''}${s.dopo.length ? `<h3 class="rch">Se vuoi, adesso o dopo</h3><p class="small mute">Puoi scegliere anche guardando i viaggi.</p><div class="gr">${s.dopo.map(riga).join('')}</div>` : ''}${gusti()}</div>`;
   }
   const STATO = { aspetta: 'Un\'intelligenza artificiale sta leggendo il resto della frase…', no: 'Adesso l\'intelligenza artificiale non risponde: vale quello che l\'app ha capito da sola.', rete: 'Sei senza rete: vale quello che l\'app ha capito da sola.' };
 
@@ -90,7 +91,7 @@
     const R = ferma ? [...el.querySelectorAll('[data-riga]')].map(r => [r, r.getBoundingClientRect()]) : [], [guarda, { top: alto } = {}] = R.find(([, b]) => b.top >= 58 && b.top < innerHeight) || R.find(([, b]) => b.bottom > 58) || [];   // 58: sotto l'intestazione
     const y = scrollY, M = mancano(), chiedePersone = servonoPersone();
     el.querySelector('.stato').textContent = STATO[s.ai] || ''; el.querySelector('.stato').hidden = !s.ai;
-    el.querySelector('.corpo').innerHTML = `${posti()}${M.length === L.CHIAVI.length && !presa('persone') && !s.x.mete.length && !s.ai ? '<p>Da questa frase non abbiamo ricavato risposte. Puoi darle qui.</p>' : ''}${gruppi(chiedePersone, M)}${resto()}
+    el.querySelector('.corpo').innerHTML = `${posti()}${L.CHIAVI.every(k => risposta(k) == null) && !presa('persone') && !s.x.mete.length && !s.ai ? '<p>Da questa frase non abbiamo ricavato risposte. Puoi darle qui.</p>' : ''}${gruppi(chiedePersone, M)}${resto()}
       ${s.x.fuori.length && window.Chiedi ? Chiedi.box('Vuoi proprio quel posto?', 'Scrivi a Daniele dove vorresti andare: le destinazioni nuove si preparano su richiesta.', `Ciao Daniele! Nella tua app non ho trovato il posto che cerco.\n\nMi piacerebbe andare a: ${s.x.fuori.map(f => f.nome).join(', ')}`) : ''}
       <div class="fine"><button class="btn wide${M.length ? ' sec' : ''}" type="button" data-rc="fine">${M.length ? M.length === 1 ? 'Rispondi a quella che manca' : `Rispondi alle ${M.length} che mancano` : 'Vedi i viaggi'}</button></div>${p.pieno() ? `<p class="small mute">${RESTANO} <a href="#proposte">Torna alle proposte</a></p>` : ''}`;
     scrollTo(0, y); if (guarda && scrollY > 0) scrollBy(0, el.querySelector(`[data-riga="${guarda.dataset.riga}"]`).getBoundingClientRect().top - alto); if (fuoco) el.querySelector(fuoco)?.focus({ preventScroll: true });
@@ -111,7 +112,7 @@
   }
 
   function leggi(frase) {
-    const x = L.capisci(frase, { cat: p.cat, oggi: new Date().toLocaleDateString('sv-SE'), citta: A.CITTA }); s = { frase, x, tocchi: {}, voglie: A.voglie({ voglie: x.altro.flatMap(y => y.voglie || []) }), aperto: '', ai: '', prime: [] }; chiediAI();
+    const x = L.capisci(frase, { cat: p.cat, oggi: new Date().toLocaleDateString('sv-SE'), citta: A.CITTA }); s = { frase, x, tocchi: {}, voglie: A.voglie({ voglie: x.altro.flatMap(y => y.voglie || []) }), aperto: '', ai: '', prime: [], dopo: [] }; chiediAI();
   }
   // Chi ha già le sei risposte finisce subito fra le proposte, e la prima domanda gli serve a cambiare il mese: il viaggio lo riscrive qui. Le risposte di adesso restano finché, dopo il controllo, non tocca «Vedi i viaggi»
   const RESTANO = 'Le risposte di adesso restano finché non tocchi «Vedi i viaggi».';
@@ -123,6 +124,7 @@
     p.mostra(`<p class="su"><a class="btn ghost" href="${da}">Cambia la frase</a></p><h2>Controlla se abbiamo capito</h2><p class="mute rcf">«${esc(s.frase)}»</p><div class="racconto"><p class="nota stato" role="status" hidden></p><div class="corpo"></div></div>`);
     // Si guarda che cosa manca aprendo la pagina, non a ogni tocco: una risposta appena data non scappa più in basso. Se per il conto dei soldi serve sapere in quanti, si chiede qui
     s.prime = mancano(); if (s.prime.includes('budget') && servonoPersone()) s.prime.push('persone');
+    s.dopo = DOPO.filter(k => risposta(k) == null);
     el = document.querySelector('#crea .racconto'); disegna();
   }
 
@@ -139,7 +141,9 @@
     else if (k === 'voglia') { s.voglie = A.voglie({ voglie: s.voglie.includes(v) ? s.voglie.filter(x => x !== v) : [...s.voglie, v] }); disegna(`[data-rc=voglia][data-val=${v}]`); }
     else if (k === 'fine') {
       const [m] = mancano(); if (m) { const h = el.querySelector(`[data-riga="${m}"]`); h.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'center' }); return h.querySelector('button').focus({ preventScroll: true }); }
-      p.fine({ ...Object.fromEntries(L.CHIAVI.map(k => [k, risposta(k).v])), ...(presa('senza') && { senza: true }), ...(s.voglie.length && { voglie: s.voglie }) }, { ...(presa('persone') && { persone: presa('persone').v }), ...(presa('citta') && { citta: presa('citta').v }) });
+      // Una risposta aperta parte con quelle che la frase fa pensare; il numero è quello di mezzo, e da solo non decide
+      const libere = Object.fromEntries(DOPO.filter(k => risposta(k) == null).map(k => [k, s.x.aperte[k]?.tra || []])), mezzo = T => T.length ? T[T.length >> 1] : 3;
+      p.fine({ ...Object.fromEntries(L.CHIAVI.map(k => [k, k in libere ? mezzo(libere[k]) : risposta(k).v])), ...(Object.keys(libere).length && { libere }), ...(presa('senza') && { senza: true }), ...(s.voglie.length && { voglie: s.voglie }) }, { ...(presa('persone') && { persone: presa('persone').v }), ...(presa('citta') && { citta: presa('citta').v }) });
     } else { s.tocchi[k] = Number(v); s.aperto = ''; disegna(`[data-rc="apri"][data-val="${k}"]`); }
   });
   if (window.RACCONTA_IN_PROVA && !window.TRIP) document.getElementById('ttl').textContent = 'Prova accesa';

@@ -131,6 +131,21 @@ A.carica(leggi).then(async cat => {
   prova(`${n} combinazioni: mese, durata, clima e fatica sempre rispettati`, !guai.size, [...guai]);
   prova('il sommario dà le stesse proposte del catalogo intero', !diverse, diverse);
   prova(`quando non c'è niente, un viaggio vicino si trova sempre, e il cambio proposto lo fa uscire (${lista} altri cambi, ${coppie} volte due cambi piccoli)`, !mute && !storte.length && lista > 0 && coppie > 0, [mute, storte.length, ...storte.slice(0, 4)]);
+  // Due risposte lasciate aperte (r.libere): i viaggi che escono più spesso provandole tutte. Il numero scritto in r non deve contare
+  { const G = [1, 2, 3, 4, 5], storti = [], L = []; for (const mese of [0, 1, 4, 7, 10]) for (const giorni of [5, 7, 12]) for (const [budget, clima] of [[0, 1], [1, 2], [1, 0], [2, 1]]) L.push({ mese, giorni, budget, clima });
+    let resta = 0, prove = 0;
+    for (const r of L) {
+      const a = A.proponi(cat, { ...r, selvaggio: 3, fatica: 3, libere: { selvaggio: [], fatica: [] } }, 1), b = A.proponi(cat, { ...r, selvaggio: 1, fatica: 5, libere: { selvaggio: [], fatica: [] } }, 1), tutte = G.flatMap(selvaggio => G.map(fatica => A.proponi(cat, { ...r, selvaggio, fatica }, 1).map(o => o.id)));
+      if (ids(a).join() !== ids(b).join()) storti.push(['conta il numero', r]);
+      if (!a.length !== tutte.every(x => !x.length) || new Set(ids(a)).size !== a.length) storti.push(['vuota o doppia', r, ids(a)]);
+      for (const o of a) { const { libere, ...q } = { ...r, ...o.r }, y = A.uno(o.route, o.D, q, R, 1); if (!y || y.fatica !== o.fatica || y.punti !== o.punti || o.r.selvaggio !== o.route.wild) storti.push(['con le sue risposte non è lo stesso', r, o.id, o.r]); if (!tutte.some(x => x.includes(o.id))) storti.push(['mai proposto', o.id]); }
+      for (const x of tutte) if (x.length) { prove++; resta += x.filter(id => ids(a).includes(id)).length / x.length; }
+    }
+    prova(`${L.length} volte con selvaggio e fatica aperti: proposte vere, ognuna con risposte sue`, !storti.length, storti.slice(0, 4));
+    prova(`  e quando poi si sceglie, almeno metà dei viaggi c'erano già (${Math.round(resta / prove * 100)}%)`, resta / prove > .5, resta / prove);
+    // "Niente di faticoso" lascia la domanda aperta, ma pesa: si aprono con 1 o 2 di fatica se possono
+    const f = { mese: 9, giorni: 7, budget: 1, clima: 2, selvaggio: 3, fatica: 2, libere: { fatica: [1, 2] } }, P = A.proponi(cat, f, 1); prova('fatica aperta fra 1 e 2: nessuna proposta più faticosa, se si può fare con meno', P.length && P.every(o => o.r.fatica <= 2 || ![1, 2].some(fatica => A.uno(o.route, o.D, { ...A.chiudi(f), fatica }, R, 1))), P.map(o => [o.id, o.r]));
+    prova('una risposta data chiude solo la sua', JSON.stringify(A.chiudi({ fatica: 3, libere: { selvaggio: [], fatica: [] } }, 'fatica')) === '{"fatica":3,"libere":{"selvaggio":[]}}' && !('libere' in A.chiudi(f)) && A.libere({ libere: 'x' }).length === 0, A.chiudi(f)); }
   console.log(`\n${vuote} combinazioni su ${n} (${Math.round(vuote / n * 100)}%) non hanno ancora un viaggio`);
   console.log(`${ok} prove su ${ok + ko} superate`);
   process.exit(ko ? 1 : 0);
