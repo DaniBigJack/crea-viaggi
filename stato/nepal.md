@@ -254,3 +254,7 @@ Not needed: airlines, ntnc.org.np and dnpwc.gov.np (we do not go into the parks)
 4. A picture of the old street of Bandipur and one of Panauti; otherwise draft blocks without a photo.
 5. Begnas: km or hours of a walk, otherwise it is only a visit.
 6. The hours of the walk Nagarkot-Bhaktapur on a page (today only the km).
+
+## Facts that said "da verificare", 30 December 2026 (facts chat)
+
+- Changu Narayan hours and the two taxi prices: no official page to look for. Unchanged.

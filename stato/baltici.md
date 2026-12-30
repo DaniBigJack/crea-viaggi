@@ -119,3 +119,7 @@ Lettonia ed Estonia: 23 e 24 giugno festa, molto è chiuso (`https://visittallin
 ## Non letti
 - vivi.lv: il suo robots.txt vieta i programmi di Claude, quindi non è stato letto. ltglink.lt risponde 403. Wikivoyage ha risposto 429 alla quarta pagina.
 - Restano chiusi (rimandano a un altro nome): vilnius-airport.lt, airport.ee, visitestonia.com, visitneringa.com.
+
+## Facts that said "da verificare", 30 December 2026 (facts chat)
+
+- Bus 3112 Sigulda-Turaida: cata.lv has no timetable page we could open. Unchanged.

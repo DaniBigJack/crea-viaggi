@@ -46,6 +46,7 @@ Requests to the app chat:
 - **Left empty:** `nz-queenstown`: the page of the steamer has no hours. `nz-grotte-te-anau`: no hours on the official page, only "daytime and evening". `nz-albatros`: albatross.org.nz is closed to this network. `nz-abel-tasman`: the boats have hours, and no page that opens gives them.
 - **`nz-tekapo` is `"light"`** since 29 December 2026: the fault of the app is corrected. Before, with `"light"`, `prova-voli` moved the visit, when it is closed on its day, to 08:00 of the morning after the stars, which end at 23:45: less than the 9 hours of rest.
 - `nz-matheson` at 07:30 is before sunrise in the last days of March (07:55): it is what the text wants, the lake at dawn.
+- **30 December 2026, hours chat:** albatross.org.nz opens now, but gives no hours: tours are chosen at booking. `nz-albatros` stays empty.
 
 ## Rain plans and the hour of the stars, 30 December 2026
 

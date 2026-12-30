@@ -78,10 +78,12 @@ The details, one chapter for each part. Open only the chapter you need: `STATO-A
   - **To try something before the others** (now: nothing): open the app once with `?prova` at the end of the address. It switches on only in that page of the browser, until it is closed (`sessionStorage`; the title at the top says «Prova accesa», the box «In prova»). A phone that still has a version older than 27 December 2026 only updates itself the first time: open the link again, and the privacy page there shows its words too. It is not a secret, only an address written nowhere in the app. A friend who gets a link made there sees the trip as it was.
   - The shape of a recipe is checked one piece at a time (`eRicetta()` in `viaggi.js`): one rule for the whole line let a link written on purpose freeze the phone.
   - With the switch on, «Su misura» is hidden. A trip already created with changed days opens also with the switch off. Tests: `prova-controlla`, `prova-modifiche` (every route and wish, one month; with `tutto` every month, a minute), `prova-pagine 'ambia'`, `prova-regole`.
+- **On the page of a trip, on a phone, "Scegli la data" stays at the bottom** (`.barra`, `seguiBarra()`) between the button at the top and the form.
+- **Every button of `crea.js`** is a line of the table `AZIONI`: the name is its `data-…` in the HTML.
 
 ## 2. All the places
 
-"Sai già dove andare? Tutte le mete", on the first question and under the proposals: for who already knows where to go.
+"Sai già dove andare? Tutte le mete", on the first question and under the proposals: for who already knows where to go. The box at the top (`cercaMete()` in `crea.js`) searches countries, trips and places, from the beginning of the words and without accents; what people write stays on the phone and is not saved.
 
 - `#mete`: every destination, a tap on a month leaves only what can be done then. `#mete-<destination>`: its trips. `#scheda-<route>`: the trip, on the same page as from the proposals (`viaggio()` in `crea.js`).
 - The answers of the person are not touched: `guarda()` uses answers that fit the trip and puts the real ones back (`vere`) when the page is left. In `?daniele` a trip created from there has those answers, which are not what the person said.
@@ -153,6 +155,9 @@ The details, one chapter for each part. Open only the chapter you need: `STATO-A
 ## 6. The created trip
 
 `app.js`: Programma, Mappa, Scopri, Giochi, Info. `archivio.js`: what the person does, only on their phone. `art.js`: drawings.
+
+- **Order of Programma before leaving:** countdown, map, book, the days, then costs, flights and optional visits. Problems (a closed place, flights that no longer fit: `guai` in `renderProg()`) stay above the days.
+- **"3 su 15 fatte"** at the top of the list in Info (`quanteFatte()`) counts the same things as the countdown box.
 
 - `loader.js` decides from the address: nothing = questions; `?v=<code>` = a created trip; `?t=albania-sud` = the example; `?privacy`; `?daniele`. `body.viaggio` = inside a trip.
 - Buttons: `data-act` and one listener. Drawing again: `resta()` keeps the focus and the open `<details>`, so nothing closes and the page does not jump: call it instead of the bare `render…()`. It gives the focus back one microtask later, after `esperimenti.js` has put the book back. A change of height only (the browser bar) does not draw the map again. Sheets: `sheet()`; on Android the back button closes the top one (`CloseWatcher`; iPhone has none, nothing changes there).
@@ -350,7 +355,9 @@ Chosen by Daniele on 24 December 2026.
 
 - Each question has a photo at the top and the choices near the thumb. `possibili()` in `crea.js` picks the photos among the covers of the routes that still fit; `scena.js` changes one every five seconds, never with "reduce motion". `APRE` is a short list of covers to start with.
 - Photos are 1024 pixels wide: do not make them fill a whole phone screen.
-- From 900 px (the end of `app.css`): `.colonne` holds two columns. Below 900 px nothing changes.
+- From 900 px (the end of `app.css`): `.colonne` holds two columns. From 1100 px, inside a trip, the five sections are in the header instead of a bar at the bottom (same `nav.tabs`, only CSS). Below 900 px nothing changes.
+- **Arrows** are drawn in one place in `app.css`: to the right = goes elsewhere, down = opens here.
+- **Buttons that stay on top while the page scrolls** (`.fissi`: the days in Scopri, the parts of Info): `segui()` in `app.js` lights the one of the part being read. The title of an open day in Programma stays on top too, not on phones narrower than 360 px or held sideways.
 - The drawn map is `cartina.js`: in the preview, in the trip and in the PDF; the pages for Google use its frame, `riquadro()`. It shows a frame around the route, wider when no coast or border would be in view (Rovaniemi), and never past the cut edge of the land. It writes the name of every place where one sleeps, if needed one line further away, on two lines or smaller. A two-line name is two `tspan`: `pdf.js` draws them one by one. `prova-pagine.js` opens the preview of every route (390 px) and every trip (320 px) and fails if a stop or a name is outside, or a bed has no name.
 - In the preview the days are threaded on a dashed orange line, the stroke of the route on the map (`.giorni` in `app.css`).
 - The neighbour countries on that map, in the PDF and in the book are the key `v` of `mappa.js`, in a colour between the sea and the land. `strumenti/mappa-vicini.js` writes it (Natural Earth, public domain; how to run it is at the top of the file), after every new or changed map. Without `v` they look like sea.

@@ -1208,6 +1208,290 @@
         "https://en.wikivoyage.org/wiki/Marrakech"
       ],
       "checked_at": "2026-12-25"
+    },
+    {
+      "id": "ma-badi",
+      "destination": "marocco-sud",
+      "base": "marrakech",
+      "name": "Palazzo El Badi",
+      "category": "palazzo",
+      "ll": [
+        31.6187,
+        -7.9853
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.25,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 9.1,
+      "cost_note": "100 DH per gli adulti stranieri, 50 DH da 7 a 13 anni.",
+      "optional": false,
+      "weather": false,
+      "text": "Il nome vuol dire «l'incomparabile»: un palazzo costruito tra il 1578 e il 1603 con oro, onice e marmo italiano. Oggi è una grande rovina: vasche, aranci, passaggi sotto terra e mura altissime dove fanno il nido le cicogne. Dalla terrazza, se il cielo è pulito, si vede l'Atlante.",
+      "photo": "badi",
+      "art": "mura",
+      "level": "researched",
+      "sources": [
+        "https://www.visitmarrakech.com/fr/lieux/palais-el-badii",
+        "https://e-services.minculture.gov.ma/fr/tickets/palais-badii",
+        "https://en.wikivoyage.org/wiki/Marrakech"
+      ],
+      "checked_at": "2026-12-30",
+      "open": [
+        "09:00",
+        "15:45"
+      ],
+      "car_free": true
+    },
+    {
+      "id": "ma-dar-si-said",
+      "destination": "marocco-sud",
+      "base": "marrakech",
+      "name": "Dar Si Said, la casa dei tappeti",
+      "category": "arte",
+      "ll": [
+        31.62341,
+        -7.98386
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.25,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 4.6,
+      "cost_note": "50 DH per gli stranieri, 10 DH i bambini.",
+      "optional": false,
+      "weather": false,
+      "text": "La casa di un ministro della guerra dell'Ottocento, con sale di maiolica e legno dipinto, è il museo nazionale della tessitura e del tappeto. Ha riaperto il 30 novembre 2026, dopo il terremoto del 2023, con una mostra sui disegni astratti dei tappeti dell'Atlante.",
+      "photo": "dar-si-said",
+      "art": "zellige",
+      "level": "researched",
+      "sources": [
+        "https://www.fnm.ma/museums/30",
+        "https://en.wikivoyage.org/wiki/Marrakech"
+      ],
+      "checked_at": "2026-12-30",
+      "open": [
+        "10:00",
+        "16:30"
+      ],
+      "car_free": true,
+      "closed_days": [
+        2
+      ],
+      "warning": "Il martedì è chiuso."
+    },
+    {
+      "id": "ma-koubba",
+      "destination": "marocco-sud",
+      "base": "marrakech",
+      "name": "La cupola almoravide",
+      "category": "storia",
+      "ll": [
+        31.6315,
+        -7.9872
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 0.5,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 9.1,
+      "cost_note": "100 DH per gli adulti stranieri. Da fuori si vede bene dalla strada, gratis.",
+      "optional": false,
+      "weather": false,
+      "text": "Un piccolo padiglione del 1117, il solo edificio religioso degli Almoravidi rimasto a Marrakech. È rimasto mezzo sepolto per secoli. Sotto la cupola ci sono archi intrecciati, foglie e una grande conchiglia scolpita.",
+      "photo": "koubba",
+      "art": "zellige",
+      "level": "researched",
+      "sources": [
+        "https://e-services.minculture.gov.ma/fr/tickets/coupole-almoravides",
+        "https://www.visitmarrakech.com/fr/lieux/qoubba-des-almoravides",
+        "https://en.wikivoyage.org/wiki/Marrakech"
+      ],
+      "checked_at": "2026-12-30",
+      "open": [
+        "09:00",
+        "16:15"
+      ],
+      "car_free": true
+    },
+    {
+      "id": "ma-souk",
+      "destination": "marocco-sud",
+      "base": "marrakech",
+      "name": "I souk di Marrakech",
+      "category": "mercato",
+      "ll": [
+        31.6271,
+        -7.9873
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2.5,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "optional": false,
+      "weather": false,
+      "text": "Il labirinto coperto di botteghe che comincia dietro Jemaa el-Fna: tappeti, pelle, lanterne, spezie. Non serve una lista: si entra, ci si perde, si beve un tè e si contratta con calma, anche solo per gioco.",
+      "photo": "souk-marrakech",
+      "art": "medina",
+      "level": "researched",
+      "sources": [
+        "https://en.wikivoyage.org/wiki/Marrakech"
+      ],
+      "checked_at": "2026-12-30",
+      "open": [
+        "10:00",
+        "16:00"
+      ],
+      "car_free": true,
+      "warning": "Il venerdì, durante la preghiera, qualche bottega chiude, ma quasi tutte restano aperte e c'è meno gente. Attenzione ai borseggi."
+    },
+    {
+      "id": "ma-mellah",
+      "destination": "marocco-sud",
+      "base": "marrakech",
+      "name": "Il Mellah e la sua sinagoga",
+      "category": "citta",
+      "ll": [
+        31.620167,
+        -7.982385
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0.9,
+      "cost_note": "10 DH la sinagoga: è un prezzo del 2019, può essere cambiato.",
+      "optional": false,
+      "weather": false,
+      "text": "Il vecchio quartiere ebraico, nato nel 1558: il souk delle spezie, quello delle stoffe, la piazza degli artigiani della latta. In mezzo c'è la sinagoga Slat al-Azama, intorno a un cortile bianco e blu. Alle 16:30, nel souk dei gioielli, c'è l'asta.",
+      "photo": "mellah",
+      "art": "medina",
+      "level": "researched",
+      "sources": [
+        "https://www.visitmarrakech.com/fr/lieux/le-mellah",
+        "https://www.visitmarrakech.com/fr/lieux/synagogue-salat-al-azama",
+        "https://en.wikivoyage.org/wiki/Marrakech"
+      ],
+      "checked_at": "2026-12-30",
+      "open": [
+        "09:00",
+        "16:00"
+      ],
+      "car_free": true,
+      "warning": "Il sabato la sinagoga è chiusa. Gli orari letti sono del 2019: si chiede in albergo."
+    },
+    {
+      "id": "ma-essaouira-porto",
+      "destination": "marocco-sud",
+      "base": "essaouira",
+      "name": "Il porto dei pescatori",
+      "category": "mare",
+      "ll": [
+        31.51012,
+        -9.77377
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 0,
+      "cost_note": "L'ingresso è gratuito. Il pesce alla griglia si paga a parte.",
+      "optional": false,
+      "weather": true,
+      "text": "Un porto vero, nato intorno al 1770: barche blu, reti, un cantiere dove si lavora il legno. Quando tornano i pescherecci il pesce si vende all'asta, tra nuvole di gabbiani. Accanto ci sono i ristoranti che lo cuociono alla griglia.",
+      "photo": "essaouira-porto",
+      "art": "oceano",
+      "level": "researched",
+      "sources": [
+        "https://visitessaouira.com/place/le-port/",
+        "https://visitessaouira.com/destination/la-peche/"
+      ],
+      "checked_at": "2026-12-30",
+      "open": [
+        "09:00",
+        "16:00"
+      ],
+      "car_free": true,
+      "warning": "L'ora dell'asta cambia: dipende da quando tornano le barche."
     }
   ]
 }

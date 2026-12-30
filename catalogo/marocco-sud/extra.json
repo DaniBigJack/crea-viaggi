@@ -242,6 +242,39 @@
       "a": 0,
       "x": "Orson Welles.",
       "block": "ma-essaouira-medina"
+    },
+    {
+      "q": "Che cosa vuol dire El Badi, il nome del palazzo?",
+      "o": [
+        "L'incomparabile",
+        "Il nascosto",
+        "Il giardino"
+      ],
+      "a": 0,
+      "x": "L'incomparabile. Fu costruito tra il 1578 e il 1603, con oro, onice e marmo italiano.",
+      "block": "ma-badi"
+    },
+    {
+      "q": "Che cosa si vende ogni giorno all'asta nel Mellah di Marrakech?",
+      "o": [
+        "Cammelli",
+        "Gioielli",
+        "Pesce"
+      ],
+      "a": 1,
+      "x": "Gioielli: la vendita comincia alle 16:30.",
+      "block": "ma-mellah"
+    },
+    {
+      "q": "Che cosa mostra il museo di Dar Si Said?",
+      "o": [
+        "Tappeti",
+        "Automobili",
+        "Monete"
+      ],
+      "a": 0,
+      "x": "Tappeti e tessuti. La casa era di un ministro della guerra dell'Ottocento.",
+      "block": "ma-dar-si-said"
     }
   ],
   "facts": [

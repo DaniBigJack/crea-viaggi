@@ -225,8 +225,8 @@
       "text": "Sta sulla riva, coperto di listelli di legno dall'arancio al bruno: l'idea viene dalle case di Chiloé. Dentro c'è una sala per più di mille persone, e dal 2017 Frutillar è città creativa della musica dell'Unesco. Da fuori si guarda sempre; dentro si entra per uno spettacolo o con la visita guidata, circa un'ora al coperto.",
       "open": "light",
       "car_free": true,
-      "cost_note": "Da fuori è gratis. Il prezzo della visita guidata non l'abbiamo trovato.",
-      "warning": "Visita guidata per 20 persone al massimo: orari da verificare alla biglietteria, che vende anche i biglietti.",
+      "cost_note": "Da fuori è gratis. La visita guidata costa 10.000 pesos, circa 9 euro (sito del teatro, 2026).",
+      "warning": "Visite guidate di circa 45 minuti, 20 persone al massimo. Da aprile a dicembre: lunedì-venerdì alle 12, sabato e domenica alle 12 e alle 15. Da gennaio a marzo: ogni giorno alle 12, 15 e 17. In certi giorni sono sospese: si guarda sul sito. Biglietti online o in teatro fino a 15 minuti prima.",
       "art": "clfrutillar",
       "photo": "frutillar-teatro",
       "chapter": "frutillar-teatro",
@@ -234,9 +234,10 @@
       "sources": [
         "https://es.wikipedia.org/wiki/Teatro_del_Lago",
         "https://en.wikipedia.org/wiki/Frutillar",
-        "https://loslagos.travel/2023/08/16/7-cosas-que-puedes-hacer-en-un-dia-de-lluvia-en-la-cuenca-del-lago-llanquihue/"
+        "https://loslagos.travel/2023/08/16/7-cosas-que-puedes-hacer-en-un-dia-de-lluvia-en-la-cuenca-del-lago-llanquihue/",
+        "https://teatrodellago.cl/visitanos/"
       ],
-      "checked_at": "2026-12-29"
+      "checked_at": "2026-12-30"
     },
     {
       "id": "cl-llanquihue",
@@ -561,7 +562,7 @@
       "weather": false,
       "text": "Fuori è gialla e viola, con due torri di 42 metri. Dentro è tutta di legno dell'isola: colonne, archi e volte, senza un muro di pietra. È dell'inizio del Novecento ed è una delle sedici chiese di Chiloé patrimonio dell'Unesco. Sta sulla piazza principale, e si visita gratis.",
       "car_free": true,
-      "warning": "Aperta ai visitatori anche d'inverno, dice l'ufficio del turismo (2023). Orari da verificare su iglesiaschiloe.cl: cambiano con la stagione, e durante la messa non si gira.",
+      "warning": "In primavera ed estate 2026-27 il lunedì apriva solo alle 16; gli altri giorni anche la mattina, dalle 10, e la domenica dalle 9 a mezzogiorno. D'inverno apre, dice l'ufficio del turismo (2023). Gli orari cambiano con la stagione: si guardano su iglesiaschiloe.cl. Durante la messa non si gira.",
       "art": "clcastro",
       "photo": "castro-chiesa",
       "chapter": "castro-chiesa",
@@ -696,7 +697,7 @@
       "weather": false,
       "text": "La chiesa ha un portico con nove archi, davanti al canale dove passano le barche per le isole. A due passi ci sono le bancarelle di lana e cesti e le «cocinerías», cucine una accanto all'altra con i vetri appannati: si mangia il curanto in pentola, con cozze, carne e patate dell'isola.",
       "car_free": true,
-      "warning": "Aperta ai visitatori anche d'inverno, dice l'ufficio del turismo (2023). Orari da verificare su iglesiaschiloe.cl: cambiano con la stagione, e durante la messa non si gira. Alle cucine si va prima di mezzogiorno, con i contanti.",
+      "warning": "In primavera ed estate 2026-27 la chiesa era chiusa il lunedì, e la domenica apriva alle 14: da fuori si vede sempre. D'inverno apre, dice l'ufficio del turismo (2023). Gli orari cambiano con la stagione: si guardano su iglesiaschiloe.cl. Alle cucine si va prima di mezzogiorno, con i contanti.",
       "art": "cldalcahue",
       "photo": "dalcahue",
       "chapter": "dalcahue",
@@ -741,7 +742,8 @@
       "optional": false,
       "weather": false,
       "text": "Santa María de Loreto è del Settecento, la più antica delle chiese di legno di Chiloé. La fecero i gesuiti con i carpentieri dell'isola, che sapevano costruire barche: le travi sono unite con pioli di legno, senza chiodi. Fuori è semplice; dentro ci sono archi, colonne e una lunga volta di legno.",
-      "warning": "Aperta ai visitatori anche d'inverno, dice l'ufficio del turismo (2023). Orari da verificare su iglesiaschiloe.cl: cambiano con la stagione, e durante la messa non si gira.",
+      "closed_days": [1],
+      "warning": "In primavera ed estate 2026-27 apriva dalle 11 alle 16. D'inverno apre, dice l'ufficio del turismo (2023). Gli orari cambiano con la stagione: si guardano su iglesiaschiloe.cl. Durante la messa non si gira.",
       "art": "clachao",
       "photo": "achao",
       "chapter": "achao",

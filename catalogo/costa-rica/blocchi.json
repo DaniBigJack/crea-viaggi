@@ -30,7 +30,7 @@
       "difficulty": 1,
       "wild": 1,
       "cost_eur": 18.6,
-      "cost_note": "8.800 colón il museo, gratis sotto i 12 anni. L'interno del teatro si paga a parte: prezzo non trovato.",
+      "cost_note": "8.800 colón il museo, gratis sotto i 12 anni. Il teatro si paga a parte: visita guidata 3.500 colón per gli stranieri, circa 7 euro (sito del teatro, pagina senza anno).",
       "optional": false,
       "weather": false,
       "warning": "Il museo apre dalle 9 alle 16:30. Può chiudere anche in altre feste: si controlla prima.",
@@ -42,9 +42,10 @@
       "sources": [
         "https://museosdelbancocentral.org/eng/",
         "https://en.wikipedia.org/wiki/Pre-Columbian_Gold_Museum",
-        "https://en.wikipedia.org/wiki/National_Theatre_of_Costa_Rica"
+        "https://en.wikipedia.org/wiki/National_Theatre_of_Costa_Rica",
+        "https://www.teatronacional.go.cr/Visitenos/turismo"
       ],
-      "checked_at": "2026-12-23",
+      "checked_at": "2026-12-30",
       "open": ["09:00", "14:30"]
     },
     {
