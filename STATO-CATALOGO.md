@@ -20,7 +20,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | Islanda | `islanda` | 57 | 37 | 8 (3) |
 | Lapponia finlandese | `lapponia-finlandese` | 12 | 19 | 4 (4) |
 | Marocco del sud | `marocco-sud` | 35 | 9 | 7 (2) |
-| Messico: Yucatán | `messico-yucatan` | 32 | 14 | 4 (0) |
+| Messico: Yucatán | `messico-yucatan` | 34 | 14 | 5 (1) |
 | Norvegia del nord | `norvegia-nord` | 24 | 17 | 10 (6) |
 | Norvegia dei fiordi | `norvegia-occidentale` | 35 | 6 | 10 (4) |
 | Nuova Zelanda, Isola del Sud | `nuova-zelanda-sud` | 27 | 12 | 5 (0) |
@@ -75,7 +75,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 
 **Not Peru, not Bolivia:** viaggiaresicuri.it asks people to avoid the inner parts of the country (stopped on 28 and again on 29 December 2026). **Before a new destination read the table in `stato/viaggi.md`, "What the catalogue still misses", and the branches that already exist.**
 
-**Next: trips without a car where we already have places and photos.** Costa Rica done (5, 5 and 13 days): 716 to 629 of 29,700 answers without a car with fewer than three trips, 25 to 20 with none. Azores done (13 days from March to November, 100 to 120 euros a day; 5 days all year, 95 to 105): 629 to 476, 20 to 14 with none. Iceland done (13 days, June to August, 195 euros a day): only 476 to 466, none still 14, because the estimate (-82) had invented a cheap trip: **measure with the real cost.** Northern Norway done (5 days, June to August, 143 euros a day, under the limit of 150): 466 to 429, 14 to 10 with none. Southern Morocco done (8 and 13 days, January, March to May, October to December, about 65 euros a day): 429 to 327, 10 to 9 with none. Most gaps left are low budget and cool weather, July and August, 4 to 6 days: they need a cheaper country.
+**Next: trips without a car where we already have places and photos.** Of 29,700 answers without a car, those with fewer than three trips: Costa Rica done (5, 5 and 13 days): 716 to 629, 25 to 20 with none. Azores done (13 and 5 days, about 95 to 120 euros a day): 629 to 476, 20 to 14 with none. Iceland done (13 days, 195 euros a day): only 476 to 466, because the estimate (-82) had invented a cheap trip: **measure with the real cost.** Northern Norway done (5 days, 143 euros a day): 466 to 429, 14 to 10 with none. Southern Morocco done (8 and 13 days, January, March to May, October to December, about 65 euros a day): 429 to 327, 10 to 9 with none. Yucatán by train done (10 days, November to April, 108 to 118 euros a day): 327 to 307, none still 9. Most gaps left are low budget and cool weather, July and August, 4 to 6 days: they need a cheaper country.
 
 **Online since 29 December 2026, all without a car:** Nepal (8 days, about 53 euros a day, October to April; 12 days, about 50, October to March: read the state of the road to Pokhara again before every season), Chile (13 and 8 days), northern Vietnam (7 and 10), five cheap winter trips (Baltic capitals, Nile, Thailand), five more (Tenerife, Tatra, Sri Lanka). Prices, months and measures: `stato/viaggi.md`, "Trips of 29 December 2026", and the file of each destination.
 
@@ -91,7 +91,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | Azores: summer ferry times, dates of the shuttle at Lagoa do Fogo, two places that wait for a photo: `stato/azzorre.md` | March to June 2027 |
 | Slovenia without a car: online since 28 December 2026, with Daniele's yes. Open: hours of the bus from Trieste airport (not on the pages, 30 December), three places without a photo: `stato/slovenia.md` | prices and dates of 2027 in March and April 2027 |
 | Turkish coast without a car, online since 28 December 2026: read all its bus hours again, first the official page of Muttas line 3-44. `tr-letoon` and `tr-saklikent` wait for an app correction: `stato/turchia-licia.md` | April 2027 |
-| Grand Palace of Bangkok, days of closing; INAH ticket prices for 2027 | mid January 2027 |
+| Grand Palace of Bangkok, days of closing; INAH ticket prices for 2027, then the Tren Maya table and the tours of `mx-treno-piano`: `stato/messico-yucatan.md` | mid January 2027 |
 | `pl-bus-zakopane` hours (read again on 26 December 2026, now in the text) | before June 2027 |
 | Southern Morocco without a car: the CTM coach Marrakech-Essaouira was read only for January 2027, hours in Ramadan not known: `stato/marocco-sud.md` | February and September 2027 |
 | Trains of Romania (orartren.ro opens with the web reader; what we wrote holds until 18 January 2027) | after 18 January 2027 |

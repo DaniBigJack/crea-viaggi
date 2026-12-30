@@ -673,6 +673,216 @@
      "stops": []
     }
    ]
+  },
+  {
+   "id": "mx-treno-piano",
+   "name": "In treno fino a Mérida",
+   "text": "Senza guidare mai: il Tren Maya porta da Cancún a Mérida, e qui si resta sei notti. Un giorno in gita e uno piano: Uxmal, i fenicotteri, la città gialla. Poi il mare di Isla Mujeres. Chichén Itzá non c'è: le gite in giornata da Mérida che abbiamo letto tornano tra le 18:15 e le 19, d'inverno con il buio.",
+   "photo": "celestun",
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "difficulty": 1,
+   "wild": 2,
+   "vehicle": "public",
+   "airport": "CUN",
+   "budget_day_eur": null,
+   "budget_note": "Le gite contano il prezzo pieno, che a dicembre 2026 era scontato. Il biglietto del treno è la tariffa per stranieri dell'ottobre 2026. I taxi in città sono una stima.",
+   "climate": {
+    "base": "merida",
+    "tmax_c": [
+     31,
+     32,
+     34,
+     36,
+     37,
+     35,
+     35,
+     35,
+     34,
+     33,
+     32,
+     31
+    ],
+    "tmin_c": [
+     17,
+     18,
+     19,
+     21,
+     22,
+     23,
+     23,
+     23,
+     23,
+     21,
+     19,
+     18
+    ],
+    "years": "1991–2020",
+    "sources": [
+     "https://en.wikipedia.org/wiki/M%C3%A9rida,_Yucat%C3%A1n"
+    ],
+    "checked_at": "2026-12-25"
+   },
+   "days": [
+    {
+     "title": "Arrivo a Cancún",
+     "art": "faro",
+     "base": "cancun",
+     "kind": "arrival",
+     "plan_b": "Se si atterra tardi, o con molte valigie, si prende un taxi ufficiale pagato al banco dell'aeroporto. Il treno parte domani: un volo in ritardo non fa perdere niente.",
+     "stops": [
+      {
+       "link": "mx-bus-aeroporto-cancun",
+       "at": "16:00"
+      }
+     ]
+    },
+    {
+     "title": "In treno attraverso la foresta",
+     "art": "piramide",
+     "base": "merida",
+     "kind": "transfer",
+     "plan_b": "A Mérida l'orologio torna indietro di un'ora: c'è ancora luce per una passeggiata in Plaza Grande. Con la pioggia si va dalla stazione all'albergo in taxi. Se il treno è cancellato rendono i soldi: alla stazione degli autobus di Cancún si chiede un ADO di prima classe per Mérida, da 4 a 5 ore di strada, solo se arriva con la luce.",
+     "stops": [
+      {
+       "link": "mx-bus-aeroporto-cancun",
+       "at": "08:30",
+       "back": true
+      },
+      {
+       "link": "mx-treno-cancun-merida",
+       "at": "09:45"
+      }
+     ]
+    },
+    {
+     "title": "Mérida senza fretta",
+     "art": "calesa",
+     "base": "merida",
+     "plan_b": "Con la pioggia si guardano i murali nel palazzo del governo, al coperto, e si aspetta sotto i portici della piazza. Nelle ore più calde si riposa in albergo, e si torna fuori verso sera.",
+     "stops": [
+      {
+       "block": "mx-merida",
+       "at": "09:30"
+      }
+     ]
+    },
+    {
+     "title": "I fenicotteri di Celestún",
+     "art": "fenicottero",
+     "base": "merida",
+     "plan_b": "Con vento forte o temporale la barca non parte. Se l'agenzia annulla per il maltempo, i soldi tornano: si chiede un posto per un altro giorno, oppure si resta a Mérida. La sera prima si guarda il messaggio dell'agenzia con ora e punto di partenza.",
+     "stops": [
+      {
+       "block": "mx-gita-celestun",
+       "at": "08:10"
+      }
+     ]
+    },
+    {
+     "title": "Il viale delle ville",
+     "art": "calesa",
+     "base": "merida",
+     "plan_b": "È un giorno di riposo tra due gite. Con la pioggia si resta più a lungo nel museo di Palacio Cantón. Il lunedì il museo è chiuso: si guardano le ville da fuori, la mattina presto, quando fa meno caldo.",
+     "stops": [
+      {
+       "block": "mx-paseo-montejo",
+       "at": "09:30"
+      }
+     ]
+    },
+    {
+     "title": "Le città della pioggia",
+     "art": "mascherone",
+     "base": "merida",
+     "plan_b": "Con la pioggia leggera si parte lo stesso, ma non si sale sui gradini bagnati. Con i tuoni si lasciano le piazze aperte e si ascolta la guida. Di domenica c'è più gente. Chi non ama camminare al sole resta a Mérida.",
+     "stops": [
+      {
+       "block": "mx-gita-uxmal",
+       "at": "08:10"
+      }
+     ]
+    },
+    {
+     "title": "La città gialla",
+     "art": "calesa",
+     "base": "merida",
+     "plan_b": "Se piove forte si parte un'ora dopo e si comincia dal convento, che ha i portici. Con il caldo si sta all'ombra e si anticipa il ritorno. Si torna comunque nel primo pomeriggio, con la luce.",
+     "stops": [
+      {
+       "link": "mx-auto-merida-izamal",
+       "at": "09:00"
+      },
+      {
+       "block": "mx-izamal",
+       "at": "10:00"
+      },
+      {
+       "link": "mx-auto-merida-izamal",
+       "at": "13:30",
+       "back": true
+      }
+     ]
+    },
+    {
+     "title": "Di nuovo verso il mare",
+     "art": "piramide",
+     "base": "cancun",
+     "kind": "transfer",
+     "plan_b": "A Cancún sono un'ora avanti. Se il treno è in ritardo e si arriva con il buio, dall'aeroporto si prende un taxi ufficiale. Prima del volo ci sono ancora due notti: anche un treno perso si recupera.",
+     "stops": [
+      {
+       "link": "mx-treno-merida-cancun",
+       "at": "08:40"
+      },
+      {
+       "link": "mx-bus-aeroporto-cancun",
+       "at": "16:15"
+      }
+     ]
+    },
+    {
+     "title": "Isla Mujeres in giornata",
+     "art": "tartaruga",
+     "base": "cancun",
+     "plan_b": "Con il «norte», il vento forte da nord, i traghetti si fermano: si chiede la sera prima. Allora si resta a Cancún, tra il parco delle Palapas e un pranzo in centro. Se il vento sale mentre si è sull'isola, si torna con il primo traghetto.",
+     "stops": [
+      {
+       "link": "mx-traghetto-isla-mujeres",
+       "at": "10:00"
+      },
+      {
+       "block": "mx-isla-mujeres",
+       "at": "11:00"
+      },
+      {
+       "link": "mx-traghetto-isla-mujeres",
+       "at": "15:00",
+       "back": true
+      }
+     ]
+    },
+    {
+     "title": "Il volo",
+     "art": "fenicottero",
+     "base": null,
+     "kind": "departure",
+     "plan_b": "Tre ore prima del volo si è al terminal. L'autobus impiega fino a un'ora: con un volo al mattino presto si prenota un taxi in albergo la sera prima.",
+     "stops": [
+      {
+       "link": "mx-bus-aeroporto-cancun",
+       "at": "10:00",
+       "back": true
+      }
+     ]
+    }
+   ]
   }
  ]
 }

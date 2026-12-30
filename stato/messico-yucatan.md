@@ -2,7 +2,7 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
-## Mexico, Yucatán (`messico-yucatan`): online, 30 places and 4 trips
+## Mexico, Yucatán (`messico-yucatan`): 34 places and 5 trips (the fifth, without a car, is at the end)
 
 Published on 24 December 2026 by the overview chat, with Daniele's yes. Tests on that version: 22, 116, 99, 18, all passed; the four trips at 390x844 without errors.
 Researched on 24 December 2026 on branch `claude/messico-yucatan`. All `researched`, no `tip`. Asked for because no trip fitted "hot, 12 to 14 days", "hot in November or December" and "effort 1".
@@ -29,13 +29,13 @@ Researched on 24 December 2026 on branch `claude/messico-yucatan`. All `research
 
 **Uncertain: check before a trip**
 - Entrance fees. In Yucatán state the famous ruins have two tickets, INAH and state. Tulum has no number any more: 265 pesos in the press of August 2026, 210 on the INAH page, plus a protected-area ticket (125 at CONANP, 100 or more in the press). The state fee of the big sites is 461 or 481 pesos depending on the page. Local fees at Calakmul and at the Celestún reserve are not clear.
-- Unknown prices (`null`): boats at Río Lagartos, Celestún and Bacalar (per boat, or old), beach of Tulum, Isla Mujeres ferry (300 to 400 pesos depending on the source); among the drafts also the reef, Punta Sur, Bacalar fort, Sian Ka'an, the three islands. Cost per day unknown for the four routes. The Holbox ferry (330 pesos) is from April 2025.
+- Unknown prices (`null`): boats at Río Lagartos, Celestún and Bacalar (per boat, or old), beach of Tulum; among the drafts also the reef, Punta Sur, Bacalar fort, Sian Ka'an, the three islands. Cost per day unknown for the four routes. The Holbox ferry (330 pesos) is from April 2025.
 - Some prices of `yucatan.travel` have no date.
 - Approximate positions: Conhuás, Homún, Las Coloradas, Kinich Kakmó, Palacio Cantón, the reef, Punta Mosquito, the ferry piers.
 - Lengths of visits and times of day are our estimates. Driving times are the map service's plus 20%.
 - Weekly closing days (`closed_days`, read again on 24 December 2026): Palacio Cantón and Fuerte San Miguel on Monday, because their official pages list every other day. **Bacalar on Wednesday stays only in the texts** ("possono essere ferme"): of the pages that were opened only Wikivoyage says it, with no detail, and the official tourism page says nothing. `poresto.com` and `cancuntripinsider.com`, which seem to have more, are not reachable from the cloud environment.
 - Two time zones: Quintana Roo is one hour ahead of Yucatán and Campeche. The destination has `America/Cancun` (the flights), the seven bases in Yucatán and Campeche have `timezone` `America/Merida`. `leave_before` and `utc_h` are left out on purpose.
-- Tren Maya is not used: no official fares found. The buses ADO from the airport to Valladolid and to Chiquilá exist, but no route needs them. No direct bus from the airport to Puerto Morelos was found.
+- Tren Maya: official hours and fares found on 30 December 2026, used by `mx-treno-piano` (see the end). The buses ADO from the airport to Valladolid and to Chiquilá exist, but no route needs them. No direct bus from the airport to Puerto Morelos was found.
 
 **Second check** (24 December 2026, by a chat that had not written it)
 - All 80 source pages opened again, plus about ten more, and compared with the texts in this order: entry and safety, driving, airports, places, ferries, routes, bases, quiz, facts, missions, book. About 450 texts and numbers that people see were read; 53 fields corrected or added, 2 statements and 1 price taken out. Safety, prices, opening times and access were compared one by one; long pages, the quiz and the book were compared by searching the page for the fact, so a small detail of a legend can have escaped. Of the drafts only prices and opening times were read.
@@ -69,3 +69,32 @@ Read on 30 December 2026:
 - Calakmul: INAH bulletin 578 of 2024 (inah.gob.mx) announces a new site museum and a visitor centre with a display at km 20. No hours read: the text says to ask.
 
 Not read: museo de San Roque, Valladolid (the yucatan.travel address goes to the home page; already named in another `plan_b`), Casa de los Venados (does not open), fort of Bacalar (only the catalogue draft): the texts give no hours and say to ask. The Gran Museo del Mundo Maya page shows old "reopening" hours. Choco Story at Uxmal is a walk outdoors, so it is not a rain plan.
+
+## Without a car, by Tren Maya, 30 December 2026
+
+`mx-treno-piano`, "In treno fino a Mérida": 10 days, November to April, effort 1, wild 2, CUN both ways. Cancún (1 night), train, Mérida (6 nights: centre, Celestún tour, Paseo de Montejo, Uxmal and Kabah tour, Izamal by car with driver), train, Cancún (2 nights, Isla Mujeres). Real cost for two: 108 euros a day in November, 118 from December to April. It is written on branch `claude/messico-in-treno`; Claude 3 reads and publishes it.
+
+Gain on 29,700 answers without a car: fewer than three trips 327 to 307, none 9 to 9. The trip is proposed in 1,569 answers and first in 373.
+
+**New:** base `cancun`, blocks `mx-gita-uxmal` and `mx-gita-celestun` (pick-up tours, photos we already had), links for the airport bus, the train both ways and the car to Izamal. `mx-merida` and `mx-paseo-montejo` are now `car_free`. The Isla Mujeres ferry has a price at last (399 pesos since 26 November 2026, plus about 37 of city fee): it is also in `mx-yucatan-piano`, whose cost goes up. The airport text (`to_town`) now speaks of the centre of Cancún too.
+
+**What was read**
+- Train hours: `trenmaya.gob.mx/horarios.php`. The table has no date and is not in the menu of the site; El Heraldo (16 December 2026) says it is the regular one, and that nothing special was announced for 24, 25, 31 December and 1 January. Only the ends of the line have hours: nothing for Valladolid or Izamal, so the trip does not stop there.
+- **Clock:** the table seems to be all in Mérida time (Cancún-Chetumal is 8:00 there and 9:00 on rutasmexico.com.mx). So 10:50 is 11:50 in Cancún. `yucatan.guide` says local time. The trip has people at the station by 10, which is right in both cases, and says that the ticket decides.
+- Fares for foreigners: the director of Tren Maya at the government press conference of 8 October 2026 (gob.mx): Mérida-Cancún 1,041 pesos. Passport needed; money back when the train is cancelled or more than 4 hours late. On 1 July 2026 a fault stopped a train, on 31 August a coach left the rails at Campeche, nobody hurt: hence two nights before the flight.
+- From Mérida-Teya: IE-TRAM 901, 45 pesos, hours on transporteyucatan.org.mx; Tren Maya Conecta to Plaza Grande, 40 pesos (El Heraldo). In Cancún the shuttle between station and airport is in an official notice of 15 August 2026, its price (35 pesos) only on rutasmexico.com.mx. Both shuttles are counted in the price of the train link.
+- Airport bus ADO: 98 to 145 pesos on different pages, 145 counted.
+- Tours: one agency, tourenmerida.com (tours 225, 226 and its terms). Full prices counted, 1,469 and 1,844 pesos, not the offer of December 2026; the two tickets at Uxmal and Kabah are added at the 2026 price. Minimum 3 people; money back only if cancelled 72 hours before.
+
+**Choices**
+- Chichén Itzá is left out and the text says why: day tours from Mérida come back between 18:15 and 19:00, in the dark in winter, and no direct coach back was found.
+- No second-class buses (Izamal 39 pesos, Celestún 75, Uxmal 102 to 106 on ahorrobus.com.mx): the Farnesina advises first-class coaches only.
+- `open` of the two tours, 08:00 to 08:20, is our choice of when to start, not an official hour. 3 euros a day for taxis is our estimate.
+- OSRM moved 167 old driving times by up to 3 minutes: the old values were kept, only the new places have new rows.
+
+**Closed for us, besides those above:** `boletosdeltrenmaya.com` and `reservas.ventaboletostrenmaya.com.mx` (robots.txt refuses everyone; our script had asked for the home page together with robots.txt, nothing was used and it was not asked again), `infotrenmaya.com.mx` (403), `www.ado.com.mx` (403) and so all of ADO, `ultramarsales.ultramarferry.com`.
+
+**To read again**
+- Mid January 2027: INAH prices of Uxmal, Kabah and Palacio Cantón.
+- Before each winter, and whenever a new table comes out: train hours, the clock they use, fares for foreigners, hours at Christmas and New Year.
+- October 2027: tour prices and minimum number of people, ferry, airport bus, IE-TRAM hours (the trip needs 8:55 from La Plancha and 15:00 from Teya), car to Izamal (800 pesos each way).

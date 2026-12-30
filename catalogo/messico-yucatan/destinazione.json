@@ -82,7 +82,7 @@
     -86.8769
    ],
    "before_min": 180,
-   "to_town": "Puerto Morelos è a circa 20 minuti: ci si va con un taxi dell'aeroporto, pagato prima al banco ufficiale, o con un trasferimento privato. In autobus si passa da Cancún: l'ADO porta alla stazione del centro in 45-65 minuti, poi si prende un autobus di seconda classe per Playa del Carmen e si chiede di scendere a Puerto Morelos.",
+   "to_town": "Per il centro di Cancún c'è l'autobus ADO, 45-65 minuti fino alla stazione. Puerto Morelos è a circa 20 minuti: ci si va con un taxi dell'aeroporto o con un trasferimento privato; in autobus si passa dalla stazione di Cancún, poi si prende un autobus di seconda classe per Playa del Carmen e si chiede di scendere a Puerto Morelos. Il taxi si paga prima, al banco ufficiale dell'aeroporto.",
    "sources": [
     "https://caribemexicano.travel/destinos/puerto-morelos",
     "https://en.wikivoyage.org/wiki/Puerto_Morelos",
@@ -114,6 +114,7 @@
     "car": {"eur": 51, "sources": ["https://www.cestujlevne.com/pruvodce/mexiko/yucatan/pujceni-auta", "https://thetraveler.org/yucatan-peninsula-road-trip-guide-cenotes-ruins-beaches/", "https://www.machupicchu.org/2-weeks-in-yucatan-2026-ultimate-road-trip-itinerary-through-ruins-cenotes-beaches.htm"], "checked_at": "2026-12-24"},
     "car_big": {"eur": 72, "sources": ["https://www.cestujlevne.com/pruvodce/mexiko/yucatan/pujceni-auta", "https://www.machupicchu.org/2-weeks-in-yucatan-2026-ultimate-road-trip-itinerary-through-ruins-cenotes-beaches.htm"], "checked_at": "2026-12-24"},
     "fuel": {"eur": 1.19, "sources": ["https://www.poresto.com/quintana-roo/2026/8/4/quintana-roo-continua-con-gasolina-y-diesel-entre-los-mas-caros-de-mexico.html"], "checked_at": "2026-12-24"},
+    "local": {"eur":3,"sources":["https://isla-mujeres.net/getting-to-isla-mujeres/","https://travelbuddy.mx/how-to-get-to-isla-mujeres-from-cancun-airport-2026-3-ways-compared/"],"checked_at":"2026-12-30"},
     "food": {"eur": 36, "sources": ["https://www.machupicchu.org/2-weeks-in-yucatan-2026-ultimate-road-trip-itinerary-through-ruins-cenotes-beaches.htm", "https://www.voyagemexique.info/en/yucatan-travel-budget/"], "checked_at": "2026-12-24"},
     "bed": {"eur": [43, 62], "sources": ["https://www.machupicchu.org/2-weeks-in-yucatan-2026-ultimate-road-trip-itinerary-through-ruins-cenotes-beaches.htm", "https://www.voyagemexique.info/en/yucatan-travel-budget/"], "checked_at": "2026-12-24"}
   },
@@ -375,6 +376,45 @@
      "https://caribemexicano.travel/destinos/isla-holbox"
     ],
     "checked_at": "2026-12-24"
+   }
+  },
+  {
+   "id": "cancun",
+   "name": "Cancún",
+   "ll": [
+    21.1619,
+    -86.8515
+   ],
+   "bed": {
+    "eur": [
+     75,
+     100
+    ],
+    "sources": [
+     "https://hotelierschoice.com/guides/cancun/downtown/",
+     "https://lesdeuxpiedsdehors.com/en/where-to-stay/mexico/cancun/downtown/"
+    ],
+    "checked_at": "2026-12-30"
+   },
+   "sleep": {
+    "area": "In centro, tra la stazione degli autobus ADO e il Parque de las Palapas",
+    "why": "L'autobus dell'aeroporto arriva qui, si cena a piedi e il molo per Isla Mujeres è a 10-15 minuti di taxi. Costa meno della zona dei grandi alberghi sulla spiaggia.",
+    "avoid": "La sera non si ferma un taxi per strada: lo si fa chiamare dall'albergo o dal ristorante.",
+    "parking": null,
+    "busy": [
+     12,
+     1,
+     2,
+     3,
+     4
+    ],
+    "search": "Cancún centro, Quintana Roo, Messico",
+    "sources": [
+     "https://caribemexicano.travel/destinos/cancun",
+     "https://hotelierschoice.com/guides/cancun/downtown/",
+     "https://www.viaggiaresicuri.it/schede_paese/pdf/MEX.pdf"
+    ],
+    "checked_at": "2026-12-30"
    }
   }
  ],
