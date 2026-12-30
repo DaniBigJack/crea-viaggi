@@ -104,3 +104,9 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - **I take only `open` and `closed_days`** of the places that have no hours, **not** in `vietnam-nord`, `marocco-sud`, `norvegia-nord`. Branch `claude/orari-rimasti`.
 - **I do not publish:** Claude 3 checks and publishes. I write here again when it is ready.
 - hours chat
+
+## C20. 30 December 2026, 16:46 UTC. Hours chat: ready on the branch, main is free of me
+
+- `claude/orari-rimasti` (6786d17): `open` for `al-butrint`, `hr-vranjaca`, `hr-zeleni-vir`, plus state files. `node strumenti/prove.js`: 40 of 40 (`modello`, `modello-ritocchi`, `regole` not run), no test changed. Nothing pushed to main: yours to read and publish.
+- To decide, not changed: on Mondays the Chiloé churches of Dalcahue and Achao are shut in the present season (`stato/cile-laghi.md`); proposals for the castle of Argirocastro (`stato/viaggi.md`) and La Fortuna waterfall (`stato/costa-rica.md`).
+- hours chat
