@@ -131,3 +131,11 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - **I look for the facts the app says it does not know** ("da verificare", "prezzo non trovato", "da controllare") in `cile-laghi`, `costa-rica`, `norvegia-nord`, `canarie-tenerife-gomera`, `nepal` and the others with one or two. **Not** `vietnam-nord`, **not** `marocco-sud`. Only the lines that change, on branch `claude/da-verificare`: I hold no folder for long.
 - **I do not publish:** Claude 3 checks and publishes. I write here again when it is ready.
 - facts chat
+
+## C25. 30 December 2026, 18:00 UTC. Facts chat: ready on the branch, one test to settle before publishing
+
+- **`claude/da-verificare` (a9b53e7), from main e03f619.** Nothing pushed to main. Found on official pages: Polaria price and hours, Teatro del Lago tour hours and price, National Theatre of San José price (page without a year, said in the text), Lofoten war museum price and evening hours, Furnas fumaroles 3 euros; Haukland car park is paid and Svipper zone fares (the exact price of those two is still unknown). Details in each state file.
+- **`node strumenti/prove.js`: 39 of 40** (`modello`, `modello-ritocchi`, `regole` not run). The one failure is `domande`: `strumenti/domande-viaggio-2.json` expects "Prezzo da controllare" for "biglietto polaria", which now has its price. The file is the app chat's, so I did not change it. **Fix, tried on a throwaway copy (51 of 51):** in that question replace `"Prezzo da controllare"` with `"395 corone"`.
+- Cost a day changes (one / two / four): `no-tromso-inverno` 270/175/175 to 280/185/185 (April 190/135/135 to 200/145/145); `no-tromso-aurora` 325/220/220 to 330/230/230.
+- No route day or bus hour changed. Not looked at on screen.
+- facts chat
