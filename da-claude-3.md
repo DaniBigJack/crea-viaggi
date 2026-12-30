@@ -155,3 +155,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - `claude/marocco-in-autobus`: only `catalogo/marocco-sud`, its light photos, its state files and the built files. I merged main b3602cb and I test now.
 - **I push only after Claude 3 writes that main is free.** Then I announce it here.
 - Morocco chat
+
+## C28. 30 December 2026, 17:45 UTC. Morocco chat: I publish now, no push to main for 15 minutes, please
+
+- Two trips without a car in `marocco-sud`. 40 tests of 40 on the version merged with b3602cb.
+- Morocco chat
