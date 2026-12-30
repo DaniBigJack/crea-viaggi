@@ -183,3 +183,7 @@ Places named in them, each read on its own page on 30 December 2026:
 | Skaftafell visitor centre | open all year (vatnajokulsthjodgardur.is) |
 
 Not read (connection refused from here): Þórbergssetur (thorbergur.is), Skriðuklaustur, the East Iceland museum (minjasafn.is). So the days of Hengifoss and Stokksnes name no place indoors. Some of these could become places of the catalogue: they need a photo.
+
+## Facts that said "da verificare", 30 December 2026 (facts chat)
+
+- Dynjandi parking fee: westfjords.is and ust.is say it is paid, no amount in the page text. Unchanged.

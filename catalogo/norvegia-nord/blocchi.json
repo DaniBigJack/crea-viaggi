@@ -29,18 +29,19 @@
       "difficulty": 1,
       "wild": 1,
       "cost_eur": 0,
-      "cost_note": "La passeggiata è gratuita. Il prezzo del museo della guerra non è stato trovato.",
+      "cost_note": "La passeggiata è gratuita. Il museo della guerra costa 150 corone, circa 14 euro (50 dai 7 ai 15 anni).",
       "optional": false,
       "weather": false,
-      "text": "Il paese più grande delle Lofoten: 4.500 abitanti, un porto pieno di barche e montagne appena dietro le case. Al parco di Langåsen, gratuito e sempre aperto, c'è una piccola copia della famosa «capra» di roccia. Vicino all'attracco dei battelli c'è anche il museo della guerra: orari da controllare.",
+      "text": "Il paese più grande delle Lofoten: 4.500 abitanti, un porto pieno di barche e montagne appena dietro le case. Al parco di Langåsen, gratuito e sempre aperto, c'è una piccola copia della famosa «capra» di roccia. Vicino all'attracco dei battelli c'è il museo della guerra: dal 16 agosto al 31 dicembre 2026 apriva solo la sera, 18:30-22:15.",
       "photo": "svolvaer",
       "art": "porto",
       "chapter": "svolvaer",
       "level": "researched",
       "sources": [
-        "https://en.wikivoyage.org/wiki/Lofoten"
+        "https://en.wikivoyage.org/wiki/Lofoten",
+        "https://www.museumnord.no/en/our-venues/lofoten-war-memorial-museum/"
       ],
-      "checked_at": "2026-12-25",
+      "checked_at": "2026-12-30",
       "open": "any",
       "car_free": true
     },
@@ -329,10 +330,10 @@
       "difficulty": 1,
       "wild": 2,
       "cost_eur": 0,
-      "cost_note": "La spiaggia è gratuita. Prezzo del parcheggio non trovato.",
+      "cost_note": "La spiaggia è gratuita. Il parcheggio si paga: prezzo non trovato.",
       "optional": false,
       "weather": false,
-      "warning": "È un'area protetta: si parcheggia solo negli spazi segnati. L'acqua è fredda anche d'estate. Il parcheggio può essere a pagamento: prezzo non trovato.",
+      "warning": "È un'area protetta: si parcheggia solo negli spazi segnati. L'acqua è fredda anche d'estate. Il parcheggio è a pagamento, al parchimetro o con l'app EasyPark (zona 49710): prezzo non trovato.",
       "text": "Sabbia chiara e acqua verde tra le montagne: per il giornale norvegese Dagbladet è la spiaggia più bella del Paese. Si cammina sulla riva, ci si siede al caffè e si guarda la luce che cambia. Ci sono circa 100 parcheggi e servizi aperti tutto l'anno.",
       "photo": "haukland",
       "art": "spiaggia",
@@ -340,9 +341,10 @@
       "level": "researched",
       "sources": [
         "https://www.nasjonaleturistveger.no/en/routes/lofoten/hauklandstranda/",
-        "https://en.wikivoyage.org/wiki/Lofoten"
+        "https://en.wikivoyage.org/wiki/Lofoten",
+        "https://www.vestvagoy.kommune.no/miljo-og-infrastruktur/parkering/parkeringsplasser/"
       ],
-      "checked_at": "2026-12-25",
+      "checked_at": "2026-12-30",
       "open": "light"
     },
     {
@@ -851,21 +853,23 @@
       "duration_h": 1.5,
       "difficulty": 1,
       "wild": 1,
-      "cost_eur": null,
-      "cost_note": "Prezzo da controllare: non trovato su una pagina aperta da noi.",
+      "cost_eur": 37,
+      "cost_note": "395 corone, circa 37 euro; 220 corone dai 3 ai 15 anni (sito di Polaria, dicembre 2026).",
       "optional": false,
       "weather": false,
-      "warning": "Orari da controllare prima. Nelle vasche le foche vivono in cattività: c'è chi preferisce non andarci.",
+      "warning": "Nelle vasche le foche vivono in cattività: c'è chi preferisce non andarci. Il 24 dicembre chiude alle 16, il 17 maggio apre alle 12.",
       "text": "Un edificio che sembra una fila di lastre di ghiaccio cadute l'una sull'altra. Dentro ci sono l'acquario più a nord del mondo, le foche barbate, un cinema panoramico e la vita sulle isole Svalbard. È al caldo, a pochi passi dal centro: perfetto con il brutto tempo.",
       "photo": "polaria",
       "art": "molo",
       "chapter": "polaria",
       "level": "researched",
+      "open": ["10:00", "15:30"],
       "sources": [
         "https://en.wikipedia.org/wiki/Polaria",
-        "https://en.wikivoyage.org/wiki/Troms%C3%B8"
+        "https://en.wikivoyage.org/wiki/Troms%C3%B8",
+        "https://polaria.no/en/practical-information/"
       ],
-      "checked_at": "2026-12-25",
+      "checked_at": "2026-12-30",
       "car_free": true
     },
     {

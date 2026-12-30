@@ -30,7 +30,7 @@ Good to know:
 - **Left empty:** `ma-ouzoud` (organised tour), `ma-imlil` and `ma-souss-massa` (the hour is the guide's), `ma-telouet` and `ma-tamnougalt` (a ticket, no hours found), `ma-atlas-studios` and `ma-amridil` (search results disagree, their pages do not open here), `ma-rissani` and `ma-tiznit` (souks, no hours), `ma-taroudant` (a town, not open country).
 - **`ma-erg-chebbi` is for the sunset:** `open: "sunset"` since 29 December 2026 (`"light"` would end the visit before it).
 
-## Two trips without a car, 30 December 2026 (branch `claude/marocco-in-autobus`, waiting for Daniele's yes)
+## Two trips without a car, online since 30 December 2026, with Daniele's yes
 
 `ma-autobus-oceano` (8 days) and `ma-autobus-due-settimane` (13 days): Marrakech and Essaouira by bus, effort 1, about 65 euros a day each for two people. Months 1, 3, 4, 5, 10, 11, 12. June to September are out (average highest 33 to 38 degrees in Marrakech); February is out like in the car trips (Ramadan, and we have not read the bus hours in Ramadan).
 

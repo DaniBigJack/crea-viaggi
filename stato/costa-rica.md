@@ -249,3 +249,8 @@ Measured with A, B and D: 101 answers helped, 87 now have three trips, 5 no long
 - Indoors at La Fortuna: Don Juan coffee and cacao tour, "protected by a glass roof over the foot trails", 10:00 and 14:00, 2 hours (arenal.net, a tour seller, read on 30 December 2026). **Price, address and how to get there not read** (donjuancoffeetour.com did not open): the text says to book, and without a car to ask how to arrive.
 - Manuel Antonio: the ticket has an entry time (manuelantonionationalpark.net, not the official site), so the plan is to go in the rain and not to wait.
 - Read again: Místico still lets people in from 6:00 to 15:50. cataratalafortuna.com gives no hours and says nothing about rain.
+
+## Facts that said "da verificare", 30 December 2026 (facts chat)
+
+- Found: National Theatre guided visit 3,500 CRC for foreigners (teatronacional.go.cr/Visitenos/turismo, page says "27 July", no year; said so in the text). Not in the cost.
+- Not tried again (tried on 29 and 30 December): shuttle prices, Monteverde, waterfall opening hour. Orosi museum: no official page looked for.
