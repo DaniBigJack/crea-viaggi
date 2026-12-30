@@ -102,7 +102,12 @@ Good to know:
 - **`"light"`, our judgement:** open country beside a road or on a trail, no gate and no ticket in the text or in the source: `no-svandalsfossen`, `no-allmannajuvet` (the outside; the mine only with the tours at 10:30 and 13:30), `no-voringsfossen`, `no-aurlandsfjellet`, `no-boyabreen`, `no-lovatnet`, `no-briksdalsbreen`, `no-videfossen`, `no-flydalsjuvet`, `no-ornesvingen`, `no-gudbrandsjuvet`, `no-trollstigen`.
 - **Left empty:** `no-nigardsbreen` (the boat "commutes continuously", the page has no first and last hour); `no-loen-skylift` (the official page has the hours only until Easter 2027: 10:00 to 19:00 or later; the summer ones are not there yet: read again in April).
 - **Geiranger boat, hours of the trips corrected on 29 December 2026, with Daniele's yes:** 14:30 is now 13:30, 10:00 is 9:00 (and Flydalsjuvet after it 10:45), 10:30 is 11:15. They are the departures from 19 May to 30 September 2027. A trip that starts in the last days of September can be at Geiranger in October, when the boats leave at 10:00, 12:15 and 14:30: no hour is right in both seasons, so the `warning` has both lists. The 9:00 of `open` is not true from 1 to 18 May: the trips with this boat start in June. Only `no-fiordi-piano` can add it by hand in May, and there the app proposes 13:00 or 10:30, as before; the `warning` has the real departures.
+- **30 December 2026, hours chat:** nothing new. en.loenskylift.no gives hours only until Easter 2027; jostedal.com still says that the glacier boat has no timetable.
 
 ## Rain plans, 30 December 2026
 
 7 days (and 2 days in variants) have the rain added to their `plan_b`: what was written before stays. That the boats of the Nærøyfjord have indoor lounges with large windows: norwaysbest.com, fjord cruise Nærøyfjord, read on 30 December 2026; the same page says the company may change boat for weather. The railway museum of Flåm was already named in the catalogue; its hours were not read.
+
+## Facts that said "da verificare", 30 December 2026 (facts chat)
+
+- Briksdalsbreen parking and troll car: briksdalsbre.no robots.txt answers 429: stopped. Unchanged.

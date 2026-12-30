@@ -16,7 +16,9 @@ Asked by Daniele on 25 December 2026 ("Fix the prices"), after a review of all t
 
 **Checked and left as it was:** Vik. **Not looked at again:** Reine, Los Cristianos, Rovaniemi at Christmas.
 
-**Still without any figure**, because the fee for leaving the car in another town is unknown: `no-fiordi-grande-traversata`, `no-bergen-alesund`, `no-fiordi-piano`, `no-fiordi-due-settimane`, `nz-alpi-e-fiordi`. The rest of their costs is ready in `strumenti/prezzi.json`. Still counted as zero, and the app says so: `no-otternes`, `no-polaria`, `cr-terme`, `pl-cimitero`, `mx-bacalar`, `mx-traghetto-isla-mujeres`, four small fees in Morocco.
+**Still without any figure**, because the fee for leaving the car in another town is unknown: `no-fiordi-grande-traversata`, `no-bergen-alesund`, `no-fiordi-piano`, `no-fiordi-due-settimane`, `nz-alpi-e-fiordi`. The rest of their costs is ready in `strumenti/prezzi.json`. Still counted as zero, and the app says so: `no-otternes`, `cr-terme`, `pl-cimitero`, `mx-bacalar`, `mx-traghetto-isla-mujeres`, four small fees in Morocco.
+
+**30 December 2026:** Polaria has its price (37 euros), so `no-tromso-inverno` and `no-tromso-aurora` go up 5 to 10 euros a day: figures in `stato/norvegia-nord.md`. The table below is of 26 December.
 
 **To read again:** the page of the mine in February 2027 (it does not show the prices from March yet). Most pages were read only through a web search, because this network does not open them.
 

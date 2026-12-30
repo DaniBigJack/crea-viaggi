@@ -108,3 +108,7 @@ A 14 day route is not made: Slovenia alone does not fill it well by bus.
 **Closed to this network or refused, not got around:** potniski.sz.si (403), vogel.si, promet.bohinj.si, tdbohinj.si, blejski-grad.si, loski-muzej.si, park-skocjanske-jame.si, portoroz.si, kpss.si, dujpp.si, gov.si, meteo.arso.gov.si, nuk.uni-lj.si, triesteairport.it, thumb.wikimedia.org. vintgar.si, nomago.si and some pages of bohinj.si showed a robot check after the first pages: left alone. The search form of ap-ljubljana.si refuses programs; its public pages for each line open.
 
 **28 December 2026, also closed to the network:** arriva.si, ap-ljubljana.si, postojnska-jama.eu, goopti.com, flixbus, rome2rio.com, www.flickr.com, thumb.wikimedia.org. **Wikimedia:** 429 after two scripts of ours ran at the same time; later `upload.wikimedia.org` answered 429 "does not comply with our robot policy" (it wants a contact in the program's name, which we do not give). Left alone.
+
+## Facts that said "da verificare", 30 December 2026 (facts chat)
+
+- Trieste airport-Ljubljana bus hours: triesteairport.it/en/autobus/ and Nomago's page show no timetable (search tool only). Unchanged.

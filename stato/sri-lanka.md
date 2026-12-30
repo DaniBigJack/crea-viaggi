@@ -110,6 +110,7 @@ The three routes are among the proposals in 2,319 answers and first in 898 (with
 ## Opening hours in `open`, 29 December 2026
 
 `lk-ruwanwelisaya`, `lk-jetavana` and `lk-abhayagiri` stay empty: the hours in search results disagree, and ccf.gov.lk, ouratravel.com and amazinglanka.com are closed to this network.
+- **30 December 2026, hours chat:** ccf.gov.lk tried once, the connection is reset: the three stupas stay empty.
 
 ## Plan B of `lk-treno-e-leopardi`, day 5, 30 December 2026
 
