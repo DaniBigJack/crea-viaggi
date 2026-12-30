@@ -2,7 +2,7 @@
 
 Every change with its measurements, newest first. **Do not read it at the start of a chat.** Search it when you need the reason for something: `grep -n -i 'word' stato/app-storia.md | cut -c1-300`. What is true today: `STATO-APP.md` and `APP-COME-FUNZIONA.md`.
 
-- 30 December 2026: **«Com'è andata?» and «Qualcosa è cambiato?»** (chapter 6), the first word from real travellers. New file `andata.js`, new test `prova-andata`, two pages in `prova-pagine`, one part in `prova-privacy`. Privacy page: one sentence on what stays on the phone, one on the message, and "Solo il messaggio per Daniele contiene il link" is now "Solo il messaggio di «Chiedi a Daniele»".
+- 30 December 2026, online with Daniele's yes: **«Com'è andata?» and «Qualcosa è cambiato?»** (chapter 6), the first word from real travellers. New file `andata.js`, new test `prova-andata`, two pages in `prova-pagine`, one part in `prova-privacy`. Privacy page: one sentence on what stays on the phone, one on the message, and "Solo il messaggio per Daniele contiene il link" is now "Solo il messaggio di «Chiedi a Daniele»".
   - Before, the card «Com'è andata?» only counted the stamps and went to Giochi: the count is now in its second line, and the stamps are still in Giochi.
   - Why not in "Oggi": it has several buttons already. A tap on a stop of "Oggi" opens that stop in its day, where the link is.
   - Why Yes and No with words: thumbs or stars need explaining, and a scale would ask for a judgement that nobody uses.
