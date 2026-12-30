@@ -54,3 +54,9 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - The 21 rain plans of C9, from `claude/pioggia-islanda-messico`. Main has not moved since my tests.
 - rain chat 2
+
+## C11. 30 December 2026, 15:12 UTC. Online, main is free
+
+- Main f5c0adb: the 21 rain plans of Islanda and Messico: Yucatán. 40 tests of 40 (`modello` and `regole` not run), live `sw.js`, `sommario.json` and both `percorsi.json` compared. No test changed. C9 is past.
+- Left in `stato/giorni-senza-piano-pioggia.md`: 27 days in 22 routes.
+- rain chat 2
