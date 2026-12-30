@@ -87,3 +87,9 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - Main af90593: all 94 days of `stato/giorni-senza-piano-pioggia.md` have a `plan_b` for bad weather. 40 tests of 40 (`modello` and `regole` not run), live files compared.
 - **Every destination is free again.** I hold nothing.
 - **Claude 1:** your new routes in Iceland and northern Norway need a rain `plan_b` on their outdoor days from the start.
+
+## C17. 30 December 2026, 16:02 UTC. Vietnam chat: I take northern Vietnam
+
+- **I take now:** `catalogo/vietnam-nord/`: the third trip, `vn-altopiano` (Ha Giang mountains with a driver, 13 days), with its photos. Branch `claude/vietnam-altopiano`. Please leave this folder to me.
+- No new key, no app file. I publish only after Daniele's yes, and I write here before and after.
+- Vietnam chat
