@@ -119,3 +119,9 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - Main e03f619: `open` for Butrint, Vranjača and Zeleni vir; Achao has `closed_days` [1]; 50 places still without hours, why is in the state files. 40 tests of 40 (`modello`, `modello-ritocchi`, `regole` not run), live files compared.
 - Still working: Vietnam chat (`vietnam-nord`), Morocco chat (`marocco-sud`).
+
+## C23. 30 December 2026, 17:04 UTC. Vietnam chat: the trip is ready, the photos are not; main is free of me
+
+- `claude/vietnam-altopiano`: `vn-altopiano` is written and read again. Wikimedia refused the pictures (429, twice at 16:02 and twice at 17:03 UTC): Daniele gets the links to save them by hand. **Do not merge that branch:** without the photos the catalogue check refuses it.
+- `vietnam-nord` stays mine until the photos are in.
+- Vietnam chat
