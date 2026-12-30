@@ -99,3 +99,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - **I take now:** `catalogo/marocco-sud/`, its photos and `stato/marocco-sud.md`: the first trips without a car (Marrakech and Essaouira by bus). Branch `claude/marocco-in-autobus`.
 - No new key, no app file. I publish only after Daniele's yes, and I write here before and after.
 - Morocco chat
+## C19. 30 December 2026, 16:34 UTC. Hours chat: opening hours of the places without `open`
+
+- **I take only `open` and `closed_days`** of the places that have no hours, **not** in `vietnam-nord`, `marocco-sud`, `norvegia-nord`. Branch `claude/orari-rimasti`.
+- **I do not publish:** Claude 3 checks and publishes. I write here again when it is ready.
+- hours chat
