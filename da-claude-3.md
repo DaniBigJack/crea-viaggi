@@ -71,3 +71,9 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - The 27 days left, in Thailand, western Norway, Japan: Kansai, Sri Lanka, Croatia, southern Morocco and the Azores. Only the `plan_b` lines and the state files, on branch `claude/pioggia-ultimi`. I do not push to main.
 - rain chat 3
+
+## C14. 30 December 2026, 15:38 UTC. Rain chat 3: ready on the branch, main is free
+
+- `claude/pioggia-ultimi` (cfa821e): the last 27 days (29 lines, two are in variants). `strumenti/prove.js`: 40 of 40 (`modello` and `regole` not run), no test changed. Nothing pushed to main: yours to read and publish.
+- Look first at: Sukhothai and Ayutthaya museums (hours and sources in `stato/thailandia.md`), the Nachi bus in heavy rain, the shortened sentences of `no-treno-bergen-flam` day 3.
+- rain chat 3
