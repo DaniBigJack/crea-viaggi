@@ -54,7 +54,7 @@ Write down the link, the phone and what is on the screen. Then run the tests of 
 | «Cambia qualcosa»: a strange change, a false sentence, nothing found | `modifiche.js`, `controlla.js`; the box is `cambia.js`; in a created trip `giorni.js` | `prova-modifiche`, `prova-giorni`, `prova-pagine 'ambia'`, `prova-pagine 'già creato'` | 1 |
 | Wishes («Che cosa ti piace?»): a trip says it has the sea and has not, or the other way round | `GENERI`, `voglia()` in `abbina.js`; the category in the catalogue | `prova-voglie`, `prova-pagine 'desideri'` | 1 |
 | «Raccontaci il viaggio»: a sentence read badly, a wrong answer on the page to check | `racconto.js` (reading), `verifica.js` (page), `servizio/parole/worker.js` (AI) | `prova-racconto`, `prova-contrari`, `prova-pagine 'Racconta'`, `prova-servizio` | 1 |
-| «Che cosa cambieresti?»: a sentence changes the wrong thing, a place left out comes back | `ritocchi.js` (reading), `cambia()` in `crea.js`, `lascia()` in `abbina.js` | `prova-ritocchi`, `prova-pagine 'cambieresti'` | 1 |
+| «Che cosa cambieresti?»: a sentence changes the wrong thing, a place left out comes back | `ritocchi.js` (reading, `chiedere()` for the AI), `cambia()` in `crea.js`, `lascia()` in `abbina.js`, `servizio/parole/worker.js` (AI) | `prova-ritocchi`, `prova-servizio`, `prova-pagine 'cambieresti'` | 1 |
 | A trip from a link does not open | `loader.js` (the messages), `database.js`, `viaggi.js`; the route in the catalogue | `prova-pagine`, `prova-vecchi` | 3, 9 |
 | "Non riesco…" when a trip is created | `database.js`, the rules in the console, the date of the phone | `prova-regole` | 9 |
 | Wrong day, place or bed | the catalogue first (`percorsi.json`, `blocchi.json`), then `componi.js` | `prova-componi` | 3 |

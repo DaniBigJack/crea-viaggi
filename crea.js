@@ -28,8 +28,8 @@ const cambi = {};      // «Cambia qualcosa»: per ogni viaggio i cambi accettat
 const varianti = {};   // "Altro aeroporto?": la variante scelta per ogni viaggio. Manca = com'è scritto
 try { r = JSON.parse(localStorage.getItem(K)) || {}; chi = JSON.parse(localStorage.getItem(K_CHI)) || {}; } catch (e) {}
 if (!window.RACCONTA) delete r.voglie;   // i desideri nascono con «Raccontaci il viaggio»: finché è spento non contano, nemmeno se sono rimasti da una prova
-let esito = '';   // che cosa ha fatto l'ultima frase di «Che cosa cambieresti?»: vale finché non si cambia altro
-const salva = () => { esito = ''; try { localStorage.setItem(K, JSON.stringify(r)); } catch (e) {} };
+let esito = null;   // che cosa ha fatto l'ultima frase di «Che cosa cambieresti?»: vale finché non si cambia altro
+const salva = () => { esito = null; try { localStorage.setItem(K, JSON.stringify(r)); } catch (e) {} };
 
 const R = () => cat.regole.matching;
 const FATICA = ['Per tutti', 'Passeggiate facili', 'Mezza giornata a piedi o in acqua', 'Impegnativo', 'Molto impegnativo'];
@@ -271,7 +271,15 @@ const TUTTE = '<p class="mete"><b>Sai già dove andare?</b> <a class="btn sec" h
 // Chi ha già le sei risposte non passa più dalla prima domanda, dov'è il riquadro: ci arriva da qui (verifica.js)
 const racconta = () => window.RACCONTA ? '<p class="rc-via"><a class="btn sec" href="#racconta">Racconta con parole tue</a></p>' : '';
 // «Che cosa cambieresti?» (ritocchi.js): una frase scritta guardando le proposte cambia le risposte, e i viaggi si rifanno subito. Quello che si è capito si vede, e si rimette com'era con un tocco. La frase resta sul telefono e non si salva
-const ritocca = () => (window.RACCONTA ? `<form class="ritocca"><label for="rt-t">Che cosa cambieresti?</label><div class="rt"><input id="rt-t" type="text" maxlength="200" autocomplete="off" enterkeyhint="go" placeholder="Meno caro, più mare"><button class="btn" type="submit">Cambia</button></div></form>` : '') + (prima || esito ? `<div class="nota rte" role="status" tabindex="-1">${annulla()}${esito}</div>` : '');
+const ritocca = () => (window.RACCONTA ? `<form class="ritocca"><label for="rt-t">Che cosa cambieresti?</label><div class="rt"><input id="rt-t" type="text" maxlength="200" autocomplete="off" enterkeyhint="go" placeholder="Meno caro, più mare"${window.PAROLE_AI ? ' aria-describedby="rt-n"' : ''}><button class="btn" type="submit">Cambia</button></div>${window.PAROLE_AI ? '<p class="small mute" id="rt-n">Se serve la legge un\'intelligenza artificiale: non scrivere nomi o dati personali.</p>' : ''}</form>` : '') + (prima || esito ? `<div class="nota rte" role="status" tabindex="-1">${annulla()}${esitoHTML()}</div>` : '');
+// Sotto la frase. ai: '' = non serve, 'aspetta', 'fatto', 'no' = non ha risposto. offerte: i cambi che l'AI ha capito: si fanno solo toccandoli
+const PIU = { mare: 'Più mare', natura: 'Più natura', citta: 'Più città', cammini: 'Più cammini', guida: 'Guidare meno', senza: 'Solo senza auto', altri: 'Altri viaggi' }, VERSO = { budget: ['Spendere meno', 'Spendere di più'], clima: ['Più fresco', 'Più caldo'], selvaggio: ['Più comodo', 'Più selvaggio'], fatica: ['Meno fatica', 'Più movimento'] };
+function esitoHTML() {
+  if (!esito) return ''; const { cambiato, uguali, T, dubbi, ai, offerte, presa } = esito, L = [...T], q = k => Q.find(y => y.k === k);
+  if (offerte.length) L.push(`${cita(offerte)}: ${offerte.length > 1 ? 'forse cerchi una di queste cose?' : 'forse cerchi questo?'} <span class="row">${offerte.map((o, i) => `<button class="btn sec" type="button" data-offerta="${i}">${esc(PIU[o.k] || VERSO[o.k]?.[o.v > 0 ? 1 : 0] || maiu(q(o.k).s(o.w)))}</button>`).join('')}</span>`);
+  else if (dubbi.length && ai !== 'aspetta' && !presa) L.push(`Non abbiamo capito: ${cita(dubbi)}.`);
+  return `${cambiato || ai === 'aspetta' ? '' : `<p><b>Non è cambiato ${offerte.length ? 'ancora ' : ''}niente.</b>${L.length ? '' : ' Prova con «più corto» o «più mare».'}</p>`}${uguali ? '<p>I viaggi restano gli stessi.</p>' : ''}${L.length ? `<ul>${L.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}${ai === 'aspetta' ? '<p>Leggiamo meglio quello che hai scritto…</p>' : ''}`;
+}
 const ancora = () => window.RACCONTA ? '<p class="rc-via row"><button class="btn sec" type="button" data-ritocca>Che cosa cambieresti?</button><a class="btn ghost" href="#racconta">Racconta un altro viaggio</a></p>' : '';
 // Quello che si è lasciato fuori resta scritto, e si rimette
 function fuori() {
@@ -294,11 +302,26 @@ function cambia(frase) {
   // In forse: si chiede, e si risponde con un tocco
   const forse = x.forse.flatMap(f => (f.tra || [Math.min(q(f.k).v.at(-1)[0], Math.max(0, n[f.k] + f.verso * (f.k === 'giorni' ? 2 : 1)))]).filter(w => w !== n[f.k] && q(f.k).v.some(([z]) => z === w)).slice(0, 3).map(w => ({ ...f, w })));
   if (forse.length) T.push(`${cita(forse)}: ${forse.length > 1 ? 'quale vuoi?' : 'lo cambiamo?'} <span class="row">${forse.map(f => `<button class="btn sec" type="button" data-cambi="${esc(JSON.stringify({ [f.k]: f.w }))}">${esc(maiu(q(f.k).s(f.w)))}</button>`).join('')}</span>`);
-  if (x.dubbi.length && !x.domanda) T.push(`Non abbiamo capito: ${cita(x.dubbi)}.`);
   if (cambiato) { prima = v; chiPrima = null; r = n; posti.proposte = 0; }
   if (Object.keys(gente).length) { chi = { ...chi, ...gente }; salvaChi(); }
-  salva(); esito = `${cambiato ? '' : `<p><b>Non è cambiato niente.</b>${T.length ? '' : ' Prova con «più corto» o «più mare».'}</p>`}${cambiato && proponi().map(o => o.id).join() === viste.map(o => o.id).join() ? '<p>I viaggi restano gli stessi.</p>' : ''}${T.length ? `<ul>${T.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}`; if (!cambiato) prima = null;
-  proposte(); const e = box.querySelector('.rte'); e.focus({ preventScroll: true }); if (e.getBoundingClientRect().bottom > innerHeight) e.scrollIntoView({ block: 'center' });
+  const chiesta = window.PAROLE_AI && navigator.onLine !== false ? Ritocchi.chiedere(x, { cat, r, frase }) : null;
+  salva(); const io = esito = { cambiato, uguali: cambiato && proponi().map(o => o.id).join() === viste.map(o => o.id).join(), T, dubbi: x.domanda ? [] : x.dubbi, ai: chiesta ? 'aspetta' : '', offerte: [], presa: false }; if (!cambiato) prima = null;
+  proposte(); mostraEsito(); if (chiesta) chiediRitocchi(chiesta, io);
+}
+const mostraEsito = () => { const e = box.querySelector('.rte'); e.focus({ preventScroll: true }); if (e.getBoundingClientRect().bottom > innerHeight) e.scrollIntoView({ block: 'center' }); };
+// L'AI, solo per i pezzi che il telefono non ha capito (chiedere() in ritocchi.js). Risponde con una domanda da toccare. Se intanto si è cambiato altro, o si è scritta un'altra frase, la risposta non serve più
+async function chiediRitocchi(q, io) {
+  try {
+    const x = await fetch(window.PAROLE_AI, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(15000), body: JSON.stringify({ tipo: 'ritocchi', ...q }) });
+    if (!x.ok) throw new Error('AI ' + x.status); const j = await x.json(); if (!j?.cambi) throw new Error('AI: risposta non leggibile');
+    const viste = proponi(); io.offerte = Ritocchi.offerte(q, j.cambi).map(o => ({ ...o, w: Ritocchi.applica(r, Ritocchi.daOfferta(o), { giorni: R().days, viste }).r[o.k] })).filter(o => PIU[o.k] || o.w !== r[o.k] || A.libere(r).includes(o.k)); io.ai = 'fatto';
+  } catch (e) { console.warn(e); io.ai = 'no'; }
+  const e = box.querySelector('.rte'); if (esito === io && e) e.innerHTML = annulla() + esitoHTML();
+}
+// Un tocco fa quel cambio, e le altre offerte restano. «Rimetti com'era» torna a prima della frase
+function prendiOfferta(i) {
+  const io = esito, o = io.offerte[i], era = io.cambiato || io.presa ? prima : { ...r }; r = Ritocchi.applica(r, Ritocchi.daOfferta(o), { giorni: R().days, viste: proponi() }).r;
+  salva(); prima = era; chiPrima = null; posti.proposte = 0; esito = { ...io, cambiato: true, presa: true, uguali: false, offerte: io.offerte.filter(y => y !== o) }; proposte(); mostraEsito();
 }
 box.addEventListener('toggle', e => { if (e.target.classList.contains('filtri')) aperti = e.target.open; }, true);
 document.addEventListener('submit', e => { if (!e.target.classList.contains('ritocca')) return; e.preventDefault(); const t = e.target.querySelector('input'), v = t.value.trim(); v ? cambia(v) : t.focus(); });
@@ -754,6 +777,7 @@ document.addEventListener('click', e => {
   else if (b.dataset.quando) { const y = scrollY; quando = Number(b.dataset.quando); mete(); scrollTo(0, y); box.querySelector('[data-quando][aria-pressed=true]').focus({ preventScroll: true }); }
   else if (b.dataset.vai) location.hash = b.dataset.vai;
   else if (b.dataset.cambi) { prima = { ...r }; chiPrima = null; const x = JSON.parse(b.dataset.cambi); for (const k in x) r = A.chiudi(r, k); Object.assign(r, x); salva(); posti.proposte = 0; if (b.dataset.apri) location.hash = 'viaggio-' + b.dataset.apri; else proposte(); }
+  else if (b.dataset.offerta) prendiOfferta(+b.dataset.offerta);
   else if (b.dataset.rimetti) { prima = { ...r }; chiPrima = null; r.via = b.dataset.rimetti === 'viaggi' ? r.via.filter(id => cat.destinazioni.some(D => D.id === id)) : r.via.filter(id => id !== b.dataset.rimetti); if (!r.via.length) delete r.via; salva(); proposte(); }
   else if ('ritocca' in b.dataset) { const t = box.querySelector('#rt-t'); t.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); t.focus({ preventScroll: true }); }
   else if ('date' in b.dataset) { const f = box.querySelector('[data-parti]'), t = f.querySelector('h2'); f.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); t.tabIndex = -1; t.focus({ preventScroll: true }); }

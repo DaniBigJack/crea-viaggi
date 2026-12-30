@@ -137,5 +137,9 @@
 ["più o meno va bene", {}],
 ["né più né meno di così", {}],
 ["non cambiare niente", {}],
-["ma siete sicuri che a maggio sia aperto?", {}]
+["ma siete sicuri che a maggio sia aperto?", {}],
+["mio fratello è rimasto al verde ma lui non viene", {}],
+["che barba, già visti mille volte su instagram", {"altri": true}],
+["che noia la mia suocera", {}],
+["un viaggio immersi nel verde, più verde", {"voglie": ["natura"], "selvaggio": ["su", null]}]
 ]

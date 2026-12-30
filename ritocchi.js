@@ -1,5 +1,5 @@
 // «Che cosa cambieresti?»: una frase scritta guardando le proposte ("belli, ma meno cari e non in Albania") diventa cambi alle risposte di adesso. Solo testo: la pagina è in crea.js, i viaggi li sceglie abbina.js.
-// Legge il telefono, senza rete e senza AI. Le parole che confrontano ("più corto", "troppo caro") si leggono qui; le risposte dette per intero ("10 giorni ad agosto") le legge racconto.js.
+// Legge il telefono, senza rete e senza AI; quello che non capisce crea.js può chiederlo al servizio (chiedere() e offerte(), in fondo), che propone e non cambia niente. Le parole che confrontano ("più corto", "troppo caro") si leggono qui; le risposte dette per intero ("10 giorni ad agosto") le legge racconto.js.
 // Non indovina: quello che può voler dire due cose torna in forse, come domanda, e non cambia niente. Prove: strumenti/prova-ritocchi.js. Una frase vera che va storta si aggiunge prima lì.
 (function (root) {
   const R = root.Racconto || require('./racconto.js'), P = root.Parole || require('./parole.js');
@@ -48,7 +48,7 @@
   const PIU = '(?:piu|anche|aggiung\\w+|mett\\w+(?:ci)?|con|(?:manca)(?:no)?|vorre\\w+|vogli\\w+|vogliam\\w+|pref\\w+|qualche|un po(?:\'|co)?(?: piu)?(?: di)?|magari|almeno|mi va|ci va|serve|voglia di|dove c\'e|dove si puo|poc[oaih]+|solo|tutto)', ARTICOLI = '(?: (?:\\d|due|tre|o|quattro|paio|di|del|della|dell\'|dei|delle|il|la|l\'|i|le|lo|un|una|un po(?:\'|co)?|po(?:\'|co)?|qualche|giorn[oi]|bel|bella|belle|bei|piu|al|alla|in|tanto|tanta|tante|tanti|fare|vedere|visitare|qualcosa|anche|e|po\'|una bella|un bel|parte|tappa|tappe|giornata|giornate))*';
   const SI = Object.entries(COSE).map(([k, s]) => [k, new RegExp(`\\b${PIU}${ARTICOLI} ?(?:${s})\\b`, 'g')]), NO = Object.entries(COSE).map(([k, s]) => [k, new RegExp(`\\b(?:meno|al posto|invece|anziche|piuttosto che|niente|nessun\\w*|basta|tropp[oaie]|tolto|togli\\w*|via|senza|evit\\w+)${ARTICOLI} ?(?:${s})\\b|\\b(?:${s})(?: [a-z]+)? (?:in|di) meno\\b|\\b(?:${s}) (?:no|anche no|lasci\\w+(?: [a-z]+){0,2}|non (?:mi|ci) (?:interess\\w+|piac\\w+|va|vanno))\\b`, 'g')]);
   const E_POI = /^(?:,| e| o| ed| oppure)+(?: di| del| della| dei| delle| il| la| le| i| un po(?:'|co)? di| qualche| anche| piu)* ?/;
-  const ALTRI = /\b(?:cambia\w*(?: \w+){1,4} (?:proposte|viaggi|mete)|(?:fa\w+|mostra\w*|vedere|vediamo|proponi\w*|dammi|dacci|avete|hai|ci sono|ce ne sono|ne hai|ne avete|cerca\w*|vorre\w+|vogl\w+|prova\w*|trova\w*|passa\w*)(?: \w+){0,3} (?:altr[ioe]|divers[ioe]|qualcos'? ?altro|qualcosa di divers\w+)|(?:altr[ie]|nuov[ie]) (?:tre|viaggi|proposte|idee|opzioni|mete|posti|soluzioni|suggerimenti|alternative|possibilita|destinazioni)|qualcos'? ?altro|qualcosa di (?:completamente |totalmente |tutto )?(?:divers\w+|altro)|altro\?|altr[ie]$|alternative|(?:proposte|idee|mete|viaggi) (?:nuov|divers)[ie]|nessun[oa] (?:(?:dei|delle|di) (?:\d|tre|quest\w+|viaggi|proposte)|(?:mi|ci) \w+)|(?:non e che )?non (?:mi|ci) (?:convinc|piac|ispir|entusiasm|dic|attir)\w+|cambia\w* (?:tutto|proposte|viaggi|mete)|niente di (?:tutto )?(?:questo|questi|che)|(?:ne|che) (?:hai |avete )?altr[ie])\b/g;
+  const ALTRI = /\b(?:cambia\w*(?: \w+){1,4} (?:proposte|viaggi|mete)|(?:fa\w+|mostra\w*|vedere|vediamo|proponi\w*|dammi|dacci|avete|hai|ci sono|ce ne sono|ne hai|ne avete|cerca\w*|vorre\w+|vogl\w+|prova\w*|trova\w*|passa\w*)(?: \w+){0,3} (?:altr[ioe]|divers[ioe]|qualcos'? ?altro|qualcosa di divers\w+)|(?:altr[ie]|nuov[ie]) (?:tre|viaggi|proposte|idee|opzioni|mete|posti|soluzioni|suggerimenti|alternative|possibilita|destinazioni)|qualcos'? ?altro|qualcosa di (?:completamente |totalmente |tutto )?(?:divers\w+|altro)|altro\?|altr[ie]$|alternative|che (?:barba|noia|pizza|palle|mortorio)(?= *(?:[,.!]|$))|(?:proposte|idee|mete|viaggi) (?:nuov|divers)[ie]|nessun[oa] (?:(?:dei|delle|di) (?:\d|tre|quest\w+|viaggi|proposte)|(?:mi|ci) \w+)|(?:non e che )?non (?:mi|ci) (?:convinc|piac|ispir|entusiasm|dic|attir)\w+|cambia\w* (?:tutto|proposte|viaggi|mete)|niente di (?:tutto )?(?:questo|questi|che)|(?:ne|che) (?:hai |avete )?altr[ie])\b/g;
   // Chi parla del passato, di un altro o per ipotesi non sta chiedendo un cambio
   const PASSATO = /\b(?:l'anno scorso|anno scorso|l'altra volta|l'ultima volta|(?:l')?(?:estate|inverno|volta) scors[ao]|l'altr'anno|anni fa|una volta|quella volta|di solito|(?:era)(?:no)?|eravamo|avevamo|abbiamo (?:speso|fatto|guidato)|siamo stati|ero|(?:voleva)(?:no)?|(?:avevo|avevamo|avendo) (?:paura|timore)|temev\w+|pensav\w+|credev\w+|(?:fosse)(?:ro)?)\b/, UNO_SOLO = /\b(?:a |per )?(?:mi[ao]|nostr[ao]|su[ao]) (?:marit\w+|mogli\w*|ragazz\w+|compagn\w+|figli\w*|mamma|madre|padre|papa|suocer\w+|amic\w+|sorella|fratello|fidanzat\w+)\b/, NON_CONTA = /\bnon (?:e|sono|sembra\w*|mi (?:sembra\w*|pare)|ci (?:sembra\w*|pare)|importa|conta|interessa|fa niente|e un problema|e il problema|c'e problema)\b|\b(?:nessun|nn|non e un|non c'e) problem\w+|\bpazienza\b|\bchissenefrega\b/;
   const NEGA = /\b(?:non|nn|mica|nemmeno|neanche|neppure|senza|niente|mai|ne)(?: [a-z']+){0,3} $/;
@@ -101,6 +101,7 @@
 
     // ——— i confronti ———
     for (const [q, f] of REGOLE) for (const m of t.matchAll(q)) { const y = !m[0].includes('#') && f(m, r); if (y) metti(y, m.index, m.index + m[0].length); }
+    for (const m of t.matchAll(/\bal verde\b(?! (?:di|del|dei|degli))/g)) copri(m.index, m.index + m[0].length);   // il fratello al verde non vuole la natura
     for (const [k, q] of NO) for (const m of t.matchAll(q)) if (!m[0].includes('#')) { const p = PASSATO.test(t0.slice(...pezzo(m.index))); if (!p) x.voglieNo.push({ k, per: detto(m.index, m.index + m[0].length) }); copri(m.index, m.index + m[0].length); }
     for (const [k, q] of SI) for (const m of t.matchAll(q)) if (!m[0].includes('#')) {
       let z = m.index + m[0].length; metti({ voglie: [k] }, m.index, z);
@@ -147,6 +148,23 @@
     return { r: n, fermi };
   }
 
-  const api = { capisci, applica };
+  // ——— quello che resta, per l'AI ———
+  // Dopo una frase capita restano spesso solo code ("raga", "purtroppo"): si chiede solo se il pezzo dice qualcosa, perché le domande gratis del giorno sono di tutti. Partono i pezzi di frase dove c'è qualcosa di non capito (interi, da una virgola all'altra: "dopo mezz'ora" da solo non dice niente), senza i dati personali che si riconoscono, e quali cambi sono ancora aperti
+  const CODICI = ['budget', 'clima', 'selvaggio', 'fatica', 'giorni'], GUSTI = ['mare', 'natura', 'citta', 'cammini', 'guida'], DICE = s => piano(s).split(/[^a-z]+/).filter(w => w.length > 2 && !VUOTE.has(w)).length;
+  function chiedere(x, { cat, r, frase: vera = '' }) {
+    if (x.domanda || !x.dubbi.length) return null; const capito = !!(x.cambi.length || x.voglie.length || x.voglieNo.length || x.via.length || x.altri || x.senza || x.forse.length || x.mete.length || x.altro.length || x.persone || x.citta);
+    const L = capito ? x.dubbi.filter(d => DICE(d) > 2) : x.dubbi; if (!L.length || !capito && DICE(L.join(' ')) < 2) return null;
+    const detti = new Set([...x.cambi, ...x.gia, ...x.forse, ...x.voglie, ...x.voglieNo].map(y => y.k)), mancano = [...CODICI.filter(k => !detti.has(k)), ...GUSTI.filter(k => !detti.has(k) && !(r.voglie || []).includes(k)), ...(x.senza || r.senza ? [] : ['senza']), ...(x.altri || x.via.length ? [] : ['altri'])], P_ = [...new Set(L.flatMap(d => d.split(', ')).filter(d => DICE(d)))], righe = String(vera).split(/[.;:!?,\n]+|\s(?:ma|per\u00f2|pero)\s/i).map(c => c.trim()).filter(c => P_.some(d => c.includes(d))), frase = R.nascondi((righe.length ? righe : L).join(', '), cat).slice(0, 200);
+    return DICE(frase) ? { frase, mancano } : null;
+  }
+  // La risposta, ricontrollata: solo cambi chiesti, con parole che nella frase ci sono. Al massimo due
+  function offerte(q, cambi) {
+    const liscia = s => ' ' + piano(s).replace(/[^a-z0-9]+/g, ' ').trim() + ' ', F = liscia(q.frase);
+    return Object.entries(cambi && typeof cambi === 'object' ? cambi : {}).flatMap(([k, e]) => q.mancano.includes(k) && (e?.v === 1 || e?.v === -1 && CODICI.includes(k)) && typeof e.per === 'string' && liscia(e.per).trim() && F.includes(liscia(e.per)) ? [{ k, v: e.v, per: e.per.trim().slice(0, 80) }] : []).slice(0, 2);
+  }
+  // Un'offerta toccata diventa un cambio come gli altri
+  const daOfferta = ({ k, v, per }) => ({ cambi: CODICI.includes(k) ? [{ k, v: k === 'giorni' ? 2 * v : v, per }] : [], voglie: GUSTI.includes(k) ? [{ k, per }] : [], voglieNo: [], senza: k === 'senza' ? { v: true, per } : null, via: [], altri: k === 'altri' });
+
+  const api = { capisci, applica, chiedere, offerte, daOfferta };
   if (typeof module === 'object') module.exports = api; else root.Ritocchi = api;
 })(this);
