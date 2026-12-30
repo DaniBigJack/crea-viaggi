@@ -30,9 +30,17 @@ Good to know:
 - **Left empty:** `ma-ouzoud` (organised tour), `ma-imlil` and `ma-souss-massa` (the hour is the guide's), `ma-telouet` and `ma-tamnougalt` (a ticket, no hours found), `ma-atlas-studios` and `ma-amridil` (search results disagree, their pages do not open here), `ma-rissani` and `ma-tiznit` (souks, no hours), `ma-taroudant` (a town, not open country).
 - **`ma-erg-chebbi` is for the sunset:** `open: "sunset"` since 29 December 2026 (`"light"` would end the visit before it).
 
-## Idea of 29 December 2026: Marrakech and Essaouira by bus
+## Two trips without a car, 30 December 2026 (branch `claude/marocco-in-autobus`, waiting for Daniele's yes)
 
-A slow trip without a car, effort 1, all year, about 72 euros a day (estimate): 8 days would fix about 190 answers, 13 days about 250 (173 with northern Vietnam), measured before the two Thai trips. **Not written:** the hours and prices of the buses must come from ctm.ma or supratours.ma, and both are closed for the network of our environment (also oncf.ma and alsa.ma). It also needs a price for getting around in town.
+`ma-autobus-oceano` (8 days) and `ma-autobus-due-settimane` (13 days): Marrakech and Essaouira by bus, effort 1, about 65 euros a day each for two people. Months 1, 3, 4, 5, 10, 11, 12. June to September are out (average highest 33 to 38 degrees in Marrakech); February is out like in the car trips (Ramadan, and we have not read the bus hours in Ramadan).
+
+- **Measured with the real cost:** 29,700 answers without a car, fewer than three trips 429 to 327, none 10 to 9. The 8 days alone: 393.
+- **The coach** (`ma-bus-essaouira`, CTM): one direct a day, Marrakech 08:30 to 11:30, Essaouira 17:00 to 20:00, 105 DH, bag 5 DH. Read on booking.ctm.ma for eight dates of January 2027. From February on nothing was on sale: it seems to open about a month before, CTM does not say so. The page ctm.ma/autocar-maroc contradicts itself ("8 hours", from 205 or 225 DH) and was not used.
+- **The airport bus** (`ma-bus-aeroporto`, L19): hours and price from Wikivoyage, price of 2025. alsa.ma and onda.ma refuse (403), supratours.ma and oncf.ma do not answer.
+- **Six new places:** El Badi, Dar Si Said (reopened on 30 November 2026, closed on Tuesday), the Almoravid dome, the souks, the Mellah with its synagogue (hours and price of 2019, closed on Saturday), the port of Essaouira. Four photos come from the open copy of Google Landmarks, two from CommonCatalog (Flickr, CC BY); Wikimedia refused twice (429).
+- **No free photo, so only named in the rain plans:** Dar El Bacha, Jardin Secret, Maison de la Photographie, Yves Saint Laurent museum, Anima, museum Sidi Mohammed Ben Abdellah of Essaouira (its price was not read).
+- `prices.local` 2 euros a day is our estimate from the taxi prices of Wikivoyage.
+- **To read again:** the coach for March to May (from February 2027) and for October to December (from September 2027), its hours in Ramadan, the L19 price, the hours of the synagogue.
 
 ## Rain plans, 30 December 2026
 
