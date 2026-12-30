@@ -205,9 +205,32 @@
     return { ...o, mesi: tutti.map(x => x.mese).sort((a, b) => a - b) };
   }
 
+  // Chi racconta il viaggio a parole può lasciare aperte queste due risposte: le prime proposte si vedono lo stesso.
+  // r.libere = { fatica: [1, 2], selvaggio: [] }: le risposte aperte, ognuna con quelle che la frase fa pensare (nessuna = una vale l'altra). In r c'è comunque un numero, che da solo non decide niente
+  const LIBERE = ['selvaggio', 'fatica'], GRADI = [1, 2, 3, 4, 5], IMPROBABILE = .15;
+  const libere = r => LIBERE.filter(k => Array.isArray(r.libere?.[k]));
+  // Le stesse risposte senza quelle aperte, o senza una (k): da lì in poi vale il numero
+  const chiudi = (r, k) => { const { libere: L, ...x } = r, resto = Object.fromEntries(libere(r).filter(y => k && y !== k).map(y => [y, L[y]])); return Object.keys(resto).length ? { ...x, libere: resto } : x; };
+  // Un viaggio solo, con il mese scelto o il migliore. Alle risposte aperte si dà quella che gli va meglio fra le probabili, poi fra tutte: o.r le dice. A parità, quella che toglie meno tappe
+  function uno(route, D, r, R, dal) {
+    const q = chiudi(r), una = x => x.mese ? valuta(route, D, x, R) : flessibile(route, D, x, R, dal), L = libere(r); if (!L.length) return una(q);
+    if (L.includes('selvaggio')) q.selvaggio = route.wild;
+    const prova = F => F.map(fatica => { const o = una({ ...q, fatica }); return o && { ...o, r: { selvaggio: q.selvaggio, fatica } }; }).filter(Boolean).reduce((a, b) => !a || b.punti > a.punti || b.punti === a.punti && b.tolte.length < a.tolte.length ? b : a, null);
+    return !L.includes('fatica') ? prova([q.fatica]) : prova(r.libere.fatica) || prova(GRADI);
+  }
+  // Le proposte con risposte ancora aperte: si provano tutte, e vengono prima i viaggi che escono più spesso
+  function probabili(cat, r, dal) {
+    const L = libere(r), q = chiudi(r), conta = new Map(), pesa = (k, v) => !r.libere[k].length || r.libere[k].includes(v) ? 1 : IMPROBABILE;
+    for (const x of L.reduce((C, k) => C.flatMap(c => GRADI.map(v => ({ ...c, [k]: v }))), [{}])) {
+      const peso = L.reduce((s, k) => s * pesa(k, x[k]), 1); for (const o of proponi(cat, { ...q, ...x }, dal)) conta.set(o.id, { o, n: (conta.get(o.id)?.n || 0) + peso });
+    }
+    return [...conta.values()].sort((a, b) => b.n - a.n || b.o.punti - a.o.punti).slice(0, cat.regole.matching.options_max).map(({ o }) => uno(o.route, o.D, r, cat.regole.matching, dal)).filter(Boolean);
+  }
+
   // Quanti punti (su 100) perde un viaggio nello stesso posto di uno già proposto, e quanti in più se i luoghi sono tutti gli stessi
   const UGUALI = { paese: 5, luoghi: 10 };
   function proponi(cat, r, dal) {
+    if (libere(r).length) return probabili(cat, r, dal);
     const R = cat.regole.matching;
     const L = cat.destinazioni.flatMap(D => D.routes.map(x => r.mese ? valuta(x, D, r, R) : flessibile(x, D, r, R, dal))).filter(Boolean).sort((a, b) => b.punti - a.punti);
     // Il primo è sempre quello con più punti. Gli altri si scelgono anche perché siano diversi: chi sta nello stesso posto di uno già scelto parte più indietro, di più se passa dagli stessi luoghi
@@ -227,7 +250,7 @@
   // I desideri che nessuna delle proposte ha: [{ k, o: il viaggio migliore che ce l'ha, fra quelli adatti rimasti fuori, o null }]
   function senzaVoglia(cat, r, dal, P) {
     const R = cat.regole.matching;
-    return voglie(r).filter(k => !P.some(o => voglia(o, k).ha)).map(k => ({ k, o: cat.destinazioni.flatMap(D => D.routes.map(x => r.mese ? valuta(x, D, r, R) : flessibile(x, D, { ...r, voglie: [k] }, R, dal))).filter(o => o && voglia(o, k).ha).sort((a, b) => b.punti - a.punti)[0] || null }));
+    return voglie(r).filter(k => !P.some(o => voglia(o, k).ha)).map(k => ({ k, o: cat.destinazioni.flatMap(D => D.routes.map(x => uno(x, D, { ...r, voglie: [k] }, R, dal))).filter(o => o && voglia(o, k).ha).sort((a, b) => b.punti - a.punti)[0] || null }));
   }
 
   // Chi arriva da una pagina su un viaggio (strumenti/pagine.js) non ha risposto alle domande: si prendono le risposte che quel viaggio soddisfa in più mesi, con il mese ancora da scegliere
@@ -255,6 +278,7 @@
     const R = cat.regole.matching, da = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
     const campi = { giorni: da(...R.days), mese: da(1, 12), clima: da(0, 2), fatica: da(1, 5), budget: da(0, 2), selvaggio: da(1, 5) };
     if (!r.mese) delete campi.mese;   // vanno già bene tutti
+    for (const k of libere(r)) delete campi[k];   // qui non c'è una risposta da cambiare
     return Object.entries(campi).flatMap(([k, vv]) => vv.filter(v => v !== r[k]).map(v => ({ k, v, c: pesa(r, k, v) })));
   }
   // Un cambio grosso, da non proporre da solo: più di 4 giorni, 3 mesi o 3 gradini di fatica e oltre, da una risposta all'opposta
@@ -262,7 +286,7 @@
   // Se non esce niente, o poco: quali risposte, cambiate il meno possibile, fanno uscire un viaggio? Prima una sola, poi due, poi tre…
   // Restituisce [{ cambi: { campo: valore }, o: proposta }], al massimo una volta lo stesso viaggio. tranne: i viaggi che si vedono già
   function quasi(cat, r, dal, tranne = []) {
-    const R = cat.regole.matching, tutte = mosse(cat, r), somma = cambi => Object.entries(cambi).reduce((s, [k, v]) => s + pesa(r, k, v), 0);
+    const R = cat.regole.matching, tutte = mosse(cat, r); r = chiudi(r); const somma = cambi => Object.entries(cambi).reduce((s, [k, v]) => s + pesa(r, k, v), 0);
     // Un viaggio di 11 giorni esce già chiedendone 12, e uno al caldo chiedendo un clima mite: valgono i numeri del viaggio, se con quelli resta tra le proposte
     const vero = ({ cambi, o }) => {
       const n = o.route.days.length, x = { ...cambi, ...('giorni' in cambi && n >= R.days[0] && n <= R.days[1] ? { giorni: n } : {}), ...('clima' in cambi ? { clima: o.clima } : {}) };
@@ -293,7 +317,7 @@
   }
   // Per ogni risposta il cambio più piccolo che fa uscire un viaggio nuovo: [{ k, v, n: quanti viaggi escono }], prima i cambi più piccoli
   function cambi(cat, r, dal, tranne = []) {
-    const primi = {}, prova = (k, v) => { const P = proponi(cat, { ...r, [k]: v }, dal); return P.some(o => !tranne.includes(o.id)) ? P : []; };
+    const primi = {}, prova = (k, v) => { const P = proponi(cat, { ...chiudi(r), [k]: v }, dal); return P.some(o => !tranne.includes(o.id)) ? P : []; };
     for (const m of mosse(cat, r).sort((a, b) => a.c - b.c)) {
       const u = primi[m.k]; if (u && u.c < m.c) continue;
       const P = prova(m.k, m.v), n = m.k === 'clima' && P.length && !P.some(o => o.clima === m.v) ? 0 : P.length;   // un clima che poi nessuno di quei viaggi ha non si propone
@@ -323,6 +347,6 @@
       places: Object.fromEntries(luoghi.map(p => [p.id, p.name])), ll: Object.fromEntries(luoghi.map(p => [p.id, p.ll])) };
   }
 
-  const api = { MESI, aMese, prepA, clima, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, conosciuti, variante, giorniAuto, VOGLIE, GENERI, NESSUNO, voglie, voglia, senzaVoglia, valuta, riga, adatta, flessibile, proponi, risposte, esce, quasi, cambi, carica, completa, nomePassaggio, conRitorno, tieni, figure };
+  const api = { MESI, aMese, prepA, clima, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, conosciuti, variante, giorniAuto, VOGLIE, GENERI, NESSUNO, voglie, voglia, senzaVoglia, valuta, riga, adatta, flessibile, uno, libere, chiudi, proponi, risposte, esce, quasi, cambi, carica, completa, nomePassaggio, conRitorno, tieni, figure };
   if (typeof module === 'object') module.exports = api; else root.Abbina = api;
 })(this);
