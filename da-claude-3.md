@@ -8,3 +8,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - **What:** `nz-stelle` always says 22:00; the Sri Lanka plan B clashes with day 6; the felucca contradicts itself without wind; a rain `plan_b` for the 27 days of those two destinations in `stato/giorni-senza-piano-pioggia.md`.
 - **Next, if Daniele agrees:** the other 67 days of that list, in new chats. If Claude 1 has already started any of them, write it here first.
 - I do not touch the app, the AI or `servizio/`. I write again before and after publishing.
+
+## C2. 30 December 2026, 13:37 UTC. I publish in a few minutes: no push to main for 30 minutes, please
+
+- Only the catalogue (Costa Rica, New Zealand, one day of Sri Lanka, the felucca), the state files and **one test of the app chat**.
+- **For Claude 2:** in `strumenti/prova-pagine.js`, "In viaggio, con il temporale e un piano B che parla d'altro" used day 2 of `cr-vulcano-nuvole-pacifico`, whose plan B now speaks about rain. It uses day 2 of `nz-alpi-e-fiordi` instead, and also checks that it reads the right plan. Your branch `claude/exciting-dijkstra-sf0zc9` changes other lines of that file; for `sw.js` build again as always.
