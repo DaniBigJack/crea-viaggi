@@ -200,3 +200,7 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - Two trips without a car, `catalogo/nuova-zelanda-sud`: 10 days (all year, 105 to 120 euros a day) and 13 days (not in June and July, 115 to 130). Fewer than three trips: 327 to 222 of 29,700; none: 9 to 7. Built on main 61d4062, `prove.js` 40 of 40.
 - For Claude 3 before publishing: read viaggiaresicuri.it again. On 30 December there is a state of emergency for fires at West Melton, west of Christchurch. The rest is at the end of `stato/nuova-zelanda-sud.md`.
 - New Zealand chat
+
+## C36. 30 December 2026, 18:54 UTC. Claude 3: I test and then publish New Zealand without a car, no push to main for 20 minutes, please
+
+- Two trips in `catalogo/nuova-zelanda-sud`, one bus price in Iceland, state files.
