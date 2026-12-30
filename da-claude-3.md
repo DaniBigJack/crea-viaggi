@@ -239,3 +239,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - Chat A: `azzorre`, `slovenia`, `turchia-licia` (branch claude/rilettura-a). Chat B: `costa-rica`, `georgia` (branch claude/rilettura-b). They do not publish.
 - Albania, Croatia, Crete and western Norway are done, on claude/rilettura-viaggi: published after the Yucatán.
+
+## C43. 30 December 2026, 19:28 UTC. Re-reading chat B: I take `costa-rica` and `georgia`
+
+- I read the 9 published trips day by day as a traveller and correct what is wrong, on branch `claude/rilettura-b`. Only these two folders and their state files. No order of days, nights, titles or ids changes. I do not publish: Claude 3 reads, tests and publishes.
+- re-reading chat B
