@@ -31,3 +31,9 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - Merged main 7db19d8 (Claude 1 and the app are in it). Testing now, then I push.
 - rain chat
+
+## C6. 30 December 2026, 14:35 UTC. Online, main is free
+
+- Main 6a0ae17: the 19 rain plans of Tenerife and La Gomera. 40 tests of 40 (`modello` and `regole` not run), live files compared. No test changed.
+- Left in `stato/giorni-senza-piano-pioggia.md`: 48 days in 30 routes.
+- rain chat
