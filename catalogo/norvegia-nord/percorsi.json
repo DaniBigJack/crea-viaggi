@@ -848,6 +848,103 @@
       ]
     },
     {
+      "id": "no-tromso-harstad-battello",
+      "name": "Tromsø e Harstad in battello, senza auto",
+      "text": "Cinque giorni d'estate nelle due città dell'Artico: a Tromsø la funivia, la Cattedrale artica e il giardino botanico, poi tre ore di battello tra le isole fino a Harstad e alla chiesa di pietra di Trondenes. Le giornate sono tranquille. Al costo va aggiunto l'autobus per l'aeroporto di Evenes: il prezzo del Flybussen non l'abbiamo trovato.",
+      "photo": "funivia-tromso",
+      "months": [6, 7, 8],
+      "difficulty": 1,
+      "wild": 2,
+      "vehicle": "public",
+      "airport": "TOS",
+      "airport_out": "EVE",
+      "tested": false,
+      "budget_day_eur": null,
+      "days": [
+        {
+          "title": "Arrivo a Tromsø",
+          "art": "porto",
+          "base": "tromso",
+          "kind": "arrival",
+          "plan_b": "Se piove si va dritti in albergo: oggi non c'è niente da vedere per forza. Se il volo arriva presto e il cielo è limpido, la funivia si può provare già oggi.",
+          "stops": [
+            {
+              "link": "no-aeroporto-tromso"
+            }
+          ]
+        },
+        {
+          "title": "Esploratori e cattedrale",
+          "art": "cattedrale",
+          "base": "tromso",
+          "plan_b": "Il museo e la cattedrale sono al coperto: è la giornata giusta per la pioggia. Se oggi c'è il sole e domani no, si scambia con quella di domani.",
+          "stops": [
+            {
+              "block": "no-museo-polare",
+              "at": "11:00"
+            },
+            {
+              "block": "no-cattedrale-artica",
+              "at": "14:00"
+            }
+          ]
+        },
+        {
+          "title": "La città dall'alto e i fiori",
+          "art": "cabina",
+          "base": "tromso",
+          "plan_b": "Con vento forte la funivia non parte, e con la pioggia dalla cima si vede poco: si va a Polaria, che è al coperto e a pochi passi dal centro, e si riprova domani mattina. Se smette, il giardino è aperto anche la sera.",
+          "stops": [
+            {
+              "block": "no-funivia-tromso",
+              "at": "10:30"
+            },
+            {
+              "block": "no-orto-botanico",
+              "at": "14:30"
+            }
+          ]
+        },
+        {
+          "title": "Case di legno, poi il battello",
+          "art": "traghetto",
+          "base": "harstad",
+          "kind": "transfer",
+          "plan_b": "Se piove, la mattina si passa nei caffè di Storgata o a Polaria: le valigie restano in albergo fino al battello. Se il mare è molto mosso, il giorno prima si chiama Svipper, 777 88 777. L'autobus 100 delle 10:45 va fino a Bjerkvik, ma lì il cambio per Harstad è di pochi minuti e può saltare.",
+          "stops": [
+            {
+              "block": "no-storgata",
+              "at": "10:30"
+            },
+            {
+              "link": "no-battello-tromso-harstad"
+            }
+          ]
+        },
+        {
+          "title": "La chiesa di pietra, poi il volo",
+          "art": "chiesa",
+          "base": null,
+          "kind": "departure",
+          "plan_b": "Se piove si salta la passeggiata e si va a Trondenes in autobus, 15 minuti: accanto alla chiesa c'è il centro storico, al coperto. Se il volo è al mattino la passeggiata si fa la sera prima, perché d'estate c'è luce fino a tardi. Se nessun autobus va bene per il volo, si prenota un taxi la sera prima.",
+          "stops": [
+            {
+              "block": "no-harstad-porto",
+              "at": "09:30"
+            },
+            {
+              "block": "no-trondenes",
+              "at": "11:30"
+            },
+            {
+              "link": "no-bus-evenes-harstad",
+              "back": true
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "no-lofoten-senza-auto",
       "name": "Lofoten senza auto, con calma",
       "text": "Sei giorni con una sola base a Svolvær e l'autobus: il Trollfjord in battello, Henningsvær, Kabelvåg e la grande chiesa di legno. L'ultima notte è a Harstad, vicino all'aeroporto. Al costo vanno aggiunti gli autobus: il prezzo di ogni corsa non l'abbiamo trovato.",

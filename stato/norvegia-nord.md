@@ -84,7 +84,7 @@ Branch `claude/norvegia-nord-senza-auto`. Three routes `vehicle` "public", 8 new
 
 **Uncertain**
 - Price of the single bus tickets (only "from 45 NOK, by zones"), of bus 360 and of the airport bus Harstad - Evenes: left out and said in the route `text`. The seven-day pass is 1,990 NOK (reisnordland.no). With the line-300 days of the 9-day route it covers all but one or two rides.
-- Hours of the airport bus Harstad - Evenes: Avinor gives only 50 minutes, and that it waits for the last late flight. flybussen.no does not open from here. Entur shows only line 200, weekdays. So on Saturday and Sunday the wait at the airport is not known.
+- Hours of the airport bus Harstad - Evenes: Avinor gives only 50 minutes, and that it waits for the last late flight. flybussen.no does not open from here. Line 200 runs on Saturday and Sunday too (corrected on 30 December 2026, hours in the last section).
 - In Svolvaer the stop has moved to Lofotgata because of road works: it may move back.
 - Climate: as for the other Lofoten routes, the app shows Tromso. **A slip of ours:** the assignment said that archive-api.open-meteo.com is open, and two requests were made before reading line "robots.txt refuses programs" of this file. The numbers were deleted and not used. A 1991-2020 table for Svolvaer exists on climatestotravel.com, not reachable from here.
 
@@ -101,3 +101,30 @@ Closed or refused: visitnorway.com (403), torghatten-nord.no and museumnord.no (
 ## Opening hours in `open`, 29 December 2026
 
 `no-polaria` stays empty: about 10-17 only in search results; polaria.no and visittromso.no are closed to this network. `no-balene-andenes` too: whalesafari.no is closed.
+
+## Five days without a car, 30 December 2026
+
+| Route | Days | Months | Beds | About, for two |
+|---|---|---|---|---|
+| `no-tromso-harstad-battello` | 5 | June, July, August | Tromsø 3, Harstad 1 | 143 € a day each, shown as 145 |
+
+TOS - EVE. New: link `no-battello-tromso-harstad`. `no-orto-botanico` is now `car_free`. Only places already ready, all with a photo.
+
+**Cost with the app's own code, before writing the days:** beds 59, food 41, local 13, tickets 30 (cable car, museum, cathedral, airport bus, boat). Under 150. The limit is close: 35 euros a person more in the whole trip goes over it. The bus Harstad - Evenes is not in it, price not found, and the `text` says so. Five days in Tromsø only would cost about 134 and help the same number of answers: this one was chosen because it shows more and is different from the winter trips.
+
+| Ride | Hours | Fare |
+|---|---|---|
+| Boat 2 Tromsø - Harstad, 3 h | Mon-Fri 07:00, 16:15; Thu, Fri also 13:45, 20:30; Sat 08:00, 15:00; Sun 15:45, 20:00 | 630 NOK, Sat 277 |
+| Boat 2 Harstad - Tromsø | Mon-Wed 07:00, 16:15; Thu, Fri 07:00, 13:00, 17:00, 19:30; Sat 08:00, 15:00; Sun 16:30, 19:30 | the same |
+| Bus 200 Harstad - Evenes, direct | Mon-Fri 05:55, 07:00, 16:05, 20:05; Sat 10:40, 22:00; Sun 10:40, 16:30, 17:50, 22:00 | not found |
+| Bus 200 Evenes - Harstad, direct | Mon-Fri 07:05, 08:30, 14:55, 21:15; Sat 11:55; Sun 11:55, 17:25, 20:20 | not found |
+
+**Which year.** Boat: sheet for 2026, and the same hours in `api.entur.io` (generic client name) for 14 to 20 June 2027. Entur has nothing for the boat after about 20 June 2027: July and August 2027 are still to be read. Fares from 1 February 2026. Bus 200: sheet valid from 4 January 2027, and Entur for 14 to 20 June 2027. The boat has no `at`, because the hour changes with the weekday.
+
+**Days of the week.** Tried with a start on each of the seven days: there is an afternoon boat every day, and the cathedral at 14:00 is open on Sunday too (from 13).
+
+**If the boat stops:** bus 100 at 10:45 to Bjerkvik, then bus 200. Entur gives two minutes to change (14:08, 14:10), the sheet says 14:15: not safe. The `plan_b` says to call Svipper the day before.
+
+**Left out:** Sommarøy by bus 420. In the school holidays the last bus back leaves before the one from Tromsø arrives, on Saturday there is none, on Sunday there are 24 minutes there.
+
+**What it gave.** Answers without a car with fewer than three trips: 466 to 429 of 29,700, with none 14 to 10. The estimate said -64 and 15 of the empty ones. It is proposed in 609 answers and first in 242.
