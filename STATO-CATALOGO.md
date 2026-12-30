@@ -46,6 +46,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | `prezzi.md` | cost per day, how it was put right, prices checked again on 26 December 2026 |
 | `viaggi.md` | routes added to old places, first visits for who lands early and the routes that still miss one |
 | `voli-e-notti.md` | flights, nights near the airport, booking links |
+| `dati-pratici.md` | plugs, tips, tap water, cards, phone and drones in every destination (30 December 2026): sources, what is missing. **A new destination has these lines too** |
 | `foto.md` | photos from Unsplash and Wikimedia, searches without success: **read it before you look for a photo** |
 | `app.md` | old requests to the app chat, all sent. New ones go in the mailbox |
 

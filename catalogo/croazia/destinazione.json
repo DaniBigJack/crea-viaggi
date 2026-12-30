@@ -153,6 +153,74 @@
       "months": [11, 12, 1, 2, 3, 4],
       "car": true,
       "text": "Da novembre ad aprile è obbligatorio avere in auto gomme da neve o catene: si chiedono al noleggio."
+    },
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "text": "Le prese elettriche sono quelle europee, a 230 volt. Le spine italiane a due poli entrano; per quelle con tre poli in fila serve un adattatore."
+    },
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "text": "Si paga in euro. I bancomat sono ovunque: prima di confermare si legge la commissione. La mancia non è nel conto: si arrotonda per una bevanda e si lascia dal 5 al 10% per una cena, meglio in contanti."
+    },
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "text": "Con un operatore italiano il telefono qui costa come a casa: chiamate, messaggi e internet. L'operatore può mettere un limite ai giga: si controlla prima di partire."
+    },
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "text": "Chi porta un drone con la fotocamera si registra una volta sola, nel proprio Paese e prima di partire: la registrazione vale anche in Croazia. Sul posto si guarda dove il volo è vietato."
     }
   ],
   "packing": [

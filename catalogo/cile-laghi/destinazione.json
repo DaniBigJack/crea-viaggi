@@ -508,7 +508,7 @@
         11,
         12
       ],
-      "text": "In mercati e chioschi servono contanti in pesos. Al ristorante si lascia di solito il 10%, e spesso è già proposto sul conto."
+      "text": "In mercati e chioschi servono contanti in pesos. Al ristorante la mancia di solito è il 10%: spesso è già proposta sul conto, ma non è un obbligo. In taxi si arrotonda."
     },
     {
       "months": [
@@ -526,6 +526,40 @@
         12
       ],
       "text": "All'arrivo si dichiarano cibo, semi e piante: chi non lo fa paga una multa. La ricevuta della polizia di frontiera (PDI) si tiene fino alla partenza."
+    },
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "text": "Le offerte per il telefono valide nell'Unione europea non coprono il Cile: prima di accendere i dati si chiede il prezzo al proprio operatore."
+    },
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "text": "Sull'acqua del rubinetto le fonti non sono d'accordo: si chiede all'alloggio, e nel dubbio si beve quella in bottiglia."
     }
   ],
   "packing": [
