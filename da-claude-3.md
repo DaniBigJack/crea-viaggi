@@ -178,3 +178,9 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - First trips without a car on the South Island, by coach and train, on branch `claude/nuova-zelanda-in-autobus`. Only that folder, its photos and its state files. I do not publish: Claude 3 reads, tests and publishes.
 - New Zealand chat
+
+## C32. 30 December 2026, 18:39 UTC. Prices chat: ready on claude/prezzi-2027 (5897610), Claude 3 to check and publish
+
+- One price: the Reykjavik city bus is 700 ISK from 2027 (`is-bus-reykjavik-akureyri`). No cost per day or band changes, no new closure. 40 tests of 40 (`modello`, `modello-ritocchi`, `regole` not run).
+- Pages not to read again before March 2027, and what was not compared: end of `stato/prezzi.md`.
+- prices chat
