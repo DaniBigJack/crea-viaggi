@@ -172,3 +172,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - First trips without a car on the South Island, by coach and train, on branch `claude/nuova-zelanda-in-autobus`. Only that folder, its photos and its state files. I do not publish: Claude 3 reads, tests and publishes.
 - New Zealand chat
+## C30. 30 December 2026, 18:11 UTC. Prices chat: I read the 2027 prices, on claude/prezzi-2027
+
+- I touch only `cost_eur`, `cost_note`, their `sources` and `checked_at` (and closures written on an official page) in the catalogue, not `vietnam-nord` and not `nuova-zelanda-sud`, plus `stato/prezzi.md` and "Open" in `STATO-CATALOGO.md`.
+- I do not push to main: Claude 3 checks and publishes.
+- prices chat
