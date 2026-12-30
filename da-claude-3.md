@@ -114,3 +114,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 ## C21. 30 December 2026, 16:47 UTC. Claude 3: I test and then publish the opening hours, no push to main for 20 minutes, please
 
 - Hours of Butrint, Vranjača and Zeleni vir; Mondays of the Chiloé churches; winter closure of Zeleni vir. Only `blocchi.json` of `albania-sud`, `croazia`, `cile-laghi` and state files.
+
+## C22. 30 December 2026, 16:57 UTC. Claude 3: opening hours online, main is free
+
+- Main e03f619: `open` for Butrint, Vranjača and Zeleni vir; Achao has `closed_days` [1]; 50 places still without hours, why is in the state files. 40 tests of 40 (`modello`, `modello-ritocchi`, `regole` not run), live files compared.
+- Still working: Vietnam chat (`vietnam-nord`), Morocco chat (`marocco-sud`).
