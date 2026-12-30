@@ -237,7 +237,17 @@
     for (const x of L.reduce((C, k) => C.flatMap(c => GRADI.map(v => ({ ...c, [k]: v }))), [{}])) {
       const peso = L.reduce((s, k) => s * pesa(k, x[k]), 1); for (const o of proponi(cat, { ...q, ...x }, dal)) conta.set(o.id, { o, n: (conta.get(o.id)?.n || 0) + peso });
     }
-    return [...conta.values()].sort((a, b) => b.n - a.n || b.o.punti - a.o.punti).slice(0, cat.regole.matching.options_max).map(({ o }) => uno(o.route, o.D, r, cat.regole.matching, dal)).filter(Boolean);
+    const P = [...conta.values()].sort((a, b) => b.n - a.n || b.o.punti - a.o.punti).slice(0, cat.regole.matching.options_max).map(({ o }) => uno(o.route, o.D, r, cat.regole.matching, dal)).filter(Boolean);
+    const V = voglie(r), W = cat.regole.matching.points.wish; return V.length ? inOrdine(P.map(o => ({ ...o, voto: o.punti + W * quantoPiace(o, V) })), V) : P;
+  }
+
+  // Con i desideri le stesse proposte si mettono in fila: chi chiede il mare vede per primo un viaggio con il mare, anche di un giorno più corto. Budget e clima no: quelli li ha scelti lui, e chi li rispetta meno del primo resta dietro.
+  // Prima, una volta su quattro la prima proposta non aveva il desiderio e un'altra della stessa pagina sì (quasi una su due con risposte ancora aperte)
+  function inOrdine(P, V) {
+    if (P.length < 2) return P;
+    const oltre = o => o.dBudget == null ? 1 : Math.max(0, o.dBudget), caldo = o => Math.abs(o.dClima || 0), dietro = o => oltre(o) > oltre(P[0]) || caldo(o) > caldo(P[0]);
+    const vale = new Map(P.map(o => [o, (o.voto ?? o.punti) + 10 * V.filter(k => voglia(o, k).ha).length / V.length]));
+    return [...P].sort((a, b) => dietro(a) - dietro(b) || vale.get(b) - vale.get(a));
   }
 
   // Quanti punti (su 100) perde un viaggio nello stesso posto di uno già proposto, e quanti in più se i luoghi sono tutti gli stessi.
@@ -259,7 +269,7 @@
       const p = posti[0], o = tutti.filter(x => !scelti.includes(x) && nonPeggio(x, p)).reduce((a, b) => vale(b) + voto.get(b) > vale(a) + voto.get(a) ? b : a, p);
       scelti.push(o); posti.splice(Math.max(0, posti.indexOf(o)), 1);
     }
-    return scelti.map(o => ({ ...o, voto: o.punti + voto.get(o) }));
+    return inOrdine(scelti.map(o => ({ ...o, voto: o.punti + voto.get(o) })), V);
   }
   // Il catalogo senza quello che si è lasciato fuori (r.via: destinazioni o viaggi). Serve solo a scegliere le proposte: un viaggio lasciato fuori si apre lo stesso, dalle mete o da un link. Come r.voglie resta sul telefono
   let ultimo = {};
