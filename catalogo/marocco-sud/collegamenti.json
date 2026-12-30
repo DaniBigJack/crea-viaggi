@@ -1,4 +1,103 @@
 {
   "format": 2,
-  "links": []
+  "links": [
+    {
+      "id": "ma-bus-aeroporto",
+      "by": "bus",
+      "from": "RAK",
+      "to": "marrakech",
+      "both_ways": true,
+      "hours": 0.75,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 2.7,
+      "cost_note": "30 DH per una corsa, 50 DH andata e ritorno: prezzi del 2025.",
+      "operator": "L19",
+      "text": "L'autobus L19 arriva in piazza Jemaa el-Fna in 15-20 minuti; nel tempo c'è anche l'attesa. Dall'aeroporto parte ogni mezz'ora dalle 6:00 alle 23:30, dalla piazza dalle 5:15 alle 21:15.",
+      "warning": "Fuori da questi orari c'è il taxi: dall'aeroporto il prezzo è fisso e si paga prima, a una macchinetta. Per un volo la mattina presto si prenota il taxi in albergo.",
+      "runs": [
+        "06:00",
+        "23:30"
+      ],
+      "runs_back": [
+        "05:15",
+        "21:15"
+      ],
+      "every_min": 30,
+      "board": {
+        "name": "Fermata L19, all'aeroporto",
+        "ll": [
+          31.600795,
+          -8.025973
+        ]
+      },
+      "sources": [
+        "https://en.wikivoyage.org/wiki/Marrakech"
+      ],
+      "checked_at": "2026-12-30"
+    },
+    {
+      "id": "ma-bus-essaouira",
+      "by": "bus",
+      "from": "marrakech",
+      "to": "essaouira",
+      "both_ways": true,
+      "hours": 3,
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weather": false,
+      "cost_eur": 10,
+      "cost_note": "105 DH il biglietto, più 5 DH per un bagaglio fino a 20 kg. Prezzi letti a dicembre 2026.",
+      "operator": "CTM",
+      "book_ahead": true,
+      "text": "Un autobus diretto al giorno. Da Marrakech parte alle 8:30 e arriva alle 11:30; da Essaouira parte alle 17:00 e arriva alle 20:00.",
+      "warning": "Orari letti per gennaio 2027: i mesi dopo non erano ancora in vendita. Si ricontrollano su booking.ctm.ma quando si compra, soprattutto per il Ramadan e le feste. I posti finiscono: si compra appena si può. Con i bagagli si arriva mezz'ora prima.",
+      "board": {
+        "name": "Stazione CTM, Bd Aboubaker Seddik",
+        "ll": [
+          31.626731,
+          -8.020431
+        ]
+      },
+      "board_back": {
+        "name": "CTM, Place 11 Janvier, Lot Azlif",
+        "ll": [
+          31.503372,
+          -9.758095
+        ]
+      },
+      "sources": [
+        "https://booking.ctm.ma/",
+        "https://ctm.ma/cgv/",
+        "https://ctm.ma/aide-et-faq-ctm/",
+        "https://en.wikivoyage.org/wiki/Marrakech"
+      ],
+      "checked_at": "2026-12-30"
+    }
+  ]
 }

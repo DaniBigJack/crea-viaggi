@@ -562,6 +562,351 @@
         { "title": "A piedi tra i noci", "art": "atlante", "base": "imlil", "plan_b": "Con neve o temporali si resta in paese, con un tè e la vista sulle cime: la guida dice quando si può uscire.", "stops": [{ "block": "ma-imlil", "at": "09:00" }] },
         { "title": "Giù dalla montagna e volo", "art": "medina", "base": null, "kind": "departure", "stops": [] }
       ]
+    },
+    {
+      "id": "ma-autobus-oceano",
+      "name": "In autobus fino all'oceano",
+      "text": "Otto giorni lenti, senza guidare mai: a Marrakech si gira a piedi e in taxi, poi un autobus porta in tre ore a Essaouira, la città bianca e blu del vento. Due o tre cose al giorno e tanto tempo per un tè. D'estate no: a Marrakech la massima media è tra 33 e 38 gradi.",
+      "photo": "essaouira-porto",
+      "months": [
+        1,
+        3,
+        4,
+        5,
+        10,
+        11,
+        12
+      ],
+      "difficulty": 1,
+      "wild": 2,
+      "vehicle": "public",
+      "airport": "RAK",
+      "budget_day_eur": null,
+      "budget_note": "Letti e cibo sono medie di guide per tutto il paese. L'orario e il prezzo dell'autobus per Essaouira sono stati letti per gennaio 2027: per gli altri mesi si ricontrollano. I taxi brevi in città sono una stima.",
+      "days": [
+        {
+          "title": "Arrivo a Marrakech",
+          "art": "medina",
+          "base": "marrakech",
+          "kind": "arrival",
+          "plan_b": "Chi arriva di notte, dopo le 23:30, prende il taxi: il prezzo è fisso e si paga a una macchinetta. Se l'albergo è nella medina si chiede prima dove scendere, e di farsi venire incontro.",
+          "stops": [
+            {
+              "link": "ma-bus-aeroporto",
+              "at": "15:30"
+            }
+          ]
+        },
+        {
+          "title": "La scuola di maiolica e la grande piazza",
+          "art": "zellige",
+          "base": "marrakech",
+          "plan_b": "Il pomeriggio è libero: un tè, un riposo, e si torna fuori per il tramonto. Se piove forte la piazza si svuota: si cena al coperto e ci si torna la sera dopo.",
+          "stops": [
+            {
+              "block": "ma-ben-youssef",
+              "at": "09:00"
+            },
+            {
+              "block": "ma-jemaa-el-fna",
+              "at": "17:30"
+            }
+          ]
+        },
+        {
+          "title": "Il palazzo dipinto e quello in rovina",
+          "art": "mura",
+          "base": "marrakech",
+          "plan_b": "El Badi è quasi tutto all'aperto. Se piove si va invece a Dar Si Said, il museo dei tappeti, lì vicino: 50 DH, dalle 10 alle 18, chiuso il martedì. Il venerdì i marocchini entrano gratis nei monumenti e c'è più gente: si va appena aprono.",
+          "stops": [
+            {
+              "block": "ma-bahia",
+              "at": "09:00"
+            },
+            {
+              "block": "ma-badi",
+              "at": "10:45"
+            }
+          ]
+        },
+        {
+          "title": "In autobus fino all'oceano",
+          "art": "oceano",
+          "base": "essaouira",
+          "plan_b": "Con pioggia o vento forte si lascia il porto e si guarda il lavoro degli artigiani del legno di tuia, nelle botteghe sotto i bastioni della kasbah. Il porto si vede domani, dopo la medina. Se l'autobus delle 8:30 è pieno si parte il giorno dopo: per questo si compra prima.",
+          "stops": [
+            {
+              "link": "ma-bus-essaouira",
+              "at": "08:30"
+            },
+            {
+              "block": "ma-essaouira-porto",
+              "at": "14:30"
+            }
+          ]
+        },
+        {
+          "title": "La città bianca e blu",
+          "art": "oceano",
+          "base": "essaouira",
+          "plan_b": "Se piove si comincia al coperto, con il Museo Sidi Mohammed Ben Abdellah, aperto dalle 8:30 alle 18:30, chiuso il martedì. Con il vento forte sui bastioni si sta poco e si gira nelle strade strette, che riparano. Se per domani è previsto più vento di oggi, si scambiano le due mattine.",
+          "stops": [
+            {
+              "block": "ma-essaouira-medina",
+              "at": "09:30"
+            }
+          ]
+        },
+        {
+          "title": "Sulla spiaggia del vento, poi l'autobus",
+          "art": "oceano",
+          "base": "marrakech",
+          "plan_b": "Con vento forte la sabbia vola: si cammina solo vicino alla medina e si pranza al riparo. Se piove si va al Museo Sidi Mohammed Ben Abdellah (chiuso il martedì). Il fiume si passa solo con la bassa marea. Si lasciano le valigie in albergo e alle 16:30 si è alla stazione. Si arriva alle 20, con il buio: si prende un taxi.",
+          "stops": [
+            {
+              "block": "ma-essaouira-spiaggia",
+              "at": "09:30"
+            },
+            {
+              "link": "ma-bus-essaouira",
+              "at": "17:00",
+              "back": true
+            }
+          ]
+        },
+        {
+          "title": "Il giardino blu e i souk",
+          "art": "medina",
+          "base": "marrakech",
+          "plan_b": "Il biglietto del giardino ha un giorno e un'ora: con poca pioggia si va lo stesso, e il museo berbero è al coperto. I souk sono in gran parte coperti. Se piove tutto il giorno si aggiunge Dar El Bacha, un palazzo con museo: 60 DH, dalle 10 alle 18, chiuso il lunedì.",
+          "stops": [
+            {
+              "block": "ma-majorelle",
+              "at": "08:00"
+            },
+            {
+              "block": "ma-souk",
+              "at": "10:30"
+            }
+          ]
+        },
+        {
+          "title": "Il volo",
+          "art": "medina",
+          "base": null,
+          "kind": "departure",
+          "stops": [
+            {
+              "link": "ma-bus-aeroporto",
+              "at": "10:00",
+              "back": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ma-autobus-due-settimane",
+      "name": "Marrakech e oceano senza fretta",
+      "text": "Tredici giorni per chi vuole andare piano e non guidare: nove notti a Marrakech, un palazzo o un giardino alla volta, e in mezzo tre notti a Essaouira, sull'oceano, in autobus. La mattina si visita, il pomeriggio quasi sempre è libero. Chi ha fretta scelga il viaggio di otto giorni.",
+      "photo": "souk-marrakech",
+      "months": [
+        1,
+        3,
+        4,
+        5,
+        10,
+        11,
+        12
+      ],
+      "difficulty": 1,
+      "wild": 2,
+      "vehicle": "public",
+      "airport": "RAK",
+      "budget_day_eur": null,
+      "budget_note": "Letti e cibo sono medie di guide per tutto il paese. L'orario e il prezzo dell'autobus per Essaouira sono stati letti per gennaio 2027: per gli altri mesi si ricontrollano. I taxi brevi in città sono una stima.",
+      "days": [
+        {
+          "title": "Arrivo a Marrakech",
+          "art": "medina",
+          "base": "marrakech",
+          "kind": "arrival",
+          "plan_b": "Chi arriva di notte, dopo le 23:30, prende il taxi: il prezzo è fisso e si paga a una macchinetta. Se l'albergo è nella medina si chiede prima dove scendere, e di farsi venire incontro.",
+          "stops": [
+            {
+              "link": "ma-bus-aeroporto",
+              "at": "15:30"
+            }
+          ]
+        },
+        {
+          "title": "La scuola di maiolica e la grande piazza",
+          "art": "zellige",
+          "base": "marrakech",
+          "plan_b": "La cupola almoravide si vede bene anche dalla strada: chi vuole risparmia il biglietto. Se piove forte la piazza si svuota: si cena al coperto e ci si torna un'altra sera.",
+          "stops": [
+            {
+              "block": "ma-ben-youssef",
+              "at": "09:00"
+            },
+            {
+              "block": "ma-koubba",
+              "at": "10:15"
+            },
+            {
+              "block": "ma-jemaa-el-fna",
+              "at": "17:30"
+            }
+          ]
+        },
+        {
+          "title": "Il palazzo dipinto e la casa dei tappeti",
+          "art": "zellige",
+          "base": "marrakech",
+          "plan_b": "È il giorno giusto se piove: si sta quasi sempre al coperto. Se è martedì Dar Si Said è chiuso: si scambia questa giornata con quella dei souk. Il venerdì i marocchini entrano gratis alla Bahia e c'è più gente: si va appena apre.",
+          "stops": [
+            {
+              "block": "ma-bahia",
+              "at": "09:00"
+            },
+            {
+              "block": "ma-dar-si-said",
+              "at": "10:45"
+            }
+          ]
+        },
+        {
+          "title": "Persi nei souk",
+          "art": "medina",
+          "base": "marrakech",
+          "plan_b": "I souk sono in gran parte coperti. Se piove forte ci si ferma alla Maison de la Photographie, con le vecchie foto del Marocco: 100 DH, tutti i giorni dalle 9:30 alle 19. Con il sole si può aggiungere il Jardin Secret, un giardino nascosto tra le botteghe: 100 DH, tutti i giorni dalle 9:30.",
+          "stops": [
+            {
+              "block": "ma-souk",
+              "at": "10:00"
+            }
+          ]
+        },
+        {
+          "title": "In autobus fino all'oceano",
+          "art": "oceano",
+          "base": "essaouira",
+          "kind": "transfer",
+          "plan_b": "Si arriva alle 11:30 e il pomeriggio è libero: si posano le valigie, si mangia pesce e si va a vedere il mare. Con vento forte o pioggia si resta nelle botteghe del legno di tuia, sotto i bastioni della kasbah. Se l'autobus è pieno si parte il giorno dopo: per questo si compra prima.",
+          "stops": [
+            {
+              "link": "ma-bus-essaouira",
+              "at": "08:30"
+            }
+          ]
+        },
+        {
+          "title": "La città bianca e blu",
+          "art": "oceano",
+          "base": "essaouira",
+          "plan_b": "Se piove si comincia al coperto, con il Museo Sidi Mohammed Ben Abdellah, aperto dalle 8:30 alle 18:30, chiuso il martedì. Con il vento forte sui bastioni si sta poco e si gira nelle strade strette, che riparano. Se oggi c'è poco vento e domani di più, si scambiano questo giorno e quello della spiaggia.",
+          "stops": [
+            {
+              "block": "ma-essaouira-medina",
+              "at": "09:30"
+            }
+          ]
+        },
+        {
+          "title": "A piedi fino al palazzo nella sabbia",
+          "art": "dune",
+          "base": "essaouira",
+          "plan_b": "Con vento forte la sabbia vola: si cammina solo nella parte vicina alla medina, o si scambia questo giorno con domani. Se piove si va al Museo Sidi Mohammed Ben Abdellah (chiuso il martedì). Il fiume si passa solo con la bassa marea: l'ora si chiede in albergo.",
+          "stops": [
+            {
+              "block": "ma-essaouira-spiaggia",
+              "at": "09:30"
+            }
+          ]
+        },
+        {
+          "title": "Il porto, il pesce e l'autobus",
+          "art": "oceano",
+          "base": "marrakech",
+          "plan_b": "Con pioggia o vento forte si guarda il porto dalla porta e si passa la mattina tra le botteghe coperte e un pranzo lungo. Si lasciano le valigie in albergo e alle 16:30 si è alla stazione. Si arriva a Marrakech alle 20, con il buio: si prende un taxi fino alla medina.",
+          "stops": [
+            {
+              "block": "ma-essaouira-porto",
+              "at": "10:30"
+            },
+            {
+              "link": "ma-bus-essaouira",
+              "at": "17:00",
+              "back": true
+            }
+          ]
+        },
+        {
+          "title": "Il giardino blu",
+          "art": "zellige",
+          "base": "marrakech",
+          "plan_b": "Il biglietto ha un giorno e un'ora: con poca pioggia si va lo stesso, e il museo berbero è al coperto. Se piove ancora c'è il Museo Yves Saint Laurent, dalle 10 alle 18, chiuso il mercoledì.",
+          "stops": [
+            {
+              "block": "ma-majorelle",
+              "at": "08:00"
+            }
+          ]
+        },
+        {
+          "title": "Le cicogne e i sultani",
+          "art": "mura",
+          "base": "marrakech",
+          "plan_b": "El Badi è quasi tutto all'aperto: se piove si scambia questo giorno con uno dei due che seguono. Il venerdì i marocchini entrano gratis nei monumenti e c'è più gente: si va appena aprono.",
+          "stops": [
+            {
+              "block": "ma-badi",
+              "at": "09:00"
+            },
+            {
+              "block": "ma-tombe-saadiane",
+              "at": "10:45"
+            }
+          ]
+        },
+        {
+          "title": "Le spezie e la sinagoga del Mellah",
+          "art": "medina",
+          "base": "marrakech",
+          "plan_b": "Si va il pomeriggio per vedere l'asta dei gioielli, alle 16:30. Se è sabato la sinagoga è chiusa: si scambia questo giorno con domani. Se piove si visita la sinagoga e si gira poco, tra le botteghe.",
+          "stops": [
+            {
+              "block": "ma-mellah",
+              "at": "14:45"
+            }
+          ]
+        },
+        {
+          "title": "L'acqua e gli ulivi della Menara",
+          "art": "atlante",
+          "base": "marrakech",
+          "plan_b": "Se piove si va a Dar El Bacha, un palazzo con museo nella medina: 60 DH, dalle 10 alle 18, chiuso il lunedì. Chi ama i giardini può scegliere Anima, fuori città: 140 DH con la navetta gratuita dalla Koutoubia, da prenotare un giorno prima. Il pomeriggio è per gli ultimi regali.",
+          "stops": [
+            {
+              "block": "ma-menara",
+              "at": "09:30"
+            }
+          ]
+        },
+        {
+          "title": "Il volo",
+          "art": "medina",
+          "base": null,
+          "kind": "departure",
+          "stops": [
+            {
+              "link": "ma-bus-aeroporto",
+              "at": "10:00",
+              "back": true
+            }
+          ]
+        }
+      ]
     }
   ]
 }

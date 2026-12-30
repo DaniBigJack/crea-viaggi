@@ -132,6 +132,14 @@
     "car": {"eur": 38, "sources": ["https://marhire.com/en/article/car-rental-morocco-cost", "https://marrakechtaxi.netlify.app/blog/morocco-travel-budget-guide-2026", "https://www.lonelyplanet.com/articles/morocco-on-a-budget", "https://simbye.com/blogs/blog/how-much-does-trip-to-morocco-cost-2026-budget-breakdown", "https://www.machupicchu.org/sahara-desert-morocco-complete-guide-2026-merzouga-erg-chebbi-experience.htm"], "checked_at": "2026-12-24"},
     "car_big": {"eur": 51, "sources": ["https://marhire.com/en/article/car-rental-morocco-cost", "https://www.machupicchu.org/sahara-desert-morocco-complete-guide-2026-merzouga-erg-chebbi-experience.htm"], "checked_at": "2026-12-24"},
     "fuel": {"eur": 1.29, "sources": ["https://fnh.ma/articles/carburants-au-maroc-le-gasoil-baisse-de-1-dh-et-l-essence-de-50-centimes-ce-1er-decembre"], "checked_at": "2026-12-24"},
+    "local": {
+      "eur": 2,
+      "sources": [
+        "https://en.wikivoyage.org/wiki/Marrakech",
+        "https://en.wikivoyage.org/wiki/Essaouira"
+      ],
+      "checked_at": "2026-12-30"
+    },
     "food": {"eur": 26, "sources": ["https://marrakechtaxi.netlify.app/blog/morocco-travel-budget-guide-2026", "https://enterprise.atlys.com/blog/is-morocco-cheap-to-travel", "https://simbye.com/blogs/blog/how-much-does-trip-to-morocco-cost-2026-budget-breakdown", "https://etravelsim.com/fr/blogs/updates/morocco-travel-budget-10-day-trip-cost-in-2026"], "checked_at": "2026-12-24"},
     "bed": {"eur": 60, "sources": ["https://enterprise.atlys.com/blog/is-morocco-cheap-to-travel", "https://www.roughguides.com/morocco/accommodation/", "https://simbye.com/blogs/blog/how-much-does-trip-to-morocco-cost-2026-budget-breakdown", "https://www.machupicchu.org/sahara-desert-morocco-complete-guide-2026-merzouga-erg-chebbi-experience.htm"], "checked_at": "2026-12-24"}
   },
