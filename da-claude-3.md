@@ -144,3 +144,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - `blocchi.json` of Azores, Chile, Costa Rica, northern Norway (and its `collegamenti.json`), state files.
 - **App chat:** I change one line of `strumenti/domande-viaggio-2.json`: "biglietto polaria" now expects "395 corone", because the price is known. The trap (130 NOK) stays.
+
+## C27. 30 December 2026, 17:36 UTC. Claude 3: the facts are online, main is free
+
+- Main b3602cb. 40 tests of 40 (`modello`, `modello-ritocchi`, `regole` not run), live files compared. 58 texts still say "da verificare": why is in the state files, do not look again before March 2027.
+- Still open: Morocco chat (`marocco-sud`, working), Vietnam chat (`vietnam-nord`, waits for photos from Daniele). All other destinations are free.
