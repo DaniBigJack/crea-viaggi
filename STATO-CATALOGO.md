@@ -9,7 +9,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | Destination | Folder | Ready places | Drafts | Routes (without a car) |
 |---|---|---|---|---|
 | Albania del Sud | `albania-sud` | 15 | 6 | 3 (0) |
-| Azzorre | `azzorre` | 19 | 11 | 5 (0) |
+| Azzorre | `azzorre` | 19 | 11 | 7 (2) |
 | Canarie: Tenerife e La Gomera | `canarie-tenerife-gomera` | 43 | 11 | 18 (11) |
 | Costa Rica | `costa-rica` | 29 | 12 | 6 (3) |
 | Creta | `creta` | 21 | 12 | 6 (6) |
@@ -74,7 +74,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 
 **Not Peru, not Bolivia:** viaggiaresicuri.it asks people to avoid the inner parts of the country (stopped on 28 and again on 29 December 2026). **Before a new destination read the table in `stato/viaggi.md`, "What the catalogue still misses", and the branches that already exist.**
 
-**Next: trips without a car where we already have places and photos.** Costa Rica done (5, 5 and 13 days): 716 to 629 of 29,700 answers without a car with fewer than three trips, 25 to 20 with none. One invented trip at a time, with the real climate of the place: Azores 13 days, April, May, October, November, about 65 euros a day -109 (110 euros: -92); Iceland 13 days -82; northern Norway 5 days, June to August -64 and 15 of the empty ones. To check first: do the buses exist and at what hours.
+**Next: trips without a car where we already have places and photos.** Costa Rica done (5, 5 and 13 days): 716 to 629 of 29,700 answers without a car with fewer than three trips, 25 to 20 with none. Azores done (13 days from March to November, 100 to 120 euros a day; 5 days all year, 95 to 105): 629 to 476, 20 to 14 with none. One invented trip at a time, with the real climate of the place: Iceland 13 days -82; northern Norway 5 days, June to August -64 and 15 of the empty ones. To check first: do the buses exist and at what hours; the branches `claude/islanda-senza-auto` and `claude/norvegia-nord-senza-auto` are already joined, their facts are in `stato/`.
 
 **Online since 29 December 2026, all without a car:** Nepal (8 days, about 53 euros a day, October to April; 12 days, about 50, October to March: read the state of the road to Pokhara again before every season), Chile (13 and 8 days), northern Vietnam (7 and 10), five cheap winter trips (Baltic capitals, Nile, Thailand), five more (Tenerife, Tatra, Sri Lanka). Prices, months and measures: `stato/viaggi.md`, "Trips of 29 December 2026", and the file of each destination.
 
@@ -85,6 +85,8 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | Northern Vietnam: two trips online since 29 December 2026. The mountain trip needs 10 more photos, the Hospital Cave one (`stato/vietnam-nord-foto.md`). To read again: boat, car and van prices: `stato/vietnam-nord.md` | photos now, prices September 2027 |
 | Georgia: online since 29 December 2026. Open: Svaneti (no source for the temperatures), minibus law, Vardzia, bus hours from Batumi: `stato/georgia.md` | Spring 2027 |
 | Sri Lanka: online since 28 December 2026, with Daniele's yes. Open: Tickets, trains and parks on the official pages (the sites do not open from here), beds, train Nanu Oya to Ella: `stato/sri-lanka.md` | January 2027 |
+| Costa Rica without a car (three trips online since 29 December 2026): prices of three shuttles and of Monteverde, noon boat from Tortuguero, if Interbus stops in Alajuela, bus hours of the 2023 leaflet: `stato/costa-rica.md` | before December 2027 |
+| Azores: Caldeira Velha closed for storm damage until early April 2027 (`closed_dates` in `az-caldeira-velha`): read the parks page again, then take the dates and the sentence away | end of March 2027 |
 | Azores: summer ferry times, dates of the shuttle at Lagoa do Fogo, two places that wait for a photo: `stato/azzorre.md` | March to June 2027 |
 | Slovenia without a car: online since 28 December 2026, with Daniele's yes. Open: hours of the bus from Trieste airport, three places without a photo: `stato/slovenia.md` | prices and dates of 2027 in March and April 2027 |
 | Turkish coast without a car, online since 28 December 2026: read all its bus hours again, first the official page of Muttas line 3-44. `tr-letoon` and `tr-saklikent` wait for an app correction: `stato/turchia-licia.md` | April 2027 |

@@ -14,7 +14,7 @@
     "per_eur": 1,
     "checked_at": "2026-12-26"
   },
-  "text": "Isole verdi in mezzo all'Atlantico: laghi dentro i vulcani, piscine calde tra le felci, vigne cresciute nella lava e balene al largo. Si gira in auto, con poche ore di strada al giorno. Il tempo cambia in fretta, in ogni stagione: qui si viene per la natura, non per la spiaggia.",
+  "text": "Isole verdi in mezzo all'Atlantico: laghi dentro i vulcani, piscine calde tra le felci, vigne cresciute nella lava e balene al largo. Si gira in auto, con poche ore di strada al giorno, o senza guidare, con autobus, taxi e giri con la guida. Il tempo cambia in fretta, in ogni stagione: qui si viene per la natura, non per la spiaggia.",
   "cover": "sete-cidades",
   "categories": {
     "natura": "Natura",
@@ -58,8 +58,8 @@
       "name": "Ponta Delgada",
       "ll": [37.7412, -25.6979],
       "before_min": null,
-      "to_town": "L'aeroporto è a due chilometri dalla città: in taxi ci vogliono circa 10 minuti e si spendono 10-15 €. L'autobus 31 passa solo di giorno, nei giorni feriali.",
-      "sources": ["https://pocketguideazores.com/guides/azores-airport-guide/"],
+      "to_town": "L'aeroporto è a due chilometri dalla città: in taxi ci vogliono circa 10 minuti e si spendono 10-15 €. Nessun autobus di linea si ferma al terminal.",
+      "sources": ["https://pocketguideazores.com/guides/azores-airport-guide/", "https://azoresbus.app/guides/airport-to-ponta-delgada/"],
       "checked_at": "2026-12-26"
     },
     {
@@ -76,8 +76,8 @@
       "name": "Pico",
       "ll": [38.5543, -28.4413],
       "before_min": null,
-      "to_town": "Madalena è a circa 25 minuti di strada. Al terminal ci sono due banchi di autonoleggio.",
-      "sources": ["https://guidekin.com/journal/pico-island-azores-guide/"],
+      "to_town": "Madalena è a circa 25 minuti di strada. In taxi si spendono tra 12 e 15 €. Al terminal ci sono due banchi di autonoleggio.",
+      "sources": ["https://guidekin.com/journal/pico-island-azores-guide/", "https://azoren-online.com/pico/informationen/unterwegs/", "https://en.wikivoyage.org/wiki/Pico"],
       "checked_at": "2026-12-26"
     }
   ],
@@ -113,6 +113,11 @@
         "https://azoresgetaways.com/en-eu/destination/azores/plan-your-trip/ag-article-azores-cost-na"
       ],
       "checked_at": "2026-12-26"
+    },
+    "local": {
+      "eur": 1.2,
+      "sources": ["https://byacores.com/en/buses/faial/"],
+      "checked_at": "2026-12-29"
     }
   },
   "bases": [
@@ -252,6 +257,7 @@
     {
       "months": [8, 9],
       "blocks": ["az-lagoa-fogo"],
+      "car": true,
       "text": "Nel 2026, dal 1° agosto al 30 settembre, tra le 9 e le 20 la strada della Lagoa do Fogo era chiusa alle auto private e a noleggio, tra Caldeira Velha e Casa da Água: si saliva con la navetta, 8 € a testa. Per il 2027 si guardano le date prima di partire: è già annunciata anche per le vacanze scolastiche di Pasqua."
     },
     {
@@ -262,12 +268,18 @@
     {
       "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
       "blocks": ["az-horta"],
-      "text": "Le navi tra Pico e Faial vanno tutto l'anno, ma con vento forte si fermano, soprattutto d'inverno. Gli orari cambiano con la stagione: si ricontrollano su atlanticoline.pt qualche giorno prima. L'auto a noleggio di solito non può salire: se ne prende un'altra all'arrivo."
+      "text": "Le navi tra Pico e Faial vanno tutto l'anno, ma con vento forte si fermano, soprattutto d'inverno. Gli orari cambiano con la stagione: si ricontrollano su atlanticoline.pt qualche giorno prima."
     },
     {
       "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
       "blocks": ["az-madalena"],
       "text": "I voli tra le isole possono saltare per il vento o la nebbia. Conviene comprarli insieme al volo dall'Italia, in un solo biglietto, così la compagnia trova un altro posto."
+    },
+    {
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "blocks": ["az-horta"],
+      "car": true,
+      "text": "L'auto a noleggio di solito non può salire sulla nave tra Pico e Faial: se ne prende un'altra all'arrivo."
     }
   ],
   "packing": [
