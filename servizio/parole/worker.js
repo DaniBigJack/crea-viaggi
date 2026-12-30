@@ -3,8 +3,8 @@
 // Non si salva niente: né la frase, né chi l'ha scritta. Il conto delle domande sta in memoria e sparisce da solo.
 const ORIGINE = 'https://danibigjack.github.io';
 const MODELLI = ['@cf/openai/gpt-oss-20b', '@cf/mistralai/mistral-small-3.1-24b-instruct'];   // il secondo solo se il primo non risponde
-// «Che cosa cambieresti?» è fatta di modi di dire: li legge meglio un modello che conosce più italiano, e costa meno perché non deve ragionare a lungo
-const MODELLI_RITOCCHI = ['@cf/google/gemma-4-26b-a4b-it', MODELLI[0]];
+// «Che cosa cambieresti?» è fatta di modi di dire: li legge meglio un modello che conosce più italiano, e costa meno perché non deve ragionare a lungo. Da solo: gpt-oss qui sbagliava una proposta su tre, e allora è meglio dire «non abbiamo capito»
+const MODELLI_RITOCCHI = ['@cf/google/gemma-4-26b-a4b-it'];
 const LIMITI = { frase: 200, racconto: 300, posti: 60, dentro: 40, nome: 90, testo: 260, corpo: 36000, persona: 20 };
 const DESIDERI = { guida: 'drive less', costo: 'spend less', piu: 'a longer trip', meno: 'a shorter trip', natura: 'more nature', mare: 'more sea and beaches', citta: 'more towns, history and museums', cammini: 'more hiking' };
 

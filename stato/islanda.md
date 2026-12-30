@@ -140,3 +140,19 @@ Both KEF - KEF, `vehicle` "public". 11 new places, 3 links (`is-bus-aeroporto`, 
 - **Left empty:** `is-husavik`: northsailing.is is closed to this network, and the other pages do not agree (9:00 in one, 13:00 every day in another). `is-costa-sud-bus`: re.is opened again, the hour of departure is only in the booking.
 - `is-ring-road` day 6, `is-dimmuborgir` from 18:00 to 19:00: on 30 September the sun sets at 18:44. Corrected on 29 December 2026, with Daniele's yes: `is-hverir` 16:05 (was 17:00) and `is-dimmuborgir` 17:30-18:30, in the light in every month of the trip. `tempi.json` gives 53 minutes from Dettifoss to Hverir and 31 from there to Dimmuborgir: with the old hours the second drive did not fit. The free time after Dettifoss goes from 87 to 32 minutes.
 - **`is-glaumbaer` read again** on northiceland.is on 29 December 2026: the same as on the 28th. 25 and 26 September 2027 are still the days to look at in `is-selvaggia`.
+
+## Rain plans, 30 December 2026
+
+11 days in the four car routes have a `plan_b` for rain and strong wind (none of these routes has a variant): shorter walks, falls seen from below, road 332 to Háifoss left out. Nothing about hours, stops or order was changed.
+
+Places named in them, each read on its own page on 30 December 2026:
+
+| Place | Read |
+|---|---|
+| Lava Centre, Hvolsvöllur | every day 08:30-17, 1 June - 31 August until 19, adults 5200 ISK (lavacentre.is) |
+| Skógar Museum | 362 days a year, June-August 9-18, September-May 10-17 (skogasafn.is). Price not read |
+| Bjarnarhöfn shark museum | 10-17, 2200 ISK; the page says closed from 19 October, reopening April 2027 (bjarnarhofn.is) |
+| Þjóðveldisbærinn, Þjórsárdalur | 1 May - 15 October, every day 10-17:30, 2500 ISK (thjodveldisbaer.is). That it is under a roof is our reading: it is a rebuilt farmhouse |
+| Skaftafell visitor centre | open all year (vatnajokulsthjodgardur.is) |
+
+Not read (connection refused from here): Þórbergssetur (thorbergur.is), Skriðuklaustur, the East Iceland museum (minjasafn.is). So the days of Hengifoss and Stokksnes name no place indoors. Some of these could become places of the catalogue: they need a photo.

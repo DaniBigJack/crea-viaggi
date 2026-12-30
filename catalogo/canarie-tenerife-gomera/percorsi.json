@@ -82,6 +82,7 @@
           "title": "Verso il nord, tra lava e draghi",
           "art": "garachico",
           "base": "puerto-de-la-cruz",
+          "plan_b": "Con pioggia o mare mosso le piscine di Garachico si guardano solo da lontano e la visita si accorcia. A Icod, accanto al Drago, c'è il Mariposario del Drago, giardino tropicale con le farfalle sotto i vetri (tutti i giorni 10-18:30, 11 €): ci si può stare di più e arrivare a Puerto più tardi, per un giro breve tra una schiarita e l'altra.",
           "swappable": ["es-puerto-de-la-cruz"],
           "stops": [
             {
@@ -281,6 +282,7 @@
           "title": "Il giorno lento di Valle Gran Rey",
           "art": "nera",
           "base": "valle-gran-rey",
+          "plan_b": "Con la pioggia si aspetta una schiarita intorno al porto di Vueltas; con temporale o mare grosso non si fa il bagno, nemmeno al Charco del Conde. Ad Arure si sale solo se la valle si vede: con le nuvole basse i belvedere si saltano.",
           "keep": "È il giorno di riposo in mezzo al viaggio.",
           "stops": [
             {
@@ -596,6 +598,7 @@
           "title": "Il giorno lento di Valle Gran Rey",
           "art": "nera",
           "base": "valle-gran-rey",
+          "plan_b": "Giornata libera, senza orari: con la pioggia si aspetta una schiarita e ci si muove intorno al porto di Vueltas, tra un bar e l'altro. Con temporale o mare grosso non si fa il bagno, nemmeno al Charco del Conde: il mare si guarda da lontano.",
           "waiting": [
             "es-la-merica"
           ],
@@ -691,6 +694,7 @@
           "title": "Vento, sabbia e una montagna rossa",
           "art": "monterosso",
           "base": "los-cristianos",
+          "plan_b": "El Médano è il paese del vento: con pioggia o temporale la spiaggia e la Montaña Roja si saltano. La mattina si resta a Los Cristianos; se nel pomeriggio schiarisce si parte, finché c'è luce. Altrimenti si lascia perdere, senza rimpianti: è la giornata dopo l'arrivo, si riposa.",
           "swappable": [],
           "stops": [
             { "block": "es-el-medano", "at": "10:30" }
@@ -763,6 +767,7 @@
           "title": "Il vecchio porto, senza auto",
           "art": "nera",
           "base": "puerto-de-la-cruz",
+          "plan_b": "Con la pioggia: il museo d'arte contemporanea alla Casa de la Aduana (lunedì-venerdì 10-14, chiuso fino all'11 gennaio 2027). Negli altri orari si girano i vicoli tra una schiarita e l'altra e ci si ferma in un caffè. Con le onde alte si sta lontani da moli e scogli.",
           "keep": "È il giorno di riposo prima del rientro: si gira tutto a piedi.",
           "swappable": [],
           "stops": [
@@ -839,6 +844,7 @@
           "title": "Il giorno lento di Valle Gran Rey",
           "art": "nera",
           "base": "valle-gran-rey",
+          "plan_b": "Giornata libera, senza orari: con la pioggia si aspetta una schiarita e ci si muove intorno al porto di Vueltas, tra un bar e l'altro. Con temporale o mare grosso non si fa il bagno, nemmeno al Charco del Conde: il mare si guarda da lontano.",
           "keep": "Dopo la nave serve una giornata di mare, senza auto.",
           "swappable": [],
           "stops": [
@@ -849,6 +855,7 @@
           "title": "La radura nella nebbia e i belvedere",
           "art": "laurisilva",
           "base": "valle-gran-rey",
+          "plan_b": "Con pioggia o nuvole basse: alla Laguna Grande si sta nel centro informazioni del parco (8:30-16:30, chiuso il 25 dicembre e l'1 gennaio), che spiega come gli alberi bevono dalla nebbia; il sentiero solo se smette. Ad Arure i belvedere valgono solo se si vede la valle: se è tutto coperto si saltano e si scende a Valle Gran Rey.",
           "swappable": [],
           "stops": [
             { "block": "es-laguna-grande", "at": "10:30" },
@@ -912,6 +919,7 @@
           "title": "Il vecchio porto, senza auto",
           "art": "nera",
           "base": "puerto-de-la-cruz",
+          "plan_b": "Con la pioggia: il museo d'arte contemporanea alla Casa de la Aduana (lunedì-venerdì 10-14, chiuso fino all'11 gennaio 2027). Negli altri orari si girano i vicoli tra una schiarita e l'altra e ci si ferma in un caffè. Con le onde alte si sta lontani da moli e scogli.",
           "keep": "È il giorno di riposo prima del rientro: si gira tutto a piedi.",
           "swappable": [],
           "stops": [
@@ -1161,6 +1169,7 @@
           "title": "Dal lungomare al nord verde",
           "art": "giardino",
           "base": "puerto-de-la-cruz",
+          "plan_b": "Con la pioggia o il mare mosso si salta la passeggiata sul lungomare di Los Cristianos e si aspetta al coperto l'autobus. Se a Puerto piove forte il giardino botanico si salta: c'è tempo il giorno dopo, nel pomeriggio, prima delle 16:30.",
           "stops": [
             { "block": "es-los-cristianos", "at": "09:00" },
             { "link": "es-bus-cristianos-puerto", "at": "11:15" },
@@ -1171,6 +1180,7 @@
           "title": "Il Drago, poi il vecchio porto",
           "art": "drago",
           "base": "puerto-de-la-cruz",
+          "plan_b": "Con la pioggia: a Icod, accanto al Drago, c'è il Mariposario del Drago, giardino tropicale con le farfalle sotto i vetri (tutti i giorni 10-18:30, 11 €). Per vederlo si può prendere un autobus più tardi: ne passa uno circa ogni 45 minuti. A Puerto il giro si accorcia e si aspetta una schiarita al coperto.",
           "stops": [
             { "link": "es-bus-puerto-icod", "at": "09:15" },
             { "block": "es-icod-drago", "at": "10:30" },
@@ -1379,6 +1389,7 @@
           "title": "Si passa al sud, al sole",
           "art": "porto",
           "base": "los-cristianos",
+          "plan_b": "È un giorno di trasferimento: il viaggio si fa anche con la pioggia. All'arrivo si lascia il lungomare per una schiarita: il pomeriggio dopo la Montaña Amarilla, tra due giorni, è libero.",
           "stops": [
             { "link": "es-bus-puerto-cristianos", "at": "10:15" },
             { "block": "es-los-cristianos", "at": "16:00" }
@@ -1743,6 +1754,7 @@
           "title": "Si passa al sud, al sole",
           "art": "porto",
           "base": "los-cristianos",
+          "plan_b": "È un giorno di trasferimento: il viaggio si fa anche con la pioggia. All'arrivo si lascia il lungomare per una schiarita: domani pomeriggio si è a Las Vistas, lì accanto.",
           "stops": [
             { "link": "es-bus-puerto-cristianos", "at": "10:15" },
             { "block": "es-los-cristianos", "at": "16:00" }
@@ -1752,6 +1764,7 @@
           "title": "Il vulcano giallo, poi la spiaggia",
           "art": "monterosso",
           "base": "los-cristianos",
+          "plan_b": "Con pioggia, vento o mare mosso la Montaña Amarilla si salta: la riva è di scogli e non ci sono ripari. Si resta a Los Cristianos e si va a Las Vistas solo se schiarisce; con il temporale niente bagno. Il mare di oggi si guarda dal lungomare, tra un rovescio e l'altro.",
           "stops": [
             { "link": "es-bus-cristianos-amarilla", "at": "10:00" },
             { "block": "es-montana-amarilla", "at": "11:00" },
@@ -1830,6 +1843,7 @@
           "title": "Dal lungomare al nord verde",
           "art": "giardino",
           "base": "puerto-de-la-cruz",
+          "plan_b": "Con la pioggia o il mare mosso si salta la passeggiata sul lungomare di Los Cristianos e si aspetta al coperto l'autobus. Se a Puerto piove forte il giardino botanico si salta: c'è tempo il giorno dopo, nel pomeriggio, prima delle 16:30.",
           "stops": [
             { "block": "es-los-cristianos", "at": "09:00" },
             { "link": "es-bus-cristianos-puerto", "at": "11:15" },
@@ -1840,6 +1854,7 @@
           "title": "Il Drago, poi il vecchio porto",
           "art": "drago",
           "base": "puerto-de-la-cruz",
+          "plan_b": "Con la pioggia: a Icod, accanto al Drago, c'è il Mariposario del Drago, giardino tropicale con le farfalle sotto i vetri (tutti i giorni 10-18:30, 11 €). Per vederlo si può prendere un autobus più tardi: ne passa uno circa ogni 45 minuti. A Puerto il giro si accorcia e si aspetta una schiarita al coperto.",
           "stops": [
             { "link": "es-bus-puerto-icod", "at": "09:15" },
             { "block": "es-icod-drago", "at": "10:30" },
@@ -1928,6 +1943,7 @@
           "title": "Un giorno di mare, a piedi",
           "art": "porto",
           "base": "los-cristianos",
+          "plan_b": "Giorno a piedi e senza autobus: con la pioggia si aspetta una schiarita, poi il lungomare e Las Vistas si accorciano a piacere. Con temporale o mare mosso non si fa il bagno: si resta in paese, al riparo.",
           "stops": [
             { "block": "es-los-cristianos", "at": "10:00" },
             { "block": "es-las-vistas", "at": "15:00" }
@@ -1980,6 +1996,7 @@
           "title": "Il vecchio porto, senza autobus",
           "art": "porto",
           "base": "puerto-de-la-cruz",
+          "plan_b": "Con la pioggia: il museo d'arte contemporanea alla Casa de la Aduana (lunedì-venerdì 10-14, chiuso fino all'11 gennaio 2027). Negli altri orari si girano i vicoli tra una schiarita e l'altra e ci si ferma in un caffè. Con le onde alte si sta lontani da moli e scogli.",
           "stops": [
             { "block": "es-puerto-de-la-cruz", "at": "10:00" }
           ]
@@ -2105,6 +2122,7 @@
           "title": "Le piscine di mare e il faro bianco",
           "art": "nera",
           "base": "la-laguna",
+          "plan_b": "Con pioggia, vento o onde alte le piscine di Punta del Hidalgo non fanno per oggi. Si resta a La Laguna: alla Casa Lercaro c'è il museo di storia di Tenerife (lunedì-sabato 9-19, domenica e festivi 10-17; chiuso il 24, 25 e 31 dicembre, l'1 e il 6 gennaio). Se schiarisce, l'autobus 50 parte ogni mezz'ora.",
           "stops": [
             { "link": "es-bus-laguna-hidalgo", "at": "10:00" },
             { "block": "es-punta-hidalgo", "at": "10:45" },
@@ -2148,6 +2166,7 @@
           "title": "Si passa al sud, al sole",
           "art": "porto",
           "base": "los-cristianos",
+          "plan_b": "È un giorno di trasferimento: il viaggio si fa anche con la pioggia. All'arrivo si lascia il lungomare per una schiarita: ci sono altri giorni qui, e il pomeriggio dopo la Montaña Amarilla è libero.",
           "stops": [
             { "link": "es-bus-puerto-cristianos", "at": "10:15" },
             { "block": "es-los-cristianos", "at": "16:00" }

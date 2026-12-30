@@ -57,6 +57,7 @@
      "waiting": [
       "mx-xkeken"
      ],
+     "plan_b": "Con un rovescio si aspetta che passi. Con i tuoni si lasciano le piazze aperte, e niente bagno al cenote Zací finché non smette. Nel pomeriggio, al suo posto, si gira il centro di Valladolid con il museo di San Roque: l'orario si chiede sul posto.",
      "stops": [
       {
        "block": "mx-chichen-itza",
@@ -131,6 +132,7 @@
      "title": "Uxmal, poi il mare di Campeche",
      "art": "piramide",
      "base": "campeche",
+     "plan_b": "Con la pioggia i gradini sono scivolosi: a Uxmal si resta in basso. Si può saltare Kabah e arrivare prima a Campeche, dove il museo del forte di San Miguel, con le maschere di giada di Calakmul, è al coperto: aperto dal martedì alla domenica.",
      "stops": [
       {
        "block": "mx-uxmal",
@@ -160,7 +162,7 @@
      "title": "Edzná e la strada della foresta",
      "art": "giaguaro",
      "base": "conhuas",
-     "plan_b": "È un giorno con molta strada: si pranza e si fa il pieno a Escárcega. Se è tardi si salta Balamkú e si arriva a Conhuás con la luce.",
+     "plan_b": "È un giorno con molta strada: si pranza e si fa il pieno a Escárcega. Con un temporale a Edzná si aspetta in auto che passi, e sulla strada bagnata si va piano. Se è tardi si salta Balamkú e si arriva a Conhuás con la luce.",
      "stops": [
       {
        "block": "mx-edzna",
@@ -176,7 +178,7 @@
      "title": "Calakmul",
      "art": "giungla",
      "base": "conhuas",
-     "plan_b": "Si parte da Conhuás alle 7 con il pieno, il pranzo e l'acqua: lungo la strada non c'è niente. Si lascia il sito entro le 14, perché d'inverno il sole tramonta anche poco dopo le 17.",
+     "plan_b": "Si parte da Conhuás alle 7 con pieno, pranzo e acqua: lungo la strada non c'è niente. Con pioggia forte si va piano, con i tuoni non si sale sulle strutture: si aspetta al museo del sito o al centro visitatori del chilometro 20 (chiedere se sono aperti). Si esce dal sito entro le 14, per arrivare con la luce.",
      "stops": [
       {
        "block": "mx-calakmul",
@@ -188,7 +190,7 @@
      "title": "Dal fossato di Becán alla laguna",
      "art": "mascherone",
      "base": "bacalar",
-     "plan_b": "Kohunlich e Bacalar sono un'ora avanti: gli orari di oggi sono già quelli locali. Si pranza a Xpujil e si riparte entro mezzogiorno. Se è tardi si salta Kohunlich.",
+     "plan_b": "Kohunlich e Bacalar sono un'ora avanti: gli orari di oggi sono già locali. Con la pioggia si salta Chicanná e si arriva prima a Xpujil per il pranzo; si riparte entro mezzogiorno. A Kohunlich i gradini bagnati si salgono piano; se è tardi o c'è un temporale si va dritti a Bacalar.",
      "stops": [
       {
        "block": "mx-becan",
@@ -290,6 +292,7 @@
      "title": "Chichén Itzá all'apertura",
      "art": "piramide",
      "base": "valladolid",
+     "plan_b": "La giornata è tutta per Chichén Itzá: con la pioggia forte al mattino si aspetta in città che passi e si va più tardi: basta cominciare la visita entro le 14. Con i tuoni si lasciano le piazze aperte. In caso di rovesci lunghi, a Valladolid c'è il museo di San Roque (orario da chiedere).",
      "stops": [
       {
        "block": "mx-chichen-itza",
@@ -470,6 +473,7 @@
      "title": "In bicicletta tra le piramidi",
      "art": "piramide",
      "base": "tulum",
+     "plan_b": "Con la pioggia del mattino si parte più tardi: il pomeriggio è libero, e a Cobá basta cominciare entro le 13:30. Con la scala bagnata non si sale sulla Nohoch Mul, e invece della bicicletta si prende il triciclo con autista. Con i tuoni si aspetta fuori dalle zone aperte.",
      "stops": [
       {
        "block": "mx-coba",
@@ -511,6 +515,7 @@
      "title": "I volti del Sole",
      "art": "mascherone",
      "base": "bacalar",
+     "plan_b": "Con la pioggia si salta Dzibanché e si va solo a Kohunlich, che chiude nel pomeriggio: si aspetta che smetta il rovescio. Se continua, a Bacalar c'è il forte di San Felipe con un piccolo museo al coperto: l'orario si chiede sul posto.",
      "stops": [
       {
        "block": "mx-dzibanche",
@@ -620,6 +625,7 @@
      "waiting": [
       "mx-xkeken"
      ],
+     "plan_b": "Con un temporale a Chichén Itzá si lasciano le piazze aperte e si aspetta che passi. Nel pomeriggio, con i tuoni, niente bagno al cenote Zací: si può visitare Valladolid tra il convento di San Bernardino e un caffè, e nuotare un altro giorno.",
      "stops": [
       {
        "block": "mx-chichen-itza",
@@ -650,7 +656,7 @@
      "title": "La cima di Ek Balam, poi il mare",
      "art": "giaguaro",
      "base": "puerto-morelos",
-     "plan_b": "Puerto Morelos è un'ora avanti: si perde un'ora, e si arriva comunque con la luce partendo da Ek Balam entro le 11.",
+     "plan_b": "Puerto Morelos è un'ora avanti: si perde un'ora, e partendo da Ek Balam entro le 11 si arriva con la luce. Con la pioggia i gradini dell'Acropoli sono scivolosi: la si guarda dal basso. Con un temporale si parte prima.",
      "stops": [
       {
        "block": "mx-ek-balam",

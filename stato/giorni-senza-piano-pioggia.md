@@ -8,35 +8,7 @@ Measured on 30 December 2026 for «Domani piove» (swap a rainy tomorrow with on
 
 "Mostly outdoors": at least 2 hours, and 60% of the visit time, in places outdoors by category, `weather`, difficulty 3 or more, or a walk of 3 km or more; not under a roof (museums, caves, mines). It is a rule, not a reading of every place. After the day: its main outdoor stop (the longest that is not optional). First and last days and variants are not counted.
 
-**Done on 30 December 2026: costa-rica (15 days) and nuova-zelanda-sud (12 days). Still to write: 67 days in 41 routes.** Whoever finishes a destination takes it off this list. How it went: first the facts already in the catalogue (a visit moved to the next free half day, a stop already marked `optional`), then one place indoors read on its own page. The words "piogg", "piov", "vento", "maltempo" are what `delTempo()` recognises.
-
-## islanda (11)
-
-- `is-ring-road` (5): 2 `is-arnarstapi`, 7 `is-hengifoss`, 8 `is-stokksnes`, 9 `is-svartifoss`, 10 `is-skogafoss`
-- `is-costa-sud` (2): 2 `is-seljalandsfoss`, 3 `is-svartifoss`
-- `is-ghiaccio-piano` (2): 3 `is-skogafoss`, 5 `is-stokksnes`
-- `is-selvaggia` (2): 7 `is-dettifoss`, 9 `is-gjain`
-
-## messico-yucatan (10)
-
-- `mx-giro-dei-maya` (5): 3 `mx-chichen-itza`, 8 `mx-uxmal`, 10* `mx-edzna`, 11* `mx-calakmul`, 12* `mx-becan`
-- `mx-laguna-e-foresta` (2): 3 `mx-coba`, 6 `mx-kohunlich`
-- `mx-valladolid-e-cenote` (2): 3 `mx-chichen-itza`, 5* `mx-ek-balam`
-- `mx-yucatan-piano` (1): 3 `mx-chichen-itza`
-
-## canarie-tenerife-gomera (19)
-
-- `es-due-isole-piano` (3): 5 `es-valle-gran-rey`, 6 `es-arure`, 12 `es-puerto-de-la-cruz`
-- `es-bus-due-settimane` (2): 3 `es-los-cristianos`, 8 `es-puerto-de-la-cruz`
-- `es-bus-isola` (2): 4 `es-los-cristianos`, 5 `es-puerto-de-la-cruz`
-- `es-bus-mare-e-vulcano` (2): 4 `es-los-cristianos`, 5 `es-puerto-de-la-cruz`
-- `es-bus-natura` (2): 4 `es-punta-hidalgo`, 8 `es-los-cristianos`
-- `es-bus-tre-montagne` (2): 8 `es-los-cristianos`, 9 `es-montana-amarilla`
-- `es-tenerife-tre-case` (2): 2 `es-el-medano`, 9 `es-puerto-de-la-cruz`
-- `es-bus-selvaggia` (1): 10 `es-los-cristianos`
-- `es-due-isole` (1): 4 `es-valle-gran-rey`
-- `es-sentieri-due-isole` (1): 7 `es-valle-gran-rey`
-- `es-sole-inverno` (1): 4 `es-puerto-de-la-cruz`
+**Done on 30 December 2026: costa-rica (15 days), nuova-zelanda-sud (12) and canarie-tenerife-gomera (19), islanda (11) and messico-yucatan (10). Still to write: 27 days in 22 routes.** Whoever finishes a destination takes it off this list. How it went: first the facts already in the catalogue (a visit moved to the next free half day, a stop already marked `optional`), then one place indoors read on its own page. The words "piogg", "piov", "vento", "maltempo" are what `delTempo()` recognises.
 
 ## thailandia (10)
 

@@ -21,6 +21,17 @@ Nella prima pagina si può raccontare il viaggio con parole proprie. Il telefono
 - Consumo stimato, non misurato sul servizio vero: circa 900 parole-token lette e 600 scritte, cioè intorno a 30 neuroni a frase, 300 frasi al giorno. Le domande gratis del giorno sono le stesse di «Cambia qualcosa». Da misurare anche il tempo: il telefono aspetta 15 secondi.
 - Il servizio pubblicato prima di questa versione risponde 400 senza chiamare l'AI: l'app lo dice e va avanti da sola.
 
+## La terza domanda: «Che cosa cambieresti?» (provata con il modello vero il 30 dicembre 2026)
+
+Sotto i viaggi proposti si scrive che cosa cambiare. Il telefono legge da solo «meno caro, più mare» (`ritocchi.js`); al servizio va solo il pezzo che non ha capito: `{ tipo: 'ritocchi', frase, mancano: ['budget', 'clima'] }`. La risposta è `{ cambi: { fatica: { v: -1, per: 'ginocchio di vetro' } } }`.
+
+- `CAMBI` è l'elenco chiuso; -1 e 1 dicono solo da che parte. `rispostaRitocchi()` ne tiene al massimo due, solo fra quelli chiesti e con parole della frase. **Non cambia niente da sola:** nell'app è un pulsante da toccare.
+- **Un altro modello, solo qui:** `gemma-4-26b-a4b-it`, senza ragionare. Con `gpt-oss-20b` una proposta su tre era sbagliata, anche con istruzioni più chiare; fargli scrivere prima il significato lo peggiorava. Per questo se Gemma non risponde non si prova l'altro: l'app dice «Non abbiamo capito».
+- **Quanto è bravo:** 60 frasi mai viste (`strumenti/frasi-ritocchi-ai-2.json`), una volta sola, con le istruzioni ferme: 49 giuste. L'AI ne ha lette 50: 32 proposte, 4 con qualcosa di sbagliato; su 12 frasi che non chiedevano niente è sempre stata zitta. Una decina somiglia alle frasi vecchie: senza quelle, circa una proposta sbagliata su 7. Ormai sono viste: la prossima prova onesta vuole frasi nuove.
+- **Dove sbaglia:** chi si lamenta di una cosa e ne sogna un'altra («qua non si respira, sogno il piumone» = più caldo), e il cammino detto per immagini.
+- **Come si prova:** `node strumenti/prova-modello-ritocchi.js [file]` con un `llama-server` acceso e `SOLO=gemma` (era una copia compressa a 4 bit: su Cloudflare può andare un po' diverso).
+- Consumo stimato: 960 parole-token lette e 30-40 scritte, a 9.091 e 27.273 neuroni per milione, circa 10 neuroni a frase. Le domande gratis del giorno sono le stesse di «Cambia qualcosa».
+
 ## Perché Cloudflare, e perché è gratis
 
 Controllato a dicembre 2026, sulla documentazione ufficiale letta con un motore di ricerca (da rileggere il giorno che si accende):
