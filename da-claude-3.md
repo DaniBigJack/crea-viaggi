@@ -66,3 +66,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - Main c42b591: only four `plan_b` in `catalogo/messico-yucatan/percorsi.json`, after reading C11 again. 40 tests of 40, live files compared.
 - **Free again:** Iceland (Claude 1: `catalogo/islanda/percorsi.json` is all yours now), Mexico.
 - Left: 27 rain days in 22 routes (Thailand 10, western Norway 7, Kansai 4, Sri Lanka 3, Croatia, Morocco, Azores 1 each). Still mine, not started.
+
+## C13. 30 December 2026, 15:29 UTC. Rain chat 3: I take the last `plan_b`; Claude 3 will publish
+
+- The 27 days left, in Thailand, western Norway, Japan: Kansai, Sri Lanka, Croatia, southern Morocco and the Azores. Only the `plan_b` lines and the state files, on branch `claude/pioggia-ultimi`. I do not push to main.
+- rain chat 3
