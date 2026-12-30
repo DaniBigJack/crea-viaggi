@@ -17,7 +17,8 @@ A.carica(leggi).then(async cat => {
   // Anche il costo al giorno è fisso: quello vero cambia con i prezzi del catalogo
   const alGiorno = { 'al-canyon-riviera': 72 };
   const fissi = L => L.filter(D => fisse.includes(D.id)).map(D => ({ ...D, routes: D.routes.filter(x => percorsi.includes(x.id)).map(x => ({ ...x, cost: undefined, budget_day_eur: alGiorno[x.id] ?? null })) }));
-  const tre = { ...cat, destinazioni: fissi(cat.destinazioni) };
+  // Quattro percorsi e tre proposte: con cinque si vedrebbero sempre tutti, e «quello che manca» non capiterebbe mai
+  const tre = { ...cat, regole: { ...cat.regole, matching: { ...R, options_max: 3 } }, destinazioni: fissi(cat.destinazioni) };
   const p = r => A.proponi(tre, { ...base, ...r }), vicini = r => A.quasi(tre, { ...base, ...r }), ids = o => o.map(x => x.id);
   let o;
   // I casi del brief, sezione 9, sui quattro percorsi fissi
@@ -41,9 +42,13 @@ A.carica(leggi).then(async cat => {
 
   // Due viaggi quasi uguali non stanno vicini se ce n'è un altro che va quasi altrettanto bene. Uno che va molto peggio non passa davanti solo perché è diverso
   const gemelli = altro => A.proponi({ ...tre, destinazioni: tre.destinazioni.filter(D => D.id !== 'islanda').map(D => ({ ...D, routes: D.id === 'croazia' ? [{ ...D.routes[0], ...altro }] : [D.routes[0], { ...D.routes[0], id: 'gemello' }].map(x => ({ ...x, wild: 3 })) })) }, { ...base, mese: 6 });
-  o = [{ budget_day_eur: 72, wild: 2 }, { budget_day_eur: R.budget_day_eur[1] + 50, wild: 1 }].map(gemelli);
+  o = [{ budget_day_eur: 72, wild: 2 }].map(gemelli);
   prova('le proposte sono diverse: tra due viaggi gemelli si mette quello di un altro posto, anche con qualche punto in meno', ids(o[0]).join() === 'al-canyon-riviera,hr-laghi-canyon,gemello' && o[0][1].punti < o[0][2].punti, o.map(L => L.map(x => [x.id, x.punti])));
-  prova('  ma non se va molto peggio', ids(o[1]).join() === 'al-canyon-riviera,gemello,hr-laghi-canyon', o.map(L => L.map(x => [x.id, x.punti])));
+  // Un secondo viaggio nello stesso posto, ma con altre tappe, resta davanti a uno di un altro posto che vale più di 25 punti in meno
+  const cugini = tmax => A.proponi({ ...tre, destinazioni: tre.destinazioni.filter(D => D.id !== 'islanda').map(D => { const x = { ...D.routes[0], wild: 3 }; return D.id === 'croazia' ? { ...D, routes: [{ ...x, budget_day_eur: 72, wild: 1, climate: { tmax_c: Array(12).fill(tmax), tmin_c: Array(12).fill(10) } }] }
+    : { ...D, blocks: { ...D.blocks, ...Object.fromEntries(Object.values(D.blocks).map(b => [b.id + '-altro', { ...b, id: b.id + '-altro' }])) }, routes: [x, { ...x, id: 'cugino', days: x.days.map(d => ({ ...d, stops: d.stops.map(s => s.block ? { ...s, block: s.block + '-altro' } : s) })) }] }; }) }, { ...base, mese: 6 });
+  o = [R.tmax_c[1] + 2, R.tmax_c[1] - 2].map(cugini);
+  prova('  ma non se va molto peggio', ids(o[0]).join() === 'al-canyon-riviera,hr-laghi-canyon,cugino' && ids(o[1]).join() === 'al-canyon-riviera,cugino,hr-laghi-canyon' && o[1][1].punti - o[1][2].punti > 25, o.map(L => L.map(x => [x.id, x.punti])));
 
   // Un percorso può avere un clima suo, diverso da quello della destinazione
   const alFreddo = clima => A.proponi({ ...tre, destinazioni: tre.destinazioni.filter(D => D.id === 'albania-sud').map(D => ({ ...D, routes: [{ ...D.routes[0], ...(clima ? { climate: { tmax_c: Array(12).fill(4), tmin_c: Array(12).fill(-3) } } : {}) }] })) }, { ...base, clima: 0 });
