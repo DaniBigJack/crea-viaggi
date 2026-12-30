@@ -17,7 +17,7 @@
       "https://open.er-api.com/v6/latest/EUR"
     ]
   },
-  "text": "Ghiacciai e fiordi, laghi turchesi, foreste di felci, balene e spiagge dorate. Un viaggio in auto dall'altra parte del mondo, da novembre ad aprile, quando laggiù è estate.",
+  "text": "Ghiacciai e fiordi, laghi turchesi, foreste di felci, balene e spiagge dorate. Un viaggio dall'altra parte del mondo: in auto da novembre ad aprile, quando laggiù è estate, o piano piano in autobus, tutto l'anno.",
   "cover": "hooker",
   "categories": {
     "citta": "Città",
@@ -34,7 +34,8 @@
     "stelle": "Stelle",
     "grotta": "Grotta",
     "strada": "Strada panoramica",
-    "natura": "Natura"
+    "natura": "Natura",
+    "museo": "Museo"
   },
   "counters": [
     [
@@ -169,6 +170,7 @@
     "car_big": {"eur": [77, 131], "sources": ["https://thenaturestrail.com/south-island-trip-cost.php", "https://www.cooeetours.com.au/new-zealand-travelling/blogs/new-zealand-travel-costs.html"], "checked_at": "2026-12-24"},
     "fuel": {"eur": 1.48, "sources": ["https://www.mbie.govt.nz/building-and-energy/energy-and-natural-resources/energy-statistics-and-modelling/energy-statistics/weekly-fuel-price-monitoring/price-for-fuel-response-support"], "checked_at": "2026-12-24"},
     "food": {"eur": 42, "sources": ["https://thenaturestrail.com/south-island-trip-cost.php", "https://www.newzealandatoz.com/nz-14-day-south-island", "https://www.newzealand-spirit.com/itineraries/7-day-south-island-itinerary/"], "checked_at": "2026-12-24"},
+    "local": {"eur": 2, "sources": ["https://www.metroinfo.co.nz/payments-and-fares/fares/", "https://www.orc.govt.nz/orbus/fares"], "checked_at": "2026-12-30"},
     "bed": {"eur": [86, 114], "sources": ["https://www.cooeetours.com.au/new-zealand-travelling/blogs/new-zealand-travel-costs.html", "https://lifetimes.co.nz/blog/trip-planning/how-much-does-a-trip-to-new-zealand-really-cost-per-day-per-itinerary-breakdown", "https://newzealandatoz.com/nz-accommodation-prices", "https://thenaturestrail.com/south-island-trip-cost.php"], "checked_at": "2026-12-24"}
   },
   "bases": [
