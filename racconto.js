@@ -227,6 +227,13 @@ Capo Verde`.split('\n').map(r => r.split('|'));
   // "Un collega mi racconta delle sue notti in tenda", "mi fanno ridere quelli che…": è il viaggio di un altro, all'AI non si chiede
   const RACCONTANO = /\b(?:mi|ci) (?:ha |hanno )?(?:raccont)(?:a|ano|ato|ava|avano)\b|\b(?:mi|ci) (?:fa|fanno) (?:ridere|sorridere|pena) (?:quell|chi\b|la gente)/;
   const CHI = re(`^(?:e |con )?(?:(?:(?:il |la |i |le )?(?:mi[ao]|miei|mie|nostr[oaie]) )?(?:${PERSONE_VICINE})|lui|lei|loro)$`, '');
+  // Un desiderio largo si restringe se le parole lo dicono: "laghi" è acqua, "borghi" è paesi. Quello largo resta solo se è detto anche lui ("natura e laghi")
+  const STRETTI = {
+    natura: [/\b(?:natur\w*|paesagg\w*|panoram\w*|canyon|(?:parc)(?:o|hi)|bosc\w*|forest\w*|fiord\w*|aria aperta|all'aperto|verde)\b/, { monti: /\b(?:montagn\w*|vulcan\w*|ghiacciai\w*)\b/, acqua: /\b(?:(?:lag)(?:o|hi)|cascat\w*)\b/ }],
+    citta: [/\b(?:citta|cittadin\w*|storia|storic\w*|cultur\w*|chies[ae]|monument\w*|arte|architettur\w*|archeologi\w*|palazz[oi])\b/, { paesi: /\b(?:(?:borg)(?:o|hi)|paesin[oi]|villagg\w*|mercat\w*)\b/, antico: /\b(?:castell[oi]|tempi[oi]?|rovine|fortezz[ae])\b/, musei: /\bmuse[oi]\b/ }]
+  };
+  const precisa = (V, testo) => { const t = piano(testo); return V.flatMap(k => { const [largo, S] = STRETTI[k] || [], L = S ? Object.keys(S).filter(y => S[y].test(t)) : []; return !L.length ? [k] : largo.test(t) ? [k, ...L] : L; }); };
+  const larga = k => Object.keys(STRETTI).find(w => k in STRETTI[w][1]) || k;
   const EVENTO = /\b(?:compleann\w+ (?:e|era|sara|cade) (?:a|ad|in|il|l')|nat[oaie]|nasce|partorisc\w+|compi\w*|(?:spos)(?:o|iamo|a|ano)|matrimoni\w+|laure\w+|battesim\w+|comunion\w+|finisc\w+|finiamo|(?:ri)?cominci\w+|(?:ri)?(?:apr)(?:e|ono) (?:la|le) scuol\w+|(?:inizi)(?:o|a|amo|ano)(?= (?:il lavoro|la scuola|a lavorare|l'universit))|cominci\w+|(?:lavor)(?:o|a|iamo|ano)|esam[ei]|scad\w+|operat\w*|operazion\w+|trasloc\w+|consegn\w+|scrutin\w+)\b/;
   const MESE_NO = re(`^(?:${VUOTO}{0,1}? (?:no\\b(?! (?:problem|resort|hotel|alberg|villagg|crocier|ostell|camper|tend|aere|gruppi|tour))|(?:salta|saltano)\\b)|${VUOTO}{0,3}? non (?:ho|ha|abbiamo|hanno|poss|puo|riesc|c'e|ci sono|va|mi va|ci va|se ne parla|vien|veng|si)|${VUOTO}{0,1}? (?:fa troppo|fa (?:cald|fredd)|c'e tropp|costa (?:tropp|tant|di piu)|e (?:troppo|pien|impossib|esclus)|lavor|ho gli|ha gli|abbiamo gli))`, '');
   const GIORNI_NO = re(`^(?:${VUOTO}{0,2}? (?:no\\b|(?:e|sono|sarebb\\w+|(?:mi |ci )?(?:sembr|par)\\w+) (?:un po' |decisamente )?(?:troppo|troppi|troppe|poch|poc[oa]|tant|lung|cort)|non (?:bast|si |ce |ne |mi |ci |poss|vogl|riesc))|(?: [a-z]+)? (?:dal(?! \\d)|dalla|dopo|prima|fa|da quando|di (?:anticipo|ritardo|preavviso|gelo|lavoro|malattia|febbre|pioggia|convalescenza)|(?:l'anno|al mese|a settimana)|(?:piu|e|\\+) (?:un|uno|una|due|tre|quattro|\\d) (?:di|per il) (?:viagg|vol)\\w*))`, '');
@@ -531,7 +538,9 @@ Capo Verde`.split('\n').map(r => r.split('|'));
     trova(/\bcammin\w+ (?:tantissimo|moltissimo|tutti i giorni|ogni giorno|tutto il giorno|per ore)\b/g, (m, a, z) => (dice('fatica', [3, 4, 5], a, z, FORSE), 'resta'));
     // Facili o dure: "trekking leggero", "escursioni impegnative". La parola resta anche un desiderio
     // Le terme e gli animali da vedere: due desideri che parole.js non conosce, perché «Cambia qualcosa» non li ha. «Abbiamo animali» e «allergico agli animali» no
-    for (const [k, q] of [['terme', /\b(?:(?:alle|le|delle|qualche|anche) )?(?:terme|bagni termali|acque termali|sorgenti calde|onsen)\b/g], ['animali', /\b(?:(?:vedere|osservare|incontrare|cercare) (?:(?:le|i|gli|degli|delle|dei|tanti|qualche) )?(?:animali|balene|delfini|elefanti|pinguini|leopardi)|(?:un )?safari|animali selvatici|balene|delfini|elefanti|pinguini)\b/g]]) trova(q, (m, a, z) => { if (nega(a) || giudizio('voglie', a, z)) return false; x.altro.push({ per: scritto(a, z), che: 'voglia', voglie: [k] }); });
+    // L'aurora si cerca solo dove il catalogo ce l'ha: si dice la meta, e fa freddo
+    trova(/\b(?:(?:l'|un'|un |le |la )?(?:aurora boreale|aurore boreali|aurora|luci del nord|northern lights))\b/g, (m, a, z) => { const D = nega(a) || giudizio('voglie', a, z) ? [] : cat?.destinazioni?.filter(D => Object.values(D.blocks).some(b => b.category === 'aurora')) || []; if (!D.length) return false; dice('clima', 0, a, z, { forse: true }); for (const { id } of D) if (!x.mete.some(m => m.id === id)) x.mete.push({ id, per: scritto(a, z), largo: true }); });
+    for (const [k, q] of [['barca', /\b(?:(?:una |un |delle |qualche |fare (?:una |un )?)?(?:gita|gite|giro|giri|escursione|escursioni|uscita|uscite) in (?:barca|battello|kayak|canoa)|crocier[ae] (?:sul (?:fiume|nilo|lago)|nei fiordi))\b/g], ['terme', /\b(?:(?:alle|le|delle|qualche|anche) )?(?:terme|bagni termali|acque termali|sorgenti calde|onsen)\b/g], ['animali', /\b(?:(?:vedere|osservare|incontrare|cercare) (?:(?:le|i|gli|degli|delle|dei|tanti|qualche) )?(?:animali|balene|delfini|elefanti|pinguini|leopardi)|(?:un )?safari|animali selvatici|balene|delfini|elefanti|pinguini)\b/g]]) trova(q, (m, a, z) => { if (nega(a) || giudizio('voglie', a, z)) return false; x.altro.push({ per: scritto(a, z), che: 'voglia', voglie: [k] }); });
     const GITE = '(?:trek\\w*|escursion\\w*|sentier\\w*|scarpinat\\w+|cammin[oi]|gite)', DURI = '(?:dur[oaie]|tost[oaie]|impegnativ\\w+|faticos\\w+|difficil\\w+|pesant\\w+|hard|sever[oaie])', gita = (a, z) => { if (!nega(a) && !giudizio('voglie', a, z)) x.altro.push({ per: scritto(a, z), che: 'voglia', voglie: ['cammini'] }); };
     trova(`\\b${GITE}(?: (?:molto|piuttosto|abbastanza|davvero|un po'?|solo|e|belli|belle|bei))* ${DURI}\\b`, (m, a, z) => { dice('fatica', [4, 5], a, z, { meglio: 4 }); gita(a, z); });
     trova(`\\b${GITE}(?: (?:molto|piuttosto|abbastanza|davvero|solo|belli|belle|bei))* ${FACILE}|\\b${FACILE} (?:trek\\w*|escursion\\w*|sentier\\w*)`, (m, a, z) => { dice('fatica', [2, 3], a, z, { meglio: 2 }); gita(a, z); });
@@ -561,8 +570,8 @@ Capo Verde`.split('\n').map(r => r.split('|'));
     const daChiedere = [];
     for (const [a, z] of pezzi) {
       let resto = ''; for (let i = a; i < z; i++) resto += v[i] === '#' ? '\n' : vero.slice(i && da[i] === da[i - 1] ? da[i] + 1 : da[i], da[i] + 1); if (!tiene(resto.replace(/\n/g, ' ')).length) continue;
-      const y = P.capisci(resto), aPiedi = /\b(?:chilometri|km)\b/.test(piano(resto)) && !/\b(?:auto|macchina|guid\w+|volante|strada)\b/.test(piano(resto)) && /\b(?:a piedi|scarpon\w+|cammin\w+|trek\w*|sentier\w*)\b/.test(t), voglie = y.voglie.filter(k => !['piu', 'meno', 'costo', aPiedi && 'guida'].includes(k)), dubbi = [...y.dubbi, ...(y.voglie.length > voglie.length && !y.dubbi.length ? [resto] : [])].map(s => s.replace(/\s+/g, ' ').trim()).filter(s => tiene(s).length && !(CHI.test(piano(s)) && voci.fatica.some(y => y.a >= a && y.a < z && y.v.length)));   // "mio padre" [cammina col bastone]: il resto è già una risposta
-      if (voglie.length) x.altro.push({ per: resto.replace(/\s+/g, ' ').trim(), che: 'voglia', voglie });
+      const y = P.capisci(resto), aPiedi = /\b(?:chilometri|km)\b/.test(piano(resto)) && !/\b(?:auto|macchina|guid\w+|volante|strada)\b/.test(piano(resto)) && /\b(?:a piedi|scarpon\w+|cammin\w+|trek\w*|sentier\w*)\b/.test(t), voglie = y.voglie.filter(k => !['piu', 'meno', 'costo', aPiedi && 'guida', /\bvillagg\w+ (?:turistic|vacanz)/.test(piano(resto)) && 'citta'].includes(k)), dubbi = [...y.dubbi, ...(y.voglie.length > voglie.length && !y.dubbi.length ? [resto] : [])].map(s => s.replace(/\s+/g, ' ').trim()).filter(s => tiene(s).length && !(CHI.test(piano(s)) && voci.fatica.some(y => y.a >= a && y.a < z && y.v.length)));   // "mio padre" [cammina col bastone]: il resto è già una risposta
+      if (voglie.length) x.altro.push({ per: resto.replace(/\s+/g, ' ').trim(), che: 'voglia', voglie: precisa(voglie, resto) });
       for (const d of dubbi) SERVIZI.test(piano(d)) ? x.altro.push({ per: d, che: 'servizio' }) : x.dubbi.push(d);
       if (dubbi.some(d => !SERVIZI.test(piano(d)) && tiene(d).some(w => w.length > 3)) || voglie.length && y.resta || incerti.some(i => i >= a && i < z)) if (!RACCONTANO.test(t.slice(a, z))) daChiedere.push(scritto(a, z));
     }
@@ -611,6 +620,6 @@ Capo Verde`.split('\n').map(r => r.split('|'));
     return y;
   }
 
-  const api = { capisci, conto, aggiungi, nascondi: (s, cat) => nascondi(s, nomi(cat)), luoghi: nomi, parola, CHIAVI, LUNGO };
+  const api = { precisa, larga, capisci, conto, aggiungi, nascondi: (s, cat) => nascondi(s, nomi(cat)), luoghi: nomi, parola, CHIAVI, LUNGO };
   if (typeof module === 'object') module.exports = api; else root.Racconto = api;
 })(this);

@@ -137,11 +137,11 @@
   const NESSUNO = new Set('treno funivia giardino tradizione cinema passeggiate'.split(' '));
   // Un luogo ha una categoria sola: Phaselis è «storia», ma ha anche le rovine. Qui i luoghi che vanno bene per un desiderio anche se la categoria non lo dice, letti uno a uno nei testi del catalogo
   const ANCHE = Object.fromEntries(Object.entries({
-    monti: 'al-llogara is-kirkjufell is-landmannalaugar no-loen-skylift no-trollveggen no-trollstigen no-aurlandsfjellet no-funivia-tromso es-alto-garajonay tr-babadag az-montagna cl-gita-vulcano np-nagarkot',
-    acqua: 'is-cerchio-oro-bus no-brekkefossen fi-lago-inari pl-stary-smokovec gr-agios-nikolaos vn-hoan-kiem az-sete-cidades az-lagoa-fogo az-furnas-lago az-caldeiroes az-altopiano lk-ravana lk-kandy-lago tr-duden cl-gita-vulcano',
-    animali: 'no-balene-andenes cr-balene cr-carara cr-tartarughe cr-canali cr-corcovado cr-san-gerardo mx-celestun mx-rio-lagartos ma-souss-massa',
-    barca: 'hr-zrmanja is-husavik cr-balene cr-canali nz-milford-sound nz-balene nz-queenstown es-balene az-balene mx-bacalar mx-celestun mx-rio-lagartos pl-zattere-dunajec tr-kekova eg-feluca cl-battello-peulla np-stupa-pace',
-    paesi: 'nz-arrowtown tr-kas',
+    monti: 'al-llogara is-kirkjufell is-landmannalaugar no-loen-skylift no-trollveggen no-trollstigen no-aurlandsfjellet no-funivia-tromso es-alto-garajonay tr-babadag az-montagna cl-gita-vulcano np-nagarkot is-stokksnes is-kerlingarfjoll is-hvalnes no-floyen no-aksla no-naeroyfjord no-geirangerfjord no-austnesfjorden no-ersfjord no-haukland no-hamnoy no-aa no-husoy no-stegastein no-stegastein-bus no-svolvaer no-flamsbana ma-ameln ma-dades ma-todra si-lago-bohinj si-castello-bled az-sete-cidades az-lagoa-fogo az-criacao-velha az-madalena az-altopiano nz-matheson nz-milford-road es-masca es-masca-guagua th-doi-suthep vn-hang-mua cl-battello-peulla jp-garan pl-zattere-dunajec pl-szczawnica',
+    acqua: 'is-cerchio-oro-bus no-brekkefossen fi-lago-inari pl-stary-smokovec gr-agios-nikolaos vn-hoan-kiem az-sete-cidades az-lagoa-fogo az-furnas-lago az-caldeiroes az-altopiano lk-ravana lk-kandy-lago tr-duden cl-gita-vulcano is-askja nz-milford-road nz-tasman np-stupa-pace',
+    animali: 'no-balene-andenes cr-balene cr-carara cr-tartarughe cr-canali cr-corcovado cr-san-gerardo mx-celestun mx-rio-lagartos ma-souss-massa mx-gita-celestun nz-crociera-albatri',
+    barca: 'hr-zrmanja is-husavik cr-balene cr-canali nz-milford-sound nz-balene nz-queenstown es-balene az-balene mx-bacalar mx-celestun mx-rio-lagartos mx-gita-celestun nz-crociera-albatri pl-zattere-dunajec tr-kekova eg-feluca cl-battello-peulla np-stupa-pace',
+    paesi: 'nz-arrowtown tr-kas hr-rastoke es-santa-cruz ma-imlil th-mercato-chiang-mai eg-corniche-luxor eg-suk-assuan lk-moschea-rossa',
     antico: 'al-butrint ma-tombe-saadiane ma-taroudant cr-guayabo cr-orosi tr-porta-adriano tr-phaselis tr-olympos tr-tombe-fethiye tr-xanthos gr-koules gr-gortina gr-fortezza eg-elefantina lk-galle-mura vn-hoa-lu np-patan np-durbar-bhaktapur np-kali mx-campeche fi-suomenlinna',
     musei: 'fi-siida cr-museo-oro cl-frutillar-museo np-patan'
   }).map(([k, s]) => [k, new Set(s.split(' '))]));

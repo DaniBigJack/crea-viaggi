@@ -57,5 +57,13 @@
 ["dove non si muore di caldo",{"clima":[null,0,1]}],
 ["col caldo divento uno straccio",{"clima":[null,0,1]}],
 ["col caldo stiamo bene",{"clima":[null,1,2],"resta":true}],
-["d'inverno non voglio morire di freddo",{"clima":[null,1,2],"mese":[null]}]
+["d'inverno non voglio morire di freddo",{"clima":[null,1,2],"mese":[null]}],
+["vorrei montagne e laghi in agosto",{"mese":8,"voglie":"acqua monti"}],
+["natura e cascate, 7 giorni",{"giorni":7,"voglie":"acqua natura"}],
+["borghi e castelli, e una gita in barca",{"voglie":"antico barca paesi"}],
+["ci piacciono le citta d'arte e i musei",{"voglie":"citta musei"}],
+["un villaggio turistico a luglio",{"mese":7,"resta":true}],
+["cerco l'aurora boreale",{"clima":[null,0],"mete":"norvegia-nord"}],
+["abbiamo gia visto l'aurora boreale",{"resta":true}],
+["niente aurora, solo mare",{"voglie":"mare","resta":true}]
 ]

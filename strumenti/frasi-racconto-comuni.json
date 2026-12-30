@@ -25,7 +25,7 @@
 ["dove si stia bene in maglietta a novembre",{"mese":11,"clima":[null,1,2]}],
 ["vogliamo scappare dal freddo a gennaio, 10 giorni",{"mese":1,"giorni":10,"clima":[null,2]}],
 ["weekend lungo a novembre in coppia, una bella città",{"mese":11,"persone":2,"giorni":[null,4],"voglie":"citta"}],
-["mi piacerebbe la neve e l'aurora boreale, febbraio, siamo in tre",{"mese":2,"persone":3,"clima":[null,0]}],
+["mi piacerebbe la neve e l'aurora boreale, febbraio, siamo in tre",{"mese":2,"persone":3,"clima":[null,0],"mete":"norvegia-nord"}],
 ["viaggio on the road con gli amici, siamo in sei, 10 giorni a luglio, natura selvaggia",{"mese":7,"giorni":10,"persone":6,"selvaggio":[null,4,5],"voglie":"natura"}],
 ["non amo il caldo, vorrei montagne e laghi in agosto",{"mese":8,"clima":[null,0,1],"voglie":"natura"}],
 ["qualcosa di comodo, con i miei genitori anziani, a maggio",{"mese":5,"persone":[null,3],"selvaggio":[null,1,2],"fatica":[null,1,2]}],
