@@ -549,7 +549,10 @@
     12
    ],
    "text": "In mare ci possono essere correnti forti. Molte spiagge non hanno bagnini né bandiere di avviso: si chiede sul posto prima di entrare, e con onde o vento si resta a riva."
-  }
+  },
+  {"months":[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],"text":"La mancia è libera: per legge il ristorante non può metterla nel conto né pretenderla. Di solito si lascia dal 10 al 15%."},
+  {"months":[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],"text":"Le offerte per il telefono valide nell'Unione europea non coprono il Messico: prima di accendere i dati si chiede il prezzo al proprio operatore."},
+  {"months":[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],"text":"Nelle zone archeologiche, come Chichén Itzá e Uxmal, un drone non può volare senza un permesso speciale."}
  ],
  "packing": [
   [

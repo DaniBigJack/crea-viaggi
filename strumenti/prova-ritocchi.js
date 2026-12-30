@@ -27,6 +27,7 @@ prova('meno caro con il budget già basso: non cambia, e lo dice', (y => y.r.bud
 prova('più lungo non supera il massimo', ap('più lungo', { ...BASE, giorni: cat.regole.matching.days[1] }).r.giorni === cat.regole.matching.days[1]);
 prova('una risposta aperta si chiude solo se la frase ne parla', (y => y.r.fatica === 2 && JSON.stringify(y.r.libere) === '{"selvaggio":[]}')(ap('meno faticoso', { ...BASE, libere: { fatica: [], selvaggio: [] } })), ap('meno faticoso', { ...BASE, libere: { fatica: [], selvaggio: [] } }));
 prova('altri: lascia fuori proprio quelli sullo schermo, e si sommano', ap('altri', { ...BASE, via: ['albania'] }).r.via.join() === 'albania,v0,v1,v2');
+{ const cinque = Array.from({ length: 5 }, (_, i) => ({ id: 'v' + i, D: cat.destinazioni[i] })); prova('con cinque viaggi: «il quarto no», «togli il quinto»', ['il quarto no', 'togli il quinto'].map(f => R.capisci(f, { cat, r: BASE, viste: cinque, oggi: OGGI, citta: A.CITTA }).via.map(y => y.id).join()).join() === 'v3,v4'); }
 prova('non tocca le risposte ricevute', (r => (ap('meno caro, più mare, non in Slovenia', r), JSON.stringify(r) === JSON.stringify(BASE)))({ ...BASE }));
 prova('più mare e poi basta mare: il desiderio si toglie', !ap('niente mare', { ...BASE, voglie: ['mare'] }).r.voglie);
 prova('un mese dopo, a dicembre, è gennaio; senza un mese scelto non si indovina', ap('un mese dopo', { ...BASE, mese: 12 }).r.mese === 1 && ap('un mese dopo', { ...BASE, mese: 0 }).r.mese === 0);

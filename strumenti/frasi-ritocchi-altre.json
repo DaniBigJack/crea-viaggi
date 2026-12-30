@@ -137,5 +137,9 @@
 ["più o meno va bene", {}],
 ["né più né meno di così", {}],
 ["non cambiare niente", {}],
-["ma siete sicuri che a maggio sia aperto?", {}]
+["ma siete sicuri che a maggio sia aperto?", {}],
+["più animali", {"voglie": ["animali"]}],
+["magari anche le terme", {"voglie": ["terme"]}],
+["niente terme", {"voglie_no": ["terme"]}],
+["altri cinque", {"altri": true}]
 ]

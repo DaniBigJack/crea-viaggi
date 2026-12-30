@@ -280,6 +280,91 @@
       "blocks": ["az-horta"],
       "car": true,
       "text": "L'auto a noleggio di solito non può salire sulla nave tra Pico e Faial: se ne prende un'altra all'arrivo."
+    },
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "text": "Le prese elettriche sono quelle europee, a 230 volt. Le spine italiane a due poli entrano; per quelle con tre poli in fila serve un adattatore."
+    },
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "text": "Si paga in euro. Quasi tutti i ristoranti e i distributori prendono la carta; bar piccoli e trattorie fuori dai centri a volte solo contanti. La mancia non è attesa, ma fa piacere: dal 5 al 10%, in contanti."
+    },
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "text": "L'acqua del rubinetto si beve, e al ristorante si può chiedere gratis."
+    },
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "text": "Con un operatore italiano il telefono qui costa come a casa: chiamate, messaggi e internet. L'operatore può mettere un limite ai giga: si controlla prima di partire."
+    },
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "text": "Chi porta un drone con la fotocamera si registra una volta sola, nel proprio Paese e prima di partire: la registrazione vale anche alle Azzorre. Sul posto si guarda dove il volo è vietato."
     }
   ],
   "packing": [

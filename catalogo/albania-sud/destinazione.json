@@ -135,6 +135,40 @@
     {
       "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
       "text": "L'Albania è fuori dall'Unione europea: il roaming può costare. Conviene controllare la propria tariffa o prendere una eSIM."
+    },
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "text": "Le prese elettriche sono quelle europee, a 220 volt. Le spine italiane a due poli entrano; per quelle con tre poli in fila serve un adattatore."
+    },
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "text": "La mancia non è un'abitudine: nei ristoranti eleganti di Tirana si arrotonda. I bancomat ci sono nelle città principali e chiedono una commissione, da 500 lek in su. In taxi si paga in contanti, con i soldi contati."
     }
   ],
   "packing": [
