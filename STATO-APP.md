@@ -141,23 +141,10 @@ Phone screen, processor 4 times slower, network 1.6 Mbps and 150 ms, 15 destinat
 
 ## Last changes
 
-- 30 December 2026, online with a clear yes: **fewer questions after a sentence** (chapter 1). Month, days, budget and climate are asked; wildness and effort can wait, and are chosen looking at the trips.
-  - **Why these two:** 66 ordinary sentences of ours, every way of answering what was missing. Showing trips straight after the sentence kept 38% of the final trips: no. After climate and budget 70 to 75%, and 88 to 91% of the trips shown still fitted. With the real code: 71% and 87%. So about 3 trips in 10 change when people answer the other two: the page says so.
-  - Not measured: real people. Limits: sentences without month or days were counted as flexible and 7 days.
-  - Slowest redraw with a processor 4 times slower: 0.3 to 0.45 seconds, with a flexible month.
-
 The full history, with the measurements, is in `stato/app-storia.md`: search it, do not read it all. Before each publication add the new entry at the top **there**, and here change only the lines that are no longer true. Here: one line each, the last five at most.
 
+- 30 December 2026: «Che cosa cambieresti?», one line above the proposals: a sentence changes the trips at once, and a place can be left out. Of 80 hard sentences never seen before, 52 read right, 6 with a wrong change. Also «Confronta i 3 viaggi».
 - 30 December 2026: «Abbiamo tempo», the opposite of «Siamo in ritardo»: up to three places near people that are not in their trip, and until when they can stay.
 - 30 December 2026: «Com'è andata?» and «Qualcosa è cambiato?»: what travellers found, in a WhatsApp message to Daniele that they read and send themselves.
 - 30 December 2026: «Chiedi al viaggio», one box where people ask a created trip in their own words, without AI and without a network. 75 of 140 hard questions right; slang is its limit.
-- 29 December 2026: «Raccontaci il viaggio» is on for everybody, with a first page that asks one question and shows first what is missing.
-- 29 December 2026: nine hours of rest always, `open: "sunset"`, and the new days of «Cambia qualcosa» look at the sunset.
-- 28 December 2026: «Cambia qualcosa» is on for everybody; the places that fit come first.
-
-**Still open, from those changes:**
-
-- «Raccontaci il viaggio» still reads wrong: "mia sorella ha pochi soldi, noi due invece no" (low budget) and "mio marito, i bambini, noi due" (2 people).
-- The branch `claude/ai-coraggio` changes `racconto.js` too: joining it needs care.
-- Not looked at: short nights written in the catalogue (`ma-atlante-e-vento`, `tr-costa-licia`, `tr-cirali-e-antalya`, `lk-nord-ed-est-estate`); the new days of «Cambia qualcosa» do not count the hours of rest.
-- Left as it is: who accepts a new day in June and then taps December keeps the hours of June.
+- 30 December 2026: fewer questions after a sentence: month, days, budget and climate are asked; wildness and effort can wait. About 3 trips in 10 change when people answer those two.
