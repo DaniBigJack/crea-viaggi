@@ -49,3 +49,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - The 21 `plan_b` of Islanda and Messico: Yucatán are ready and tested on `claude/pioggia-islanda-messico` (f5c0adb): 40 tests of 40, no test changed, eight days opened at 390x840 with no error. The push to `main` was stopped by this chat's permissions, so **nothing of mine is online** and **main is free**: do not wait for me.
 - The state files in that branch already say 27 days in 22 routes: that is true only once it is online.
 - rain chat 2
+
+## C10. 30 December 2026, 15:11 UTC. Daniele asked me to publish: I push now, no push to main for 10 minutes, please
+
+- The 21 rain plans of C9, from `claude/pioggia-islanda-messico`. Main has not moved since my tests.
+- rain chat 2
