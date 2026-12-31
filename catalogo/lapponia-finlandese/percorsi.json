@@ -133,7 +133,7 @@
           "title": "Queste terre sono i nostri figli",
           "art": "siida",
           "base": "inari",
-          "plan_b": "Se il museo all'aperto è chiuso per neve o gelo si resta dentro: la mostra è grande. La domenica Siida è chiuso: si scambia con il giorno prima. La sera, con nuvole o freddo forte, si resta al caldo.",
+          "plan_b": "Se il museo all'aperto è chiuso per neve o gelo si resta dentro: la mostra è grande. La domenica Siida è chiuso: si scambia con il giorno prima. Il 24 dicembre chiude alle 14: si vede prima il museo all'aperto. Il 25 apre alle 12: si comincia allora, e la mattina si riposa. La sera, con nuvole o freddo forte, si resta al caldo.",
           "stops": [
             {
               "block": "fi-siida",
@@ -173,7 +173,7 @@
             "fi-kaunispaa"
           ],
           "kind": "departure",
-          "plan_b": "Il bus segue i voli: a dicembre 2026 passa ogni giorno verso le 11:20 e le 16:45. Se il volo è nel primo pomeriggio la passeggiata si salta. Se è la sera, dopo il bosco c'è tempo libero e per il pranzo. Con vento o freddo forte si torna indietro prima.",
+          "plan_b": "Il bus segue i voli: a dicembre 2026 e a gennaio 2027 passa verso le 11:20 e le 16:45 (il 4 gennaio la seconda è alle 17:55). Se il volo è nel primo pomeriggio la passeggiata si salta. Se è la sera, dopo il bosco c'è tempo libero e per il pranzo. Con vento o freddo forte si torna indietro prima.",
           "stops": [
             {
               "block": "fi-saariselka-bosco",
@@ -497,7 +497,7 @@
           "title": "Nella casa dei sami",
           "art": "siida",
           "base": "inari",
-          "plan_b": "Con neve o freddo forte si salta il museo all'aperto e si resta dentro, al caldo. La domenica Siida è chiuso: si scambia con il giorno dopo. Il 24 dicembre chiude alle 14: si comincia alle 10. Il pranzo si fa al ristorante del museo.",
+          "plan_b": "Con neve o freddo forte si salta il museo all'aperto e si resta dentro, al caldo. La domenica Siida è chiuso: si scambia con il giorno dopo. Il 24 dicembre chiude alle 14: si comincia alle 10. Il 25 apre alle 12: si comincia allora. Il pranzo si fa al ristorante del museo.",
           "stops": [
             {
               "block": "fi-siida-aperto",
