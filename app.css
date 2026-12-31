@@ -162,7 +162,7 @@ nav.tabs a[aria-current=page] svg{background:light-dark(#fde7da,#3a2416)}
 .acc>button{width:100%;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;background:none;border:0;padding:14px 0;cursor:pointer;min-height:64px}
 .acc .num{font:800 1.625rem Montserrat,sans-serif;color:var(--fjord2);text-align:center;line-height:1}
 .acc .num small{display:block;font:700 .6875rem Montserrat,sans-serif;color:var(--mute)}
-.acc .ti{font-weight:700}.acc .ro{color:var(--mute);font-size:.875rem}
+.acc .ti{font-weight:700;overflow-wrap:anywhere}.acc .ro{color:var(--mute);font-size:.875rem}
 .acc .body{display:none}.acc.open .body{display:block}
 /* Un giorno aperto è lungo: il suo titolo resta sotto la testata, dice dove si è e con un tocco lo richiude. Non sui telefoni di traverso o molto stretti, dove coprirebbe metà pagina */
 @media(min-width:360px) and (min-height:560px){
@@ -486,6 +486,7 @@ body:is(.domanda,.anteprima) header{position:absolute;left:0;right:0;background:
 @media(min-width:400px) and (max-width:599px){.testa h2{max-width:calc(100% - 120px)}}   /* qui il titolo starebbe in una riga sola, sotto la strada: va a capo prima, come sui telefoni più stretti */
 @keyframes traccia{from{stroke-dashoffset:1}}
 .dove svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2}
+.ferma{display:flex;margin:0 -3px 0 2px;padding:0;border:0;background:none;color:inherit;cursor:pointer}.ferma[hidden]{display:none}.ferma::before{content:"";position:absolute;inset:-10px 0;border-radius:13px}.ferma svg{stroke-width:3;stroke-linejoin:round}.ferma:focus-visible{outline:0}.ferma:focus-visible::before{inset:0;outline:3px solid #fff;outline-offset:2px}
 .foglio{position:relative;background:var(--bg);border-radius:26px 26px 0 0;margin-top:-26px;padding:20px 16px calc(14px + env(safe-area-inset-bottom))}
 .foglio .scelte,.foglio .cursore{margin:0}
 @keyframes sali{from{opacity:0;transform:translateY(14px)}}
@@ -736,6 +737,7 @@ div.posti{display:flex;flex-wrap:wrap;gap:8px}.tessera{flex:1 1 136px;min-width:
   .corta .pfoto{display:flex;align-items:flex-end;height:auto;min-height:12.5rem;padding:60px 0 14px}.corta .pfoto>img{position:absolute;inset:0}.corta .ptx{position:relative;left:auto;right:auto;bottom:auto;min-width:0;margin:0 16px;overflow-wrap:anywhere}
   .testa .dove{left:16px;max-width:calc(100% - 32px);width:max-content;margin-left:auto;font-size:4vw}.dove svg{flex:none}.dove span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
   .filtri summary span{flex:1 0 100%;order:1}.pday{overflow-wrap:anywhere}
+  .gcard .gtx{min-width:0;overflow-wrap:anywhere}.gcard .gicon{overflow:hidden;font-size:1.25rem}
   #cm-q{max-width:none;width:100%}.chips.wrap button{max-width:100%}
 }
 /* Prima che la pagina sia pronta si vede solo «Caricamento…»: il resto è vuoto, e quando prende il suo posto non conta come un salto */

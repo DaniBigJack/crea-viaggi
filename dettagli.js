@@ -112,7 +112,8 @@ function attiva(form, p) {
   function conta(piu = 0) {
     const [a, b] = V.PERSONE, n = chi.persone = Math.min(b, Math.max(a, (chi.persone || 2) + piu));
     q('quanti').innerHTML = `${n}<span class="sr"> ${n === 1 ? 'persona' : 'persone'}</span>`;
-    for (const x of form.querySelectorAll('[data-conta]')) x.disabled = n === (x.dataset.conta < 0 ? a : b);
+    const qui = document.activeElement; for (const x of form.querySelectorAll('[data-conta]')) x.disabled = n === (x.dataset.conta < 0 ? a : b);
+    if (qui?.disabled && form.contains(qui)) form.querySelector('[data-conta]:enabled').focus({ preventScroll: true });   // il pulsante arrivato in fondo si spegne: la tastiera passa all'altro
     if (p.conto) { const aperto = q('conto').querySelector('details')?.open; q('conto').innerHTML = p.conto(n); if (aperto) q('conto').querySelector('details')?.setAttribute('open', ''); }
     p.salva?.(); cerca();
   }
