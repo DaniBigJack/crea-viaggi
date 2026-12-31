@@ -142,4 +142,7 @@ All 7 routes, on every start date of 2027.
 
 **Only proposals**
 - `az-tre-isole` in March and November and `az-grande-traversata` in April and October are never offered: the whale day (and the climb) is alone on its day and has no place in those months. Adding `az-porto-pim` to the whale day of `az-tre-isole` would open March and November; or take those months out.
+- For the app: in March and November the whale day keeps the title "In mare a cercare le balene" without whales, and its `plan_b`, which says what to do in the morning, is not shown (seen at 390 x 844, `az-tre-isole-senza-auto` from 12 March 2027).
 - Not read: parquesnaturais, montanhapico and turismo.azores.gov.pt (403), atlanticoline.pt (its robots.txt shuts out our programs, do not try).
+
+**Tests of the three destinations read again (Azores, Slovenia, Lycia):** `prove.js` 40 of 40 on the version joined with main 5a95d75 (`modello`, `modello-ritocchi`, `regole` not run). Eight changed days looked at in 390 x 844.
