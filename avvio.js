@@ -12,7 +12,7 @@
   };
   const q = new URLSearchParams(location.search), v = q.get('v');
   // poi = dopo il resto
-  window.presto = (L, poi) => L.forEach(href => { const l = document.createElement('link'); l.rel = 'preload'; l.as = /\.css$/.test(href) ? 'style' : /\.json$/.test(href) ? 'fetch' : 'script'; if (l.as === 'fetch') l.crossOrigin = ''; if (poi) l.fetchPriority = 'low'; l.href = href; document.head.append(l); });
+  const presto = window.presto = (L, poi) => L.forEach(href => { const l = document.createElement('link'); l.rel = 'preload'; l.as = /\.css$/.test(href) ? 'style' : /\.json$/.test(href) ? 'fetch' : 'script'; if (l.as === 'fetch') l.crossOrigin = ''; if (poi) l.fetchPriority = 'low'; l.href = href; document.head.append(l); });
   if (v) {
     // Un viaggio del database: solo i primi file, così glielo si chiede prima possibile; il resto si scarica mentre risponde (loader.js).
     // Nei link senza database la destinazione è scritta nel codice (viaggi.js): si chiede subito tutto, anche i suoi file
