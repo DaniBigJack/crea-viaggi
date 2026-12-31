@@ -1397,7 +1397,7 @@ function gruppiTodo() {
   const G = q => T.todo.filter(x => x[3]?.q === q), P = G('primi'), D = G('data').map(([k, a, b, c]) => { const s = Componi.scadenza(c, today()); return { d: s.d, tardi: s.tardi, x: [k, a, phase() === 'pre' || s.d ? `${s.testo} ${b}` : b, c] }; });
   const voli = P.some(x => x[0] === 'volo'), ora = D.filter(x => !x.d).map(x => x.x), primi = [...P.filter(x => x[0] === 'volo'), ...ora, ...P.filter(x => x[0] !== 'volo')], conData = { t: 'Con una data', nota: '', L: D.filter(x => x.d).sort((a, b) => a.d < b.d ? -1 : 1).map(x => x.x) }, fine = { t: 'Prima di partire', nota: '', L: G('fine').filter(x => !x[3].ric) };
   // Se un consiglio è già scaduto, o manca una settimana, le date consigliate non aiutano più: conta che cosa serve prima
-  if (D.some(x => x.tardi) || (pd(T.start) - pd(today())) / 864e5 <= 7) return [{ t: 'Da fare adesso', nota: `${voli ? 'I voli decidono le date. Poi' : 'Sono'} in ordine di quando servono.`, L: [...P, ...ora, ...G('dopo')].sort((a, b) => serve(a[0]) - serve(b[0])) }, conData, fine].filter(g => g.L.length);
+  if (D.some(x => x.tardi) || (pd(T.start) - pd(today())) / 864e5 <= 7) return [{ t: 'Da fare adesso', nota: 'In ordine di quando servono.', L: [...P, ...ora, ...G('dopo')].sort((a, b) => serve(a[0]) - serve(b[0])) }, conData, fine].filter(g => g.L.length);
   return [
     { t: 'Per primi', nota: [voli && 'I voli decidono le date.', primi.some(x => /^notte-/.test(x[0])) && 'In questo periodo i letti si prenotano con largo anticipo.'].filter(Boolean).join(' '), L: primi },
     conData, { t: voli ? 'Quando avete i voli' : 'Poi', nota: '', L: G('dopo') }, fine

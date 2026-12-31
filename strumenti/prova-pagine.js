@@ -795,7 +795,7 @@ const server = http.createServer((q, r) => {
     // La sera prima: niente date passate da mesi, e le cose in ordine di quando servono. Con le date ancora davanti l'ordine è quello di sempre
     ...[['la sera prima', '2027-07-02T19:00:00Z'], ['un consiglio già passato', '2027-02-20T10:00:00Z'], ['date ancora davanti', '2026-12-31T10:00:00Z']].map(([nome, ora], n) => pagina('Che cosa prenotare: ' + nome, '?v=islanda.is-ring-road.2027-07-03.7-11-2-0-3-5#info', '#p-prenotare', { ora, async poi(p, visto) {
       const t = await p.locator('#p-prenotare').textContent(), L = await p.locator('#p-prenotare .todo input').evaluateAll(L => L.map(e => e.dataset.k)), notti = L.filter(k => /^notte-/.test(k)).map(k => +k.slice(6)), fuori = await p.locator('#p-prenotare .todo input[id^="todo-notte-"]').evaluateAll(L => L.filter(e => !e.closest('.dormire')).map(e => e.dataset.k));
-      if (/gennaio/.test(t) !== (n === 2) || /È tardi: fatelo oggi/.test(t) !== (n < 2)) visto.testo = t.slice(0, 600);
+      if (/gennaio/.test(t) !== (n === 2) || /È tardi: fatelo oggi/.test(t) !== (n < 2) || /decidono le date|largo anticipo/.test(t) !== (n === 2)) visto.testo = t.slice(0, 600);
       if (n < 2 && (L[0] !== 'volo' || L[1] !== 'auto' || notti.some((x, i) => i && x < notti[i - 1])) || n === 2 && L[1] === 'auto') visto.ordine = L;
       if (fuori.join() !== (n ? '' : 'notte-0,notte-1')) visto.vicine = fuori; if (await largo(p)) visto.largo = true;
       if (!n) { await p.locator('nav.tabs a[href="#programma"]').click(); const c = await p.locator('.conto[href="#info"]').innerText(); if (/gennaio/.test(c)) visto.conto = c; }
