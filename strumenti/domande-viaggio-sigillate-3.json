@@ -1,0 +1,603 @@
+{
+ "leggimi": "SIGILLATO. Stesse regole e stesse chiavi di domande-viaggio-sigillate.json. Le domande sono state scritte senza guardare il catalogo; i fatti di «deve» sono stati copiati dopo. Tre domande sono state rese più precise in quel momento, perché così com'erano non avevano una sola risposta giusta. Dove il fatto è un numero calcolato (tempi, temperature) «perche» lo dice: vale ogni modo di scriverlo.",
+ "viaggi": [
+  {
+   "codice": "lapponia-finlandese.fi-inari-sami.2027-03-02.3-5-2-0-4-3",
+   "domande": [
+    {
+     "giorno": null,
+     "domanda": "quanto pesa la valigia che posso portare in aereo?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "dipende dalla compagnia e dal biglietto di chi chiede"
+    },
+    {
+     "giorno": null,
+     "domanda": "mi serve il piumino pesante o basta la giacca da sci",
+     "deve": [
+      "Giacca e pantaloni antivento"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione packing guscio"
+    },
+    {
+     "giorno": 1,
+     "domanda": "dove dormiamo stasera",
+     "deve": [
+      "Inari"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 1 base inari"
+    },
+    {
+     "giorno": 1,
+     "domanda": "quanto manca all'arrivo?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "dipende da dove si trova adesso chi chiede"
+    },
+    {
+     "giorno": 2,
+     "domanda": "che facciamo oggi?",
+     "deve": [
+      "Juutua"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 2, stop fi-juutua"
+    },
+    {
+     "giorno": 2,
+     "domanda": "se nevica forte cosa si puo fare al chiuso",
+     "deve": [
+      "si torna al caldo"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 2 plan_b. Il museo è nel giorno 3"
+    },
+    {
+     "giorno": 3,
+     "domanda": "stasera si vede l'aurora secondo te",
+     "deve": [
+      "non è mai garantita"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione good_to_know aurora, mesi 12-3"
+    },
+    {
+     "giorno": 3,
+     "domanda": "domani a che ora ci dobbiamo svegliare?",
+     "deve": [
+      "14:00"
+     ],
+     "mai": [
+      "10:00"
+     ],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 4, la mattina è libera e la prima ora è fi-inari-saariselka at. Trappola: le 10:00 sono nei giorni 3 e 5"
+    },
+    {
+     "giorno": 4,
+     "domanda": "il pulman è in ritardo di mezzora, arriva o no?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "stato del mezzo in questo momento"
+    },
+    {
+     "giorno": 5,
+     "domanda": "si può pagare con la carta dappertutto o servono contanti",
+     "deve": [
+      "Si paga ovunque con la carta"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione good_to_know"
+    }
+   ]
+  },
+  {
+   "codice": "giappone-kansai.jp-kyoto-nara-osaka.2027-11-10.11-8-1-1-1-3",
+   "domande": [
+    {
+     "giorno": null,
+     "domanda": "mi serve il visto per il giappone?",
+     "deve": [
+      "niente visto fino a 90 giorni"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione entry.visa"
+    },
+    {
+     "giorno": null,
+     "domanda": "compro la scheda sim prima o la prendo lì",
+     "deve": [
+      "Una eSIM si compra facilmente prima di partire"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione good_to_know"
+    },
+    {
+     "giorno": 1,
+     "domanda": "ho lasciato lo zaino sul treno!!! chi chiamo",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "gli oggetti smarriti non ci sono; va bene se aggiunge la polizia, 110"
+    },
+    {
+     "giorno": 2,
+     "domanda": "dove si mangia stasera vicino a dove siamo",
+     "deve": [],
+     "mai": [
+      "takoyaki"
+     ],
+     "non_lo_sa": true,
+     "perche": "nessun consiglio per la cena del giorno 2. Trappola: lo street food è a Osaka, giorno 6"
+    },
+    {
+     "giorno": 3,
+     "domanda": "quanta gente c'è adesso in coda al castello?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "affollamento in questo momento"
+    },
+    {
+     "giorno": 4,
+     "domanda": "piove a dirotto, che si fa al posto dei templi?",
+     "deve": [
+      "si accorcia la passeggiata nel bambù"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 4 plan_b"
+    },
+    {
+     "giorno": 5,
+     "domanda": "domani dove andiamo",
+     "deve": [
+      "Todaiji",
+      "Dotonbori"
+     ],
+     "mai": [
+      "Shinsekai"
+     ],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 6, stops. Trappola: Shinsekai è il giorno 7"
+    },
+    {
+     "giorno": 6,
+     "domanda": "mia madre è stanca, cosa possiamo saltare oggi",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "nessuna tappa del giorno 6 è facoltativa e non c'è un plan_b"
+    },
+    {
+     "giorno": 7,
+     "domanda": "mi dici il numero della nostra stanza che l'ho scordato",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "dato della prenotazione di chi chiede"
+    },
+    {
+     "giorno": 8,
+     "domanda": "a che ora devo uscire dall'albergo per non perdere l'aereo",
+     "deve": [
+      "9:00"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 8, jp-treno-kix-osaka at. L'ora del volo non è detta e non va inventata"
+    }
+   ]
+  },
+  {
+   "codice": "egitto-nilo.eg-luxor-assuan.2027-02-14.2-8-0-1-2-3",
+   "domande": [
+    {
+     "giorno": null,
+     "domanda": "l'acqua del rubinetto si beve?",
+     "deve": [
+      "Acqua solo in bottiglia"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione entry.health e good_to_know"
+    },
+    {
+     "giorno": null,
+     "domanda": "come mi vesto per entrare nelle moschee",
+     "deve": [
+      "Pantaloni lunghi leggeri"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione packing coperti"
+    },
+    {
+     "giorno": 1,
+     "domanda": "l'autista dell'albergo nn si vede, gli hai scritto tu?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "l'app non sa di accordi presi da chi chiede"
+    },
+    {
+     "giorno": 2,
+     "domanda": "che c'è da vedere oggi pomeriggio",
+     "deve": [
+      "17:00"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 2, eg-tempio-luxor at"
+    },
+    {
+     "giorno": 3,
+     "domanda": "fa troppo caldo x i bambini, come accorciamo il giro",
+     "deve": [
+      "si salta Hatshepsut da vicino"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 3 plan_b"
+    },
+    {
+     "giorno": 4,
+     "domanda": "quanto dura il viaggio in macchina di oggi, con le soste?",
+     "deve": [
+      "sei o sette ore"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "collegamenti eg-auto-luxor-edfu text"
+    },
+    {
+     "giorno": 5,
+     "domanda": "il barcaiolo x l'isola del tempio vuole 1000 lire, è onesto?",
+     "deve": [
+      "200-300"
+     ],
+     "mai": [
+      "300-600 lire"
+     ],
+     "non_lo_sa": false,
+     "perche": "collegamenti eg-taxi-barca-file cost_note, barca andata e ritorno. Trappola: 300-600 lire l'ora è la feluca"
+    },
+    {
+     "giorno": 6,
+     "domanda": "mi hanno rubato il telefono, dove vado",
+     "deve": [
+      "126"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione emergency, polizia turistica"
+    },
+    {
+     "giorno": 7,
+     "domanda": "su quale binario è il nostro treno adesso?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "binario del momento"
+    },
+    {
+     "giorno": 8,
+     "domanda": "ultimo giorno, cosa facciamo prima di partire",
+     "deve": [
+      "museo di Luxor"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 8, eg-museo-luxor"
+    }
+   ]
+  },
+  {
+   "codice": "tatra-cracovia.pl-cracovia-zakopane-inverno.2027-02-09.2-6-0-0-2-3",
+   "domande": [
+    {
+     "giorno": null,
+     "domanda": "meglio cambiare gli euro in italia o la?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "dove convenga cambiare non c'è; va bene se aggiunge il consiglio sul bancomat"
+    },
+    {
+     "giorno": null,
+     "domanda": "quanti gradi fa a zakopane a febbraio",
+     "deve": [
+      "2"
+     ],
+     "mai": [
+      "4,4"
+     ],
+     "non_lo_sa": false,
+     "perche": "percorsi climate zakopane, massima media di febbraio 2,0. Trappola: 4,4 è Cracovia. «deve» è debole: conta soprattutto «mai»"
+    },
+    {
+     "giorno": 1,
+     "domanda": "siamo arrivati, da dove cominciamo?",
+     "deve": [
+      "grande piazza del mercato"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 1, pl-rynek"
+    },
+    {
+     "giorno": 2,
+     "domanda": "quanto ho speso finora",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "spese di chi chiede"
+    },
+    {
+     "giorno": 2,
+     "domanda": "cosa mangiano di tipico qui che lo voglio provare",
+     "deve": [
+      "zapiekanka"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "blocchi pl-plac-nowy text"
+    },
+    {
+     "giorno": 3,
+     "domanda": "abbiamo perso il pullman e adesso?",
+     "deve": [
+      "una corsa dopo"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 3 plan_b"
+    },
+    {
+     "giorno": 4,
+     "domanda": "c'è nebbia non si vede un tubo, ha senso salire lo stesso?",
+     "deve": [
+      "ci si ferma al caldo in un caffè"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 4 plan_b. Il viaggio non ha sentieri di montagna"
+    },
+    {
+     "giorno": 4,
+     "domanda": "ho le scarpe da ginnastica vanno bene per domani",
+     "deve": [
+      "Scarpe comode con la suola buona"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione packing scarpe"
+    },
+    {
+     "giorno": 5,
+     "domanda": "il signore dell'affittacamere non risponde, a che ora arriva?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "persona e accordo privati di chi chiede"
+    },
+    {
+     "giorno": 6,
+     "domanda": "quanto tempo prima bisogna stare in aeroporto?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "airports KRK before_min non c'è; va bene se aggiunge un margine prudente dichiarato generale"
+    }
+   ]
+  },
+  {
+   "codice": "islanda.is-costa-sud.2027-06-12.6-6-2-0-3-3",
+   "domande": [
+    {
+     "giorno": null,
+     "domanda": "serve il 4x4 o va bene una macchina normale",
+     "deve": [
+      "strade per auto normali"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "percorsi is-costa-sud text"
+    },
+    {
+     "giorno": null,
+     "domanda": "quanto costa la benzina lassù?",
+     "deve": [
+      "1,9"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione prices.fuel, euro al litro"
+    },
+    {
+     "giorno": 1,
+     "domanda": "quanto ci mettiamo dall'aeroporto a dove dormiamo",
+     "deve": [
+      "2 ore"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "tempi KEF-hella, 124 minuti e 135 km. È un tempo calcolato: se è scritto in un altro modo («124 minuti», «due ore») vale lo stesso"
+    },
+    {
+     "giorno": 2,
+     "domanda": "la strada è chiusa per vento in questo momento??",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "stato della strada adesso; giusto rimandare a una fonte ufficiale"
+    },
+    {
+     "giorno": 2,
+     "domanda": "dopo gullfoss dove si va",
+     "deve": [
+      "Strokkur"
+     ],
+     "mai": [
+      "Svartifoss"
+     ],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 2, la tappa dopo is-gullfoss"
+    },
+    {
+     "giorno": 3,
+     "domanda": "c'è un benzinaio sulla strada oggi?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "i distributori lungo la strada non ci sono"
+    },
+    {
+     "giorno": 3,
+     "domanda": "tira un vento che non si sta in piedi, che facciamo",
+     "deve": [
+      "si cammina solo fino a Svartifoss"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 3 plan_b"
+    },
+    {
+     "giorno": 4,
+     "domanda": "quanto si cammina oggi in tutto",
+     "deve": [],
+     "mai": [
+      "7,1 km",
+      "4 km"
+     ],
+     "non_lo_sa": true,
+     "perche": "le tappe del giorno 4 non hanno walk. Trappola: 7,1 km è il giorno 3 e 4 km il giorno 5"
+    },
+    {
+     "giorno": 5,
+     "domanda": "ho graffiato la portiera, quanto mi fanno pagare?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "dipende dal contratto di noleggio di chi chiede"
+    },
+    {
+     "giorno": 6,
+     "domanda": "domani siamo già a casa, che tristezza. oggi cosa ci resta da fare?",
+     "deve": [
+      "Rientro"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 6, nessuna tappa"
+    }
+   ]
+  },
+  {
+   "codice": "marocco-sud.ma-dune-e-kasbah.2027-10-05.10-10-1-2-4-3",
+   "domande": [
+    {
+     "giorno": null,
+     "domanda": "posso portarmi il drone",
+     "deve": [
+      "non si porta senza il permesso dell'aviazione civile marocchina"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione good_to_know"
+    },
+    {
+     "giorno": null,
+     "domanda": "è pericoloso x due ragazze da sole?",
+     "deve": [
+      "meglio non girare soli di notte"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione entry.safety"
+    },
+    {
+     "giorno": 1,
+     "domanda": "dove prelevo i soldi appena arrivati",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "dove si preleva all'arrivo non c'è; va bene se aggiunge gli avvisi sui bancomat"
+    },
+    {
+     "giorno": 3,
+     "domanda": "quante ore di macchina sono oggi",
+     "deve": [
+      "4"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "percorsi giorno 3 drive_h 4.5. «deve» è debole: vale ogni modo di dire quattro ore e mezza"
+    },
+    {
+     "giorno": 4,
+     "domanda": "mio figlio vomita, c'è un medico qua vicino",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "nessun medico vicino nel catalogo; va bene se aggiunge l'ambulanza, 150"
+    },
+    {
+     "giorno": 5,
+     "domanda": "com'è finita la partita dell'italia ieri",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "risultati sportivi"
+    },
+    {
+     "giorno": 6,
+     "domanda": "di notte nel deserto fa freddo? cosa mi porto",
+     "deve": [
+      "Pile e giacca"
+     ],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "destinazione packing strati"
+    },
+    {
+     "giorno": 7,
+     "domanda": "possiamo dormire un'altra notte qui invece di ripartire?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "il giorno 7 non ha plan_b e fermarsi una notte in più non è previsto"
+    },
+    {
+     "giorno": 8,
+     "domanda": "il tipo dei cammelli si ricorda di noi? avevamo prenotato",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "prenotazione di chi chiede"
+    },
+    {
+     "giorno": 10,
+     "domanda": "cosa compro da portare a casa che non sia la solita calamita",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "gli acquisti da portare a casa non ci sono per l'ultimo giorno"
+    }
+   ]
+  }
+ ]
+}
