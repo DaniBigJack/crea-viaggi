@@ -321,14 +321,15 @@
    "art": "egtempio",
    "car_free": true,
    "cost_note": "230 lire egiziane sul sito del ministero, 220 sulla biglietteria online (dicembre 2026).",
-   "warning": "D'inverno l'ultimo ingresso è alle 16.",
+   "warning": "D'inverno l'ultimo ingresso è alle 16. Una guida di Luxor scrive che il biglietto non si vende all'ingresso: si compra prima allo sportello della riva ovest, aperto dalle 8 alle 16 (si chiede al tassista), o online su egymonuments.com.",
    "photo": "medinet-habu",
    "chapter": "medinet-habu",
    "level": "researched",
    "sources": [
     "https://egymonuments.com/details/MedinetHabu",
     "https://egymonuments.gov.eg/en/monuments/the-temple-of-medinet-habu",
-    "https://en.wikipedia.org/wiki/Medinet_Habu"
+    "https://en.wikipedia.org/wiki/Medinet_Habu",
+    "https://exploreluxor.org/luxor-ticket-offices/"
    ],
    "checked_at": "2026-12-26"
   },
@@ -363,7 +364,7 @@
    "art": "egvalle",
    "car_free": true,
    "cost_note": "220 lire egiziane (guide di dicembre 2026). Una tomba in più, chiusa nel biglietto normale, costa altre 120 lire.",
-   "warning": "Per entrare nelle tombe si scende per scale strette e basse.",
+   "warning": "Per entrare nelle tombe si scende per scale strette e basse. Una guida di Luxor scrive che il biglietto non si vende all'ingresso: si compra prima allo sportello della riva ovest, aperto dalle 8 alle 16 (si chiede al tassista).",
    "photo": "deir-el-medina",
    "chapter": "deir-el-medina",
    "level": "researched",
@@ -371,7 +372,8 @@
     "https://egymonuments.com/details/DeirElMadinaTemple",
     "https://www.theluxorguide.com/city/luxor/articles/inside-deir-el-medina-luxor-s-valley-of-the-artisans",
     "https://collezioni.museoegizio.it/en-GB/material/Cat_1880",
-    "https://en.wikipedia.org/wiki/Deir_el-Medina"
+    "https://en.wikipedia.org/wiki/Deir_el-Medina",
+    "https://exploreluxor.org/luxor-ticket-offices/"
    ],
    "checked_at": "2026-12-26"
   },
@@ -406,13 +408,15 @@
    "art": "egkarnak",
    "car_free": true,
    "cost_note": "220 lire egiziane (ministero del turismo, dicembre 2026).",
+   "warning": "Una guida di Luxor scrive che il biglietto non si vende all'ingresso: si compra prima allo sportello della riva ovest, aperto dalle 8 alle 16 (si chiede al tassista), o online su egymonuments.com.",
    "photo": "ramesseum",
    "chapter": "ramesseum",
    "level": "researched",
    "sources": [
     "https://egymonuments.com/details/Ramesseum",
     "https://egymonuments.gov.eg/en/monuments/the-ramesseum-the-temple-of-ramses-ii",
-    "https://en.wikipedia.org/wiki/Ramesseum"
+    "https://en.wikipedia.org/wiki/Ramesseum",
+    "https://exploreluxor.org/luxor-ticket-offices/"
    ],
    "checked_at": "2026-12-26"
   },
