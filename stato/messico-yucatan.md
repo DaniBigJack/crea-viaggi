@@ -127,3 +127,5 @@ The 5 routes, day by day, on every start date the app offers (823), with margins
 - The same flight period is worth a thought for the other destinations of the Caribbean and Central America.
 
 **Closed for us, new**: `eluniversal.com.mx` (robots.txt refuses), `diariocambio22.mx` (403), `lugares.inah.gob.mx` (does not open).
+
+**Checked**: `prove.js` 40 of 40 on ba828bb, with main 74c7983 inside (`modello`, `modello-ritocchi`, `regole` not run); after it only this file. Four trips and nine changed days opened at 390x844: no page error, nothing wider than the screen.
