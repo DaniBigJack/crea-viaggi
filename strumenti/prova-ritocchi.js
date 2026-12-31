@@ -12,10 +12,11 @@ function sbagli(f, atteso, r = BASE) {
   for (const [k, v] of [['voglie', x.voglie.map(y => y.k)], ['voglie_no', x.voglieNo.map(y => y.k)], ['via', x.via.map(y => y.id)]]) { const a = !(k in atteso) ? [[]] : atteso[k].some(y => y === null || Array.isArray(y)) ? atteso[k].map(y => y || []) : [atteso[k]]; const largo = k === 'via' ? v : [...new Set(v.map(require('../racconto.js').larga))]; if (!a.some(y => [v, largo].some(w => ord(k === 'via' ? y.flatMap(idi) : y) === ord(w)))) E.push([k, v, a]); }
   return E;
 }
-for (const file of [...['frasi-ritocchi.json', 'frasi-ritocchi-altre.json', 'frasi-ritocchi-sigillate.json', 'frasi-ritocchi-sigillate-2.json'].filter(f => fs.existsSync(path.join(__dirname, f)))]) {
+for (const file of [...['frasi-ritocchi.json', 'frasi-ritocchi-altre.json', 'frasi-ritocchi-sigillate.json', 'frasi-ritocchi-sigillate-2.json', 'frasi-ritocchi-capire.json', 'frasi-ritocchi-sigillate-3.json'].filter(f => fs.existsSync(path.join(__dirname, f)))]) {
   const L = JSON.parse(fs.readFileSync(path.join(__dirname, file), 'utf8')); let bene = 0, torto = 0;
   // Le due serie scritte da chi non aveva visto il codice sono difficili apposta: lette la prima volta ne uscivano giuste 58 e 52 su 80. Qui basta non peggiorare, e nessuna può cambiare la cosa sbagliata
-  const minimo = { 'frasi-ritocchi-sigillate.json': 79, 'frasi-ritocchi-sigillate-2.json': 75 }[file];
+  // La terza serie sigillata, letta la prima volta il 31 dicembre 2026: 50 giuste e 4 sbagliate su 60, prima e dopo il lavoro di quel giorno. Poi è servita a correggere
+  const minimo = { 'frasi-ritocchi-sigillate.json': 79, 'frasi-ritocchi-sigillate-2.json': 75, 'frasi-ritocchi-capire.json': 139, 'frasi-ritocchi-sigillate-3.json': 58 }[file];
   for (const [f, a] of L) { const E = sbagli(f, a), storto = E.some(([k, v]) => v !== null && v !== 'niente' && !(Array.isArray(v) && !v.length)); if (!E.length) bene++; if (storto) torto++; if (minimo == null) prova('«' + f + '»', !E.length, E); else if (E.length && !corto) console.log('      non ancora: «' + f + '»  ' + JSON.stringify(E)); }
   if (minimo != null) prova(`${file}: almeno ${minimo} giuste, al massimo una con un cambio sbagliato`, bene >= minimo && torto <= 1, [bene, torto]);
   console.log(`      ${bene} frasi giuste su ${L.length}, ${torto} con un cambio sbagliato: ${file}`);
