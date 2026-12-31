@@ -134,3 +134,27 @@ TOS - EVE. New: link `no-battello-tromso-harstad`. `no-orto-botanico` is now `ca
 - Found: Polaria 395 NOK and 10-17 every day (polaria.no/en/practical-information/): `cost_eur` 37, `open` 10:00-15:30. War museum of Svolvaer 150 NOK, evenings only from 16 August to 31 December 2026 (museumnord.no). Haukland car park is paid, EasyPark 49710 (vestvagoy.kommune.no), price not there. Svipper zone fares (svipper.no), written for bus 360.
 - **Cost a day, one / two / four people:** `no-tromso-inverno` 270/175/175 -> 280/185/185 (April 190/135/135 -> 200/145/145); `no-tromso-aurora` 325/220/220 -> 330/230/230.
 - Not found: Reis zone fares to the places (only "from 45 NOK"), airport bus of Harstad (flybussen.no is a search form), number of zones Finnsnes-Gryllefjord. `strumenti/domande-viaggio-2.json` still expects "Prezzo da controllare" for Polaria: app chat's file, not changed.
+
+## Read again as a traveller, 31 December 2026 (re-reading chat G)
+
+All 10 published routes, day by day, printed with the app's own code on every start date. No day, night, title or id moved.
+
+**Corrected**
+- **Harstad by bus on the weekend** (`no-lofoten-senza-auto` 5, `no-lofoten-autobus` 8, `no-nord-senza-auto` 13): the 14:55 bus from Evenes runs only Monday to Friday, on Sunday it is the 17:25, on Saturday afternoon there is no line 200: airport bus or taxi (Entur).
+- **Kabelvåg, then Reine** (`no-lofoten-autobus` 4): on weekends outside high summer no bus goes back to Svolvær before 14:44, too late for the 14:00 to Reine. Bags along and board in Kabelvåg at 14:07, or taxi. Sunday hours also on the Kabelvåg days of the two other routes.
+- **Trondenes on Sunday:** bus 10 runs only in the evening: taxi.
+- **Dark evenings in September:** Senja beach "in the evening" only until August; in Å on a Saturday in September the bus back is in the dark: taxi.
+- **Early flights:** `no-lofoten-piano`, `no-grande-nord` and `no-tromso-aurora` say what to do when the flight home is in the morning.
+- **Aurora at the end of March:** dark only about 21, about 22 from 28 March 2027 (summer time).
+- `no-nord-senza-auto`: The Whale museum opens on 4 June 2027 (day 4); Monday bus from Harstad for the airport bus (day 3).
+- Hours and prices: fishing museum of Å 10-18, 18 May-30 September 2027, 165 NOK; Lofotmuseet 130 NOK, 10-18 June-August, 10-16 September (both museumnord.no).
+- New line in `good_to_know`: on Sundays and holidays almost all supermarkets are closed.
+
+**Looked at and right:** midnight sun and polar night dates, Polar museum (closed only 1 and 17 May), Polaria, whale boats (whalesafari.no, from 1,690 NOK), Gryllefjord-Andenes, works in the Nappstraum tunnel, winter days with no driving at night, the sea warnings on the beaches.
+
+**Not read:** opening hours of the Kabelvåg aquarium (robots.txt) and of the Trondenes centre (403).
+
+**Only proposals**
+- `no-lofoten-piano`: a last night in Harstad would be better for morning flights. It needs a new variant; today only the `plan_b` says it.
+- Read again in spring 2027: line 200 and boat hours after 20 June 2027, Gryllefjord-Andenes 2027 hours and fares.
+- Airport bus of Harstad on a Saturday: hours follow the flights, never read.

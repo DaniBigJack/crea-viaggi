@@ -96,7 +96,7 @@ Fonti: `https://elron.ee/sites/default/files/2026-12/Elron_Tallinn-Riia-Vilnius_
 
 ## Luoghi
 Vilnius (`https://www.govilnius.lt/visit-vilnius/places/<slug>`): cattedrale 7:30-19, gratis (54.68569, 25.28664); campanile lun-sab 10-18, 6 euro; torre di Gediminas 10-20, 8 (54.68676, 25.29064); università lun-sab 9-19, dom 9-15, 2 (54.68258, 25.28764); Sant'Anna mar-ven 16:30-19, sab 10:30-19, dom 9-17 (54.683145, 25.293192); Porta dell'Aurora fino alle 19 (54.67427, 25.28951); Užupis (54.68073, 25.29662); Tre Croci (54.68669, 25.2976); Santi Pietro e Paolo 6-18:30 (54.69409, 25.30611); museo delle occupazioni mer-sab 10-18, dom 10-17, 6 (54.68797, 25.2706); giardino dei Bernardini 7-22 (54.6844, 25.29544); via Literatų (54.68223, 25.29021).
-Trakai: 14 euro aprile-settembre, 12 ottobre-marzo (`https://trakaimuziejus.lt/en/lankytojams/kainos/`); maggio-settembre ogni giorno 10-19; marzo, aprile, ottobre, novembre mar-dom 10-18; dicembre-febbraio mer-dom. Chiuso nelle feste nazionali (54.65238, 24.93347).
+Trakai: 14 euro aprile-settembre, 12 ottobre-marzo (`https://trakaimuziejus.lt/en/lankytojams/kainos/`); maggio-settembre ogni giorno 10-19; marzo, ottobre, novembre mar-dom 10-18 (aprile come l'estate); dicembre-febbraio mer-dom. Chiuso nelle feste nazionali (54.65238, 24.93347).
 Riga (`https://www.liveriga.com/en/<id-slug>`): Teste Nere 10-17, da 6 a 13 (56.94715, 24.10696); torre di San Pietro 10-18, ven-sab fino alle 22, prezzo non trovato (56.94757, 24.10933); mercato 7-18 (56.94426, 24.11674); museo Art Nouveau mar-dom 10-18 (56.95948, 24.10855); museo dell'Occupazione 10-18, gio 19 (56.94702, 24.10658); duomo (56.94916, 24.10489); museo all'aperto 10-18, ottobre-aprile 10-17, chiuso 23-24 giugno (56.99496, 24.26962). Jūrmala (56.9729, 23.7914).
 Sigulda (latvia.travel): funivia 8-16 euro (57.164471, 24.845625); castello livone 2,50 (57.166187, 24.850008); grotta di Gutmanis gratis (57.17609, 24.84259); Turaida 9 euro (`https://turaida-muzejs.lv/blog/2026/03/10/turaidas-muzejrezervata-stajas-speka-jauns-publisko-maksas-pakalpojumu-cenradis/`; 57.182153, 24.850433).
 Tallinn (`https://visittallinn.ee/eng/visitor/see-do/things-to-do/attractions-museums/<id>/<slug>`): municipio 1/6-31/8, 7 euro; farmacia lun-sab 10-18, gratis; Kiek in de Kök maggio-settembre ogni giorno 11-18, ottobre-aprile mar-dom, 16; Patkuli e Kohtuotsa sempre, gratis; Kadriorg parco gratis, museo d'arte 10-18, mer 20, ottobre-aprile chiuso lunedì, 15; Kumu mar-dom 10-18, 16; porto degli idrovolanti maggio-agosto ogni giorno 10-19, settembre-aprile mar-dom 10-18, 22; Vabamu maggio-settembre ogni giorno 10-18; mercato Balti Jaam lun-sab 9-19, dom 9-17; Telliskivi sempre.
@@ -111,7 +111,7 @@ Lettonia ed Estonia: 23 e 24 giugno festa, molto è chiuso (`https://visittallin
 - Cibo: pranzo a Tallinn 7-9, a Vilnius 12-18, a Tartu 14-17.
 
 ## Letti il 28 dicembre 2026
-- Castello di Trakai, orari (`https://trakaimuziejus.lt/en/lankytojams/darbo-laikas/`): maggio-settembre ogni giorno 10-19; marzo, aprile, ottobre, novembre mar-dom 10-18; un'ora in meno nelle feste e alla vigilia; lavori nel palazzo dei duchi. Vale questa pagina, non la riga sopra che lo dice chiuso nelle feste.
+- Castello di Trakai, orari (`https://trakaimuziejus.lt/en/lankytojams/darbo-laikas/`): maggio-settembre ogni giorno 10-19; marzo, ottobre, novembre mar-dom 10-18; aprile ogni giorno 10-19 (corretto il 31 dicembre, letto nelle due lingue); un'ora in meno nelle feste e alla vigilia; lavori nel palazzo dei duchi. Vale questa pagina, non la riga sopra che lo dice chiuso nelle feste.
 - Duomo di Riga: 5 euro, lun-sab 10-17, dom 14-17 (`https://doms.lv/en/pages/47`). Museo di Kadriorg 15 euro, porto degli idrovolanti 22.
 - Clima di Riga 1991-2020: `https://www.wetterkontor.de/de/klima/klima2.asp?land=lv&stat=26422`.
 - Suur Tõll: gigante delle leggende di Saaremaa (Wikipedia, ricerca). Porta Viru: mulino fortificato tra la porta e l'antiporta (Wikipedia, ricerca).
@@ -123,3 +123,27 @@ Lettonia ed Estonia: 23 e 24 giugno festa, molto è chiuso (`https://visittallin
 ## Facts that said "da verificare", 30 December 2026 (facts chat)
 
 - Bus 3112 Sigulda-Turaida: cata.lv has no timetable page we could open. Unchanged.
+
+## Read again as a traveller, 31 December 2026 (re-reading chat G)
+
+All 5 published routes, day by day, printed with the app's own code on every start date. No day, night, title or id moved.
+
+**Corrected**
+- **Two stops on top of each other in Tallinn** (`bal-tre-capitali-treno` 11, `bal-tre-capitali-breve` 8): Kadriorg palace 11:15 -> 11:45, after the park.
+- **Viru gate 15:00 -> 14:30** (`bal-tre-capitali-lento` 9, `bal-riga-tallinn` 5): in December the sun sets at about 15:20.
+- **Kiek in de Kök:** closed on Estonian holidays, now in `closed_dates`; two towers and the wall walk closed for works from 4 January to 4 March 2027 (linnamuuseum.ee). Kadriorg palace closed 31 December and 1 January.
+- **Trakai castle is open every day from April,** closed on Monday only in March, October and November (trakaimuziejus.lt).
+- **Turaida:** hours of the bus back to Sigulda (cata.lv, PDF of 23 January 2023: the text says it is from 2023).
+- **Old pharmacy of Tallinn** closed on Sunday: four `plan_b` sent people there.
+- **Holidays in the app:** 16 February, 11 March, 1-2 November (Vilnius), 24 February (Tallinn, Tartu), 1 May (all). Source: EMA list of public holidays 2027.
+- **Foreign Ministry** (viaggiaresicuri.it, Estonia, 20 November 2026): all road crossings with Russia closed from 1 December 2026; care at night in Tallinn.
+- **Vilnius airport** stopped several times in 2025-2026 for balloons from Belarus (lrt.lt): a daytime flight is better.
+- Winter: ice falling from roofs; reflector compulsory in Estonia, now in the suitcase from September to April.
+
+**Looked at and right:** Gediminas tower, museum of occupations (closed Monday and Tuesday), Kadriorg on winter Mondays, Vilnius-Riga and Tartu-Tallinn trains, Midsummer days, Turaida hours, no route near the Russian or Belarusian borders. When Kiek falls on 25-26 December (`bal-tre-capitali-lento`), the app says it is closed.
+
+**To take out or renew when over:** works at Kiek after 4 March 2027; the 2027 dates of Easter and Whit Sunday in `closed_dates` of `ee-kiek`.
+
+**Only proposals**
+- Vivi trains Riga-Sigulda: which days they run is still not known (robots.txt); the text sends people to the app.
+- Bus 3112 for 2027: a call to CATA would settle it.

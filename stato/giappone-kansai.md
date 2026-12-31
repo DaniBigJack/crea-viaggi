@@ -54,3 +54,22 @@ Published with Daniele's ok, after the app chat corrected flight times on trips 
 ## Rain plans, 30 December 2026
 
 4 days have a `plan_b` for rain. Read on 30 December 2026: the bus Kii-Katsuura - Nachisan (tb-kumano.jp/en/?p=391; times not read). The rest comes from the catalogue (halls of Tenryuji, boat at Amanohashidate). No museum looked for.
+
+## Read again as a traveller, 31 December 2026
+
+All 4 routes, day by day, computed with the code of the app on every start date from January 2027. No day, night, title or id moved.
+
+**Corrected** (the bus timetables of tb-kumano.jp, PDF, open now: "Known gaps" above is old on this point)
+- **Tanabe to Hongu:** there is no bus at 9:00. They leave at 8:37 and 10:30, the last at 16:40 (timetable of 19 September 2026). `jp-monti-sacri` day 5 now says 8:37. (There is one at 6:16 too, not in the text.)
+- **Hongu to Shingu:** 8:20, not 8:30 (1 April 2026). It is also the only one of the morning after 7:00 that passes by Yunomine, 8:31. Day 7 changed.
+- **Yunomine:** last buses back to Hongu 17:01, 18:35, 19:21. The visit now starts by 17:30 (was 19:30: nobody could go back).
+- **Hosshinmon:** buses at 8:20, 9:30, 10:30, 12:15; not later, because of the dark in autumn. The 7:20 and the one that arrives at 15:28 run only from April to November.
+- **Nachi:** last buses down to Kii-Katsuura 17:12 and 18:04.
+- **Amanohashidate View Land:** closes at 16:30 from 21 October to 20 February, not at 17:00 (viewland.jp).
+- Bears near Kyoto: one line for Kurama and Ohara, from the notice of the city (kyoto.travel, "Stay Safe From Bears"; it says "mountainous areas", without names).
+
+**Looked at, right as it is:** closings of Nijo, Osaka castle and Himeji at New Year and on Tuesdays (the app moves the days); last entries of the temples; Golden Week and New Year; no route from June to September, so no Obon and no great heat; typhoons in October are said.
+
+**Not read:** hours of the Kuroshio from Kii-Katsuura (day 8 of `jp-monti-sacri`, 9:30 is ours: the text says to choose the train first); hours of the bus to Ine; days when View Land is closed in 2027; the funicular of Kurama stops some days for checks (only on guides).
+
+**To read again:** the four Kumano timetables in March 2027, before the season.

@@ -352,7 +352,7 @@
       "cost_note": "Prezzo non trovato: dipende dalle zone. Il biglietto si compra nell'app Reis, o a bordo con un supplemento. La tessera Travel Pass Nordland, 1.990 NOK (187 €), vale 7 giorni su autobus e battelli veloci del Nordland, non sugli autobus dell'aeroporto.",
       "operator": "Reis Nordland, linee 742 e 300",
       "text": "Meno di mezz'ora. Tra fine giugno e metà agosto 2027 parte ogni giorno alle 10:32; per tornare, da Å, alle 13:20 e alle 15:20 dal lunedì al venerdì, alle 15:50 il sabato e la domenica. Prima e dopo parte alle 09:59; si torna alle 16:00 dal lunedì al venerdì, alle 16:15 la domenica.",
-      "warning": "A inizio giugno, a fine agosto e a settembre il sabato si torna solo alle 11:05 o alle 20:00: conviene andare con l'autobus delle 17:03, oppure tornare in taxi. Le ore si controllano su entur.no.",
+      "warning": "A inizio giugno, a fine agosto e a settembre il sabato si torna solo alle 11:05 o alle 20:00: si va con l'autobus delle 17:03, oppure si torna in taxi. A settembre alle 20:00 è già buio, e i musei sono chiusi: meglio il taxi. Le ore si controllano su entur.no.",
       "board": { "name": "Reinebringen", "ll": [67.929682, 13.089255] },
       "board_back": { "name": "Å i Lofoten", "ll": [67.880227, 12.978579] },
       "sources": [

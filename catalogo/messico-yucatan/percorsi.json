@@ -73,6 +73,7 @@
      "title": "La cima di Ek Balam e la città gialla",
      "art": "giaguaro",
      "base": "merida",
+     "plan_b": "Con la pioggia i gradini dell'Acropoli sono scivolosi: la si guarda dal basso. Da Ek Balam si riparte entro le 10:45, e da Izamal entro le 15:30, per arrivare a Mérida con la luce.",
      "stops": [
       {
        "block": "mx-ek-balam",
@@ -106,7 +107,7 @@
      "waiting": [
       "mx-celestun-spiaggia"
      ],
-     "plan_b": "Con vento forte la barca non parte: si resta sulla spiaggia, o si torna a Mérida per i cenote di Homún. Le colonie più grandi ci sono da dicembre a febbraio.",
+     "plan_b": "Con vento forte la barca non parte: si resta sulla spiaggia, o si torna a Mérida con calma: i cenote di Homún sono già un altro giorno del viaggio. Le colonie più grandi ci sono da dicembre a febbraio.",
      "stops": [
       {
        "block": "mx-celestun",
@@ -118,6 +119,7 @@
      "title": "Nuotare tra le rocce di Homún",
      "art": "cenote",
      "base": "uxmal",
+     "plan_b": "Con i tuoni niente bagno: si aspetta al ristorante del parco che smetta. Da Homún si riparte entro le 14: la strada per Uxmal è lunga, e ci si arriva con la luce.",
      "waiting": [
       "mx-choco-story"
      ],
@@ -213,7 +215,7 @@
      "waiting": [
       "mx-gran-cenote"
      ],
-     "plan_b": "Di mercoledì, o con il vento, le barche possono restare ferme: si fa un bagno al Cenote Azul e si parte prima. La barca si prenota il giorno prima: se la prima parte dopo le 8, o se è tardi, si salta Muyil, per arrivare a Puerto Morelos con la luce.",
+     "plan_b": "Di mercoledì, o con il vento, le barche possono restare ferme: si fa un bagno al Cenote Azul, che apre verso le 10, poi si va dritti a Puerto Morelos senza Muyil. La barca si prenota il giorno prima: se la prima parte dopo le 8, o se è tardi, si salta Muyil, per arrivare con la luce.",
      "stops": [
       {
        "block": "mx-bacalar",
@@ -292,7 +294,7 @@
      "title": "Chichén Itzá all'apertura",
      "art": "piramide",
      "base": "valladolid",
-     "plan_b": "La giornata è tutta per Chichén Itzá: con la pioggia forte al mattino si aspetta in città che passi e si va più tardi: basta cominciare la visita entro le 14. Con i tuoni si lasciano le piazze aperte. In caso di rovesci lunghi, a Valladolid c'è il museo di San Roque (orario da chiedere).",
+     "plan_b": "La giornata è tutta per Chichén Itzá: con la pioggia forte al mattino si aspetta in città che passi e si va più tardi: basta cominciare la visita entro le 13. Con i tuoni si lasciano le piazze aperte. In caso di rovesci lunghi, a Valladolid c'è il museo di San Roque (orario da chiedere).",
      "stops": [
       {
        "block": "mx-chichen-itza",
@@ -315,6 +317,7 @@
      "title": "I cenote di Homún",
      "art": "cenote",
      "base": "merida",
+     "plan_b": "Con i tuoni niente bagno: si aspetta al ristorante del parco che smetta. Si riparte entro le 15, per arrivare a Mérida con la luce.",
      "stops": [
       {
        "block": "mx-homun",

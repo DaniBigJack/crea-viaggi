@@ -77,6 +77,7 @@
       "cost_note": "100 DH per gli adulti stranieri, 50 DH da 7 a 13 anni.",
       "optional": false,
       "weather": false,
+      "warning": "Durante il Ramadan chiude alle 15: si va la mattina.",
       "text": "Il palazzo di due gran visir, cresciuto a pezzi alla fine dell'Ottocento: circa 150 stanze, un grande cortile di marmo, soffitti di legno dipinto, stucchi e giardini interni. È un labirinto, ed è bello perdersi.",
       "photo": "bahia",
       "art": "zellige",
@@ -84,9 +85,10 @@
       "level": "researched",
       "sources": [
         "https://e-services.minculture.gov.ma/fr/tickets/palais-bahia",
-        "https://en.wikipedia.org/wiki/Bahia_Palace"
+        "https://en.wikipedia.org/wiki/Bahia_Palace",
+        "https://www.visitbahiapalace.com/en/opening-hours"
       ],
-      "checked_at": "2026-12-23",
+      "checked_at": "2026-12-31",
       "open": ["09:00", "15:45"]
     },
     {
@@ -339,9 +341,10 @@
       "level": "researched",
       "sources": [
         "https://en.wikipedia.org/wiki/Tizi_n'Tichka",
-        "https://www.roughguides.com/destinations/africa/morocco/southern-oases-routes/ziz-tafilalt/"
+        "https://www.roughguides.com/destinations/africa/morocco/southern-oases-routes/ziz-tafilalt/",
+        "https://goyaalah.com/tizi-n-tichka-in-winter/"
       ],
-      "checked_at": "2026-12-23",
+      "checked_at": "2026-12-31",
       "open": "light"
     },
     {
@@ -612,7 +615,7 @@
       "cost_note": "Circa 21 € a persona per il giro in dromedario al tramonto: le agenzie scrivono tra 15 e 30 €. La notte in un campo tendato costa 60-90 € a persona con cena e colazione, al posto dell'albergo: qui non è contata.",
       "optional": false,
       "weather": true,
-      "warning": "Con vento di sabbia non si esce. Nelle dune si va con qualcuno del posto, con acqua e una luce.",
+      "warning": "Con vento di sabbia non si esce. Nelle dune si va con qualcuno del posto, con acqua e una luce. Il confine con l'Algeria è vicino e chiuso: non ci si avvicina, nemmeno in fuoristrada.",
       "text": "Un mare di sabbia lungo 28 chilometri, con dune alte fino a 150 metri. Si sale a piedi o a dorso di dromedario per il tramonto, e si può dormire in un campo tendato. Poi arrivano le stelle.",
       "photo": "erg-chebbi",
       "art": "dune",
@@ -626,9 +629,11 @@
         "https://www.excursionmerzouga.com/en/blog/camel-ride-merzouga",
         "https://visitagafaydesert.com/2026/07/06/camel-trekking-merzouga/",
         "https://overmoroccotours.com/camel-trekking-in-merzouga/",
-        "https://saharadesertsafari.com/merzouga-camel-ride-experience/"
+        "https://saharadesertsafari.com/merzouga-camel-ride-experience/",
+        "https://www.gov.uk/foreign-travel-advice/morocco/regional-risks",
+        "https://www.viaggiaresicuri.it/find-country/country/MAR"
       ],
-      "checked_at": "2026-12-23",
+      "checked_at": "2026-12-31",
       "open": "sunset"
     },
     {

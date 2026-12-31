@@ -187,3 +187,25 @@ Not read (connection refused from here): Þórbergssetur (thorbergur.is), Skrið
 ## Facts that said "da verificare", 30 December 2026 (facts chat)
 
 - Dynjandi parking fee: westfjords.is and ust.is say it is paid, no amount in the page text. Unchanged.
+
+## Read again as a traveller, 31 December 2026 (re-reading chat E)
+
+All 8 routes, day by day; the daylight on every start date. Order of days, nights, titles and ids are the same.
+
+**Corrected**
+- **`is-selvaggia` in September.** The Baldur ferry leaves at 9 only on Tuesday and Thursday (ferja.is, timetable from 1 September 2026), never on Saturday, so the drive to Látrabjarg could end in the dark. The `plan_b` of day 2 says it, and no longer moves Látrabjarg to the next morning, which already has almost 6 hours of driving. The route text says to leave in the first days of September: the Highland tracks usually close from the middle of the month (vegagerdin.is).
+- **17 June.** Bus 79 Akureyri-Húsavík follows the Saturday timetable, so it does not run (straeto.is): `closed_dates` on the three links, a `period`, and the route text of `is-nord-senza-auto` names the landing days to avoid.
+- **Bus 79 and bus to Landeyjahöfn.** The hours we wrote as "summer" were good only from 1 June to 16 August 2026 and from 20 July to 23 August 2026. After 17 August the last bus at Goðafoss passes at 18:27, not 18:35. Written, with the holiday timetable of the first Monday of August.
+- **`is-reynisfjara`:** falling rocks, and at the end of December 2026 only the viewpoint was open, even without the red light (safetravel.is).
+- **`is-jokulsarlon`:** the car park works were 2-7 October 2026 and are over. In their place, icebergs and sneaker waves.
+- **`is-landmannalaugar`:** usual opening of the F208 and the parking place to book (fi.is).
+- **`good_to_know`, new:** Reykjanes volcano, wind and car doors, sleep before driving after a night flight, kilometre tax from 1 January 2027, the fee for the Golden Circle that parliament is discussing.
+
+**Looked at and right:** no outdoor visit ends after sunset, on any start date. Tight: `is-ring-road` reaches Reykjavík about 26 minutes after sunset with the last September start; `is-selvaggia` day 2 arrives about 10 minutes before. No stop is on the Reykjanes peninsula near Grindavík. The Foreign Ministry's page was read. No text contradicts the New Year 2027 prices.
+
+**Not read:** icelandmonitor.mbl.is and mbl.is answer 403 (closed). The summer 2027 timetables were not out.
+
+**Only proposals**
+- `is-selvaggia`: consider ending its season earlier, so that it does not start after about 5 September. The app cannot limit part of a month today.
+- Kilometre tax: 8.05 ISK a km is about 6 euro every 100 km. Our car costs may not count it.
+- In spring 2027 read again the timetables of buses 51, 53, 55, 57 and 79 and of Baldur, the access to Reynisfjara, and whether the Golden Circle fee was approved.

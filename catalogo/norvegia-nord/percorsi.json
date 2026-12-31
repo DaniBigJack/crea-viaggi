@@ -133,7 +133,7 @@
               "block": "no-austnesfjorden"
             }
           ],
-          "plan_b": "Da Svolvær all'aeroporto sono quasi 3 ore, e sulla E10 ci sono lavori: si parte con un'ora in più. Con un volo di mattina la sosta si salta."
+          "plan_b": "Da Svolvær all'aeroporto sono quasi 3 ore, e sulla E10 ci sono lavori: si parte con un'ora in più. Con un volo di mattina la sosta si salta, e l'ultima notte conviene dormire a Harstad, più vicino all'aeroporto."
         }
       ]
     },
@@ -526,7 +526,7 @@
           "art": "strada",
           "base": "tromso",
           "kind": "transfer",
-          "plan_b": "Sono circa 5 ore di guida, con lavori sulla strada vicino a Harstad e prima di Tromsø. Ci si ferma ogni ora e mezza e ci si dà il cambio. Chi è stanco dorme a metà strada, verso Nordkjosbotn, e arriva a Tromsø il giorno dopo.",
+          "plan_b": "Sono circa 5 ore di guida, con lavori sulla strada vicino a Harstad e prima di Tromsø. Ci si ferma ogni ora e mezza e ci si dà il cambio. Chi è stanco può dormire verso Nordkjosbotn, più di un'ora prima di Tromsø, ma solo se il volo di domani è nel pomeriggio.",
           "stops": [
             {
               "block": "no-harstad-porto",
@@ -620,7 +620,7 @@
             "no-bergsbotn",
             "no-mefjordvaer"
           ],
-          "plan_b": "Con nuvole basse si percorre lo stesso la strada della costa, si pranza in un villaggio e si torna in spiaggia la sera: d'estate c'è luce fino a tardi.",
+          "plan_b": "Con nuvole basse si percorre lo stesso la strada della costa, si pranza in un villaggio e si torna in spiaggia più tardi: fino ad agosto c'è luce anche la sera, a settembre si va prima del tramonto.",
           "stops": [
             {
               "block": "no-ersfjord",
@@ -785,7 +785,7 @@
           "title": "Esploratori, poi la notte",
           "art": "aurora",
           "base": "tromso",
-          "plan_b": "Se la sera è coperta si chiede alla guida di spostare l'uscita a domani o a dopodomani: meglio saperlo prima di prenotare.",
+          "plan_b": "Se la sera è coperta si chiede alla guida di spostare l'uscita a domani o a dopodomani: meglio saperlo prima di prenotare. Dopodomani è l'ultima notte e si torna dopo mezzanotte: con un volo presto la mattina dopo si sceglie domani.",
           "stops": [
             {
               "block": "no-museo-polare",
@@ -926,7 +926,7 @@
           "art": "chiesa",
           "base": null,
           "kind": "departure",
-          "plan_b": "Se piove si salta la passeggiata e si va a Trondenes in autobus, 15 minuti: accanto alla chiesa c'è il centro storico, al coperto. Se il volo è al mattino la passeggiata si fa la sera prima, perché d'estate c'è luce fino a tardi. Se nessun autobus va bene per il volo, si prenota un taxi la sera prima.",
+          "plan_b": "Se piove si salta la passeggiata e si va a Trondenes in autobus, 15 minuti (la domenica in taxi): accanto alla chiesa c'è il centro storico, al coperto. Se il volo è al mattino la passeggiata si fa la sera prima, perché d'estate c'è luce fino a tardi. Se nessun autobus va bene per il volo, si prenota un taxi la sera prima.",
           "stops": [
             {
               "block": "no-harstad-porto",
@@ -992,7 +992,7 @@
           "title": "Il villaggio più antico e la sua cattedrale",
           "art": "porto",
           "base": "svolvaer",
-          "plan_b": "È anche il giorno di riserva: se il battello per il Trollfjord non è uscito, si prova oggi. Con la pioggia, a Kabelvåg ci sono il museo delle Lofoten e l'acquario.",
+          "plan_b": "È anche il giorno di riserva: se il battello per il Trollfjord non è uscito, si prova oggi. Con la pioggia, a Kabelvåg ci sono il museo delle Lofoten e l'acquario. La domenica fuori dalla piena estate si parte da Svolvær alle 11:00 e si torna alle 14:44 o alle 17:47.",
           "stops": [
             { "block": "no-kabelvag", "at": "10:30" },
             { "block": "no-chiesa-vagan", "at": "14:00" }
@@ -1002,7 +1002,7 @@
           "title": "Verso Harstad, in autobus",
           "art": "strada",
           "base": "harstad",
-          "plan_b": "Si cambia in aeroporto e l'attesa può essere lunga: c'è il tempo per mangiare. Se si perde la corsa delle 09:40 si prende quella delle 15:05, e la passeggiata si fa domani.",
+          "plan_b": "Si cambia in aeroporto, e lì si mangia: per Harstad si riparte alle 14:55 nei giorni feriali e solo alle 17:25 la domenica. Il sabato pomeriggio la linea 200 non c'è: si guarda se c'è il Flybussen, o si prenota un taxi. Con l'arrivo di sera la passeggiata si fa domani. Se si perde la corsa delle 09:40 si prende quella delle 15:05.",
           "stops": [
             { "link": "no-bus-evenes-svolvaer", "at": "09:40", "back": true },
             { "link": "no-bus-evenes-harstad" },
@@ -1014,7 +1014,7 @@
           "art": "chiesa",
           "base": null,
           "kind": "departure",
-          "plan_b": "Fino a Trondenes ci vogliono 45 minuti a piedi lungo il mare, o 15 in autobus. Le valigie restano in albergo. Se il volo è al mattino la chiesa si salta. Se l'autobus dell'aeroporto non passa in tempo si prenota un taxi la sera prima.",
+          "plan_b": "Fino a Trondenes ci vogliono 45 minuti a piedi lungo il mare, o 15 in autobus, che la domenica passa solo la sera. Le valigie restano in albergo. Se il volo è al mattino la chiesa si salta. Se l'autobus dell'aeroporto non passa in tempo si prenota un taxi la sera prima.",
           "stops": [
             { "block": "no-trondenes", "at": "10:00" },
             { "link": "no-bus-evenes-harstad", "back": true }
@@ -1070,7 +1070,7 @@
           "title": "Kabelvåg, poi in autobus fino a Reine",
           "art": "ponte",
           "base": "reine",
-          "plan_b": "Le valigie restano in albergo fino all'ora dell'autobus. Se si perde quello delle 14:00, l'ultimo è alle 20:10 e arriva quasi alle 23: si avvisa chi ci ospita.",
+          "plan_b": "Nei fine settimana fuori dalla piena estate da Kabelvåg non si torna prima delle 14:44: si va con le valigie e si sale lì sull'autobus per Reine, alle 14:07, oppure si torna in taxi. Gli altri giorni le valigie restano in albergo. Se si perde l'autobus delle 14:00, l'ultimo è alle 20:10 e arriva quasi alle 23: si avvisa chi ci ospita.",
           "stops": [
             { "block": "no-kabelvag", "at": "10:00" },
             { "link": "no-bus-svolvaer-reine", "at": "14:00" }
@@ -1112,7 +1112,7 @@
           "title": "Verso Harstad, in autobus",
           "art": "strada",
           "base": "harstad",
-          "plan_b": "Si cambia in aeroporto e l'attesa può essere lunga: c'è il tempo per mangiare. Se si perde la corsa delle 09:40 si prende quella delle 15:05, e la passeggiata si fa domani.",
+          "plan_b": "Si cambia in aeroporto, e lì si mangia: per Harstad si riparte alle 14:55 nei giorni feriali e solo alle 17:25 la domenica. Il sabato pomeriggio la linea 200 non c'è: si guarda se c'è il Flybussen, o si prenota un taxi. Con l'arrivo di sera la passeggiata si fa domani. Se si perde la corsa delle 09:40 si prende quella delle 15:05.",
           "stops": [
             { "link": "no-bus-evenes-svolvaer", "at": "09:40", "back": true },
             { "link": "no-bus-evenes-harstad" },
@@ -1124,7 +1124,7 @@
           "art": "chiesa",
           "base": null,
           "kind": "departure",
-          "plan_b": "Fino a Trondenes ci vogliono 45 minuti a piedi lungo il mare, o 15 in autobus. Le valigie restano in albergo. Se il volo è al mattino la chiesa si salta. Se l'autobus dell'aeroporto non passa in tempo si prenota un taxi la sera prima.",
+          "plan_b": "Fino a Trondenes ci vogliono 45 minuti a piedi lungo il mare, o 15 in autobus, che la domenica passa solo la sera. Le valigie restano in albergo. Se il volo è al mattino la chiesa si salta. Se l'autobus dell'aeroporto non passa in tempo si prenota un taxi la sera prima.",
           "stops": [
             { "block": "no-trondenes", "at": "10:00" },
             { "link": "no-bus-evenes-harstad", "back": true }
@@ -1173,7 +1173,7 @@
           "base": "andenes",
           "kind": "transfer",
           "waiting": ["no-faro-andenes"],
-          "plan_b": "Di sabato l'autobus di Senja non c'è: si va in battello, alle 08:00, direttamente a Harstad e si dorme lì due notti, senza le balene. Poi, dall'aeroporto di Evenes, si prende l'autobus delle 17:05 per Svolvær. Gli altri giorni, prima di lasciare Finnsnes si chiede se la nave parte: se è ferma si dorme lì, e il mattino dopo si va a Harstad in battello.",
+          "plan_b": "Di sabato l'autobus di Senja non c'è: si va in battello, alle 08:00, direttamente a Harstad e si dorme lì due notti, senza le balene. Il lunedì si parte da Harstad alle 16:05 e all'aeroporto di Evenes si prende l'autobus delle 17:05 per Svolvær. Gli altri giorni, prima di lasciare Finnsnes si chiede se la nave parte: se è ferma si dorme lì, e il mattino dopo si va a Harstad in battello.",
           "stops": [
             { "link": "no-battello-tromso-finnsnes" },
             { "link": "no-bus-finnsnes-gryllefjord" },
@@ -1185,7 +1185,7 @@
           "art": "faro",
           "base": "andenes",
           "waiting": ["no-faro-andenes", "no-bleik"],
-          "plan_b": "Con il mare mosso non si esce: si chiede un posto per domani mattina, che resta libera se l'autobus è alle 15:30. Intanto si visita la mostra sulle balene, compresa nel biglietto, vicino al porto.",
+          "plan_b": "Con il mare mosso non si esce: si chiede un posto per domani mattina, che resta libera se l'autobus è alle 15:30. Intanto si visita la mostra sulle balene, compresa nel biglietto, vicino al porto; dal 4 giugno 2027 dovrebbe aprire anche il nuovo museo The Whale.",
           "stops": [
             { "block": "no-balene-andenes" }
           ]
@@ -1215,7 +1215,7 @@
           "title": "Il villaggio più antico e la sua cattedrale",
           "art": "porto",
           "base": "svolvaer",
-          "plan_b": "È anche il giorno di riserva: se il battello per il Trollfjord non è uscito, si prova oggi. Con la pioggia, a Kabelvåg ci sono il museo delle Lofoten e l'acquario.",
+          "plan_b": "È anche il giorno di riserva: se il battello per il Trollfjord non è uscito, si prova oggi. Con la pioggia, a Kabelvåg ci sono il museo delle Lofoten e l'acquario. La domenica fuori dalla piena estate si parte da Svolvær alle 11:00 e si torna alle 14:44 o alle 17:47.",
           "stops": [
             { "block": "no-kabelvag", "at": "10:30" },
             { "block": "no-chiesa-vagan", "at": "14:00" }
@@ -1278,7 +1278,7 @@
           "title": "Verso Harstad, in autobus",
           "art": "strada",
           "base": "harstad",
-          "plan_b": "Si cambia in aeroporto e l'attesa può essere lunga: c'è il tempo per mangiare. Se si perde la corsa delle 09:40 si prende quella delle 15:05, e la passeggiata si fa domani.",
+          "plan_b": "Si cambia in aeroporto, e lì si mangia: per Harstad si riparte alle 14:55 nei giorni feriali e solo alle 17:25 la domenica. Il sabato pomeriggio la linea 200 non c'è: si guarda se c'è il Flybussen, o si prenota un taxi. Con l'arrivo di sera la passeggiata si fa domani. Se si perde la corsa delle 09:40 si prende quella delle 15:05.",
           "stops": [
             { "link": "no-bus-evenes-svolvaer", "at": "09:40", "back": true },
             { "link": "no-bus-evenes-harstad" },
@@ -1290,7 +1290,7 @@
           "art": "chiesa",
           "base": null,
           "kind": "departure",
-          "plan_b": "Fino a Trondenes ci vogliono 45 minuti a piedi lungo il mare, o 15 in autobus. Le valigie restano in albergo. Se il volo è al mattino la chiesa si salta. Se l'autobus dell'aeroporto non passa in tempo si prenota un taxi la sera prima.",
+          "plan_b": "Fino a Trondenes ci vogliono 45 minuti a piedi lungo il mare, o 15 in autobus, che la domenica passa solo la sera. Le valigie restano in albergo. Se il volo è al mattino la chiesa si salta. Se l'autobus dell'aeroporto non passa in tempo si prenota un taxi la sera prima.",
           "stops": [
             { "block": "no-trondenes", "at": "10:00" },
             { "link": "no-bus-evenes-harstad", "back": true }
