@@ -169,7 +169,7 @@
    "vehicle": "public",
    "airport": "HAN",
    "budget_day_eur": null,
-   "budget_note": "Letti e cibo vengono da medie di guide per tutto il Paese. La giornata in barca è contata con il prezzo più alto letto. I taxi sull'isola, pochi euro a corsa, stanno negli spostamenti di ogni giorno. L'ospedale nella grotta, 40.000 dong, non è contato.",
+   "budget_note": "Letti e cibo vengono da medie di guide per tutto il Paese. La giornata in barca è contata con il prezzo più alto letto. I taxi sull'isola, pochi euro a corsa, stanno negli spostamenti di ogni giorno.",
    "early_visits": [
     "vn-cattedrale"
    ],
@@ -242,11 +242,15 @@
      "base": "cat-ba",
      "stops": [
       {
+       "block": "vn-ospedale",
+       "at": "10:00"
+      },
+      {
        "block": "vn-forte",
        "at": "16:30"
       }
      ],
-     "plan_b": "La mattina, o se piove tutto il giorno, si va all'ospedale nella grotta: stanze vere scavate nella roccia, usate in guerra. È a otto chilometri, in taxi, aperto dalle 7 alle 16. Dentro è umido: scarpe chiuse. Poi si mangia con calma al porto."
+     "plan_b": "Se piove l'ospedale nella grotta va benissimo: è tutto al coperto, ma dentro è umido e servono scarpe chiuse. Il forte si lascia, perché senza tramonto non c'è niente da vedere: si mangia con calma al porto, o ci si torna domani."
     },
     {
      "title": "Il giorno libero",

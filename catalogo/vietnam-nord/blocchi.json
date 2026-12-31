@@ -1196,6 +1196,55 @@
     "08:00",
     "15:30"
    ]
+  },
+  {
+   "id": "vn-ospedale",
+   "destination": "vietnam-nord",
+   "base": "cat-ba",
+   "name": "L'ospedale nella grotta",
+   "category": "storia",
+   "ll": [
+    20.7763,
+    107.0208
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "duration_h": 1,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 1.4,
+   "optional": false,
+   "weather": false,
+   "text": "Da fuori è una bocca nella roccia. Dentro ci sono stanze di cemento su tre piani, con la sala operatoria e perfino un cinema: negli anni della guerra con gli Stati Uniti fu un ospedale vero, nascosto dalle bombe, con posto per 150 malati. È a otto chilometri dal paese, sulla strada che attraversa l'isola.",
+   "open": [
+    "07:00",
+    "16:00"
+   ],
+   "cost_note": "40.000 dong. Il taxi dal paese costa 100-200.000 dong e non è contato.",
+   "warning": "Dentro è umido e c'è poca luce: scarpe chiuse.",
+   "art": "vnospedale",
+   "photo": "ospedale",
+   "chapter": "ospedale",
+   "level": "researched",
+   "sources": [
+    "https://www.vietnamtourism.com/en/cat-ba-island-things-to-do-the-complete-2026-travel-guide",
+    "https://www.vietnamtourism.com/en/how-to-get-around-cat-ba-island-the-complete-transport-guide-for-2026",
+    "https://www.roughguides.com/vietnam/the-northern-coast/",
+    "https://wander-lush.org/halong-bay-alternative/"
+   ],
+   "checked_at": "2026-12-29"
   }
  ]
 }

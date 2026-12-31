@@ -2,11 +2,10 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
-## The mountain trip, 30 December 2026: written, waits only for 10 photos (branch `claude/vietnam-altopiano`)
+## The mountain trip and the Hospital Cave, 31 December 2026 (branch `claude/vietnam-altopiano`, waits for Daniele's yes)
 
-`vn-altopiano` (13 days, October to April, about 70 euros a day) is back in `percorsi.json` with its rides and 10 places, in today's format, on the branch only. **The validator refuses the branch until the photos are in `img/` and `foto.json`:** do not merge it into `main` before. Tried on a copy with stand-in photos: valid (27 places with the Hospital Cave, 4 drafts, 12 links, 3 routes), 40 tests of 40, no test changed, all 13 days opened at 390, 320 and 1440.
+`vn-altopiano` (13 days, October to April, about 70 euros a day) is back with its rides and 10 places, and the photos are here. `vn-ospedale` is a place again: 10:00 on day 5 of `vn-isola`, with a `plan_b` for rain that keeps the cave and leaves the fort. 27 places, 4 drafts, 12 links, 3 routes, 27 photos: the validator says OK. No published route was taken away and no day was moved.
 
-- **When the photos come:** steps 2, 3, 4, 8 and 9 of "The photo step, exactly". If the one of the Hospital Cave is good: `vn-ospedale` from the drafts to the places, its stop at 10:00 on day 5 of `vn-isola`, a `plan_b` for rain that keeps the cave and leaves the fort, and out of `budget_note` the sentence on the 40,000 dong.
 - **Border permit (changed the text):** checked for real since June 2026. Official fee 10 dollars, 200-300,000 dong with the service; the office can take 5 working days (bekatravel.com quotes the ministry's portal, which does not open from here), other operators say 20 minutes. Counted: 300,000 dong in the first car ride. gov.uk and travel.gc.ca also say that border villages need a permit. Only operators' pages say since when.
 - **Safety:** viaggiaresicuri.it (same sheet, valid at 22 September 2026) advises against no part of the north: rain and landslides June to November, border areas closed where signs say so.
 - **Road QL4C:** 15 places with landslides of 2025 under repair in June 2026 (baotuyenquang.com.vn), works near the Quan Ba pass on 6 October 2026 (senstay.vn). **Nothing found on December 2026:** the text says works and longer times. Read again before every season.
