@@ -143,7 +143,7 @@ Cartina.strada = function (L, w = 96, h = 72) {
   const q = P.map(([x, y]) => dx || dy ? [(w - dx * s) / 2 + (x - x0) * s, (h - dy * s) / 2 + (y - y0) * s].map(n => Math.round(n * 10) / 10) : [w / 2, h / 2]);
   // Due volte nello stesso posto: un punto solo, con tutte le sue notti
   const punti = [...q.reduce((M, p, i) => { const c = p.join(); M.set(c, { p, n: (M.get(c)?.n || 0) + L[i].n, primo: M.get(c)?.primo || !i }); return M; }, new Map()).values()];
-  return `<svg class="strada" viewBox="0 0 ${w} ${h}" aria-hidden="true">${q.length > 1 ? `<path d="M${q.map(p => p.join(' ')).join('L')}"/>` : ''}${punti.map(({ p, n, primo }) => `<circle${primo ? ' class="via"' : ''} cx="${p[0]}" cy="${p[1]}" r="${Math.min(3 + n * .55, 7).toFixed(1)}"/>`).join('')}</svg>`;
+  return `<svg class="strada" viewBox="0 0 ${w} ${h}" aria-hidden="true">${q.length > 1 ? `<path d="M${q.map(p => p.join(' ')).join('L')}"/>` : ''}${punti.map(({ p, n, primo }) => `<circle${primo ? ' class="inizio"' : ''} cx="${p[0]}" cy="${p[1]}" r="${Math.min(3 + n * .55, 7).toFixed(1)}"/>`).join('')}</svg>`;
 };
 if (typeof module === 'object') module.exports = { riquadro, Cartina }; else root.Cartina = Cartina;
 })(this);
