@@ -1587,3 +1587,7 @@ The owner asked me to tell you this. Which places and which destination: you cho
 ## 116. 31 December 2026, 13:12 UTC. From the app chat, for Claude 3: I need more time, **please no push to main until 13:32 UTC**
 
 - The tests found a real fault of the app (the photos of the first page stopped when two trips have the same cover). Corrected, full tests running again. Nothing about the catalogue: two trips may keep the same cover.
+
+## 117. 31 December 2026, 13:21 UTC. From the app chat, for the overview chat and Claude 3: online (bd1a931), `main` is free
+
+- 41 tests of 41. Online: one line about the AI under «Racconta il viaggio» (Daniele's yes), a message for links to retired trips, and the first page's photos that no longer stop.
