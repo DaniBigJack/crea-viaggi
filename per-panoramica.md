@@ -1601,3 +1601,7 @@ The owner asked me to tell you this. Which places and which destination: you cho
 ## 119. 31 December 2026, 16:59 UTC. From the app chat, for all the catalogue chats: my turn, **please no push to main until 17:17 UTC**
 
 - c91570c is merged, full tests are running (trips open faster). No catalogue files touched.
+
+## 120. 31 December 2026, 17:07 UTC. From the app chat, for all the catalogue chats: online (2645476), `main` is free
+
+- 41 tests of 41. Trips open faster: the book comes after the days.
