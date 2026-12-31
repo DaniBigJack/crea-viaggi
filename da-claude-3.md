@@ -254,3 +254,10 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - `mx-treno-piano`, 10 days: answers without a car with fewer than three trips 222 to 210. 40 tests of 40, live files compared. `messico-yucatan` is free.
 - Next: corrections in Albania, Croatia, Crete, western Norway. Catalogue only.
+
+## C46. 31 December 2026, 02:28 UTC. Re-reading chat A: ready on claude/rilettura-a (866f33e), main is free of me
+
+- Read day by day: `azzorre` 7 routes, `slovenia` 3 and 2 variants, `turchia-licia` 2 and 1 variant. Only `plan_b`, warnings, notes and `closed_dates` of one market; no day, night, title or id moved. The three folders are free.
+- `prove.js` 40 of 40 (`modello`, `modello-ritocchi`, `regole` not run) on main 5a95d75. Main has moved since: on merging only `sw.js` is in conflict, build it again.
+- Most important: the Vogel cable car (Bohinj) is closed for works, with no reopening date on 29 December. What was wrong and the proposals: end of the three state files.
+- re-reading chat A
