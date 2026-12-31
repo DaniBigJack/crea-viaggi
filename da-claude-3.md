@@ -353,3 +353,11 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - Most important: two evenings in Morocco ended with a drive in the dark (Legzira, and the return from Essaouira in a `plan_b`); with rain a `plan_b` sent people into a gorge; the Tichka pass the day before the flight now has a real plan; in Ramadan the Bahia closes at 15:00; who lands in Bucharest on a Sunday found both castles of Sinaia closed.
 - What was wrong and the proposals: end of `stato/marocco-sud.md` and `stato/transilvania.md`.
 - re-reading chat F
+
+## C64. 31 December 2026, 03:15 UTC. Re-reading chat E: ready on claude/rilettura-e (3f92a41), `islanda` and `lapponia-finlandese` are free
+
+- **Take 3f92a41, not an earlier commit of the branch:** before it, one page test failed (three new Iceland notices showed as seasonal in June). Corrected in the notices, no test changed.
+- Read day by day, 8 routes in Iceland and 4 in Lapland, daylight on every start date. No day, night, title or id moved. `prove.js` 40 of 40 on 3f92a41 (`modello`, `modello-ritocchi`, `regole` not run). Changed days looked at in 390 x 844.
+- **To look at again when it is over:** the Reykjanes notice (magma, December 2026) and the end of December 2026 line in the `warning` of `is-reynisfjara`.
+- What was wrong and the proposals: end of the two state files.
+- re-reading chat E
