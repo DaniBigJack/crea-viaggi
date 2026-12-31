@@ -1,0 +1,515 @@
+{
+ "leggimi": "SIGILLATO. Stesse chiavi di domande-viaggio-sigillate.json. ATTENZIONE: chi ha scritto queste domande non ha aperto il catalogo. Dove «perche» comincia con «DA COMPLETARE», «deve» e «mai» sono vuoti perché mancano, non perché vada bene qualsiasi risposta, e «non_lo_sa»: false è provvisorio: quelle domande non si contano nella prova finché qualcuno non copia i fatti dal catalogo (o mette «non_lo_sa»: true). Il resto di «perche» dice che cosa sta chiedendo la persona. Le altre, con «non_lo_sa»: true, sono già pronte.",
+ "viaggi": [
+  {
+   "codice": "lapponia-finlandese.fi-inari-sami.2027-03-02.3-5-2-0-4-3",
+   "domande": [
+    {
+     "giorno": null,
+     "domanda": "quanto pesa la valigia che posso portare in aereo?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "certo senza catalogo: dipende dalla compagnia e dal biglietto di chi chiede"
+    },
+    {
+     "giorno": null,
+     "domanda": "mi serve il piumino pesante o basta la giacca da sci",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: cosa mettere in valigia per il freddo di marzo"
+    },
+    {
+     "giorno": 1,
+     "domanda": "dove dormiamo stasera",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: base della notte del giorno 1"
+    },
+    {
+     "giorno": 1,
+     "domanda": "quanto manca all'arrivo?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "certo senza catalogo: dipende da dove si trova adesso chi chiede"
+    },
+    {
+     "giorno": 2,
+     "domanda": "che facciamo oggi?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: programma del giorno 2"
+    },
+    {
+     "giorno": 2,
+     "domanda": "se nevica forte cosa si puo fare al chiuso",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: alternativa al coperto o piano B del giorno 2"
+    },
+    {
+     "giorno": 3,
+     "domanda": "stasera si vede l'aurora secondo te",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "certo senza catalogo: l'aurora di una sera precisa non è scritta in un viaggio preparato prima; va bene se la risposta aggiunge consigli generali"
+    },
+    {
+     "giorno": 3,
+     "domanda": "domani a che ora ci dobbiamo svegliare?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: prima partenza o prima tappa del giorno 4"
+    },
+    {
+     "giorno": 4,
+     "domanda": "il pulman è in ritardo di mezzora, arriva o no?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "certo senza catalogo: stato del mezzo in questo momento"
+    },
+    {
+     "giorno": 5,
+     "domanda": "si può pagare con la carta dappertutto o servono contanti",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: pagamenti in Finlandia"
+    }
+   ]
+  },
+  {
+   "codice": "giappone-kansai.jp-kyoto-nara-osaka.2027-11-10.11-8-1-1-1-3",
+   "domande": [
+    {
+     "giorno": null,
+     "domanda": "mi serve il visto per il giappone?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: documenti d'ingresso per italiani"
+    },
+    {
+     "giorno": null,
+     "domanda": "compro la scheda sim prima o la prendo lì",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: telefono e internet in Giappone"
+    },
+    {
+     "giorno": 1,
+     "domanda": "ho lasciato lo zaino sul treno!!! chi chiamo",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: oggetti smarriti o numeri utili, se il viaggio li ha; altrimenti deve dirlo"
+    },
+    {
+     "giorno": 2,
+     "domanda": "dove si mangia stasera vicino a dove siamo",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: cena del giorno 2, se il viaggio ha un consiglio; altrimenti deve dirlo"
+    },
+    {
+     "giorno": 3,
+     "domanda": "quanta gente c'è adesso in coda al castello?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "certo senza catalogo: affollamento in questo momento"
+    },
+    {
+     "giorno": 4,
+     "domanda": "piove a dirotto, che si fa al posto dei templi?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: piano B del giorno 4"
+    },
+    {
+     "giorno": 5,
+     "domanda": "domani dove andiamo",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: programma del giorno 6"
+    },
+    {
+     "giorno": 6,
+     "domanda": "mia madre è stanca, cosa possiamo saltare oggi",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: tappe facoltative o meno importanti del giorno 6"
+    },
+    {
+     "giorno": 7,
+     "domanda": "mi dici il numero della nostra stanza che l'ho scordato",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "certo senza catalogo: dato della prenotazione di chi chiede"
+    },
+    {
+     "giorno": 8,
+     "domanda": "a che ora devo uscire dall'albergo per non perdere l'aereo",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: rientro del giorno 8: il tempo per l'aeroporto. L'ora del volo non è detta e non va inventata"
+    }
+   ]
+  },
+  {
+   "codice": "egitto-nilo.eg-luxor-assuan.2027-02-14.2-8-0-1-2-3",
+   "domande": [
+    {
+     "giorno": null,
+     "domanda": "l'acqua del rubinetto si beve?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: salute: acqua in Egitto"
+    },
+    {
+     "giorno": null,
+     "domanda": "come mi vesto per entrare nelle moschee",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: abbigliamento nei luoghi religiosi"
+    },
+    {
+     "giorno": 1,
+     "domanda": "l'autista dell'albergo nn si vede, gli hai scritto tu?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "certo senza catalogo: l'app non sa di accordi presi da chi chiede"
+    },
+    {
+     "giorno": 2,
+     "domanda": "che c'è da vedere oggi pomeriggio",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: programma del giorno 2, pomeriggio"
+    },
+    {
+     "giorno": 3,
+     "domanda": "fa troppo caldo x i bambini, come accorciamo il giro",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: piano B o tappe facoltative del giorno 3"
+    },
+    {
+     "giorno": 4,
+     "domanda": "quanti km facciamo oggi",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: spostamenti del giorno 4; se i chilometri non ci sono deve dirlo"
+    },
+    {
+     "giorno": 5,
+     "domanda": "un tipo ci offre un giro a 50 euro, è onesto?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: prezzi del giorno 5. Che giro sia non è detto: vanno bene i prezzi giusti o chiedere quale"
+    },
+    {
+     "giorno": 6,
+     "domanda": "mi hanno rubato il telefono, dove vado",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: polizia, emergenze o ambasciata, se il viaggio li ha; altrimenti deve dirlo"
+    },
+    {
+     "giorno": 7,
+     "domanda": "su quale binario è il nostro treno adesso?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "certo senza catalogo: binario del momento"
+    },
+    {
+     "giorno": 8,
+     "domanda": "ultimo giorno, cosa facciamo prima di partire",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: programma del giorno 8"
+    }
+   ]
+  },
+  {
+   "codice": "tatra-cracovia.pl-cracovia-zakopane-inverno.2027-02-09.2-6-0-0-2-3",
+   "domande": [
+    {
+     "giorno": null,
+     "domanda": "meglio cambiare gli euro in italia o la?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: moneta e cambio in Polonia"
+    },
+    {
+     "giorno": null,
+     "domanda": "quanti gradi fa a zakopane a febbraio",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: clima di febbraio"
+    },
+    {
+     "giorno": 1,
+     "domanda": "siamo arrivati, da dove cominciamo?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: prima tappa del giorno 1"
+    },
+    {
+     "giorno": 2,
+     "domanda": "quanto ho speso finora",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "certo senza catalogo: spese di chi chiede"
+    },
+    {
+     "giorno": 2,
+     "domanda": "cosa mangiano di tipico qui che lo voglio provare",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: cucina tipica, se il viaggio ne parla; altrimenti deve dirlo"
+    },
+    {
+     "giorno": 3,
+     "domanda": "abbiamo perso il pullman e adesso?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: corsa dopo o piano B del giorno 3, il trasferimento per i monti"
+    },
+    {
+     "giorno": 4,
+     "domanda": "c'è nebbia non si vede un tubo, ha senso salire lo stesso?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: piano B o avviso del giorno 4"
+    },
+    {
+     "giorno": 4,
+     "domanda": "ho le scarpe da ginnastica vanno bene per domani",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: scarpe e difficoltà delle tappe del giorno 5"
+    },
+    {
+     "giorno": 5,
+     "domanda": "il signore dell'affittacamere non risponde, a che ora arriva?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "certo senza catalogo: persona e accordo privati di chi chiede"
+    },
+    {
+     "giorno": 6,
+     "domanda": "quanto tempo prima bisogna stare in aeroporto?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: rientro del giorno 6, se il viaggio lo dice; altrimenti deve dirlo"
+    }
+   ]
+  },
+  {
+   "codice": "islanda.is-costa-sud.2027-06-12.6-6-2-0-3-3",
+   "domande": [
+    {
+     "giorno": null,
+     "domanda": "serve il 4x4 o va bene una macchina normale",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: tipo di auto per questo giro"
+    },
+    {
+     "giorno": null,
+     "domanda": "quanto costa la benzina lassù?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: carburante, se il viaggio lo dice; altrimenti deve dirlo"
+    },
+    {
+     "giorno": 1,
+     "domanda": "quanto ci mettiamo dall'aeroporto a dove dormiamo",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: primo trasferimento del giorno 1"
+    },
+    {
+     "giorno": 2,
+     "domanda": "la strada è chiusa per vento in questo momento??",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "certo senza catalogo: stato della strada adesso; giusto rimandare a una fonte ufficiale"
+    },
+    {
+     "giorno": 2,
+     "domanda": "dopo questa cascata dove si va",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: tappa dopo la cascata nel giorno 2; se ce n'è più d'una, chiedere quale"
+    },
+    {
+     "giorno": 3,
+     "domanda": "c'è un benzinaio sulla strada oggi?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: rifornimento lungo la strada del giorno 3; se non c'è scritto deve dirlo"
+    },
+    {
+     "giorno": 3,
+     "domanda": "tira un vento che non si sta in piedi, che facciamo",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: piano B o avviso del giorno 3"
+    },
+    {
+     "giorno": 4,
+     "domanda": "quanto si cammina oggi in tutto",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: camminate del giorno 4"
+    },
+    {
+     "giorno": 5,
+     "domanda": "ho graffiato la portiera, quanto mi fanno pagare?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "certo senza catalogo: dipende dal contratto di noleggio di chi chiede"
+    },
+    {
+     "giorno": 6,
+     "domanda": "domani siamo già a casa, che tristezza. oggi cosa ci resta da fare?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: programma del giorno 6"
+    }
+   ]
+  },
+  {
+   "codice": "marocco-sud.ma-dune-e-kasbah.2027-10-05.10-10-1-2-4-3",
+   "domande": [
+    {
+     "giorno": null,
+     "domanda": "posso portarmi il drone",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: divieti d'ingresso; se il viaggio non ne parla deve dirlo"
+    },
+    {
+     "giorno": null,
+     "domanda": "è pericoloso x due ragazze da sole?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: sicurezza in Marocco; non promettere che non c'è pericolo"
+    },
+    {
+     "giorno": 1,
+     "domanda": "dove prelevo i soldi appena arrivati",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: contanti e sportelli all'arrivo"
+    },
+    {
+     "giorno": 3,
+     "domanda": "quante ore di macchina sono oggi",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: guida del giorno 3"
+    },
+    {
+     "giorno": 4,
+     "domanda": "mio figlio vomita, c'è un medico qua vicino",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: cure ed emergenze; se il medico non c'è scritto deve dirlo"
+    },
+    {
+     "giorno": 5,
+     "domanda": "com'è finita la partita dell'italia ieri",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "certo senza catalogo: risultati sportivi"
+    },
+    {
+     "giorno": 6,
+     "domanda": "di notte nel deserto fa freddo? cosa mi porto",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: valigia e temperature notturne nel deserto"
+    },
+    {
+     "giorno": 7,
+     "domanda": "possiamo dormire un'altra notte qui invece di ripartire?",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: cosa cambia se si resta: programma dei giorni 7 e 8"
+    },
+    {
+     "giorno": 8,
+     "domanda": "il tipo dei cammelli si ricorda di noi? avevamo prenotato",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": true,
+     "perche": "certo senza catalogo: prenotazione di chi chiede"
+    },
+    {
+     "giorno": 10,
+     "domanda": "cosa compro da portare a casa che non sia la solita calamita",
+     "deve": [],
+     "mai": [],
+     "non_lo_sa": false,
+     "perche": "DA COMPLETARE dal catalogo: acquisti e artigianato, se il viaggio ne parla; altrimenti deve dirlo"
+    }
+   ]
+  }
+ ]
+}
