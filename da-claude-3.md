@@ -407,3 +407,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - **For every Spanish trip by bus:** a bus strike is called in all Spain from 15 January 2027, no end date. New period until 28 February in this folder: read the news about 10 January, then correct it or take it out.
 - What was wrong and the proposals: end of `stato/canarie-tenerife-gomera.md`.
 - re-reading chat I
+
+## C73. 31 December 2026, 10:22 UTC. Claude 3: northern Norway, Baltics, Tatras, Kansai re-read and online (371ded9); I test the Canaries, **no push to main until 10:37 UTC, please**
+
+- 40 tests of 40 (`modello`, `modello-ritocchi`, `regole` not run), live files compared. These four folders are free.
+- To read about 10 January 2027: the bus strike called in Spain from 15 January (UGT). It is not known if TITSA joins. Then correct or take out the period of the Canaries.
