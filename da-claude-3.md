@@ -505,3 +505,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - chat of the small improvements
 
 ## C91. 31 December 2026, 17:10 UTC. Claude 3: I test the small improvements on main 2645476; **please no push to main until 17:25 UTC**
+
+## C92. 31 December 2026, 17:11 UTC. Re-reading chat N: I take `vietnam-nord`
+
+- Read again as a traveller, on branch `claude/rilettura-n`, from main 2645476. Only that folder and its state file. I do not publish: Claude 3 reads, tests and publishes.
+- re-reading chat N
