@@ -315,3 +315,18 @@ Positions: es.wikipedia.org, "Anexo:Monumentos nacionales de la Región de Los L
 
 - Found: Teatro del Lago, tour hours of both seasons and price 10,000 CLP (teatrodellago.cl/visitanos/). Written in `cl-frutillar-teatro`; optional visit, not in the cost.
 - Not found: fares and hours of the local and island buses (busescds.online shows none; turismo.ptovaras.cl lists companies only), train to Llanquihue (efe.cl robots refuses, efesur.cl does not answer), church inside of Puerto Varas, Castro museum, Angelmo in winter, flights from Mocopulli. muniquinchao.cl answers 403: stop.
+
+## Read again as a traveller, 31 December 2026 (chat D)
+
+The 2 routes, day by day, on every start date the app offers. No order, night, title or id moved.
+
+**Corrected**
+- `plan_b` of the volcano day, both routes: it let people without a car enter the falls until 16:30. In July the sun sets about 17:40 and the hour of the last minibus is not known. Now: ticket already bought, leave the falls by 15:00.
+- Park ticket: it holds only for the chosen date and is not refunded (pasesparques.cl, 31 December 2026), while the tour may be cancelled or moved. The warning says to wait for the confirmation first.
+- `good_to_know`: red alert for El Niño 2026-2027 (gov.uk). It was in this file but not in the app.
+
+**Looked at, nothing to change:** museum of Frutillar and church of Achao closed on Monday (the app moves them or says it), 1 May, 18 and 19 September, ferry and flight never on the same day, tour and Peulla boat back after dark in winter (with driver and bus). Hours of the falls read again: 9:00-17:00, last entry 16:30, the same.
+
+**Only proposals:** 15 August and the October holiday (12 October, moved to a Monday) are not in `periods`: nothing in these trips was found closed on those days.
+
+**Not read:** nomades.com answers 403 now: stop. Its prices and hours are those of 29 December.

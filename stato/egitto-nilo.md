@@ -49,3 +49,17 @@ Without the flight and without the visa (about 30 to 36 euros). April and Octobe
 ## The felucca without wind, 30 December 2026
 
 The place said that the boatman rows, two routes said that the boat does not go. No source for the oars. pureniletours.com: "if the wind drops, the boat moves slowly, and some captains use a motorboat to tow back". Now the place and both `plan_b` say this.
+
+## Read again as a traveller, 31 December 2026 (chat D)
+
+The 3 routes and the variant, day by day, on every start date the app offers. No order, night, title or id moved.
+
+**Corrected**
+- Tickets of Medinet Habu, Ramesseum and Deir el-Medina: not sold at the gate, but at the ticket office of the west bank, 8:00 to 16:00 (exploreluxor.org; a second guide seen only in search results), or online for the first two. Now in the three warnings.
+- `eg-nilo-lento`, day 3: Medinet Habu starts at 8:20, not 8:00, because that office opens at 8:00. The rest of the day does not move.
+- Market of Aswan at 17:30 (`eg-nilo-lento` day 8, variant `assuan` day 7): in Ramadan that is the hour of the evening meal. The `plan_b` says to go after dinner. No page gives the hours of that market in Ramadan: it rests on the general rule already in our Ramadan text.
+- `good_to_know`: more cases of a serious form of E. coli in travellers back from Egypt (gov.uk, update of 4 December 2026).
+
+**Looked at, nothing to change:** hours in Ramadan (west bank last entry 16:00, Luxor museum 13:00 and 19:00, all inside our programme), feast of 9 to 12 March (already `avoid`), road Luxor-Aswan only by day, felucca back before dark, 25 January, heat in November and March. Farnesina, sheet valid on 31 July 2026: tourist areas of Upper Egypt not advised against, area near Sudan to be avoided. So Abu Simbel stays out, and there is no convoy or flight time to check. gov.uk does not advise against Abu Simbel: the two ministries differ, we follow the Italian one.
+
+**To read again:** the official hours of Ramadan 2027, a few days before 8 February.

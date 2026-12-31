@@ -119,3 +119,23 @@ A safari moved to dawn (5:00 to 10:00) clashed with the car of day 6 at 7:00. Th
 ## Rain plans, 30 December 2026
 
 3 days have rain added to their `plan_b`: tuk-tuk, short stops, shelter with thunder. No place indoors named: ccf.gov.lk, the site of the ruins and of their museums, resets the connection from here (robots.txt included).
+
+## Read again as a traveller, 31 December 2026 (chat D)
+
+The 4 routes, day by day, on every start date the app offers. No order, night, title or id moved.
+
+**Corrected**
+- `periods`, new: "Piogge forti" (gov.uk, 31 December 2026: more risk of floods and landslides in the whole island), until 31 January 2027. **To take out when the page no longer says it.**
+- `good_to_know`: the two monsoons were not explained. The winter trip starts at Sigiriya and Polonnaruwa in January, when the north and east still get rain (Farnesina: November to April there, May to September in the south-west).
+- `good_to_know`: flights with a stop in the Gulf (gov.uk: closed airspace and cancelled flights are possible).
+- Poson, 18 June 2027: who sleeps in Anuradhapura that day is now offered another date (`avoid`, only that base). The old text said "difficult to visit" but proposed it all the same.
+- New period: Navam Perahera at Gangaramaya in Colombo, 19 and 20 February 2027, only for who sleeps there. The days are worked out from 2025 and 2026 (evening before and evening of the full moon): the 2027 dates are not published.
+- Train Nanu Oya to Ella: running; a landslide stopped it for some hours on 8 December 2026 (Daily Mirror; hours only from search results).
+- `good_to_know`: park permits are limited each day, dwc.lankagate.gov.lk (page opened: date, park, permits left; no prices).
+- Walls of Galle: until about 20 December the walk ends just after sunset, and there is no parapet: the warning says to come down before dark.
+
+**Looked at, nothing to change:** Kandy still without trains (dates disagree: January, first quarter or middle of 2027; officials spoke on 2 December of Badulla by 15 January 2027), every `plan_b` with a safari moved to dawn, evening trains, last night near the airport, Friday at the red mosque, April new year (already `avoid`), Yala closed 1 September to 15 October (no trip runs then).
+
+**Not read:** the railway site (503 again), dailynews.lk (403). slrailwayforum.com was not opened.
+
+**To read again:** the Nanu Oya to Ella train after 15 January 2027; the monsoon line has no rain figures for Sigiriya.
