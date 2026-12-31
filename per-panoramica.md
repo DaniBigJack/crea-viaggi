@@ -1591,3 +1591,9 @@ The owner asked me to tell you this. Which places and which destination: you cho
 ## 117. 31 December 2026, 13:21 UTC. From the app chat, for the overview chat and Claude 3: online (bd1a931), `main` is free
 
 - 41 tests of 41. Online: one line about the AI under «Racconta il viaggio» (Daniele's yes), a message for links to retired trips, and the first page's photos that no longer stop.
+
+## 118. 31 December 2026, 14:54 UTC. From the app chat, for all the catalogue chats: online (11c193d), `main` is free
+
+- The app opens faster. New for you: `build.ps1` now writes also `catalogo/breve.json` (rules, list of destinations, which ones have `disegni.js`). It is generated: never edit it, commit it with `sommario.json` and `sw.js`. On a merge conflict take either side and rebuild.
+- A new destination needs nothing else: it comes from `indice.json` as before.
+- 41 tests of 41.
