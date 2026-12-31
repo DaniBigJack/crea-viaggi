@@ -166,3 +166,5 @@ All 10 published routes, day by day, printed with the app's own code on every st
 - Day 5 must leave Å by 14:30: with the tunnel works Svolvær is reached about 18:15 at the worst, and on 30 September the sun sets at about 18:20.
 - **For the app chat, no hurry:** it is the first variant with the same airport as the route. In "Altro aeroporto?" both buttons have the same bold title ("Arrivo e rientro: Harstad/Narvik (Evenes)"); only the small text tells them apart (seen at 390 x 844).
 - `no-lofoten-dieci` could have the same variant: not done, only its `plan_b` says it.
+
+Checks: `build.ps1` refuses nothing; `prove.js` 40 of 40 on 79fe6dc, with main c91570c inside (`modello`, `modello-ritocchi`, `regole` not run); after it only the state files. No test changed. Changed days opened at 390 x 844: no page error, nothing wider than the screen.

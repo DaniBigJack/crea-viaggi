@@ -138,3 +138,5 @@ The 5 routes, day by day, on every start date the app offers (823), with margins
   - poresto.com, 4 August 2026: visitors with a paid tour and wristbands were refused at the gate because "not registered" with the cooperative.
   - No official page read says how to be sure of getting in. Prices disagree too: 150 pesos on yucatan.travel (no year), 236 on escapadah.com (2 June 2026). The block still says 150: correct it before using it.
   - To open it: an official or park page with the way to book and the price.
+
+Checks: `build.ps1` refuses nothing; `prove.js` 40 of 40 on 79fe6dc, with main c91570c inside (`modello`, `modello-ritocchi`, `regole` not run); after it only the state files. No test changed. Changed days opened at 390 x 844: no page error, nothing wider than the screen.

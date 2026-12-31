@@ -151,3 +151,5 @@ All 7 routes, on every start date of 2027.
 
 - **`az-tre-isole` day 10:** `az-porto-pim` at 15:00, as the other two routes have. The trip is now offered in March and November too (about 105 euros a day). In those months the app says "Non disponibile a marzo: In mare a cercare le balene" before the choice, and the morning is free; the title of the day stays. The `plan_b` says that then the museum and Porto Pim remain.
 - **`az-grande-traversata`: April and October taken out of `months`**, now May to September. Its name, text and cover photo are the climb of Pico, which is good only from May to September; a small stop in its place would have sold a trip without its reason. It was never offered in those months, so no proposal is lost.
+
+Checks: `build.ps1` refuses nothing; `prove.js` 40 of 40 on 79fe6dc, with main c91570c inside (`modello`, `modello-ritocchi`, `regole` not run); after it only the state files. No test changed. Changed days opened at 390 x 844: no page error, nothing wider than the screen.
