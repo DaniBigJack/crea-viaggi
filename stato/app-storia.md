@@ -2,6 +2,12 @@
 
 Every change with its measurements, newest first. **Do not read it at the start of a chat.** Search it when you need the reason for something: `grep -n -i 'word' stato/app-storia.md | cut -c1-300`. What is true today: `STATO-APP.md` and `APP-COME-FUNZIONA.md`.
 
+- 31 December 2026: **access and speed of the new pages.** axe on 15 pages and every panel, light and dark, 390, 320 and 1280 px; contrast measured on the pixels, also with all the 139 cover photos (lowest 5.8 to 1 for small text, 4.0 for large): nothing to correct.
+  - Keyboard: «Una persona in meno» lost the focus at one person; back from a trip one is again on its link. A change of filter is now said aloud (`annuncia()` in `crea.js`).
+  - Text at 200%: names cut in Scopri and on the cards, the label of the photo over the title, the page wider than the screen. The rules are the last block of `app.css`.
+  - The drawn road crossed the title of the first page from 400 to 599 px wide. On a computer, days with two photos in Scopri had an empty band below.
+  - Speed: Lighthouse says that the new look is as fast as the one of the day before with the same tool. The jump at the opening is gone (0.075, 0.037, 0.047, 0.017 to 0). The first photo is asked for first: on a real slowed-down network the one of a trip page arrives 0.4 s earlier.
+  - Without a network: Programma, Scopri and Info identical before, during and after the trip.
 - 31 December 2026: **the new look, page by page**, four chats in parallel and one that joined and published. Report of the test before starting: `stato/design-prova.md`; direction and rules: `stato/design.md`. Heights at 390 px, before and after:
   - Results: short cards with the road of the trip, four facts always in the same place, the switch without a car in sight. Trip page: the days within two screens, how many people next to the price, «Manda a chi viene con te» in the first card, the choice of the date always at hand. #mete 8,440 to 3,299, Islanda 5,944 to 2,829.
   - Scopri 18,097 to about 4,600: an album, one page a day, from today during the trip; everything else is in the sheet of the place. An equal grid and rows scrolling sideways were looked at and dropped. Info follows the moment: 8,088 to 4,364 before, 4,088 to 3,541 during, 2,153 after. Emergency numbers and «Sicurezza» never close.

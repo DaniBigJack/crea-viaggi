@@ -704,6 +704,45 @@ const server = http.createServer((q, r) => {
       for (let i = 0; i < 4; i++) await meno.click(); await uguali('da soli', 1); if (await meno.isEnabled()) visto.zero = 'si può scendere sotto uno';
       if (await p.evaluate(() => document.querySelector('[data-manda]').getBoundingClientRect().top > document.querySelector('.racconto').getBoundingClientRect().top)) visto.manda = 'si trova solo dopo la descrizione';
     } }),
+    // La tastiera non si perde mai: un pulsante che si spegne passa il fuoco al vicino, e tornando da un viaggio si è sul suo link. Chi ascolta sente com'è cambiato l'elenco
+    pagina('Tastiera: in quanti siete, fino a uno', '#scheda-is-ring-road', '.gente', { async poi(p, visto) {
+      await p.locator('[data-gente="-1"]').focus(); await p.keyboard.press('Enter'); await p.locator('.gente b', { hasText: 'Una persona sola' }).waitFor();
+      if (!await p.evaluate(() => document.activeElement.matches('[data-gente="1"]'))) visto.fuoco = await p.evaluate(() => document.activeElement.outerHTML.slice(0, 80));
+    } }),
+    pagina('Tastiera: indietro da un viaggio si è sul suo link', '#proposte', '.prop', { memoria: { [K]: RISPOSTE }, async poi(p, visto) {
+      const link = p.locator('.prop .btn[href^="#viaggio-"]').last(), h = await link.getAttribute('href'); await link.focus(); await p.keyboard.press('Enter'); await p.locator('.giorni').waitFor();
+      await p.goBack(); await p.locator('.proposte').waitFor(); const x = await p.evaluate(() => { const e = document.activeElement, b = e.getBoundingClientRect(); return [e.getAttribute('href'), b.bottom > 0 && b.top < innerHeight]; }); if (x[0] !== h || !x[1]) visto.fuoco = x;
+      const foto = await p.locator('.proposte .pfoto img').evaluateAll(L => L.map(i => [i.loading, i.fetchPriority])); if (foto[0][0] === 'lazy' || foto[0][1] !== 'high' || foto.slice(1).some(f => f[0] !== 'lazy')) visto.foto = foto;   // la prima foto subito, le altre quando servono
+    } }),
+    pagina('Per chi ascolta: cambiato un filtro si sente quanti viaggi sono', '#proposte', '[data-senza]', { memoria: { [K]: RISPOSTE }, async poi(p, visto) {
+      await p.locator('[data-senza]').click(); await p.waitForTimeout(400); const [detto, titolo] = await p.evaluate(() => [document.querySelector('.sr[role=status]')?.textContent, document.querySelector('#crea h2').textContent]); if (!detto?.startsWith(titolo)) visto.detto = [detto, titolo];
+    } }),
+    // Il contorno della tastiera si vede davvero, sopra la foto: si guardano i punti della schermata
+    pagina('Scopri con la tastiera: il contorno sta sopra la foto', '?v=islanda.is-ring-road.2027-07-03.7-11-2-0-3-5#scopri', '.sc img', { async poi(p, visto) {
+      await p.keyboard.press('Tab'); await p.locator('.sc button').first().focus(); await p.waitForTimeout(300); const b = await p.locator('.sc').first().boundingBox(), png = await p.screenshot({ clip: { x: b.x + 40, y: b.y, width: 1, height: 2 } });
+      const [r, g, bl] = await p.evaluate(async u => { const i = new Image(); i.src = u; await i.decode(); const c = document.createElement('canvas').getContext('2d'); c.drawImage(i, 0, 0); return [...c.getImageData(0, 1, 1, 1).data]; }, 'data:image/png;base64,' + png.toString('base64')); if (Math.abs(r - 228) + Math.abs(g - 104) + Math.abs(bl - 43) > 30) visto.contorno = [r, g, bl];
+    } }),
+    pagina('La strada sulla prima foto non passa sul titolo, neanche sui telefoni larghi', '', '.traccia svg', { async poi(p, visto) {
+      for (const w of [390, 414, 430, 480]) { await p.setViewportSize({ width: w, height: 840 }); const x = await p.evaluate(() => { const a = document.querySelector('.traccia').getBoundingClientRect(), r = document.createRange(); r.selectNodeContents(document.querySelector('.testa h2')); return [...r.getClientRects()].some(b => b.right > a.left && b.bottom > a.top && b.top < a.bottom); }); if (x) (visto.sopra ||= []).push(w); }
+    } }),
+    // Niente si sposta quando la pagina prende il posto di «Caricamento…»
+    pagina('La pagina di un viaggio si apre senza salti', '#scheda-is-ring-road', '.giorni', { async poi(p, visto) {
+      if (SAFARI) return; const s = await p.evaluate(() => new Promise(ok => { new PerformanceObserver(l => ok(l.getEntries().filter(e => e.sources.some(x => x.node?.tagName === 'MAIN')).map(e => e.value))).observe({ type: 'layout-shift', buffered: true }); setTimeout(() => ok([]), 400); })); if (s.length) visto.salti = s;
+    } }),
+    // Il testo al 200%, scelto nel browser: serve un browser tutto suo. Niente esce dai lati, e nessun nome sopra una foto è tagliato
+    async () => {
+      const nome = 'Testo al 200%: niente esce e niente è tagliato'; if (SAFARI || process.argv[2] && !nome.includes(process.argv[2])) return;
+      const b = await chromium.launch({ args: ['--no-proxy-server', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1', '--blink-settings=defaultFontSize=32'] }), visto = {};
+      try {
+        for (const [u, aspetta, nomi] of [['#1', '.testa', '.testa .dove'], ['#proposte', '.prop', '.corta .ptx'], ['#scheda-is-ring-road', '.giorni', '.ptx'], ['#mete', '.tessera', '.tessera>span'], ['?v=islanda.is-ring-road.2027-07-03.7-11-2-0-3-5#scopri', '.sc', '.sc h4'], ['?v=islanda.is-ring-road.2027-07-03.7-11-2-0-3-5#info', '.voceinfo', 'nessuno']]) {
+          const c = await b.newContext({ viewport: { width: 320, height: 844 }, locale: 'it-IT', reducedMotion: 'reduce', serviceWorkers: 'block' }), p = await c.newPage(); await p.addInitScript(([k, r]) => localStorage.setItem(k, r), [K, JSON.stringify(RISPOSTE)]);
+          await p.goto(U + u); await p.locator(aspetta).first().waitFor(); await p.waitForTimeout(400); if (await largo(p)) (visto.largo ||= []).push(u); await apriTutto(p); await p.waitForTimeout(150); if (await largo(p)) (visto.largo ||= []).push(u + ' aperta');
+          const no = await p.evaluate(s => [...document.querySelectorAll(s)].filter(e => { const q = e.closest('.sc,.pfoto,.tessera'), a = e.getBoundingClientRect(), z = q?.getBoundingClientRect(), t = document.querySelector('.testa .scritta')?.getBoundingClientRect(); return e.checkVisibility() && (q ? a.top < z.top - 1 || a.bottom > z.bottom + 1 : a.bottom > t.top); }).map(e => e.textContent.trim().slice(0, 40)), nomi); if (no.length) (visto.tagliati ||= []).push([u, no]);
+          await c.close();
+        }
+      } catch (e) { visto.manca = e.message.split('\n')[0]; }
+      await b.close(); prova(nome, !Object.keys(visto).length, visto);
+    },
     // Il link porta in quanti si è. Chi lo apre vede lo stesso totale, e se aveva già le sue risposte rimette anche il suo numero
     pagina('In quanti siete: il link lo dice a chi viene con te', '#scheda-is-ring-road', '.gente', { async poi(p, visto) {
       await p.evaluate(() => { navigator.share = async x => { window.mandato = x.url; }; }); const manda = async () => { await p.locator('[data-manda]').first().click(); await p.waitForFunction(() => window.mandato); return p.evaluate(() => { const u = window.mandato; window.mandato = ''; return u; }); };
