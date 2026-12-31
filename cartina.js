@@ -134,5 +134,16 @@ Cartina.tela = (svg, w, { mare, terra, costa, vicini, via, segno, giro, nomi, al
   }
   return c;
 };
+// La strada di un viaggio in piccolo: i posti dove si dorme uniti nell'ordine, nella loro posizione vera, senza la terra sotto. È il segno con cui un viaggio si riconosce, uguale ovunque: sulle proposte, nelle mete, nel viaggio.
+// L: [{ ll, n }], n le notti. Il cerchio vuoto è il primo letto, un punto è più grande se ci si resta di più. Dentro un <svg> si colora con currentColor (i punti) e --via (la strada)
+Cartina.strada = function (L, w = 96, h = 72) {
+  if (!L.length) return '';
+  const k = Math.cos(L.reduce((s, p) => s + p.ll[0], 0) / L.length * Math.PI / 180), P = L.map(p => [p.ll[1] * k, -p.ll[0]]), X = P.map(p => p[0]), Y = P.map(p => p[1]);
+  const x0 = Math.min(...X), y0 = Math.min(...Y), dx = Math.max(...X) - x0, dy = Math.max(...Y) - y0, m = 11, s = Math.min((w - 2 * m) / (dx || 1e-9), (h - 2 * m) / (dy || 1e-9));
+  const q = P.map(([x, y]) => dx || dy ? [(w - dx * s) / 2 + (x - x0) * s, (h - dy * s) / 2 + (y - y0) * s].map(n => Math.round(n * 10) / 10) : [w / 2, h / 2]);
+  // Due volte nello stesso posto: un punto solo, con tutte le sue notti
+  const punti = [...q.reduce((M, p, i) => { const c = p.join(); M.set(c, { p, n: (M.get(c)?.n || 0) + L[i].n, primo: M.get(c)?.primo || !i }); return M; }, new Map()).values()];
+  return `<svg class="strada" viewBox="0 0 ${w} ${h}" aria-hidden="true">${q.length > 1 ? `<path d="M${q.map(p => p.join(' ')).join('L')}"/>` : ''}${punti.map(({ p, n, primo }) => `<circle${primo ? ' class="inizio"' : ''} cx="${p[0]}" cy="${p[1]}" r="${Math.min(3 + n * .55, 7).toFixed(1)}"/>`).join('')}</svg>`;
+};
 if (typeof module === 'object') module.exports = { riquadro, Cartina }; else root.Cartina = Cartina;
 })(this);

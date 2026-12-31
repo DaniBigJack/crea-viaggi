@@ -6,7 +6,7 @@
   // s: { frase, prime: le domande che mancavano aprendo la pagina: stanno in cima e lì restano anche dopo la risposta, x: quello che si è capito, tocchi: le risposte scelte a mano, voglie: i desideri accesi adesso, aperto: la domanda che si sta cambiando, ai: '', 'aspetta', 'no' o 'rete' }. p: quello che presta crea.js { cat, Q, mostra, fine(risposte, chi), meta(id, mese), pieno(): ha già le sei risposte, adesso(): come si dicono }
   let s = null, p = null, el = null;
 
-  const box = solo => !window.RACCONTA ? '' : `<form class="racconta${solo || s?.frase ? ' aperto' : ''}"><label for="rc-t">Racconta il viaggio con parole tue</label><textarea id="rc-t" rows="2" maxlength="${L.LUNGO}" autocomplete="off" enterkeyhint="go" placeholder="Una settimana a maggio in due, mare e paesini, senza guidare tanto">${esc(s?.frase || '')}</textarea>
+  const box = solo => !window.RACCONTA ? '' : `<form class="racconta${solo || s?.frase ? ' aperto' : ''}"><label for="rc-t">Racconta il viaggio con parole tue</label><textarea id="rc-t" rows="2" maxlength="${L.LUNGO}" autocomplete="off" enterkeyhint="go" placeholder="Una settimana a maggio in due, mare e paesini, senza guidare tanto">${esc(s?.frase || '')}</textarea><p class="small mute" role="status" data-restano hidden></p>
     <div class="poi"><button class="btn wide" type="submit">Pianifica</button></div></form>${solo ? '' : '<p class="oppure" id="oppure">Oppure rispondi alle sei domande</p>'}`;
 
   // ——— le risposte, come stanno adesso ———
@@ -93,7 +93,7 @@
     el.querySelector('.stato').textContent = STATO[s.ai] || ''; el.querySelector('.stato').hidden = !s.ai;
     el.querySelector('.corpo').innerHTML = `${posti()}${L.CHIAVI.every(k => risposta(k) == null) && !presa('persone') && !s.x.mete.length && !s.ai ? '<p>Da questa frase non abbiamo ricavato risposte. Puoi darle qui.</p>' : ''}${gruppi(chiedePersone, M)}${resto()}
       ${s.x.fuori.length && window.Chiedi ? Chiedi.box('Vuoi proprio quel posto?', 'Scrivi a Daniele dove vorresti andare: le destinazioni nuove si preparano su richiesta.', `Ciao Daniele! Nella tua app non ho trovato il posto che cerco.\n\nMi piacerebbe andare a: ${s.x.fuori.map(f => f.nome).join(', ')}`) : ''}
-      <div class="fine"><button class="btn wide${M.length ? ' sec' : ''}" type="button" data-rc="fine">${M.length ? M.length === 1 ? 'Rispondi a quella che manca' : `Rispondi alle ${M.length} che mancano` : 'Vedi i viaggi'}</button></div>${p.pieno() ? `<p class="small mute">${RESTANO} <a href="#proposte">Torna alle proposte</a></p>` : ''}`;
+      <div class="fine"><button class="btn wide" type="button" data-rc="fine">${M.length ? M.length === 1 ? 'Rispondi a quella che manca' : `Rispondi alle ${M.length} che mancano` : 'Vedi i viaggi'}</button></div>${p.pieno() ? `<p class="small mute">${RESTANO} <a href="#proposte">Torna alle proposte</a></p>` : ''}`;
     scrollTo(0, y); if (guarda && scrollY > 0) scrollBy(0, el.querySelector(`[data-riga="${guarda.dataset.riga}"]`).getBoundingClientRect().top - alto); if (fuoco) el.querySelector(fuoco)?.focus({ preventScroll: true });
   }
 
@@ -132,6 +132,8 @@
   document.addEventListener('keydown', e => { if (e.target.id === 'rc-t' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); e.target.form.querySelector('button').click(); } });
   // Dove il campo non cresce da solo con il testo (Safari), si allunga qui
   if (!CSS.supports('field-sizing', 'content')) document.addEventListener('input', e => { if (e.target.id === 'rc-t') { e.target.style.height = 'auto'; e.target.style.height = e.target.scrollHeight + 2 + 'px'; } });
+  // Vicino alla fine si dice quanto posto resta: una frase tagliata senza dirlo si legge sbagliata
+  document.addEventListener('input', e => { if (e.target.id !== 'rc-t') return; const n = L.LUNGO - e.target.value.length, c = e.target.form.querySelector('[data-restano]'); if (!c) return; c.hidden = n > 80; c.textContent = n > 80 ? '' : n > 0 ? `Puoi scrivere ancora ${n === 1 ? 'un carattere' : n + ' caratteri'}.` : 'La frase è al massimo: togli qualche parola per aggiungerne altre.'; });
   document.addEventListener('submit', e => { if (!e.target.classList.contains('racconta')) return; e.preventDefault(); const t = e.target.querySelector('textarea'), v = t.value.replace(/\s+/g, ' ').trim(); if (!v) return t.focus(); if (s?.frase !== v) leggi(v); location.hash = 'racconto'; });
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-rc]'); if (!b || !s) return; const k = b.dataset.rc, v = b.dataset.val;
