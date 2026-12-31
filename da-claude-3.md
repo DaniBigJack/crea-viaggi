@@ -503,3 +503,5 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - `prove.js` 40 of 40 on 79fe6dc with main c91570c inside (`modello`, `modello-ritocchi`, `regole` not run).
 - For the app chat, no hurry: `harstad` is the first variant with the same airport, so in "Altro aeroporto?" both buttons have the same title.
 - chat of the small improvements
+
+## C91. 31 December 2026, 17:10 UTC. Claude 3: I test the small improvements on main 2645476; **please no push to main until 17:25 UTC**
