@@ -1,0 +1,757 @@
+{
+ "format": 2,
+ "routes": [
+  {
+   "id": "kg-notti-song-kul",
+   "name": "Song-Kul, due notti nella yurta",
+   "text": "Una settimana per dormire in una yurta a 3.016 metri, tra cavalli e stelle. Si sale con calma: prima la torre di Burana, poi una notte a Kochkor, poi il lago. Il giorno prima del volo si cammina ad Ala Archa, e se la montagna fa perdere un giorno è lui che si salta. Bagni fuori, niente doccia, notti fredde: è il bello, ma bisogna saperlo. Dal 15 giugno al 15 settembre.",
+   "photo": "song-kul",
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "difficulty": 3,
+   "wild": 5,
+   "vehicle": "public",
+   "airport": "BSZ",
+   "budget_day_eur": null,
+   "budget_note": "I letti e il cibo vengono dalle medie di una guida aggiornata a fine 2026. Le auto con l'autista sono contate con il prezzo più alto trovato, divise per due: in quattro si spende meno. Volo, assicurazione e mance non sono contati.",
+   "early_visits": [
+    "kg-ala-too",
+    "kg-parco-querce"
+   ],
+   "climate": {
+    "base": "kochkor",
+    "tmax_c": [
+     1,
+     3,
+     9,
+     14,
+     19,
+     22,
+     25,
+     24,
+     20,
+     14,
+     7,
+     2
+    ],
+    "tmin_c": [
+     -12,
+     -11,
+     -6,
+     -1,
+     3,
+     6,
+     8,
+     7,
+     5,
+     1,
+     -6,
+     -10
+    ],
+    "years": "medie di lungo periodo",
+    "sources": [
+     "https://www.whereandwhen.net/when/central-and-south-asia/kyrgyzstan/kochkor/"
+    ],
+    "checked_at": "2026-12-31"
+   },
+   "days": [
+    {
+     "title": "Arrivo a Bishkek",
+     "art": "arrivo",
+     "base": "bishkek",
+     "kind": "arrival",
+     "stops": [
+      {
+       "link": "kg-taxi-aeroporto",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Molti voli arrivano di notte o all'alba: si va dritti a letto e si dorme. Chi ha ancora energie fa due passi nel parco delle querce e si compra la scheda del telefono."
+    },
+    {
+     "title": "La torre in mezzo ai campi",
+     "art": "kgtorre",
+     "base": "kochkor",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "kg-auto-burana",
+       "at": "08:30"
+      },
+      {
+       "block": "kg-burana",
+       "at": "10:15"
+      },
+      {
+       "link": "kg-auto-burana-kochkor",
+       "at": "12:00"
+      }
+     ],
+     "plan_b": "Con la pioggia si visita il museo e si guarda la torre da fuori: la scala bagnata scivola. A Kochkor si passa all'ufficio CBT e dalle donne che fanno i tappeti di feltro.",
+     "keep": "Una notte a 1.800 metri prima di dormire a 3.000: il corpo si abitua."
+    },
+    {
+     "title": "Il passo e il lago in mezzo all'erba",
+     "art": "kglago",
+     "base": "song-kul",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "kg-4x4-song-kul",
+       "at": "09:30"
+      },
+      {
+       "block": "kg-song-kul",
+       "at": "15:00"
+      },
+      {
+       "block": "kg-yurta",
+       "at": "18:00"
+      }
+     ],
+     "plan_b": "Se piove forte o c'è neve sul passo si resta a Kochkor un giorno e si riprova la mattina dopo: decide l'autista. Se il lago è nella nebbia si sta vicino alla stufa con la famiglia del campo."
+    },
+    {
+     "title": "Un giorno da pastori",
+     "art": "kgcavalli",
+     "base": "song-kul",
+     "stops": [
+      {
+       "block": "kg-colline",
+       "at": "09:00"
+      },
+      {
+       "block": "kg-cavallo",
+       "at": "14:00"
+      }
+     ],
+     "plan_b": "Con pioggia, nebbia o tuoni non si sale e non si va a cavallo: si impara a fare il pane fritto e si aspetta una schiarita. Se qualcuno sta male per l'altezza si scende subito a Kochkor, senza aspettare domani."
+    },
+    {
+     "title": "Dal lago alla città",
+     "art": "kgstrada",
+     "base": "bishkek",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "kg-4x4-song-kul",
+       "at": "08:30",
+       "back": true
+      },
+      {
+       "link": "kg-taxi-kochkor-bishkek",
+       "at": "13:00"
+      }
+     ],
+     "plan_b": "La sera prima si guarda il cielo con chi gestisce il campo: se arriva brutto tempo si scende subito a Kochkor, con la luce. Se al passo si perde tempo si dorme a Kochkor e si parte per Bishkek la mattina dopo, alle 7."
+    },
+    {
+     "title": "Ala Archa, la montagna di Bishkek",
+     "art": "kgvalle",
+     "base": "bishkek",
+     "stops": [
+      {
+       "link": "kg-bus-ala-archa",
+       "at": "09:00"
+      },
+      {
+       "block": "kg-ala-archa",
+       "at": "10:45"
+      },
+      {
+       "link": "kg-bus-ala-archa",
+       "at": "14:30",
+       "back": true
+      }
+     ],
+     "plan_b": "Con la pioggia forte si resta in città: il parco delle querce, un museo, il bazar. Se il ritorno dal lago ha preso un giorno in più, questo è il giorno che si salta. Chi ha gambe buone sale verso la cascata Ak-Sai."
+    },
+    {
+     "title": "Il volo",
+     "art": "arrivo",
+     "base": null,
+     "kind": "departure",
+     "stops": [
+      {
+       "link": "kg-taxi-aeroporto",
+       "at": "10:00",
+       "back": true
+      }
+     ],
+     "plan_b": "Se il volo è di sera restano la mattina e il bazar di Osh. Se il volo è all'alba si chiede il taxi all'albergo la sera prima."
+    }
+   ]
+  },
+  {
+   "id": "kg-valli-karakol",
+   "name": "Karakol, valli verdi e rocce rosse",
+   "text": "Una settimana in un posto solo, alla fine del lago Issyk-Kul, con tre giorni pieni tra i monti del Tien Shan. Una chiesa di legno, sette rocce rosse, due camminate lungo torrenti freddissimi, e ogni sera lo stesso letto. Il viaggio per arrivare è lungo, sette ore di pullman all'andata e sette al ritorno: si fa di giorno, guardando il lago.",
+   "photo": "jeti-oguz",
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "difficulty": 2,
+   "wild": 3,
+   "vehicle": "public",
+   "airport": "BSZ",
+   "budget_day_eur": null,
+   "budget_note": "I letti e il cibo vengono dalle medie di una guida aggiornata a fine 2026. Le auto con l'autista sono contate con il prezzo più alto trovato, divise per due: in quattro si spende meno. Volo, assicurazione e mance non sono contati.",
+   "early_visits": [
+    "kg-ala-too",
+    "kg-parco-querce"
+   ],
+   "days": [
+    {
+     "title": "Arrivo a Bishkek",
+     "art": "arrivo",
+     "base": "bishkek",
+     "kind": "arrival",
+     "stops": [
+      {
+       "link": "kg-taxi-aeroporto",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Molti voli arrivano di notte o all'alba: si va dritti a letto e si dorme. Chi ha ancora energie fa due passi nel parco delle querce e si compra la scheda del telefono."
+    },
+    {
+     "title": "Lungo il lago fino a Karakol",
+     "art": "kgstrada",
+     "base": "karakol",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "kg-bus-karakol",
+       "at": "10:00"
+      }
+     ],
+     "plan_b": "Se il pullman è pieno si prende un taxi diviso con altri, sempre di mattina: in stazione o con l'aiuto dell'albergo. Se si parte dopo le 11 si dorme a metà strada, sul lago: a Karakol non si arriva con il buio."
+    },
+    {
+     "title": "La chiesa di legno e l'aquila sul lago",
+     "art": "kgchiesa",
+     "base": "karakol",
+     "stops": [
+      {
+       "block": "kg-chiesa",
+       "at": "10:00"
+      },
+      {
+       "block": "kg-pristan",
+       "at": "14:00"
+      }
+     ],
+     "plan_b": "Con la pioggia va bene lo stesso: la chiesa e il museo sono al coperto. In mezzo, un piatto di ashlan-fu, gli spaghetti freddi piccanti, vicino al grande bazar."
+    },
+    {
+     "title": "I Sette Tori e la valle dei fiori",
+     "art": "kgrocce",
+     "base": "karakol",
+     "stops": [
+      {
+       "link": "kg-taxi-jeti-oguz",
+       "at": "09:00"
+      },
+      {
+       "block": "kg-jeti-oguz",
+       "at": "10:00"
+      },
+      {
+       "block": "kg-kok-jaiyk",
+       "at": "11:15"
+      },
+      {
+       "link": "kg-taxi-jeti-oguz",
+       "at": "15:30",
+       "back": true
+      }
+     ],
+     "plan_b": "Con la pioggia forte si guardano le rocce dalla strada e si torna in città: museo di storia e tè caldo. Con i tuoni non si entra nella valle. Se il torrente è alto non si passa dove non c'è il ponte."
+    },
+    {
+     "title": "A piedi nella valle di Karakol",
+     "art": "kgvalle",
+     "base": "karakol",
+     "stops": [
+      {
+       "block": "kg-valle-karakol",
+       "at": "09:30"
+      }
+     ],
+     "plan_b": "Con la pioggia forte non si parte: c'è il museo di storia della città e il grande bazar. Se dopo mezzogiorno arrivano le nuvole nere si torna indietro, la strada è la stessa."
+    },
+    {
+     "title": "Di nuovo lungo il lago",
+     "art": "kgriva",
+     "base": "bishkek",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "kg-bus-karakol",
+       "at": "09:30",
+       "back": true
+      }
+     ],
+     "plan_b": "Se il pullman di giorno non c'è si prende un taxi diviso con altri, di mattina. Se una frana chiude la riva nord si passa dalla riva sud: è più lunga, si parte prima."
+    },
+    {
+     "title": "Il volo",
+     "art": "arrivo",
+     "base": null,
+     "kind": "departure",
+     "stops": [
+      {
+       "link": "kg-taxi-aeroporto",
+       "at": "10:00",
+       "back": true
+      }
+     ],
+     "plan_b": "Con un volo la sera resta la mattina per la piazza Ala-Too e il bazar di Osh. Se il volo è all'alba si chiede il taxi all'albergo la sera prima."
+    }
+   ]
+  },
+  {
+   "id": "kg-giro-laghi",
+   "name": "Dal lago caldo alle yurte",
+   "text": "Dieci giorni e due laghi molto diversi. L'Issyk-Kul, grande come un mare, con le rocce rosse e il canyon delle fiabe; il Song-Kul, a 3.016 metri, con le yurte e i cavalli. Tra l'uno e l'altro si dorme a Kochkor, per abituarsi all'altezza. Ci sono lunghe ore di strada, ma mai di notte. Dal 15 giugno al 15 settembre.",
+   "photo": "cavallo",
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "difficulty": 3,
+   "wild": 4,
+   "vehicle": "public",
+   "airport": "BSZ",
+   "budget_day_eur": null,
+   "budget_note": "I letti e il cibo vengono dalle medie di una guida aggiornata a fine 2026. Le auto con l'autista sono contate con il prezzo più alto trovato, divise per due: in quattro si spende meno. Volo, assicurazione e mance non sono contati.",
+   "early_visits": [
+    "kg-ala-too",
+    "kg-parco-querce"
+   ],
+   "days": [
+    {
+     "title": "Arrivo a Bishkek",
+     "art": "arrivo",
+     "base": "bishkek",
+     "kind": "arrival",
+     "stops": [
+      {
+       "link": "kg-taxi-aeroporto",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Molti voli arrivano di notte o all'alba: si va dritti a letto e si dorme. Chi ha ancora energie fa due passi nel parco delle querce e si compra la scheda del telefono."
+    },
+    {
+     "title": "Lungo il lago fino a Karakol",
+     "art": "kgstrada",
+     "base": "karakol",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "kg-bus-karakol",
+       "at": "10:00"
+      }
+     ],
+     "plan_b": "Se il pullman è pieno si prende un taxi diviso con altri, sempre di mattina: in stazione o con l'aiuto dell'albergo. Se si parte dopo le 11 si dorme a metà strada, sul lago: a Karakol non si arriva con il buio."
+    },
+    {
+     "title": "La chiesa di legno e l'aquila sul lago",
+     "art": "kgchiesa",
+     "base": "karakol",
+     "stops": [
+      {
+       "block": "kg-chiesa",
+       "at": "10:00"
+      },
+      {
+       "block": "kg-pristan",
+       "at": "14:00"
+      }
+     ],
+     "plan_b": "Con la pioggia va bene lo stesso: la chiesa e il museo sono al coperto. In mezzo, un piatto di ashlan-fu, gli spaghetti freddi piccanti, vicino al grande bazar."
+    },
+    {
+     "title": "I Sette Tori e la valle dei fiori",
+     "art": "kgrocce",
+     "base": "karakol",
+     "stops": [
+      {
+       "link": "kg-taxi-jeti-oguz",
+       "at": "09:00"
+      },
+      {
+       "block": "kg-jeti-oguz",
+       "at": "10:00"
+      },
+      {
+       "block": "kg-kok-jaiyk",
+       "at": "11:15"
+      },
+      {
+       "link": "kg-taxi-jeti-oguz",
+       "at": "15:30",
+       "back": true
+      }
+     ],
+     "plan_b": "Con la pioggia forte si guardano le rocce dalla strada e si torna in città: museo di storia e tè caldo. Con i tuoni non si entra nella valle. Se il torrente è alto non si passa dove non c'è il ponte."
+    },
+    {
+     "title": "Il canyon delle fiabe e la riva sud",
+     "art": "kgcanyon",
+     "base": "tosor",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "kg-auto-skazka",
+       "at": "09:00"
+      },
+      {
+       "block": "kg-skazka",
+       "at": "11:15"
+      },
+      {
+       "block": "kg-tosor",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Se piove il canyon scivola: si guarda dal basso e si va subito a Tosor. Con il vento niente bagno, si cammina sulla riva e si beve un tè da chi ospita."
+    },
+    {
+     "title": "Verso Kochkor",
+     "art": "kgfeltro",
+     "base": "kochkor",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "kg-auto-kochkor",
+       "at": "10:00"
+      }
+     ],
+     "plan_b": "Giorno corto, e serve: si dorme a 1.800 metri prima di salire a 3.000. Nel pomeriggio si passa all'ufficio CBT per fuoristrada e yurta e si guardano le donne che fanno i tappeti di feltro. Se piove, i laboratori sono al coperto.",
+     "keep": "Una notte a 1.800 metri prima di dormire a 3.000: il corpo si abitua."
+    },
+    {
+     "title": "Il passo e il lago in mezzo all'erba",
+     "art": "kglago",
+     "base": "song-kul",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "kg-4x4-song-kul",
+       "at": "09:30"
+      },
+      {
+       "block": "kg-song-kul",
+       "at": "15:00"
+      },
+      {
+       "block": "kg-yurta",
+       "at": "18:00"
+      }
+     ],
+     "plan_b": "Se piove forte o c'è neve sul passo si resta a Kochkor un giorno e si riprova la mattina dopo: decide l'autista. Se il lago è nella nebbia si sta vicino alla stufa con la famiglia del campo."
+    },
+    {
+     "title": "Un giorno da pastori",
+     "art": "kgcavalli",
+     "base": "song-kul",
+     "stops": [
+      {
+       "block": "kg-colline",
+       "at": "09:00"
+      },
+      {
+       "block": "kg-cavallo",
+       "at": "14:00"
+      }
+     ],
+     "plan_b": "Con pioggia, nebbia o tuoni non si sale e non si va a cavallo: si impara a fare il pane fritto e si aspetta una schiarita. Se qualcuno sta male per l'altezza si scende subito a Kochkor, senza aspettare domani."
+    },
+    {
+     "title": "Dal lago alla città",
+     "art": "kgstrada",
+     "base": "bishkek",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "kg-4x4-song-kul",
+       "at": "08:30",
+       "back": true
+      },
+      {
+       "link": "kg-taxi-kochkor-bishkek",
+       "at": "13:00"
+      }
+     ],
+     "plan_b": "La sera prima si guarda il cielo con chi gestisce il campo: se arriva brutto tempo si scende subito a Kochkor, con la luce. Se al passo si perde tempo si dorme a Kochkor e si parte per Bishkek la mattina dopo, alle 7."
+    },
+    {
+     "title": "Il volo",
+     "art": "arrivo",
+     "base": null,
+     "kind": "departure",
+     "stops": [
+      {
+       "link": "kg-taxi-aeroporto",
+       "at": "10:00",
+       "back": true
+      }
+     ],
+     "plan_b": "È il giorno di scorta del viaggio: se il lago ha preso un giorno in più, il volo si salva solo con una partenza da Kochkor all'alba. Per questo si sceglie un volo di pomeriggio o di sera."
+    }
+   ]
+  },
+  {
+   "id": "kg-via-della-seta",
+   "name": "Dal lago Issyk-Kul alla Via della Seta",
+   "text": "Tredici giorni, il viaggio più completo: le valli di Karakol, il canyon delle fiabe, due notti nella yurta al Song-Kul e poi giù verso la Cina, fino a Tash Rabat, il rifugio di pietra dove dormivano i mercanti. È lungo e alto, con strade bianche e poca gente: per chi si adatta a tutto. Dal 15 giugno al 15 settembre.",
+   "photo": "tash-rabat",
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "difficulty": 3,
+   "wild": 5,
+   "vehicle": "public",
+   "airport": "BSZ",
+   "budget_day_eur": null,
+   "budget_note": "I letti e il cibo vengono dalle medie di una guida aggiornata a fine 2026. Le auto con l'autista sono contate con il prezzo più alto trovato, divise per due: in quattro si spende meno. Volo, assicurazione e mance non sono contati. Il biglietto di Tash Rabat non è contato: è piccolo, ma il prezzo non l'abbiamo trovato.",
+   "early_visits": [
+    "kg-ala-too",
+    "kg-parco-querce"
+   ],
+   "days": [
+    {
+     "title": "Arrivo a Bishkek",
+     "art": "arrivo",
+     "base": "bishkek",
+     "kind": "arrival",
+     "stops": [
+      {
+       "link": "kg-taxi-aeroporto",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Molti voli arrivano di notte o all'alba: si va dritti a letto e si dorme. Chi ha ancora energie fa due passi nel parco delle querce e si compra la scheda del telefono."
+    },
+    {
+     "title": "Lungo il lago fino a Karakol",
+     "art": "kgstrada",
+     "base": "karakol",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "kg-bus-karakol",
+       "at": "10:00"
+      }
+     ],
+     "plan_b": "Se il pullman è pieno si prende un taxi diviso con altri, sempre di mattina: in stazione o con l'aiuto dell'albergo. Se si parte dopo le 11 si dorme a metà strada, sul lago: a Karakol non si arriva con il buio."
+    },
+    {
+     "title": "La chiesa di legno e l'aquila sul lago",
+     "art": "kgchiesa",
+     "base": "karakol",
+     "stops": [
+      {
+       "block": "kg-chiesa",
+       "at": "10:00"
+      },
+      {
+       "block": "kg-pristan",
+       "at": "14:00"
+      }
+     ],
+     "plan_b": "Con la pioggia va bene lo stesso: la chiesa e il museo sono al coperto. In mezzo, un piatto di ashlan-fu, gli spaghetti freddi piccanti, vicino al grande bazar."
+    },
+    {
+     "title": "I Sette Tori e la valle dei fiori",
+     "art": "kgrocce",
+     "base": "karakol",
+     "stops": [
+      {
+       "link": "kg-taxi-jeti-oguz",
+       "at": "09:00"
+      },
+      {
+       "block": "kg-jeti-oguz",
+       "at": "10:00"
+      },
+      {
+       "block": "kg-kok-jaiyk",
+       "at": "11:15"
+      },
+      {
+       "link": "kg-taxi-jeti-oguz",
+       "at": "15:30",
+       "back": true
+      }
+     ],
+     "plan_b": "Con la pioggia forte si guardano le rocce dalla strada e si torna in città: museo di storia e tè caldo. Con i tuoni non si entra nella valle. Se il torrente è alto non si passa dove non c'è il ponte."
+    },
+    {
+     "title": "A piedi nella valle di Karakol",
+     "art": "kgvalle",
+     "base": "karakol",
+     "stops": [
+      {
+       "block": "kg-valle-karakol",
+       "at": "09:30"
+      }
+     ],
+     "plan_b": "Con la pioggia forte non si parte: c'è il museo di storia della città e il grande bazar. Se dopo mezzogiorno arrivano le nuvole nere si torna indietro, la strada è la stessa."
+    },
+    {
+     "title": "Il canyon delle fiabe e la riva sud",
+     "art": "kgcanyon",
+     "base": "tosor",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "kg-auto-skazka",
+       "at": "09:00"
+      },
+      {
+       "block": "kg-skazka",
+       "at": "11:15"
+      },
+      {
+       "block": "kg-tosor",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Se piove il canyon scivola: si guarda dal basso e si va subito a Tosor. Con il vento niente bagno, si cammina sulla riva e si beve un tè da chi ospita."
+    },
+    {
+     "title": "Verso Kochkor",
+     "art": "kgfeltro",
+     "base": "kochkor",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "kg-auto-kochkor",
+       "at": "10:00"
+      }
+     ],
+     "plan_b": "Giorno corto, e serve: si dorme a 1.800 metri prima di salire a 3.000. Nel pomeriggio si passa all'ufficio CBT per fuoristrada e yurta e si guardano le donne che fanno i tappeti di feltro. Se piove, i laboratori sono al coperto.",
+     "keep": "Una notte a 1.800 metri prima di dormire a 3.000: il corpo si abitua."
+    },
+    {
+     "title": "Il passo e il lago in mezzo all'erba",
+     "art": "kglago",
+     "base": "song-kul",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "kg-4x4-song-kul",
+       "at": "09:30"
+      },
+      {
+       "block": "kg-song-kul",
+       "at": "15:00"
+      },
+      {
+       "block": "kg-yurta",
+       "at": "18:00"
+      }
+     ],
+     "plan_b": "Se piove forte o c'è neve sul passo si resta a Kochkor un giorno e si riprova la mattina dopo: decide l'autista. Se il lago è nella nebbia si sta vicino alla stufa con la famiglia del campo."
+    },
+    {
+     "title": "Un giorno da pastori",
+     "art": "kgcavalli",
+     "base": "song-kul",
+     "stops": [
+      {
+       "block": "kg-colline",
+       "at": "09:00"
+      },
+      {
+       "block": "kg-cavallo",
+       "at": "14:00"
+      }
+     ],
+     "plan_b": "Con pioggia, nebbia o tuoni non si sale e non si va a cavallo: si impara a fare il pane fritto e si aspetta una schiarita. Se qualcuno sta male per l'altezza si scende subito a Kochkor, senza aspettare domani."
+    },
+    {
+     "title": "Dal lago a Naryn",
+     "art": "kgstrada",
+     "base": "naryn",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "kg-4x4-song-kul",
+       "at": "09:00",
+       "back": true
+      },
+      {
+       "link": "kg-auto-naryn",
+       "at": "13:30"
+      }
+     ],
+     "plan_b": "Se la sera prima il tempo peggiora si scende subito a Kochkor. Se la strada è lenta si dorme a Kochkor e si va a Naryn la mattina dopo: Tash Rabat si vede lo stesso, nel pomeriggio, o si lascia."
+    },
+    {
+     "title": "Tash Rabat, dove dormivano i mercanti",
+     "art": "kgcaravan",
+     "base": "naryn",
+     "stops": [
+      {
+       "link": "kg-auto-tash-rabat",
+       "at": "09:00"
+      },
+      {
+       "block": "kg-tash-rabat",
+       "at": "11:45"
+      },
+      {
+       "link": "kg-auto-tash-rabat",
+       "at": "14:30",
+       "back": true
+      }
+     ],
+     "plan_b": "Con la pioggia forte la strada della valle diventa fango: si resta a Naryn, tra il mercato e la moschea azzurra, o si va alle mura di Koshoi Korgon, sull'asfalto. Decide l'autista."
+    },
+    {
+     "title": "Ritorno a Bishkek",
+     "art": "kgstrada",
+     "base": "bishkek",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "kg-taxi-naryn-bishkek",
+       "at": "09:00"
+      }
+     ],
+     "plan_b": "Se nessun taxi si riempie si paga il posto vuoto, o si prende il minibus delle 8. Con le frane si aspetta un giorno: è meglio un volo spostato che una strada di notte."
+    },
+    {
+     "title": "Il volo",
+     "art": "arrivo",
+     "base": null,
+     "kind": "departure",
+     "stops": [
+      {
+       "link": "kg-taxi-aeroporto",
+       "at": "10:00",
+       "back": true
+      }
+     ],
+     "plan_b": "Con un volo la sera resta la mattina per la piazza Ala-Too e il bazar di Osh. Se il volo è all'alba si chiede il taxi all'albergo la sera prima."
+    }
+   ]
+  }
+ ]
+}

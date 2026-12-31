@@ -1,0 +1,367 @@
+{
+ "format": 2,
+ "quiz": [
+  {
+   "q": "Che cosa c'era in piazza Ala-Too, al posto di Manas a cavallo?",
+   "o": [
+    "Lenin",
+    "Un elefante",
+    "Una fontana"
+   ],
+   "a": 0,
+   "x": "Prima la statua era di Lenin. Oggi c'è l'eroe del poema nazionale.",
+   "block": "kg-ala-too"
+  },
+  {
+   "q": "Quale animale di pietra vive nel parco delle querce?",
+   "o": [
+    "Un cammello",
+    "Un rinoceronte",
+    "Un orso"
+   ],
+   "a": 1,
+   "x": "Lo ha fatto uno scultore polacco, ed è il preferito dei bambini.",
+   "block": "kg-parco-querce"
+  },
+  {
+   "q": "Quanto era alta la torre di Burana prima dei terremoti?",
+   "o": [
+    "Il doppio",
+    "Uguale",
+    "La metà"
+   ],
+   "a": 0,
+   "x": "Era di 45 metri. Oggi sono circa 25.",
+   "block": "kg-burana"
+  },
+  {
+   "q": "Dove si pregava a Karakol mentre costruivano la chiesa di legno?",
+   "o": [
+    "In una grotta",
+    "In una yurta",
+    "Su una barca"
+   ],
+   "a": 1,
+   "x": "Per sei anni la messa si disse in una yurta.",
+   "block": "kg-chiesa"
+  },
+  {
+   "q": "Che animale ha preso il nome dall'esploratore Prževal'skij?",
+   "o": [
+    "Un'aquila",
+    "Un cavallo selvatico",
+    "Un pesce"
+   ],
+   "a": 1,
+   "x": "È l'ultimo cavallo selvatico del mondo.",
+   "block": "kg-pristan"
+  },
+  {
+   "q": "Quanti sono i tori di Jeti-Oguz?",
+   "o": [
+    "Tre",
+    "Sette",
+    "Dodici"
+   ],
+   "a": 1,
+   "x": "Jeti vuol dire sette, oguz vuol dire toro.",
+   "block": "kg-jeti-oguz"
+  },
+  {
+   "q": "Che cosa vuol dire Issyk-Kul?",
+   "o": [
+    "Lago caldo",
+    "Lago grande",
+    "Lago blu"
+   ],
+   "a": 0,
+   "x": "Si chiama così perché non gela mai, neanche d'inverno.",
+   "block": "kg-tosor"
+  },
+  {
+   "q": "Quante stanze ha Tash Rabat?",
+   "o": [
+    "7",
+    "31",
+    "100"
+   ],
+   "a": 1,
+   "x": "Trentuno, tutte di pietra, più i corridoi.",
+   "block": "kg-tash-rabat"
+  },
+  {
+   "q": "Che cos'è il tunduk?",
+   "o": [
+    "Un pane",
+    "Il cerchio in cima alla yurta",
+    "Un cappello"
+   ],
+   "a": 1,
+   "x": "Fa uscire il fumo e fa entrare la luce. È anche sulla bandiera.",
+   "block": "kg-yurta"
+  },
+  {
+   "q": "A che altezza si dorme al Song-Kul?",
+   "o": [
+    "1.000 metri",
+    "2.000 metri",
+    "3.000 metri"
+   ],
+   "a": 2,
+   "x": "Più di 3.000: come in cima a una bella montagna delle Alpi.",
+   "block": "kg-song-kul"
+  },
+  {
+   "q": "Che cosa vuol dire Skazka, in russo?",
+   "o": [
+    "Fiaba",
+    "Sasso",
+    "Tempesta"
+   ],
+   "a": 0,
+   "x": "Per le forme delle rocce: castelli, draghi, muraglie.",
+   "block": "kg-skazka"
+  },
+  {
+   "q": "Che sapore ha il kurut?",
+   "o": [
+    "Dolcissimo",
+    "Salatissimo",
+    "Di menta"
+   ],
+   "a": 1,
+   "x": "Sono palline di formaggio secco: un'acqua vicino, sempre.",
+   "block": "kg-osh-bazar"
+  },
+  {
+   "q": "Come sono le auto che girano dentro Ala Archa?",
+   "o": [
+    "Elettriche",
+    "A vapore",
+    "Rosse"
+   ],
+   "a": 0,
+   "x": "Dal 2025 le auto a benzina restano fuori dal cancello.",
+   "block": "kg-ala-archa"
+  },
+  {
+   "q": "Quanto si paga il bagno più bello del viaggio, nella casetta fuori dalla yurta?",
+   "o": [
+    "Niente, ma serve la torcia",
+    "Dieci som",
+    "Un sorriso e un cammello"
+   ],
+   "a": 0,
+   "x": "Il panorama è compreso.",
+   "block": "kg-yurta"
+  }
+ ],
+ "facts": [
+  {
+   "block": "kg-ala-too",
+   "text": "L'asta della bandiera è alta 45 metri."
+  },
+  {
+   "block": "kg-parco-querce",
+   "text": "Tra gli alberi c'è una vecchia chiesa diventata sala per le mostre."
+  },
+  {
+   "block": "kg-ala-archa",
+   "text": "Archa è il ginepro: il parco prende il nome da lui."
+  },
+  {
+   "block": "kg-ak-sai",
+   "text": "A metà salita c'è un sasso enorme spaccato in due: lo chiamano Cuore Spezzato."
+  },
+  {
+   "block": "kg-burana",
+   "text": "I guerrieri di pietra nel prato si chiamano balbal: segnavano le tombe dei Turchi antichi."
+  },
+  {
+   "block": "kg-chiesa",
+   "text": "Quando fu finita, nel 1895, era l'edificio più alto della città."
+  },
+  {
+   "block": "kg-pristan",
+   "text": "Il museo è stato aperto nel 1957."
+  },
+  {
+   "block": "kg-jeti-oguz",
+   "text": "Sono protette dallo Stato, come un monumento."
+  },
+  {
+   "block": "kg-kok-jaiyk",
+   "text": "I campi di yurte aprono solo nei mesi caldi."
+  },
+  {
+   "block": "kg-valle-karakol",
+   "text": "Da qui parte il cammino di più giorni per il lago Ala-Kul, a 3.533 metri."
+  },
+  {
+   "block": "kg-skazka",
+   "text": "Le forme cambiano: ogni pioggia si porta via un pezzetto di castello."
+  },
+  {
+   "block": "kg-tosor",
+   "text": "Il lago è profondo più di 660 metri."
+  },
+  {
+   "block": "kg-song-kul",
+   "text": "Tanti traducono il suo nome con «l'ultimo lago»."
+  },
+  {
+   "block": "kg-yurta",
+   "text": "Una yurta si tiene su senza un chiodo: legno, feltro e corde."
+  },
+  {
+   "block": "kg-cavallo",
+   "text": "I cavalli kirghisi sono piccoli, forti e abituati alla montagna."
+  },
+  {
+   "block": "kg-colline",
+   "text": "D'estate tra l'erba crescono le stelle alpine."
+  },
+  {
+   "block": "kg-tash-rabat",
+   "text": "Dentro ci sono 31 stanze con il soffitto a cupola."
+  }
+ ],
+ "missions": [
+  {
+   "block": null,
+   "team": "La prima foto di gruppo, con una mano sul cuore: è così che si saluta con rispetto."
+  },
+  {
+   "block": null,
+   "solo": "Di' «rahmat» a chi ti versa il tè e guarda se sorride."
+  },
+  {
+   "block": null,
+   "team": "Contate i cavalli dal finestrino: chi arriva primo a cento?"
+  },
+  {
+   "block": null,
+   "team": "Assaggiate tutti lo stesso piatto di spaghetti fatti a mano e date un voto."
+  },
+  {
+   "block": "kg-ala-too",
+   "team": "Aspettate il cambio della guardia e provate a camminare come loro."
+  },
+  {
+   "block": "kg-parco-querce",
+   "solo": "Trova il rinoceronte di pietra."
+  },
+  {
+   "block": "kg-osh-bazar",
+   "solo": "Compra una cosa che non sai che cosa sia, e scoprilo."
+  },
+  {
+   "block": "kg-ala-archa",
+   "team": "Mettete tutti un dito nel torrente: chi resiste di più?"
+  },
+  {
+   "block": "kg-ak-sai",
+   "team": "Foto di gruppo davanti al sasso spaccato in due."
+  },
+  {
+   "block": "kg-burana",
+   "solo": "Trova il guerriero di pietra che ti somiglia di più."
+  },
+  {
+   "block": "kg-chiesa",
+   "solo": "Conta le punte dorate sui tetti."
+  },
+  {
+   "block": "kg-pristan",
+   "solo": "Trova sulla mappa del museo il deserto più grande."
+  },
+  {
+   "block": "kg-jeti-oguz",
+   "team": "Contate i tori: sono davvero sette?"
+  },
+  {
+   "block": "kg-kok-jaiyk",
+   "solo": "Trova cinque fiori diversi, senza raccoglierli."
+  },
+  {
+   "block": "kg-valle-karakol",
+   "team": "Un minuto di silenzio, tutti: che cosa si sente oltre al fiume?"
+  },
+  {
+   "block": "kg-skazka",
+   "team": "Date un nome a tre rocce: castello, drago o zia."
+  },
+  {
+   "block": "kg-tosor",
+   "team": "Il bagno coraggioso: chi entra almeno fino alle ginocchia?"
+  },
+  {
+   "block": "kg-song-kul",
+   "solo": "Trova una nuvola riflessa nell'acqua."
+  },
+  {
+   "block": "kg-yurta",
+   "team": "Sdraiati fuori, cercate la Via Lattea e la prima stella cadente."
+  },
+  {
+   "block": "kg-cavallo",
+   "solo": "Impara il nome del tuo cavallo."
+  },
+  {
+   "block": "kg-colline",
+   "team": "Dalla cima della collina trovate la vostra yurta."
+  },
+  {
+   "block": "kg-tash-rabat",
+   "team": "Contate le stanze, separati: esce lo stesso numero?"
+  }
+ ],
+ "bingo": [
+  {
+   "text": "Una notte in una yurta",
+   "blocks": [
+    "kg-yurta"
+   ]
+  },
+  {
+   "text": "Una scala buia dentro una torre",
+   "blocks": [
+    "kg-burana"
+   ]
+  },
+  {
+   "text": "Una roccia a forma di drago",
+   "blocks": [
+    "kg-skazka"
+   ]
+  },
+  {
+   "text": "Un piatto di ashlan-fu",
+   "blocks": [
+    "kg-chiesa"
+   ]
+  },
+  {
+   "text": "Una carovana immaginata",
+   "blocks": [
+    "kg-tash-rabat"
+   ]
+  },
+  "Un cappello di feltro bianco",
+  "Un puledro",
+  "Una mandria in mezzo alla strada",
+  "Un pane tondo con il disegno",
+  "Un tappeto con le corna di montone",
+  "Una cima con la neve",
+  "Un tè offerto",
+  "Un cavallo che beve",
+  "Un'aquila in cielo",
+  "Un autobus pieno di pacchi",
+  "Una bandiera rossa e gialla",
+  "Un bambino a cavallo",
+  "Un piatto di manty",
+  "Una pecora che non si sposta",
+  "Una vecchia auto sovietica",
+  "Una tempesta in lontananza"
+ ]
+}

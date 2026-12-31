@@ -1,0 +1,856 @@
+{
+ "format": 2,
+ "id": "kirghizistan",
+ "name": "Kirghizistan",
+ "country": "Kirghizistan",
+ "continent": "asia",
+ "language": "kirghiso e russo",
+ "thanks": "Rahmat (rah-màt)",
+ "timezone": "Asia/Bishkek",
+ "currency": {
+  "code": "KGS",
+  "symbol": "som",
+  "name": "som",
+  "per_eur": 92.83,
+  "checked_at": "2026-12-31",
+  "sources": [
+   "https://open.er-api.com/v6/latest/EUR",
+   "https://www.journalofnomads.com/cost-travel-kyrgyzstan/"
+  ]
+ },
+ "text": "Laghi in alto, valli verdi, rocce rosse e cavalli dappertutto. Si dorme anche nelle yurte, le tende di feltro dei pastori, a tremila metri e sotto un cielo pieno di stelle. Non si guida: si va con pullman, taxi e autisti del posto, sempre di giorno. Costa poco, ma è selvaggio davvero: strade brutte, notti fredde anche d'estate e ospedali lontani.",
+ "cover": "song-kul",
+ "categories": {
+  "lago": "Laghi",
+  "cammino": "A piedi",
+  "escursione": "Salite e cavalli",
+  "panorama": "Rocce e canyon",
+  "storia": "Via della Seta",
+  "citta": "Piazze e bazar",
+  "paese": "Vita da nomadi",
+  "chiesa": "Chiese di legno"
+ },
+ "counters": [
+  [
+   "camminate e giri a cavallo",
+   [
+    "cammino",
+    "escursione"
+   ]
+  ],
+  [
+   "laghi, rocce e canyon",
+   [
+    "lago",
+    "panorama"
+   ]
+  ],
+  [
+   "storie della Via della Seta",
+   [
+    "storia",
+    "chiesa"
+   ]
+  ],
+  [
+   "piazze e yurte",
+   [
+    "citta",
+    "paese"
+   ]
+  ]
+ ],
+ "labels": [
+  [
+   "Bishkek",
+   42.8746,
+   74.6122,
+   "c"
+  ],
+  [
+   "Karakol",
+   42.4907,
+   78.3936,
+   "c"
+  ],
+  [
+   "Kochkor",
+   42.2164,
+   75.7565,
+   "c"
+  ],
+  [
+   "Naryn",
+   41.4287,
+   75.997,
+   "c"
+  ],
+  [
+   "Song-Kul",
+   41.84,
+   75.13,
+   "w"
+  ],
+  [
+   "Issyk-Kul",
+   42.42,
+   77.2,
+   "w"
+  ]
+ ],
+ "airports": [
+  {
+   "code": "BSZ",
+   "name": "Bishkek Manas",
+   "ll": [
+    43.0542,
+    74.4694
+   ],
+   "before_min": null,
+   "to_town": "È a 25 chilometri dal centro. Agli arrivi c'è il banco dei taxi con il prezzo fisso, 800 som, di giorno e di notte. Il bus 153 costa 122 som con la carta, dalle 7 alle 20 più tre corse di notte. Lì si compra anche la scheda del telefono, con il passaporto. Su vecchi biglietti e siti la sigla è ancora FRU.",
+   "sleep": null,
+   "sources": [
+    "https://appsavvytraveller.com/bishkek-airport-transfers/",
+    "https://www.cestee.com/airport/bishkek-bsz/transport",
+    "https://visitkyrgyzstan.org/sim-card/"
+   ],
+   "checked_at": "2026-12-31"
+  }
+ ],
+ "prices": {
+  "high": [
+   7,
+   8
+  ],
+  "bed": {
+   "eur": [
+    38,
+    50
+   ],
+   "sources": [
+    "https://www.journalofnomads.com/cost-travel-kyrgyzstan/"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  "food": {
+   "eur": 17,
+   "sources": [
+    "https://www.journalofnomads.com/cost-travel-kyrgyzstan/"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  "local": {
+   "eur": 2,
+   "sources": [
+    "https://www.journalofnomads.com/cost-travel-kyrgyzstan/",
+    "https://appsavvytraveller.com/things-to-do-in-bishkek/"
+   ],
+   "checked_at": "2026-12-31"
+  }
+ },
+ "bases": [
+  {
+   "id": "bishkek",
+   "name": "Bishkek",
+   "ll": [
+    42.8746,
+    74.6122
+   ],
+   "sleep": {
+    "area": "In centro, tra la piazza Ala-Too e il viale Erkindik",
+    "why": "Si gira a piedi tra parchi, caffè e ristoranti, e la sera si torna senza taxi. Dai piani alti si vedono le montagne.",
+    "avoid": "Le stanze vicino alle stazioni dei bus: rumore e traffico.",
+    "parking": null,
+    "busy": [
+     7,
+     8
+    ],
+    "search": "Bishkek centro",
+    "sources": [
+     "https://visitkyrgyzstan.org/things-to-do-bishkek/",
+     "https://appsavvytraveller.com/things-to-do-in-bishkek/"
+    ],
+    "checked_at": "2026-12-31"
+   }
+  },
+  {
+   "id": "karakol",
+   "name": "Karakol",
+   "ll": [
+    42.4907,
+    78.3936
+   ],
+   "sleep": {
+    "area": "In una casa per ospiti tra la chiesa di legno e il grande bazar",
+    "why": "Case basse con il giardino e colazioni enormi. Si va a piedi alla chiesa, al bazar e a mangiare gli ashlan-fu, gli spaghetti freddi piccanti.",
+    "avoid": "I posti fuori paese, sulla strada degli sci: la sera serve l'auto.",
+    "parking": null,
+    "busy": [
+     7,
+     8
+    ],
+    "search": "Karakol, Kirghizistan",
+    "sources": [
+     "https://visitkyrgyzstan.org/things-to-do-karakol/",
+     "https://destinationkarakol.com/what-to-do/attractions-museums/"
+    ],
+    "checked_at": "2026-12-31"
+   }
+  },
+  {
+   "id": "tosor",
+   "name": "Tosor",
+   "ll": [
+    42.1679,
+    77.4418
+   ],
+   "sleep": {
+    "area": "Nel paese o in un campo di yurte vicino alla spiaggia",
+    "why": "Pochi rumori, il lago a due passi e il canyon di Skazka a un quarto d'ora. Se è pieno si cerca a Tamga o a Bokonbaevo.",
+    "avoid": "I posti senza cena: di sera in paese non c'è quasi niente.",
+    "parking": null,
+    "busy": [
+     7,
+     8
+    ],
+    "search": "Tosor, Issyk-Kul",
+    "sources": [
+     "https://visitkyrgyzstan.org/where-to-stay-bokonbaevo/",
+     "https://m.booking.com/city/kg/tosor.html"
+    ],
+    "checked_at": "2026-12-31"
+   }
+  },
+  {
+   "id": "kochkor",
+   "name": "Kochkor",
+   "ll": [
+    42.2164,
+    75.7565
+   ],
+   "sleep": {
+    "area": "In una casa di famiglia, scelta con l'ufficio CBT",
+    "why": "Si mangia con la famiglia e si dorme a 1.800 metri: è il gradino giusto prima dei 3.000 del lago. L'ufficio organizza anche il fuoristrada e la yurta.",
+    "avoid": "Arrivare di sera senza aver prenotato.",
+    "parking": null,
+    "busy": [
+     7,
+     8
+    ],
+    "search": "Kochkor",
+    "sources": [
+     "https://visitkyrgyzstan.org/things-to-do-kochkor/",
+     "https://visitkyrgyzstan.org/destinations/kochkor/"
+    ],
+    "checked_at": "2026-12-31"
+   }
+  },
+  {
+   "id": "song-kul",
+   "name": "Song-Kul",
+   "ll": [
+    41.8622,
+    75.2587
+   ],
+   "bed": {
+    "eur": 50,
+    "sources": [
+     "https://www.journalofnomads.com/cost-travel-kyrgyzstan/",
+     "https://visitkyrgyzstan.org/where-to-stay-song-kul"
+    ],
+    "checked_at": "2026-12-31"
+   },
+   "book_days_before": 21,
+   "sleep": {
+    "area": "In un campo di yurte di famiglia, sulla riva est del lago",
+    "why": "Si dorme su materassi stesi sul feltro, con la stufa accesa e due pasti compresi. Un campo di famiglia è più semplice di quelli dei grandi tour, e i soldi restano a chi ci vive.",
+    "avoid": "I campi senza stufa nella yurta: la notte può gelare.",
+    "parking": null,
+    "busy": [
+     7,
+     8
+    ],
+    "search": "Song-Kul, yurte",
+    "sources": [
+     "https://visitkyrgyzstan.org/where-to-stay-song-kul",
+     "https://visitkyrgyzstan.org/yurt-stays/",
+     "https://visitkyrgyzstan.org/bishkek-to-song-kul/"
+    ],
+    "checked_at": "2026-12-31"
+   }
+  },
+  {
+   "id": "naryn",
+   "name": "Naryn",
+   "ll": [
+    41.4287,
+    75.997
+   ],
+   "sleep": {
+    "area": "In una casa per ospiti del centro, vicino all'ufficio CBT",
+    "why": "È il posto dove si trovano autista, bancomat e un letto caldo dopo le yurte. La città è lunga e stretta, in una gola tra montagne rosse.",
+    "avoid": "Le case lontane dal centro: i taxi la sera sono pochi.",
+    "parking": null,
+    "busy": [
+     7,
+     8
+    ],
+    "search": "Naryn, Kirghizistan",
+    "sources": [
+     "https://visitkyrgyzstan.org/things-to-do-naryn/",
+     "https://en.wikivoyage.org/wiki/Naryn"
+    ],
+    "checked_at": "2026-12-31"
+   }
+  }
+ ],
+ "climate": {
+  "base": "karakol",
+  "tmax_c": [
+   -4.7,
+   -2.9,
+   4.8,
+   14.0,
+   18.9,
+   23.1,
+   25.5,
+   25.0,
+   20.2,
+   12.7,
+   3.4,
+   -2.3
+  ],
+  "tmin_c": [
+   -16.1,
+   -14.0,
+   -5.8,
+   1.7,
+   6.8,
+   10.4,
+   12.5,
+   11.4,
+   6.7,
+   0.1,
+   -7.1,
+   -12.9
+  ],
+  "years": "medie di lungo periodo",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Karakol"
+  ],
+  "checked_at": "2026-12-31"
+ },
+ "periods": [
+  {
+   "name": "Il Song-Kul prima della stagione",
+   "from": "06-01",
+   "to": "06-14",
+   "avoid": true,
+   "bases": [
+    "song-kul"
+   ],
+   "text": "Nella prima metà di giugno i campi di yurte stanno ancora salendo e sul passo può esserci neve: la strada apre tra la fine di maggio e metà giugno, secondo l'anno. Conviene arrivare al lago dal 15 giugno. Se le date sono queste, si chiede all'ufficio CBT di Kochkor la settimana prima.",
+   "sources": [
+    "https://visitkyrgyzstan.org/where-to-stay-song-kul",
+    "https://visitkyrgyzstan.org/bishkek-to-song-kul/"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "name": "Il Song-Kul a fine stagione",
+   "from": "09-16",
+   "to": "09-30",
+   "avoid": true,
+   "bases": [
+    "song-kul"
+   ],
+   "text": "Dopo metà settembre le famiglie smontano le yurte e scendono a valle con le bestie. Può nevicare e il passo può chiudere. Al lago si va entro il 15 settembre; dopo, le valli di Karakol sono ancora belle.",
+   "sources": [
+    "https://visitkyrgyzstan.org/where-to-stay-song-kul",
+    "https://visitkyrgyzstan.org/bishkek-to-song-kul/"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "name": "La festa dell'Indipendenza",
+   "from": "08-31",
+   "to": "08-31",
+   "before": "Domani è festa: oggi si prelevano i contanti e si conferma l'autista.",
+   "text": "Il 31 agosto il Paese festeggia l'indipendenza del 1991: concerti e bandiere nelle piazze, uffici e banche chiusi, strade verso il lago piene di auto. A Bishkek il centro può essere chiuso al traffico.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Public_holidays_in_Kyrgyzstan",
+    "https://www.viaggiaresicuri.it/schede_paese/pdf/KGZ.pdf"
+   ],
+   "checked_at": "2026-12-31"
+  }
+ ],
+ "good_to_know": [
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "L'orologio è 4 ore avanti rispetto all'Italia con l'ora legale, 5 con l'ora solare."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Si viaggia solo di giorno, sempre. Le strade sono rotte e buie, e molti guidano male: la Farnesina consiglia di farsi portare da autisti del posto. Per questo tutti i trasferimenti di questi viaggi partono la mattina."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Il governo britannico consiglia di evitare i minibus e i voli delle compagnie kirghise. Qui si contano pullman grandi, taxi e auto con autista; di voli interni non ce n'è nessuno."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "I contanti servono dappertutto fuori dalle città: letti, autisti, yurte. Si prelevano a Bishkek e a Karakol, in som. I bancomat danno poco per volta. Gli euro e i dollari da cambiare devono essere nuovi e puliti; la carta Visa funziona più spesso della Mastercard."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "La mancia non è un obbligo. Qualche ristorante mette il 10 o il 15% di servizio nel conto: si guarda in fondo."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "L'acqua del rubinetto non si beve: bottiglia, oppure borraccia con il filtro. Niente ghiaccio e niente latticini non pastorizzati: il kumis, il latte di cavalla, si assaggia solo se lo stomaco è forte."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Il telefono: le offerte europee non valgono. Agli arrivi si compra una scheda Beeline o O! per pochi dollari, con il passaporto. Al Song-Kul, a Tash Rabat e nelle valli non prende: si avvisa a casa prima di salire."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Le prese sono di tipo C e F, a 230 volt: le spine italiane sottili entrano, quelle con tre poli in fila no."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "I droni: servono permessi, ed è vietato volare vicino a caserme e confini. Le regole stanno diventando più dure: senza un permesso scritto il drone resta a casa."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Le sigarette elettroniche sono vietate: non si possono portare nel Paese, e ci sono multe. Anche bere alcolici per strada è vietato."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Il passaporto si porta sempre con sé, con una copia in un'altra borsa: la polizia può chiederlo."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Per la montagna serve un'assicurazione che paghi il soccorso, anche in elicottero, e il rientro. Fuori dalle città il soccorso quasi non esiste e l'ospedale buono è a Bishkek, a ore di strada."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Se si salta un trasferimento per pioggia o neve, si perde un giorno: per questo l'ultima notte è sempre a Bishkek. Non si prende mai il volo lo stesso giorno in cui si scende dal lago."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Terremoti, frane e piene improvvise: si guarda il meteo ogni sera, e con piogge forti non si entra nelle gole."
+  },
+  {
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "text": "Al Song-Kul, a 3.016 metri, di giorno ci sono da 14 a 22 gradi in luglio e agosto, ma la notte si va vicino a zero e può gelare. Si dorme prima a Kochkor, che è a 1.800 metri, e si beve molto. Chi ha problemi di cuore o di polmoni chiede prima al medico.",
+   "blocks": [
+    "kg-song-kul"
+   ]
+  },
+  {
+   "months": [
+    7,
+    8
+   ],
+   "text": "In luglio e agosto a Bishkek fa molto caldo, spesso sopra i 32 gradi. In città si gira la mattina presto e la sera."
+  }
+ ],
+ "packing": [
+  [
+   "scarpe",
+   "Scarponcini con la suola che tiene",
+   "Sentieri di terra, sassi e prati bagnati"
+  ],
+  [
+   "caldo",
+   "Giacca pesante, berretto e guanti",
+   "In quota la notte può gelare anche ad agosto"
+  ],
+  [
+   "pioggia",
+   "Una giacca da pioggia vera",
+   "I temporali arrivano in un attimo, soprattutto il pomeriggio"
+  ],
+  [
+   "torcia",
+   "Una torcia da testa",
+   "Nelle yurte non c'è luce, e il bagno è fuori"
+  ],
+  [
+   "sole",
+   "Cappello, occhiali e crema solare forte",
+   "A queste altezze il sole brucia anche con il fresco"
+  ],
+  [
+   "borraccia",
+   "Una borraccia con il filtro",
+   "L'acqua del rubinetto non si beve"
+  ],
+  [
+   "farmaci",
+   "Medicine personali, cerotti e qualcosa per lo stomaco",
+   "Fuori dalle città le farmacie sono poche"
+  ],
+  [
+   "contanti",
+   "Euro o dollari nuovi, e un portasoldi sotto i vestiti",
+   "Fuori dalle città le carte non servono"
+  ],
+  [
+   "batteria",
+   "Una batteria per ricaricare il telefono",
+   "Nei campi la corrente è poca o niente"
+  ],
+  [
+   "copie",
+   "Copia del passaporto e numero dell'assicurazione",
+   "Da tenere lontano dai documenti veri"
+  ],
+  [
+   "sacco",
+   "Un sacco lenzuolo e calze pesanti per dormire",
+   "I letti nelle yurte sono materassi sul feltro",
+   {
+    "blocks": [
+     "kg-yurta"
+    ]
+   }
+  ],
+  [
+   "carta",
+   "Carta igienica e salviette",
+   "Il bagno del campo è una casetta di legno",
+   {
+    "blocks": [
+     "kg-yurta"
+    ]
+   }
+  ],
+  [
+   "foulard",
+   "Un foulard leggero",
+   "Per entrare in chiesa e per la polvere",
+   {
+    "blocks": [
+     "kg-chiesa"
+    ]
+   }
+  ],
+  [
+   "costume",
+   "Costume e asciugamano",
+   "Per un bagno coraggioso nel lago",
+   {
+    "blocks": [
+     "kg-tosor"
+    ]
+   }
+  ],
+  [
+   "casco",
+   "Un casco da bici, se c'è posto",
+   "Per andare a cavallo: lì spesso non li hanno",
+   {
+    "blocks": [
+     "kg-cavallo"
+    ]
+   }
+  ]
+ ],
+ "phrases": [
+  [
+   "Salamatsyzby",
+   "Buongiorno",
+   "sa-la-mat-sìz-bì"
+  ],
+  [
+   "Rahmat",
+   "Grazie",
+   "rah-màt"
+  ],
+  [
+   "Kancha turat?",
+   "Quanto costa?",
+   "kan-cià tu-ràt"
+  ],
+  [
+   "Jay",
+   "Piano",
+   "giài"
+  ],
+  [
+   "Ooba / Jok",
+   "Sì / No",
+   "oo-bà / giòk"
+  ],
+  [
+   "Spasibo",
+   "Grazie, in russo",
+   "spa-sì-ba"
+  ],
+  [
+   "Jakshy kalyngyz",
+   "Arrivederci",
+   "giak-shì ka-lin-ghìz"
+  ]
+ ],
+ "entry": {
+  "documents": "Serve il passaporto, valido ancora almeno sei mesi e con una pagina libera. All'arrivo si dichiarano i contanti se sono tanti. Si gira sempre con il passaporto e con una copia.",
+  "visa": "Dal 31 dicembre 2025 gli italiani entrano senza visto fino a 30 giorni, in un periodo di 60. Sono viaggi molto più corti: non si deve fare niente.",
+  "health": "Nessuna vaccinazione è obbligatoria; la Farnesina consiglia di parlare con il medico di epatite A e B, tifo, tetano, encefalite da zecca e, per i paesi di campagna, rabbia. L'acqua del rubinetto non si beve. Fuori da Bishkek gli ospedali sono poveri: serve un'assicurazione con soccorso in montagna, elicottero e rientro.",
+  "safety": "Questi luoghi non sono sconsigliati. La Farnesina chiede cautela nel sud, a Batken, Osh e Jalal-Abad, e ai confini con Tagikistan e Uzbekistan: nessun viaggio ci passa. I pericoli veri sono la strada, il buio, la montagna e i borseggiatori nei mercati. Sopra i 4.000 metri il soccorso non c'è.",
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/KGZ.pdf",
+   "https://www.gov.uk/foreign-travel-advice/kyrgyzstan/safety-and-security"
+  ],
+  "checked_at": "2026-12-31",
+  "border": true
+ },
+ "driving": null,
+ "leave_before": [
+  1
+ ],
+ "emergency": {
+  "numbers": [
+   [
+    "112",
+    "Emergenze"
+   ],
+   [
+    "103",
+    "Ambulanza"
+   ],
+   [
+    "102",
+    "Polizia"
+   ],
+   [
+    "101",
+    "Vigili del fuoco"
+   ],
+   [
+    "161",
+    "Soccorso"
+   ],
+   [
+    "+996 705 009102",
+    "Polizia turistica"
+   ],
+   [
+    "+996 312 651404",
+    "Soccorso in montagna, giorno e notte"
+   ],
+   [
+    "+996 555 445174",
+    "Soccorso a Karakol"
+   ],
+   [
+    "+7 777 310 7061",
+    "Ambasciata d'Italia ad Astana, solo emergenze"
+   ]
+  ],
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/KGZ.pdf",
+   "https://www.gov.uk/foreign-travel-advice/kyrgyzstan/safety-and-security",
+   "https://destinationkarakol.com/"
+  ],
+  "checked_at": "2026-12-31"
+ },
+ "embassy": {
+  "name": "Ambasciata d'Italia ad Astana (Kazakistan), che segue anche il Kirghizistan",
+  "address": "Via Kosmonavtov 62, Astana. A Bishkek c'è il consolato onorario: via Aaly Tokombaeva 21/2, ufficio A3, +996 772 317929",
+  "phone": "+7 7172 243390",
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/KGZ.pdf"
+  ],
+  "checked_at": "2026-12-31"
+ }
+}
