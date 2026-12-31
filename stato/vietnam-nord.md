@@ -2,7 +2,7 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
-## The mountain trip and the Hospital Cave, 31 December 2026 (branch `claude/vietnam-altopiano`, waits for Daniele's yes)
+## The mountain trip and the Hospital Cave, 31 December 2026 (online since 31 December 2026, photos saved by Daniele)
 
 `vn-altopiano` (13 days, October to April, about 70 euros a day) is back with its rides and 10 places, and the photos are here. `vn-ospedale` is a place again: 10:00 on day 5 of `vn-isola`, with a `plan_b` for rain that keeps the cave and leaves the fort. 27 places, 4 drafts, 12 links, 3 routes, 27 photos: the validator says OK. No published route was taken away and no day was moved.
 
