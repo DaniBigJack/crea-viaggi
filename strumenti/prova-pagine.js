@@ -206,13 +206,17 @@ const server = http.createServer((q, r) => {
     // Ogni viaggio dice se serve qualcuno che guidi. Con "Solo viaggi senza auto" quelli in auto spariscono, anche dopo aver riaperto l'app; spento torna tutto com'era
     ...SENZA.map(([nome, r]) => pagina('Solo viaggi senza auto: ' + nome, '#proposte', '.prop', { memoria: { [K]: r }, async poi(p, visto) {
       const leggi = () => p.locator('.prop').evaluateAll(L => L.map(x => [x.querySelector('h3').textContent, x.querySelector('.fatti4 li:nth-child(2)')?.textContent || 'manca'].join(': '))), solo = p.locator('[data-senza]'), auto = t => !/Senza auto/.test(t);
-      const apre = () => p.locator('.filtri summary').click(); await apre();   // l'interruttore sta chiuso con i desideri
+      if (!await solo.isVisible()) visto.nascosto = 'l\'interruttore si deve vedere senza aprire niente';
       const prima = await leggi(); if (prima.some(t => /manca$/.test(t)) || !prima.some(auto)) visto.prima = prima;
       await solo.click(); await p.locator('[data-senza][aria-checked=true]:focus').waitFor(); const senza = await leggi(); if (!senza.length || senza.some(auto)) visto.senza = senza;
       if (await largo(p)) visto.largo = 'senza auto';
-      await p.reload(); await p.locator('.prop').first().waitFor(); if ((await leggi()).join() !== senza.join()) visto.riaperta = await leggi(); if (!/senza auto/.test(await p.locator('.filtri summary').innerText())) visto.chiuso = 'acceso, ma da chiuso non si legge'; await apre();
+      await p.reload(); await p.locator('.prop').first().waitFor(); if ((await leggi()).join() !== senza.join()) visto.riaperta = await leggi(); if (await solo.getAttribute('aria-checked') !== 'true') visto.chiuso = 'acceso, ma non si legge';
       await solo.click(); await p.locator('[data-senza][aria-checked=false]').waitFor(); if ((await leggi()).join() !== prima.join() || await p.evaluate(k => localStorage.getItem(k), K) !== JSON.stringify(r)) visto.dopo = await leggi();
     } })),
+    pagina('Proposte arrivate con il link di un altro: si dice di chi sono le risposte, finché non se ne cambia una', '#proposte', '.prop', { memoria: { [K]: RISPOSTE }, async poi(p, visto) {
+      const sue = await p.locator('.prop [data-cuore]').first().getAttribute('data-cuore'); if (/chi ti ha mandato/.test(await p.locator('main').innerText())) visto.mie = 'le mie risposte dette di un altro';
+      const q = await p.context().newPage(); await q.addInitScript(k => { if (!sessionStorage.x) { localStorage.removeItem(k); sessionStorage.x = 1; } }, K); await q.goto(p.url().split('#')[0] + '#apri-' + sue); await q.locator('.dayx, [data-parti]').first().waitFor(); await q.locator('.indietro').click(); await q.locator('.prop').first().waitFor();
+      if (!/chi ti ha mandato il link/.test(await q.locator('main').innerText())) visto.sue = (await q.locator('main').innerText()).slice(0, 300); await q.close(); } }),
     pagina('Proposte quando niente va bene', '#proposte', '#crea h2', { memoria: { [K]: { mese: 1, giorni: 14, budget: 0, clima: 2, selvaggio: 5, fatica: 1 } } }),
     // Il cuore: dalle proposte e dalle mete all'elenco, il viaggio con il suo mese, le risposte di chi guarda che non cambiano
     pagina('Messi da parte: dal cuore all\'elenco', '#proposte', '.prop .cuore', { memoria: { [K]: RISPOSTE }, async poi(p, visto) {
