@@ -128,6 +128,94 @@
    "url": "https://www.flickr.com/photos/24476712@N00/6283626108",
    "w": 1024,
    "h": 684
+  },
+  "sung-la": {
+   "author": "Khánh Hmoong",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/hmoong/15406292114",
+   "w": 988,
+   "h": 665
+  },
+  "palazzo-hmong": {
+   "author": "Khánh Hmoong",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/hmoong/15787608487",
+   "w": 988,
+   "h": 665
+  },
+  "ospedale": {
+   "author": "TomFitzhenry",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Main_Corridor,_Cave_Hospital,_Cat_Ba_Island,_Vietnam.jpg",
+   "w": 628,
+   "h": 1024
+  },
+  "ma-pi-leng": {
+   "author": "trungydang",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Deo_Ma_Pi_Lenh,Pai_Lung,_Meo_vac_Hagiang,Việt_Nam_-_panoramio.jpg",
+   "w": 1024,
+   "h": 660
+  },
+  "thon-tha": {
+   "author": "Velvet",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Ha_Giang_rizieres_bis.jpg",
+   "w": 1024,
+   "h": 505
+  },
+  "quan-ba": {
+   "author": "Sketyl none",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Núi_Cô_Tiên,_Quản_Bạ_(47742798901).jpg",
+   "w": 1024,
+   "h": 392
+  },
+  "lung-tam": {
+   "author": "Benjamin Smith",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Quản_Bạ,_Vietnam_-_Linen_making.jpg",
+   "w": 1024,
+   "h": 684
+  },
+  "dong-van": {
+   "author": "Zennysmile",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:A_corner_in_Dong_Van_Market.jpg",
+   "w": 1024,
+   "h": 768
+  },
+  "lung-cu": {
+   "author": "Vuong Tri Binh",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Lung_Cu_flag_tower_of_Ha_Giang_in_2014_04.jpg",
+   "w": 1024,
+   "h": 577
+  },
+  "ha-giang": {
+   "author": "Idan Robbins",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Hà_Giang_City.jpg",
+   "w": 1024,
+   "h": 554
+  },
+  "meo-vac": {
+   "author": "Benjamin Smith",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Mèo_Vạc_market_-_02.jpg",
+   "w": 1024,
+   "h": 684
   }
  }
 }
