@@ -119,7 +119,7 @@ async function browserVero() {
     await p.locator('nav.tabs a[href="#info"]').click(); await p.locator('#todo-volo').check();
     await p.evaluate(() => { temaSet('scuro'); Store.put('timbri', 'prova', { t: 5 }); localStorage.setItem('trip:no27:ui:me', '"altra app"'); return caches.open('viaggi-altra'); });
     await salvata(p);
-    await p.locator('#rete', { hasText: 'Pronto senza rete' }).waitFor();
+    await p.locator('.indice [data-k="App e dati"]').click(); await p.locator('#rete', { hasText: 'Pronto senza rete' }).waitFor();
   });
 
   paginetta = pagine; chiesti = [];

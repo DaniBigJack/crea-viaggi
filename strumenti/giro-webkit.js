@@ -17,10 +17,10 @@ const R = { mese: 5, giorni: 10, budget: 1, clima: 1, selvaggio: 3, fatica: 3 };
 // [nome, indirizzo, [che cosa toccare, testo], …]. SCRIVI: riempie un campo e manda
 const GIRI = [
   ['frase', '', ['SCRIVI', 'textarea', 'siamo in due, una settimana a maggio, mare e paesini, budget medio, clima mite'], ['main button', 'Vedi i viaggi']],
-  ['proposte', '#proposte', ['a,button', 'Confronta i'], ['SCRIVI', '#rt-t', 'costa troppo, vorrei più mare'], ['summary', 'Auto e gusti'], ['a,button', 'Vedi i giorni']],
-  ['mete', '#mete'], ['scheda', '#scheda-is-ring-road', ['button', 'Scegli la data']],
+  ['proposte', '#proposte', ['a,button', 'Confronta i'], ['SCRIVI', '#rt-t', 'costa troppo, vorrei più mare'], ['summary', 'Che cosa ti piace'], ['a,button', 'Vedi i giorni']],
+  ['mete', '#mete'], ['meta', '#mete-islanda', ['summary', 'Confronta gli']], ['scheda', '#scheda-is-ring-road', ['button', 'Scegli la data']],
   ['programma', V, ['button', 'Siamo in ritardo'], [X, ''], ['button', 'Aggiungi una nota'], [X, ''], ['button', 'SOS']],
-  ['mappa', V + '#mappa'], ['scopri', V + '#scopri'], ['giochi', V + '#giochi', ['button,a', 'Quiz']], ['info', V + '#info', ['button,a', 'Chiedi al viaggio'], [X, ''], ['button,a', 'Spese']]
+  ['mappa', V + '#mappa'], ['manifesto', V + '#programma', ['button', 'Il manifesto da appendere']], ['scopri', V + '#scopri', ['button,a', 'Kirkjufell']], ['giochi', V + '#giochi', ['button,a', 'Quiz']], ['info', V + '#info', ['button,a', 'Chiedi al viaggio'], [X, ''], ['button,a', 'Spese']]
 ];
 (async () => {
   await new Promise(r => server.listen(0, '127.0.0.1', r)); const O = `http://127.0.0.1:${server.address().port}/`; let no = 0;

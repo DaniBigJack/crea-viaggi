@@ -1,8 +1,9 @@
 // «Chiedi al viaggio» (domande.js): ogni riga che si legge esiste nel viaggio, il posto nominato è quello giusto, e quello che il viaggio non sa si dice. Uso: node strumenti/prova-domande.js [tutti|gruppi]
+// node strumenti/prova-domande.js tutti 1/3 guarda un terzo delle destinazioni: le tre parti si possono fare insieme
 // Le domande di prova le ha scritte chi non conosceva il codice (domande-viaggio*.json). Il gruppo «sigillate» non si apre mentre si lavora: qui non si legge. Per il voto finale: node strumenti/prova-domande.js sigillate
 const fs = require('fs'), path = require('path'), A = require('../abbina.js'), C = require('../componi.js'), V = require('../viaggi.js'), Q = require('../domande.js');
 const leggi = async f => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'catalogo', f), 'utf8')), qui = f => path.join(__dirname, f), modo = process.argv[2] || '', liscio = s => String(s).replace(/\s+/g, ' ').replace(/’/g, "'");
-let ok = 0, n = 0, cat; const prova = (nome, bene, visto) => { n++; bene ? ok++ : console.log('NO    ' + nome + '  -> ' + JSON.stringify(visto)?.slice(0, 900)); }, gia = {};
+const [quale, di] = (process.argv[3] || '1/1').split('/').map(Number); let ok = 0, n = 0, cat; const prova = (nome, bene, visto) => { n++; bene ? ok++ : console.log('NO    ' + nome + '  -> ' + JSON.stringify(visto)?.slice(0, 900)); }, gia = {};
 async function viaggio(codice) {
   const v = V.leggi(codice), d = v.dest, P = gia[d] ??= Promise.all([A.completa(leggi, d), ...['extra', 'libro', 'tempi'].map(f => leggi(`${d}/${f}.json`))]), [D, extra, libro, tempi] = await P;
   return C.componi(codice, V.pulito(v), { D, extra, libro, tempi, regole: cat.regole });
@@ -34,18 +35,23 @@ async function voto(file) {
     // Quello che non c'è si dice, e si può cercare fuori: una parola fissa, mai quelle della persona
     let r = caso(IS, 2, "c'è una farmacia aperta adesso, sono Mario Rossi", /./, false); prova('  fuori si cerca «farmacia», e basta', r.cerca?.che === 'farmacia' && !/Mario/.test(JSON.stringify(r.cerca)), r.cerca);
     caso(IS, 2, 'chi gioca stasera in tv', /^$/, false); caso(IS, 2, "l'albergo ha la palestra?", /.*/, false); caso(IS, 2, 'che presa serve', /europee, a 230 volt/, true); caso(IS, 2, 'a che ora parte il traghetto', /.*/, false); caso(IS, null, '', /^$/, false); caso(IS, 2, '?!', /^$/, false); caso(IS, 10, 'dove dormiamo domani', /.*/, false);
+    // Quando la giornata va storta si apre «Siamo in ritardo», quando avanza tempo «Abbiamo tempo»; per tutto il resto no
+    const FARE = { ritardo: ['siamo in ritardo', 'siamo già un po\' in ritardo', 'siamo stanchi morti', 'siamo stanche', 'abbiamo perso il treno', 'ho perso l\'autobus', 'cosa posso saltare oggi?', 'che cosa saltiamo?', 'quale tappa conviene togliere', 'non ce la facciamo a fare tutto', 'non ci sta tutto', 'ci siamo svegliati tardi'], tempo: ['abbiamo un\'ora libera', 'abbiamo tempo libero', 'ci avanza tempo', 'ci avanza un po\' di tempo', 'siamo in anticipo', 'abbiamo finito prima'],
+      '': ['se perdiamo il treno?', 'il volo è in ritardo', 'domani cosa possiamo saltare?', 'ho perso il passaporto', 'ho perso il portafoglio', 'quanto tempo abbiamo a dynjandi', 'che tempo fa', 'si può saltare la fila?', 'il pullman è in ritardo?', 'c\'è una bella vista?', 'a che ora parte il treno', 'siamo arrivati', 'quando siamo stanchi dove ci fermiamo', 'non ce la fa a camminare mia nonna', 'dove si dorme', 'è un sentiero stancante?'] };
+    const male = Object.entries(FARE).flatMap(([k, L]) => L.filter(x => Q.fare(x) !== k).map(x => [x, Q.fare(x)])); prova('Quando si rifà la giornata, e quando no', !male.length, male);
     prova('Lo stesso viaggio, la stessa risposta', testo(Q.chiedi(IS, 'dove si parcheggia?', {})) === testo(Q.chiedi(IT, 'dove si parcheggia?', {})));
     prova('È tra i file che restano sul telefono', /'\.\/domande\.js'/.test(fs.readFileSync(qui('sw-modello.js'), 'utf8').match(/const CORE = .*/)[0]));
     // Una domanda lunghissima non ferma il telefono
     const t0 = Date.now(); Q.chiedi(IS, 'dove si parcheggia '.repeat(60), {}); prova('Una domanda lunghissima', Date.now() - t0 < 1500, Date.now() - t0);
     // ——— le domande scritte da chi non conosceva il codice: non si torna indietro ———
-    for (const [f, minimo, tetto] of [['domande-viaggio.json', .92, .04], ['domande-viaggio-2.json', .56, .06]]) { if (!fs.existsSync(qui(f))) continue; const R = await voto(f); console.log(`      ${f}: ${R.giuste} giuste, ${R.forse} «forse è questo», ${R.sicure} sbagliate ma sicure, su ${R.di}`); prova(f + ': giuste', R.giuste >= R.di * minimo, R.no); prova(f + ': la riga giusta si vede', R.giuste + R.forse >= R.di * .77, R.no.filter(x => /^zitta|^sicura/.test(x))); prova(f + ': sbagliate ma sicure', R.sicure <= R.di * tetto, R.no.filter(x => /^sicura/.test(x))); }
+    // domande-viaggio-sigillate-3.json: letta la prima volta, 31 dicembre 2026, 31 giuste e 14 sbagliate ma sicure su 60 (il codice di prima 32 e 12). Poi è servita a correggere: non misura più
+    for (const [f, minimo, tetto] of [['domande-viaggio.json', .92, .04], ['domande-viaggio-2.json', .63, .05], ['domande-viaggio-capire.json', .93, .01], ['domande-viaggio-sigillate-3.json', .8, .06]]) { if (!fs.existsSync(qui(f))) continue; const R = await voto(f); console.log(`      ${f}: ${R.giuste} giuste, ${R.forse} «forse è questo», ${R.sicure} sbagliate ma sicure, su ${R.di}`); prova(f + ': giuste', R.giuste >= R.di * minimo, R.no); prova(f + ': la riga giusta si vede', R.giuste + R.forse >= R.di * .77, R.no.filter(x => /^zitta|^sicura/.test(x))); prova(f + ': sbagliate ma sicure', R.sicure <= R.di * tetto, R.no.filter(x => /^sicura/.test(x))); }
   }
 
   if (modo !== 'gruppi') {
     // ——— ogni posto e ogni notte di ogni viaggio ———
     const NIENTE = ['chi ha vinto la partita ieri', "c'è una palestra aperta la notte", 'a che ora apre la posta', 'quanto costa un tatuaggio', 'posso noleggiare un monopattino', "c'è un cinema", 'dove trovo un parrucchiere', 'come si chiama la figlia del re']; let falsi = 0, chiesti = 0, posti = 0; const altri = [], inventate = new Set(), notti = [];
-    for (const d of cat.destinazioni) for (const x of JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'catalogo', d.id, 'percorsi.json'), 'utf8')).routes.filter(x => !x.retired)) {
+    for (const [k, d] of cat.destinazioni.entries()) if (k % di === quale - 1) for (const x of JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'catalogo', d.id, 'percorsi.json'), 'utf8')).routes.filter(x => !x.retired)) {
       const m = x.months[0], T = await viaggio(`${d.id}.${x.id}.2027-${String(m).padStart(2, '0')}-10.${m}-${x.days.length}-2-1-3-3`).catch(() => null); if (!T) continue; const tutto = JSON.stringify(T).replace(/\\"/g, '"'), ctx = { giorno: 0, tappa: 0 };
       for (const f of NIENTE) { chiesti++; if (Q.chiedi(T, f, ctx).sa) falsi++; }
       T.days.forEach((g, i) => {

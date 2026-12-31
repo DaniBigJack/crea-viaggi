@@ -90,7 +90,8 @@ const stesso = e => !e || e === document.body ? null : e.isConnected ? e : [...(
 // Anche i riquadri che si aprono (il costo, il piano B…) restano aperti: se si richiudono, la pagina salta
 const riquadro = d => d.id || (d.dataset.pb || '') + d.querySelector('summary')?.textContent;   // il titolo può cambiare: chi ha un nome si riconosce da quello
 const resta = fai => {
-  const a = document.activeElement, sez = '#v-' + curView + ' details', aperti = new Set([...document.querySelectorAll(sez + '[open]')].map(riquadro)); fai();
+  const a = document.activeElement, sez = '#v-' + curView + ' details', aperti = new Set([...document.querySelectorAll(sez + '[open]')].map(riquadro)), chiusi = new Set([...document.querySelectorAll(sez + '.voceinfo:not([open])')].map(riquadro)); fai();
+  document.querySelectorAll(sez + '.voceinfo').forEach(d => { if (chiusi.has(riquadro(d))) d.open = false; });   // le parti di Info che si aprono da sole, chiuse da chi legge, restano chiuse
   if (aperti.size) document.querySelectorAll(sez).forEach(d => { if (aperti.has(riquadro(d))) d.open = true; });
   // Un attimo dopo, quando esperimenti.js ha rimesso il libro: misurando la pagina prima, Chrome la farebbe scorrere di quel pezzo
   queueMicrotask(() => { if (a !== document.activeElement) stesso(a)?.focus({ preventScroll: true }); });
@@ -104,7 +105,7 @@ document.addEventListener('click', e => {
   toccato = e.target.closest('button,a');
   // La sezione in cui si è già, toccata di nuovo in basso, torna in cima
   if (toccato?.matches('nav.tabs [aria-current]')) { scrollTo({ top: 0, behavior: morbido() }); vaiA($(`#v-${curView} h2`)); }
-  if (RENDER[toccato?.hash?.slice(1)]) history.replaceState({ ...history.state, y: scrollY, n: toccato.dataset.act ? partenze.push(toccato.cloneNode()) - 1 : null }, '');
+  if (RENDER[toccato?.hash?.slice(1)]) history.replaceState({ ...history.state, y: scrollY, n: toccato.dataset.act ? partenze.push(toccato.cloneNode()) - 1 : null, l: toccato.closest('.luogo')?.dataset.k }, '');
 }, true);
 // Sotto un foglio aperto non si arriva: né con Tab né ascoltando
 const sotto = () => { const F = [...layer.children]; document.querySelectorAll('.salta,header,main,nav.tabs').forEach(e => { e.inert = F.length > 0; }); F.forEach((f, i) => { f.inert = i < F.length - 1; }); };
@@ -115,7 +116,7 @@ function sheet(title, html, { mount, lock, fine } = {}) {
   layer.appendChild(w); sotto();
   // Su Android il tasto indietro chiude il foglio aperto, invece di portare via dalla pagina. Dove CloseWatcher manca (iPhone) tutto come prima
   const guardia = !lock && window.CloseWatcher ? new CloseWatcher() : null;
-  const close = () => { guardia?.destroy(); w.remove(); sotto(); stesso(da)?.focus({ preventScroll: true }); fine?.(); };
+  const close = () => { guardia?.destroy(); if (w.dataset.k) layer.dataset.luogo = w.dataset.k; w.remove(); sotto(); stesso(da)?.focus({ preventScroll: true }); fine?.(); };
   if (guardia) guardia.onclose = close;
   if (!lock) { w.querySelector('.bd').onclick = close; w.querySelector('[data-x]').onclick = close; w._close = close; }
   mount && mount(w.querySelector('.bdy'), close);
@@ -291,6 +292,8 @@ function optBox(o) {
 }
 // I link per cercare e prenotare: si vedono solo se sono accesi in config.js
 const cercaHTML = (tipo, dati) => dati && window.Partner ? Partner.html(tipo, dati) : '';
+// Lo stesso, con la spiegazione chiusa: sotto ogni notte è sempre la stessa. Se il link rende una commissione si legge subito
+const cercaCorta = (tipo, dati) => { const h = cercaHTML(tipo, dati); return window.PARTNER?.[tipo]?.commissione === false ? h.replace(/<p class="small mute">(.*)<\/p><\/div>$/, '<details class="checosa"><summary>Che cosa si apre</summary><p class="small mute">$1</p></details></div>') : h; };
 // Sotto la notte: la zona dove cercare da dormire. I pezzi [etichetta, testo] li usa anche il PDF. Manca nel viaggio d'esempio
 const lettoRighe = l => l.manca ? [['Dove dormire:', 'non abbiamo ancora controllato quale zona conviene.']] : [
   ['Dove dormire:', l.zona + (l.ancora ? ', come la notte prima.' : '.') + (l.perche ? ' ' + l.perche : '')],
@@ -301,7 +304,7 @@ const righeHTML = L => L.map(([a, b]) => `<p><b>${esc(a)}</b> ${esc(b)}</p>`).jo
 // Con l'alloggio salvato la zona dove cercare non serve più: restano le cose da sapere arrivando
 // Nel primo e nell'ultimo giorno, finché manca l'ora: la ricerca, e per chi ha creato il viaggio il modulo dove scriverla (o dove scegliere la città, che nella ricerca serve)
 const voloHTML = c => { const h = cercaHTML('volo', c), b = cambiaHTML(h || c.da ? 'Scrivi gli orari dei voli' : 'Scegli la città e cerca i voli'); return h || b ? `<div class="volo">${h}${b}</div>` : ''; };
-const lettoHTML = (l, i) => { const s = sosta(i); return s?.x ? casaHTML(s, righeHTML(lettoRighe(l).filter(([a]) => /^(Attenzione|Parcheggio):/.test(a)))) : `<div class="dormi">${righeHTML(lettoRighe(l))}${cercaHTML('hotel', l.cerca)}${cercaHTML('booking', l.cerca)}${s?.i === i ? `<p class="gia">Avete già prenotato? ${salvaCasa(s)}</p>` : ''}</div>`; };
+const lettoHTML = (l, i) => { const s = sosta(i); return s?.x ? casaHTML(s, righeHTML(lettoRighe(l).filter(([a]) => /^(Attenzione|Parcheggio):/.test(a)))) : `<div class="dormi">${righeHTML(lettoRighe(l))}${cercaCorta('hotel', l.cerca)}${cercaHTML('booking', l.cerca)}${s?.i === i ? `<p class="gia">Avete già prenotato? ${salvaCasa(s)}</p>` : ''}</div>`; };
 
 // Lo stesso nel riquadro dei voli, che nel Programma si vede senza aprire nessun giorno: la ricerca per tutti, il modulo per chi ha creato il viaggio
 const senzaVoliHTML = () => {
@@ -313,7 +316,7 @@ const senzaVoliHTML = () => {
 const SOSTE = T.creato ? Alloggi.soste(DAYS) : [], alloggi = () => Alloggi.abbina(SOSTE, Store.all('alloggi')), sosta = i => alloggi().soste.find(s => s.i <= i && i < s.fine);
 const notti = (da, a) => `${Componi.con('dal', da, da.slice(0, 7) === a.slice(0, 7) ? { day: 'numeric' } : undefined)} ${Componi.con('al', a)}`;
 const casaMaps = (s, modo = 'dir/?api=1&destination=') => `https://www.google.com/maps/${modo}${encodeURIComponent(Alloggi.cerca(s.x, s.base, T.paese))}${modo.startsWith('dir') && DAYS[s.i]?.piedi ? '&travelmode=transit' : ''}`;
-const salvaCasa = (s, testo = 'Salva l\'alloggio') => `<button class="lnk" type="button" data-act="alloggio" data-i="${s.i}"${s.vecchio ? ` data-k="${esc(s.x.id)}"` : ''}${s.x ? ` aria-label="Modifica ${esc(s.x.nome)}"` : ` aria-label="Salva l'alloggio ${prepA(s.base)} ${esc(s.base)}"`}>${s.x ? 'Modifica' : testo}</button>`;
+const salvaCasa = (s, testo = 'Salva l\'alloggio') => `<button class="lnk" type="button" data-act="alloggio" data-i="${s.i}"${s.vecchio ? ` data-k="${esc(s.x.id)}"` : ''}${s.x ? ` aria-label="Modifica ${esc(s.x.nome)}"` : ` aria-label="${testo} ${prepA(s.base)} ${esc(s.base)}"`}>${s.x ? 'Modifica' : testo}</button>`;
 // Agli altri si manda quello che è a posto e che serve ancora
 const siManda = s => s.x && !s.diverso && s.a >= today();
 const codiceHTML = x => x.codice ? `Codice: <span class="cod">${esc(x.codice)}</span>` : '';
@@ -485,10 +488,10 @@ const spesaHTML = x => {
 };
 function speseHTML() {
   if (!siDivide()) return '';
-  const P = persone(), L = Spese.vive(spese()).sort((a, b) => b.d < a.d ? -1 : b.d > a.d ? 1 : b.id < a.id ? -1 : 1), testa = '<h2 data-s="Spese">Spese in comune</h2>';
-  if (P.length < 2) return `${testa}<div class="box spese"><p>Chi paga la cena, chi la benzina: scrivetelo qui, e l'app dice chi deve dare quanto a chi.</p><button class="btn sec" type="button" data-act="spese-chi">Comincia</button></div>`;
+  const P = persone(), L = Spese.vive(spese()).sort((a, b) => b.d < a.d ? -1 : b.d > a.d ? 1 : b.id < a.id ? -1 : 1);
+  if (P.length < 2) return `<div class="box spese"><p>Chi paga la cena, chi la benzina: scrivetelo qui, e l'app dice chi deve dare quanto a chi.</p><button class="btn sec" type="button" data-act="spese-chi">Comincia</button></div>`;
   const { tot, di } = Spese.conti(L), R = Spese.pareggia(di), n = daMandare().length, mia = di[io()]?.parte;
-  return `${testa}<div class="box spese">${R.length ? `<ul class="dare">${R.map(r => `<li><span>${frase(Spese.daDare(r, nomeDi, io()))}</span><button class="lnk" type="button" data-act="spesa-pari" data-k="${r.join(' ')}" aria-label="Segna come pagato: ${esc(Spese.daDare(r, nomeDi, io()))}">Segna come pagato</button></li>`).join('')}</ul>` : `<p><b>${L.length ? 'Siete pari' : 'Ancora nessuna spesa'}</b></p>`}
+  return `<div class="box spese">${R.length ? `<ul class="dare">${R.map(r => `<li><span>${frase(Spese.daDare(r, nomeDi, io()))}</span><button class="lnk" type="button" data-act="spesa-pari" data-k="${r.join(' ')}" aria-label="Segna come pagato: ${esc(Spese.daDare(r, nomeDi, io()))}">Segna come pagato</button></li>`).join('')}</ul>` : `<p><b>${L.length ? 'Siete pari' : 'Ancora nessuna spesa'}</b></p>`}
   ${tot ? `<p class="small mute">${frase(`Avete speso ${Spese.soldi(tot)} in tutto.${mia ? ` La tua parte è ${Spese.soldi(mia)}.` : ''}`)}</p>` : ''}
   <div class="row"><button class="btn" type="button" data-act="spesa">Aggiungi una spesa</button><button class="btn sec" type="button" data-act="spese-manda">Manda agli altri</button></div>
   <p class="small mute">${n ? `<b>${n === 1 ? 'Una novità' : n + ' novità'} da mandare.</b> ` : ''}Ognuno scrive le sue sul suo telefono. Chi apre il messaggio le aggiunge alle proprie, e i conti diventano uguali.</p></div>
@@ -496,7 +499,7 @@ function speseHTML() {
   ${tot ? `<details class="road" id="spese-chi"><summary><span><b>Quanto ha pagato ognuno</b><small>E quanto era la sua parte</small></span></summary><div class="rbody"><ul class="spesa">${P.map(p => `<li><div><b>${esc(p.id === io() ? 'Tu' : p.n)}</b><small>La ${p.id === io() ? 'tua' : 'sua'} parte: ${Spese.soldi(di[p.id]?.parte || 0)}</small></div><span><b>${Spese.soldi(di[p.id]?.pagato || 0)}</b></span></li>`).join('')}</ul></div></details>` : ''}
   <button class="lnk scrivi" type="button" data-act="spese-chi">Cambia le persone: ${esc(Spese.insieme(P.map(p => p.id === io() ? 'tu' : p.n)))}</button>`;
 }
-const speseVai = () => setTimeout(() => { const h = $('#v-info [data-s="Spese"]'); if (!h) return; h.scrollIntoView({ behavior: morbido(), block: 'start' }); vaiA(h); }, 60);
+const speseVai = () => setTimeout(() => $('#v-info [data-s="Spese"]') && infoVai('Spese'), 60);
 const chiSei = (P, id) => `<label for="${id}">Tu chi sei?</label><select id="${id}" name="io"><option value="">Scegli il tuo nome</option>${P.map(p => `<option value="${esc(p.id)}">${esc(p.n)}</option>`).join('')}</select>`;
 // Un altro nome è un'altra persona (Spese.chiave): le sue spese la seguono, e gli altri telefoni la cambiano quando i conti arrivano. nomi: [[persona, nome nuovo]…], tutti insieme: due nomi si possono anche scambiare
 function rinomina(nomi) {
@@ -629,39 +632,42 @@ function incollato(e, chiudi) {
   const s = e.clipboardData?.getData('text') || '', A = Alloggi.dalLink(s), N = Note.dalLink(s), S = Spese.dalLink(s); if (!A && !N && !S) return;
   e.preventDefault(); chiudi(); A ? riceviAlloggi(A) : N ? riceviNote(N) : riceviSpese(S);
 }
-function dayHTML(d, i) {
-  const l = luce(d), facts = d.sap || [], fi = (factIdx[i] || 0) % Math.max(1, facts.length);
+// sotto: il giorno aperto sotto la sua riga, che dice già data, titolo e notte e resta in alto mentre si scorre. Nella mappa quella riga non c'è, e il titolo si vede qui
+function dayHTML(d, i, sotto) {
+  const l = luce(d), corto = d.base && d.km && (d.rit || d.drive), facts = d.sap || [], fi = (factIdx[i] || 0) % Math.max(1, facts.length), conNote = noteDi(i).length;
   const li = (x, j) => {
     const st = !!stamp(i, j), stampable = !SPOSTA.includes(x.c);
-    // Accanto al prezzo e alla durata, senza una riga in più: la data. Le pagine sono a un tocco
-    const letto = x.fonte ? ` <button class="letto" type="button" data-act="fonte" data-i="${i}" data-j="${j}">Letto ${esc(x.fonte.quando)}</button>` : '';
-    return `<li class="${x.opt ? 'opt' : ''}${st ? ' seen' : ''}">${x.foto && SC.some(s => s.k === x.foto) ? `<a class="sthumb" href="#scopri" data-act="scopri-go" data-k="${x.foto}" aria-label="Foto di ${esc(x.n)}"><img src="${imgURL(x.foto, true)}" alt="" loading="lazy"></a>` : ''}${x.h ? `<div class="t">${esc(x.h)}</div>` : ''}<span class="n">${esc(x.n)}</span>${x.opt ? ' <span class="tag opt">facoltativa</span>' : ''}${livTag(x)}<p>${esc(x.p)}</p>
-    ${x.info ? `<p class="small mute">${esc(x.info)}${x.mezzi ? '' : letto}</p>` : ''}${x.avv ? `<p class="small avv"><b>Attenzione:</b> ${esc(x.avv)}</p>` : ''}${consiglio(x.tip)}
+    // Nella fila dei pulsanti, senza una riga in più: la data. Le pagine sono a un tocco
+    const letto = x.fonte ? `<button class="letto" type="button" data-act="fonte" data-i="${i}" data-j="${j}">Letto ${esc(x.fonte.quando)}</button>` : '';
+    // La corsa di ritorno con le stesse parole dell'andata: si leggono una volta. Avvisi e prezzi restano
+    const gia = x.p?.length > 120 && d.stops.findIndex(s => s.p === x.p), detto = gia !== false && gia >= 0 && gia < j ? `<details class="checosa"><summary>Come all'andata${d.stops[gia].h ? ', alle ' + esc(d.stops[gia].h) : ''}</summary><p>${esc(x.p)}</p></details>` : `<p>${esc(x.p)}</p>`;
+    return `<li class="${x.opt ? 'opt' : ''}${st ? ' seen' : ''}">${x.foto && SC.some(s => s.k === x.foto) ? `<a class="sthumb" href="#scopri" data-act="scopri-go" data-k="${x.foto}" aria-label="Foto di ${esc(x.n)}"><img src="${imgURL(x.foto, true)}" alt="" loading="lazy"></a>` : ''}${x.h ? `<div class="t">${esc(x.h)}</div>` : ''}<span class="n">${esc(x.n)}</span>${x.opt ? ' <span class="tag opt">facoltativa</span>' : ''}${x.liv === 'visited' || !x.fonte ? livTag(x) : ''}${detto}
+    ${x.info ? `<p class="small mute">${esc(x.info)}</p>` : ''}${x.avv ? `<p class="small avv"><b>Attenzione:</b> ${esc(x.avv)}</p>` : ''}${consiglio(x.tip)}
     ${x.trek ? trekHTML(x.trek) : ''}
-    ${x.mezzi ? `<p class="small"><b>${esc(x.mezzi[0])}</b> ${esc(x.mezzi[1])}${letto}</p>` : ''}
+    ${x.mezzi ? `<p class="small"><b>${esc(x.mezzi[0])}</b> ${esc(x.mezzi[1])}</p>` : ''}
     ${x.cerca && d.d >= today() ? voloHTML(x.cerca) : ''}
     ${x.s && x.why ? `<p class="verif"><b>Da verificare:</b> ${esc(x.why)}</p>` : ''}
-    ${x.opt ? optBox(x.opt) : ''}<div class="row acts"><a class="nav" href="${gnav(dove(x), d)}" target="_blank" rel="noopener">Naviga →</a>${stampable ? `<button class="stampbtn" type="button" data-act="stamp" data-i="${i}" data-j="${j}" aria-pressed="${st}">${st ? '<span class="ink">✓</span> Visto' : 'Segna come visto'}</button>` : ''}${cambiatoHTML(x, i, j)}</div></li>`;
+    ${x.opt ? optBox(x.opt) : ''}<div class="row acts"><a class="nav" href="${gnav(dove(x), d)}" target="_blank" rel="noopener">Naviga →</a>${stampable && (st || phase() !== 'pre') ? `<button class="stampbtn" type="button" data-act="stamp" data-i="${i}" data-j="${j}" aria-pressed="${st}">${st ? '<span class="ink">✓</span> Visto' : 'Segna come visto'}</button>` : ''}${cambiatoHTML(x, i, j)}${letto}</div></li>`;
   };
-  return `<div class="day" id="day-${i}">${cover(d)}<div class="dayin"><h3>Giorno ${i + 1} · ${esc(d.t)}</h3><p class="sub">${fmtD(d.d)}${d.base ? ` · si dorme ${prepA(d.base)} <b>` + esc(d.base) + '</b>' : ''}</p>
-  <div class="facts${d.km && (d.rit || d.drive) ? ' f4' : ''}">${d.rit || d.drive ? `<div><small>${d.rit ? 'Partenza' : 'Guida'}</small><b>${esc(d.rit ? d.rit.h : d.drive)}</b></div>` : ''}${d.km ? `<div><small>In auto</small><b>${kmFmt(d.km)} km</b></div>` : ''}${luceBox(l.box)}</div>
+  return `<div class="day" id="day-${i}"><div class="dayin"><h3${sotto ? ' class="sr"' : ''}>Giorno ${i + 1} · ${esc(d.t)}</h3><p class="sub">${sotto ? `Giorno ${i + 1}, ` : ''}${fmtD(d.d)}${d.base && !sotto ? ` · si dorme ${prepA(d.base)} <b>` + esc(d.base) + '</b>' : ''}</p>
+  <div class="facts${!corto && d.km && (d.rit || d.drive) ? ' f4' : ''}">${d.rit || d.drive ? `<div><small>${d.rit ? 'Partenza' : 'Guida'}</small><b>${esc(d.rit ? d.rit.h : d.drive)}</b></div>` : ''}${d.km ? `<div><small>In auto</small><b>${kmFmt(d.km)} km</b></div>` : ''}${luceBox(corto ? l.box.slice(0, 1) : l.box)}</div>
   ${luceFrase(l)}
   ${d.rit && d.rit.dove ? `<p class="small mute prep">${esc(d.rit.dove)}.</p>` : ''}
   ${festaHTML(d)}${d.orologio ? `<p class="small"><b>Orologio:</b> ${esc(d.orologio)}</p>` : ''}
   ${d.lungo ? `<p class="small avv"><b>Giornata lunga:</b> ${esc(d.lungo)}</p>` : ''}
   ${meteoSlot(i)}
-  ${d.strada === false ? '' : `<a class="btn sec wide route" href="${routeURL(i)}" target="_blank" rel="noopener">Percorso del giorno in Google Maps</a>`}
-  ${noteHTML(i)}
+  ${d.strada === false ? '' : `<a class="btn sec wide route" href="${routeURL(i)}" target="_blank" rel="noopener">Percorso in Google Maps</a>`}
+  ${conNote ? noteHTML(i) : ''}
   <ol class="stops">${d.stops.map(li).join('')}
-  ${d.base ? `<li class="base"><span class="n">Notte ${prepA(d.base)} ${esc(d.base)}</span><p>${l.alba}${d.drive ? ` · guida del giorno ${esc(d.drive)}${kmTxt(d)}` : ''}</p>${d.letto ? lettoHTML(d.letto, i) : ''}</li>` : ''}</ol>
-  ${d.b ? `<div class="planb"><b>Piano B.</b> ${esc(d.b)}</div>` : ''}
+  ${d.base ? `<li class="base"><span class="n">Notte ${prepA(d.base)} ${esc(d.base)}</span><p>${l.alba}${corto && l.box[1]?.[0] === 'Luce' && l.box[0][0] === 'Tramonto' ? `, ${esc(l.box[1][1])} di luce` : ''}</p>${d.letto ? lettoHTML(d.letto, i) : ''}</li>` : ''}</ol>
+  ${d.b ? `<div class="planb"><b>Piano B.</b> ${esc(d.b)}</div>` : ''}${conNote ? '' : scriviNota(i)}
   ${facts.length ? `<div class="fact"><span class="hand">Lo sapevi?</span><p>${esc(facts[fi])}</p>${facts.length > 1 ? `<button type="button" data-act="fact" data-i="${i}">Un'altra curiosità →</button>` : ''}</div>` : ''}</div></div>`;
 }
 
 // ——— OGGI: durante il viaggio è la prima cosa che si vede ———
-// Una tappa è passata se è segnata come vista, se quella dopo è già cominciata, o se il suo tempo è finito da mezz'ora. Dopo l'ultima passata viene quella di adesso
+// Una tappa è passata se è segnata come vista, se quella dopo è già cominciata, o se il suo tempo è finito (mezz'ora di margine se la durata non si sa, e per l'ultima: dopo non c'è una prossima da segnare). Dopo l'ultima passata viene quella di adesso, o la prossima
 function aChePunto(i, ora, M = minuti(i), no = []) {
-  const S = DAYS[i].stops, finita = (s, j) => stamp(i, j) || M[j] != null && ora > M[j] + (s.dur || 2) * 60 + 30, iniziata = j => M[j] != null && ora >= M[j];
+  const S = DAYS[i].stops, u = S.findLastIndex((s, j) => !no.includes(j)), finita = (s, j) => stamp(i, j) || M[j] != null && ora >= M[j] + (s.dur || 2) * 60 + (s.dur && j < u ? 0 : 30), iniziata = j => M[j] != null && ora >= M[j];
   let a = 0; S.forEach((s, j) => { if (no.includes(j)) return; if (finita(s, j)) a = j + 1; else if (iniziata(j)) a = j; });
   while (no.includes(a)) a++;
   return a;
@@ -682,7 +688,10 @@ async function domandaSheet() {
   const chiama = L => L.map(([n, w]) => `<p class="av-tel"><a class="btn sec" href="${telHref(n)}">${esc(n)}</a>${w ? `<span>${esc(w)}</span>` : ''}</p>`).join('');
   const scheda = r0 => { const r = r0.tel ? { ...r0, righe: r0.righe.filter(x => !r0.tel.some(([n]) => x === n || x.startsWith(n + ': '))) } : r0; return `<div class="av-risp"><h4>${esc(r.titolo)}</h4>${r.sotto ? `<p class="small mute">${esc(r.sotto)}</p>` : ''}${r.righe.length > 1 ? `<ul>${r.righe.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : r.righe.length ? `<p>${esc(r.righe[0])}</p>` : ''}${r.tel ? chiama(r.tel) : ''}<div class="row">${vai(r)}${r.ll && ph === 'during' ? `<a class="btn sec" href="${gnav(r.ll, DAYS[r.vai.i])}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(r.titolo)}">Naviga</a>` : ''}</div></div>`; };
   const fuori = c => c ? `<p><a class="btn sec wide" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${c.che} vicino a ${c.vicino}${T.paese ? ', ' + T.paese : ''}`)}" target="_blank" rel="noopener">Cerca ${esc(c.un + c.che)} vicino a ${esc(c.vicino)}</a></p><p class="small mute">Si apre Google Maps.</p>` : '';
-  const risposta = q => { const r = chiedi(q);
+  // «Siamo stanchi», «abbiamo perso il treno»: oggi il programma si può rifare, ed è la risposta che serve
+  const rifai = q => { const x = i == null ? '' : Domande.fare(q); return x === 'ritardo' && siRifa(i) ? `<div class="av-risp"><h4>Rifate il programma di oggi</h4><p>Dite dove siete: vedete che cosa ci sta ancora e che cosa saltare.</p><div class="row"><button class="btn sec" type="button" data-act="ritardo" data-i="${i}">Siamo in ritardo</button></div></div>`
+    : x === 'tempo' && siAvanza(i) ? `<div class="av-risp"><h4>Avete tempo in più</h4><p>Dite dove siete: vedete che cosa si può aggiungere oggi.</p><div class="row"><button class="btn sec" type="button" data-act="tempo" data-i="${i}">Abbiamo tempo</button></div></div>` : ''; };
+  const risposta = q => { const r = chiedi(q), oggi = rifai(q); if (oggi) return oggi + (r.risposte.length && !r.fuori ? `${r.sa ? '' : '<div class="box"><b>Forse serve anche questo</b></div>'}${r.risposte.map(scheda).join('')}` : '');
     return r.sa ? r.risposte.map(scheda).join('') + fuori(r.cerca)
       : `<div class="box">${!r.risposte.length || r.fuori ? `<b>${r.manca.length ? `Nel viaggio non si parla di «${esc(r.manca.slice(0, 2).join('» e «'))}»` : 'Il viaggio non lo dice'}</b><p class="small">${r.risposte.length ? 'Le righe più vicine sono queste.' : 'Prova con altre parole, o con il nome del posto.'}</p>` : r.tutto ? `<b>${esc(r.tutto)}: tutto quello che c'è nel viaggio</b><p class="small">Se la risposta non c'è, prova con altre parole.</p>` : '<b>Forse è questo</b><p class="small">Non siamo sicuri che risponda alla tua domanda.</p>'}</div>${fuori(r.cerca)}${r.risposte.map(scheda).join('')}${chiediHTML(q)}`; };
   sheet('Chiedi al viaggio', `<form class="parti av-form" role="search"><label for="do-q">Che cosa vuoi sapere?</label><div class="quanto"><input id="do-q" name="q" type="text" enterkeyhint="search" autocomplete="off" maxlength="200" placeholder="${T.guida?.length ? 'Dove si parcheggia?' : 'A che ora si parte?'}"><button class="btn" type="submit">Cerca</button></div></form>
@@ -786,6 +795,11 @@ function aBordoHTML(i) {
   const alle = [arrivo / 60 | 0, arrivo % 60].map(n => String(n).padStart(2, '0')).join(':'), dove = DAYS[i].base;
   return `<div class="stanotte" id="bordo"><span><small>Siete ancora in viaggio?</small><b>${esc(s.n)}</b><small>È partito ieri alle ${esc(s.h)}.${dove ? ` Se è in orario siete ${prepA(dove)} ${esc(dove)} verso le ${alle}.` : ''}</small><small>${esc(s.notte)}</small>${s.avv ? `<small><strong>Attenzione:</strong> ${esc(s.avv)}</small>` : ''}</span></div>`;
 }
+// La strada del viaggio sulla foto: si riempie un giorno dopo l'altro, fino al letto di stanotte. Chi dorme sempre nello stesso posto non ce l'ha
+function stradaFatta(i) {
+  const L = DAYS.reduce((L, d, j) => { const u = L[L.length - 1]; if (d.base && u?.base === d.base) u.n++; else if (d.base && d.ll) L.push({ base: d.base, ll: d.ll, n: 1, da: j }); return L; }, []);
+  return new Set(L.map(l => l.base)).size < 2 ? '' : `<div class="traccia via-fatta">${Cartina.strada(L, 128, 86, L.filter(l => l.da <= i).length - 1)}</div>`;
+}
 function oggiHTML(i) {
   const d = DAYS[i], ora = oraDi(i), R = rifatta(i), M = minuti(i).map((m, j) => R?.o[j] ?? m), no = R?.no || [], a = aChePunto(i, ora, M, no), finite = a >= d.stops.length, dopo = DAYS[i + 1], pic = SC.find(x => d.stops.some(s => s.foto === x.k)) || SC.find(x => x.k === T.copertina) || SC[0], primo = dopo?.stops[0], casa = sosta(i), conNote = noteDi(i).length;
   // Per un volo contano anche l'ora in cui muoversi e quella in cui si è fuori dall'aeroporto; per la tappa di adesso orari e biglietti
@@ -794,7 +808,7 @@ function oggiHTML(i) {
   const riga = (s, j) => { const st = !!stamp(i, j), adesso = j === a && M[j] != null && ora >= M[j];
     if (no.includes(j) && !st) return `<li class="tolta"><a class="che" href="#programma" data-act="open-day" data-i="${i}" data-j="${j}"><span><b>${esc(s.n)}</b></span><small class="orari">Oggi la saltate</small></a></li>`;
     return `<li class="${j < a ? 'via' : j === a ? 'ora' : ''}"><a class="che" href="#programma" data-act="open-day" data-i="${i}" data-j="${j}">${j === a ? `<small class="tag">${adesso ? 'Adesso' : 'Prossima tappa' + (M[j] >= 1440 && ora < 1440 ? ', dopo mezzanotte' : '')}</small>` : ''}<span>${R?.o[j] != null || s.h ? `<time>${R?.o[j] != null ? Ritardo.ora(R.o[j]) : esc(s.h)}</time>` : ''}<b>${esc(s.n)}${st ? ' <span class="ink" aria-label="vista">✓</span>' : ''}</b></span>${j === a || j > a && volo(s) ? nota(s) : ''}${j >= a && s.tip ? '<small class="dritta">Un consiglio di Daniele</small>' : ''}</a><a class="btn sec" href="${gnav(dove(s), d)}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(s.n)}">Naviga</a></li>`; };
-  return `<div class="vcover oggi">${pic ? `<img src="${imgURL(pic.k)}" alt="${esc(pic.n)}">` : ''}<div class="vtx"><span class="hand">Oggi, giorno ${i + 1} di ${DAYS.length}</span><h2>${esc(d.t)}</h2><p>${fmtD(d.d)}</p></div></div>
+  return `<div class="vcover oggi">${pic ? `<img src="${imgURL(pic.k)}" alt="${esc(pic.n)}">` : ''}${stradaFatta(i)}<div class="vtx"><span class="hand">Oggi, giorno ${i + 1} di ${DAYS.length}</span><h2>${esc(d.t)}</h2><p>${fmtD(d.d)}</p></div></div>
   <div class="facts">${d.drive ? `<div><small>Guida</small><b>${esc(d.drive)}</b></div>` : ''}${d.km ? `<div><small>In auto</small><b>${kmFmt(d.km)} km</b></div>` : ''}${luceBox(luce(d).box.slice(0, 1))}</div>
   ${luceFrase(luce(d))}
   ${pic ? `<p class="credit">${credit(pic)}</p>` : ''}
@@ -890,8 +904,8 @@ function contoHTML(ph) {
 
 // Feste e periodi particolari del Paese (componi.js): spiegati una volta in cima, e ricordati nel loro giorno e nel giorno prima.
 // In Oggi la spiegazione si apre con un tocco; quello che c'è da fare il giorno prima (before nel catalogo) si vede subito
-// Una passeggiata in numeri: quello che il catalogo non sa ("—") non prende posto
-const trekHTML = t => { const L = [[t.km, 'distanza'], [t.su, 'salita'], [t.ore, 'a piedi'], [t.diff, 'difficoltà']].filter(([v]) => v && v !== '—'); return `<div class="trek n${L.length}">${L.map(([v, n]) => `<div><b>${esc(v)}</b><small>${n}</small></div>`).join('')}</div>`; };
+// Una passeggiata in numeri: quello che il catalogo non sa ("—") non prende posto. Le stesse parole del PDF
+const trekHTML = t => { const L = [t.km, t.su !== '—' && t.su + ' di salita', t.ore, t.diff && t.diff !== '—' && 'difficoltà ' + t.diff.toLowerCase()].filter(v => v && v !== '—'); return L.length ? `<p class="small apiedi"><b>A piedi:</b> ${esc(L.join(', '))}.</p>` : ''; };
 const festeHTML = () => (T.feste || []).length ? `<div class="box" id="feste"><b>Nei giorni del viaggio</b><ul class="small">${T.feste.map(f => `<li><b>${esc(f.nome)}</b>, ${esc(f.quando)}. ${esc(f.testo)}</li>`).join('')}</ul></div>` : '';
 const festaHTML = (d, oggi) => [d.festa, d.vigilia].filter(Boolean).map(f => {
   const riga = `<b>${esc(f[0])}</b> ${esc(f[1])}`, L = oggi ? (f[2] || []).map(k => T.feste[k]).filter(Boolean) : [];
@@ -916,21 +930,22 @@ function renderProg() {
   ${festeHTML()}
   ${T.chiusure?.restano ? '' : chiusure}${T.voli?.guaio ? '' : voli}
   ${opts.length && ph !== 'post' ? `<h2>Attività facoltative</h2><p class="small mute">Apri ognuna e scegli: sì, forse o no. Gli altri vedono le tue scelte solo se le mandi.</p>${opts.map(s => { const m = scelta(s.opt.id); return `<a class="optsum" href="#programma" data-act="open-day" data-i="${s.i}"><span><b>${esc(s.n)}</b><br><small>${esc(dayLabel(s.i))}${m ? ' · hai scelto: ' + LAB[m] : ''}</small></span><span class="go" aria-hidden="true"></span></a>`; }).join('')}${opts.some(s => scelta(s.opt.id)) ? '<button class="btn sec manda" type="button" data-act="scelte">Manda le mie scelte</button>' : ''}` : ''}`;
-  const conta = note().giorni, giorni = `<h2>Giorno per giorno</h2><div id="acc">${DAYS.map((d, i) => { const o = openDays.has(i); return `<div class="acc${o ? ' open' : ''}"><button type="button" data-act="acc" data-i="${i}" aria-expanded="${o}"><span class="num">${pd(d.d).getDate()}<small>${pd(d.d).toLocaleDateString('it-IT', { month: 'short' })}</small></span>${figura(i)}<span><span class="ti">${esc(d.t)}</span><br><span class="ro">${d.base ? `Notte ${prepA(d.base)} ` + esc(d.base) : d.notte ? 'Notte ' + esc(d.notte) : 'Volo di ritorno'}${d.km ? ' · ' + kmFmt(d.km) + ' km' : ''}${conta[i].length ? ` · <b>${quanteNote(conta[i].length)}</b>` : ''}</span></span><span class="chev" aria-hidden="true"></span></button><div class="body">${o ? dayHTML(d, i) : ''}</div></div>`; }).join('')}</div>`;
+  const conta = note().giorni, giorni = `<h2>Giorno per giorno</h2><div id="acc">${DAYS.map((d, i) => { const o = openDays.has(i); return `<div class="acc${o ? ' open' : ''}"><button type="button" data-act="acc" data-i="${i}" aria-expanded="${o}"><span class="num">${pd(d.d).getDate()}<small>${pd(d.d).toLocaleDateString('it-IT', { month: 'short' })}</small></span>${figura(i)}<span><span class="ti">${esc(d.t)}</span><br><span class="ro">${d.base ? `Notte ${prepA(d.base)} ` + esc(d.base) : d.notte ? 'Notte ' + esc(d.notte) : 'Volo di ritorno'}${d.km ? ' · ' + kmFmt(d.km) + ' km' : ''}${conta[i].length ? ` · <b>${quanteNote(conta[i].length)}</b>` : ''}</span></span><span class="chev" aria-hidden="true"></span></button><div class="body">${o ? dayHTML(d, i, true) : ''}</div></div>`; }).join('')}</div>`;
   // In viaggio prima oggi e i giorni, poi il resto. Prima di partire: che viaggio è, i giorni, e sotto costi, voli e attività da scegliere
   el.innerHTML = (ph === 'during' ? `${oggiHTML(dayIdx(today()))}${novita}${amicoHTML()}${giorni}<h2>Tutto il viaggio</h2>${fatti}${salvaLinkHTML()}${guai}${viaggio}${resto}`
-    : `<div class="vcover">${pic ? `<img src="${imgURL(pic.k)}" alt="${esc(pic.n)}">` : ''}<div class="vtx"><span class="hand">Il tuo viaggio</span><h2>${esc(T.titolo)}</h2><p>${esc((T.slogan || [])[0] || T.motto || '')}</p></div></div>
+    : `<div class="vcover">${pic ? `<img src="${imgURL(pic.k)}" alt="${esc(pic.n)}">` : ''}${stradaFatta(ph === 'post' ? DAYS.length : -1)}<div class="vtx"><span class="hand">Il tuo viaggio</span><h2>${esc(T.titolo)}</h2><p>${esc((T.slogan || [])[0] || T.motto || '')}</p></div></div>
   ${fatti}
   ${pic ? `<p class="credit">${credit(pic)}</p>` : ''}
-  <div class="colonne tre"><div>${amicoHTML()}${novita}${contoHTML(ph)}${ph === 'pre' ? domandaHTML() : ''}
-  ${salvaLinkHTML()}${guai}${viaggio}</div><div>${giorni}${giorniHTML(' wide')}</div><div>${resto}</div></div>`) + `
-  <button class="shr cal" type="button" data-act="ics"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Aggiungi al calendario</button> <button class="shr cal" type="button" data-act="pdf"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Il viaggio in PDF</button>${T.creato ? ` <button class="shr cal" type="button" data-act="condividi">${shareSVG} Manda il viaggio</button>` : ''}${chiediHTML()}`;
+  <div class="colonne tre"><div>${amicoHTML()}${novita}${salvaLinkHTML()}${contoHTML(ph)}${ph === 'pre' ? domandaHTML() : ''}
+  ${guai}${viaggio}</div><div>${giorni}${giorniHTML(' wide')}</div><div>${resto}</div></div>`) + `
+  <button class="shr cal" type="button" data-act="ics"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Aggiungi al calendario</button> <button class="shr cal" type="button" data-act="pdf"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Il viaggio in PDF</button> <button class="shr cal" type="button" data-act="manifesto"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 3h14v18H5zM8 14c2-5 5 1 8-6M8 18h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Il manifesto da appendere</button>${T.creato ? ` <button class="shr cal" type="button" data-act="condividi">${shareSVG} Manda il viaggio</button>` : ''}${chiediHTML()}`;
 }
 
 // ——— MAPPA ———
 // Due mappe: quella interattiva (MapLibre su OpenFreeMap, con rilievi 3D) quando c'è rete,
 // e quella disegnata (SVG) che funziona sempre, anche offline. Si passa dall'una all'altra in un tocco.
-let msel = null;
+const inMappa = i => i < DAYS.length - 1 || DAYS[i].stops.some(s => s.c !== 'volo');   // l'ultimo giorno solo se c'è altro oltre al volo
+let msel = phase() === 'during' && inMappa(dayIdx(today())) ? dayIdx(today()) : null;   // in viaggio si parte da oggi, come in Scopri
 const ML_DIR = 'vendor/maplibre-5.24.2/';
 const MAP_STYLE = 'https://tiles.openfreemap.org/styles/liberty';
 const DEM_TILES = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
@@ -1064,7 +1079,8 @@ function passHTML() {
 }
 function renderMap() {
   const c = $('#mchips');
-  c.innerHTML = `<button type="button" data-act="msel" data-i="" aria-pressed="${msel == null}">Tutto</button>` + DAYS.map((d, i) => i < DAYS.length - 1 || d.stops.some(s => s.c !== 'volo') ? `<button type="button" data-act="msel" data-i="${i}" aria-pressed="${msel === i}">G${i + 1}<span class="sr">, giorno ${i + 1}: ${esc(d.t)}</span></button>` : '').join('');   // l'ultimo giorno solo se c'è altro oltre al volo
+  c.innerHTML = `<button type="button" data-act="msel" data-i="" aria-pressed="${msel == null}">Tutto</button>` + DAYS.map((d, i) => inMappa(i) ? `<button type="button" data-act="msel" data-i="${i}" aria-pressed="${msel === i}">G${i + 1}<span class="sr">, giorno ${i + 1}: ${esc(d.t)}</span></button>` : '').join('');
+  const mio = c.querySelector('[aria-pressed=true]'); if (mio && (mio.offsetLeft < c.scrollLeft || mio.offsetLeft + mio.offsetWidth > c.scrollLeft + c.clientWidth)) c.scrollLeft = mio.offsetLeft - (c.clientWidth - mio.offsetWidth) / 2;   // il giorno scelto si vede nella fila
   const m = $('#map'), w = m.clientWidth || Math.min(innerWidth, 640), tmp = document.createElement('div');
   tmp.innerHTML = mapSVG(msel, null, w); const s = tmp.firstElementChild;
   m.setAttribute('viewBox', s.getAttribute('viewBox')); m.innerHTML = s.innerHTML;
@@ -1139,6 +1155,37 @@ function pdfSheet() {
     }
   });
 }
+// ——— Il manifesto (ricordo.js): un foglio da appendere, da mandare o da stampare, con la strada del viaggio sulla foto. C'è dal primo giorno ———
+let manifesto = {};   // come lo si è lasciato, finché la pagina resta aperta
+function manifestoSheet() {
+  const L = [...SC].sort((a, b) => a.day - b.day), notti = DAYS.filter(d => d.base || d.notte).length; let mia = manifesto.mia, k = manifesto.k || (L.find(s => s.k === T.copertina) || L[0])?.k, scuro = !!manifesto.scuro;
+  sheet('Il manifesto del viaggio', `<div class="ricordo manifesto" role="status"><p class="mute">Preparo il manifesto…</p></div>
+  <fieldset class="parti sfondo"><legend>Sfondo</legend>${pillole('radio', 'fondo', [['', 'Bianco, da stampare'], ['sera', 'Scuro']], v => !!v === scuro)}</fieldset>
+  <h4>La foto</h4><p class="tue"><button class="btn sec" type="button" data-mie>Metti una tua foto</button><input type="file" accept="image/*" hidden></p><p class="small mute">La tua foto resta su questo telefono: serve solo per il manifesto, e l'app non la salva.</p>
+  <div class="francobolli">${L.map(s => `<button type="button" data-k="${s.k}"><img src="${imgURL(s.k, true)}" alt="" loading="lazy"><span>${esc(s.n)}</span></button>`).join('')}</div>`, {
+    mount: b => {
+      const box = b.querySelector('.ricordo'), pulsante = b.querySelector('[data-mie]'), file = b.querySelector('[type=file]'); let giro = 0, url = [];
+      const fai = async () => {
+        const io = ++giro; manifesto = { k, mia, scuro }; b.querySelectorAll('.francobolli button').forEach(q => q.setAttribute('aria-pressed', !mia && q.dataset.k === k));
+        try {
+          if (!window.creaManifesto) await script('ricordo.js');
+          const s = L.find(s => s.k === k), numeri = [`${DAYS.length} giorni`, `${notti} ${notti === 1 ? 'notte' : 'notti'}`, kmTot() && `${kmFmt(kmTot())} km in auto`].filter(Boolean);
+          const { blob, pdf, foto } = await creaManifesto({ sopra: (T.slogan || [])[0] || T.motto || '', titolo: T.titolo, quando: dateCorte(), numeri, giorni: DAYS.map(d => d.t), foto: mia ? { foto: mia } : { src: imgURL(k), cr: s?.cr }, scuro, mappa: (w, forma) => mapSVG(null, 'ricordo', w, forma) });
+          if (io !== giro || !box.isConnected) return;
+          url.forEach(u => URL.revokeObjectURL(u)); url = [blob, pdf].map(x => URL.createObjectURL(x));
+          const F = [['jpg', blob], ['pdf', pdf]].map(([e, x]) => new File([x], nomeFile(e).replace(/\.\w+$/, m => '-manifesto' + m), { type: x.type })), manda = F.map(f => navigator.canShare?.({ files: [f] }));
+          box.innerHTML = `<img src="${url[0]}" width="2480" height="3507" alt="${esc(`${T.titolo}, ${dateCorte()}: la strada del viaggio sulla mappa, e i titoli dei ${DAYS.length} giorni`)}"><div class="row">${F.map((f, i) => manda[i] ? `<button class="btn${i ? ' sec' : ''}" type="button" data-manda="${i}">${i ? 'PDF da stampare' : 'Salva o manda'}</button>` : `<a class="btn${i ? ' sec' : ''}" href="${url[i]}" download="${esc(f.name)}">${i ? 'PDF da stampare' : 'Scarica l\'immagine'}</a>`).join('')}</div><p class="small mute">Il PDF è un foglio A3. Su un A4 si stampa bene lo stesso, scegliendo «adatta alla pagina».${foto ? '' : ' La foto non si è caricata: con la connessione riapri, e c\'è.'}</p>`;
+          box.querySelectorAll('[data-manda]').forEach(q => q.onclick = () => navigator.share({ files: [F[q.dataset.manda]], title: T.titolo }).catch(e => { if (e.name !== 'AbortError') toast('Non si apre: riprova'); }));
+        } catch (e) { console.warn(e); if (io === giro) box.innerHTML = '<p class="avv">Non riesco a preparare il manifesto. Controlla la connessione e riprova.</p>'; }
+      };
+      b.addEventListener('click', e => { const q = e.target.closest('.francobolli button')?.dataset.k; if (q && (mia || q !== k)) { mia = null; k = q; fai(); } });
+      b.querySelector('.sfondo').onchange = e => { scuro = !!e.target.value; fai(); };
+      pulsante.onclick = () => file.click();
+      file.onchange = async () => { const x = file.files[0]; file.value = ''; if (!x) return; pulsante.disabled = true; try { if (x.type === 'image/svg+xml') throw 0; mia = await riduci(x, 2400); await fai(); box.scrollIntoView({ behavior: morbido(), block: 'start' }); } catch (e) { toast('La foto non si apre: prova con un\'altra'); } pulsante.disabled = false; };
+      fai();
+    }
+  });
+}
 // ——— L'immagine ricordo (ricordo.js): dall'ultimo giorno in poi, anche mentre si aspetta il volo. Il percorso, i giorni e tre dei luoghi segnati come visti, che si possono cambiare ———
 // "3-13 luglio 2027", "28 giugno - 8 luglio 2027": senza i giorni della settimana, che in un ricordo non servono
 function dateCorte() {
@@ -1147,9 +1194,9 @@ function dateCorte() {
 }
 // Le foto di chi viaggia: piccole copie, finché la pagina resta aperta. Non si salvano. Ridisegnarle toglie anche quello che una foto porta scritto dentro, come il posto dove è stata scattata
 const mieFoto = []; let ricordate = [];   // ricordate: le tre scelte l'ultima volta
-const riduci = file => new Promise((ok, ko) => {
+const riduci = (file, lato = 900) => new Promise((ok, ko) => {
   const u = URL.createObjectURL(file), i = new Image(), fine = () => URL.revokeObjectURL(u);
-  i.onload = () => { const q = Math.min(1, 900 / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(i.naturalWidth * q); c.height = Math.round(i.naturalHeight * q); if (!c.width || !c.height) return ko(fine()); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); fine(); ok(c); };
+  i.onload = () => { const q = Math.min(1, lato / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(i.naturalWidth * q); c.height = Math.round(i.naturalHeight * q); if (!c.width || !c.height) return ko(fine()); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); fine(); ok(c); };
   i.onerror = () => ko(fine()); i.src = u;
 });
 function ricordoSheet() {
@@ -1247,30 +1294,57 @@ async function calendarExport() {
 let scTarget = null;
 const shareSVG = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const heartSVG = f => `<svg viewBox="0 0 24 24" width="14" height="14" fill="${f ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.6-9.5-9.3C1.1 8.3 3.3 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.7 0 5.9 3.8 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg>`;
-// I giorni in cima ai luoghi: un tocco porta al primo di quel giorno
-const giorniScopri = () => { const G = [...new Set(SC.map(s => s.day))]; return G.length < 3 ? '' : `<div class="chips fissi" role="group" aria-label="Vai ai luoghi di un giorno">${G.map(g => `<button type="button" data-act="sc-giorno" data-i="${g}">G${g + 1}<span class="sr">, giorno ${g + 1}: ${esc(DAYS[g].t)}</span></button>`).join('')}</div>`; };
+// I giorni che hanno un luogo, nell'ordine della pagina. In viaggio si comincia da oggi, e quelli passati vanno in fondo
+const giorniAlbum = () => { const G = [...new Set(SC.map(s => s.day))].sort((a, b) => a - b), o = phase() === 'during' ? dayIdx(today()) : -1; return { poi: G.filter(g => g >= o), passati: G.filter(g => g < o) }; };
+const giorniScopri = G => G.length < 3 ? '' : `<div class="chips fissi" role="group" aria-label="Vai ai luoghi di un giorno">${G.map(g => `<button type="button" data-act="sc-giorno" data-i="${g}">G${g + 1}<span class="sr">, giorno ${g + 1}: ${esc(DAYS[g].t)}</span></button>`).join('')}</div>`;
 // I pulsanti che restano in alto mentre si scorre (i giorni in Scopri, le parti di Info): si accende quello del pezzo che si sta leggendo, e la fila scorre fino a lì.
 // pezzi: gli elementi nell'ordine della pagina; suo: da un pezzo al suo pulsante. Vale l'ultimo pezzo già salito sopra una riga a due quinti dello schermo: l'osservatore guarda da lì in su, senza fine
 const osservatori = {};
+// Il pulsante appena toccato resta acceso finché non si scorre: l'ultimo pezzo della pagina può essere troppo basso per arrivare fin lassù
+let scelto = null; ['wheel', 'touchmove', 'keydown'].forEach(t => addEventListener(t, () => { scelto = null; }, { passive: true }));
+const accendi = b => { const fila = b.parentNode; fila.querySelector('[aria-current]')?.removeAttribute('aria-current'); b.setAttribute('aria-current', 'true'); fila.scrollLeft = b.offsetLeft - (fila.clientWidth - b.offsetWidth) / 2; };
 function segui(sez, pezzi, suo) {
   osservatori[sez]?.disconnect(); const fila = $(`#v-${sez} .fissi`); if (!fila) return;
-  const L = [...pezzi], passati = new Set(); let ora = null;
+  const L = [...pezzi], passati = new Set();
   osservatori[sez] = new IntersectionObserver(X => {
     X.forEach(x => passati[x.isIntersecting ? 'add' : 'delete'](x.target));
-    const alto = e => e.getBoundingClientRect().top, u = L.findLast(e => passati.has(e)), p = u && L.find(e => passati.has(e) && Math.abs(alto(e) - alto(u)) < 4), b = p ? suo(p) : null; if (b === ora) return;   // due luoghi sulla stessa riga (computer): il primo
-    ora?.removeAttribute('aria-current'); ora = b; if (!b) return;
-    b.setAttribute('aria-current', 'true'); fila.scrollLeft = b.offsetLeft - (fila.clientWidth - b.offsetWidth) / 2;
+    const alto = e => e.getBoundingClientRect().top, u = L.findLast(e => passati.has(e)), p = u && L.find(e => passati.has(e) && Math.abs(alto(e) - alto(u)) < 4), b = scelto && fila.contains(scelto) ? scelto : p ? suo(p) : null;   // due giorni sulla stessa riga (computer): il primo
+    if (!b) fila.querySelector('[aria-current]')?.removeAttribute('aria-current'); else if (!b.hasAttribute('aria-current')) accendi(b);
   }, { rootMargin: '99999px 0px -60% 0px' });
   L.forEach(e => osservatori[sez].observe(e));
 }
+// Scopri è un album: le foto grandi, una pagina per giorno, e del luogo solo il nome. Il resto si apre toccando la foto (luogoSheet)
+const quandoAlbum = g => { const n = phase() === 'during' ? g - dayIdx(today()) : NaN; return n === 0 ? 'Oggi' : n === 1 ? 'Domani' : `Giorno ${g + 1}`; };
+const fotoAlbum = (s, subito) => { const mia = !!Store.get('attese', s.k); return `<article class="sc${mia ? ' mia' : ''}" id="sc-${s.k}"><div class="scimg"><img src="${imgURL(s.k)}" alt="" ${subito ? 'fetchpriority="high"' : 'loading="lazy"'} width="${s.w}" height="${s.h}"></div><h4><button type="button" data-act="luogo" data-k="${s.k}">${esc(s.n)}</button></h4>${mia ? `<span class="cuoricino">${heartSVG(true)}<span class="sr">Non vedo l'ora</span></span>` : ''}</article>`; };
+const paginaAlbum = (g, n) => { const L = SC.filter(s => s.day === g), q = quandoAlbum(g); return `<section class="pagina n${Math.min(L.length, 5)}" data-g="${g}"><h3>${q} <small>${q.startsWith('Giorno') ? '' : `giorno ${g + 1}, `}${fmtD(DAYS[g].d)}</small></h3><div class="foto">${L.map((s, i) => fotoAlbum(s, n === 0 && !i)).join('')}</div></section>`; };
 function renderScopri() {
-  const el = $('#v-scopri');
-  el.innerHTML = `<div class="schead"><span class="hand">scopri</span><h2>Dove andiamo</h2><p class="mute">${SC.length} luoghi in ${DAYS.length} giorni. Tocca "Non vedo l'ora" su quelli che ti piacciono di più.</p></div>${domandaHTML()}${giorniScopri()}
-  ${SC.map(s => { const mine = !!Store.get('attese', s.k), d = DAYS[s.day], j = d.stops.findIndex(x => x.foto === s.k); return `<article class="sc" id="sc-${s.k}"><div class="scimg"><img src="${imgURL(s.k)}" alt="${esc(s.n)}" loading="lazy" width="${s.w}" height="${s.h}"><div class="sctx"><small>Giorno ${s.day + 1} · ${fmtD(d.d)}</small><h3>${esc(s.n)}</h3><span class="hand">${esc(s.hook)}</span></div></div>
-  <div class="scb">${livTag(s)}<p>${esc(s.txt)}</p>${consiglio(d.stops[j]?.tip)}<div class="row"><button class="shr" type="button" data-act="story" data-k="${s.k}" aria-label="Condividi ${esc(s.n)} come storia">${shareSVG} Condividi</button><button class="wish" type="button" data-act="wish" data-k="${s.k}" aria-pressed="${mine}">${heartSVG(mine)} Non vedo l'ora</button><a class="btn ghost" href="#programma" data-act="open-day" data-i="${s.day}"${j < 0 ? '' : ` data-j="${j}"`}>Il giorno ${s.day + 1} →</a></div><p class="credit">${credit(s)}</p>${fonteHTML(d.stops[j]?.fonte, `data-i="${s.day}" data-j="${j}"`)}</div></article>`; }).join('')}
-  <p class="small mute">Autore e licenza sono indicati sotto ogni foto.</p>`;
-  segui('scopri', el.querySelectorAll('.sc'), e => el.querySelector(`.fissi [data-i="${SC.find(s => 'sc-' + s.k === e.id).day}"]`));
-  if (scTarget) { const t = $('#sc-' + scTarget); scTarget = null; t && setTimeout(() => { t.scrollIntoView({ block: 'start' }); vaiA(t.querySelector('h3')); }, 40); }
+  const el = $('#v-scopri'), { poi, passati } = giorniAlbum(), dopo = poi.length ? passati : [], G = poi.length ? poi : passati;
+  el.innerHTML = `<div class="schead"><div><h2>${phase() === 'post' ? 'I luoghi del viaggio' : 'Dove andiamo'}</h2><p class="mute">${SC.length} luoghi in ${DAYS.length} giorni. Tocca una foto per saperne di più.</p></div><button class="btn sec chiediqui" type="button" data-act="domanda" aria-label="Chiedi al viaggio"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>Chiedi</button></div>${giorniScopri([...poi, ...passati])}
+  <div class="album">${G.slice(0, 2).map(paginaAlbum).join('')}<div data-libro></div>${G.slice(2).map(g => paginaAlbum(g)).join('')}${dopo.length ? `<h2 class="passati">I giorni passati</h2>${dopo.map(g => paginaAlbum(g)).join('')}` : ''}</div>
+  <details class="road" id="crediti"><summary><span><b>Chi ha fatto le foto</b><small>Autori e licenze di tutte le ${SC.length} foto</small></span></summary><div class="rbody"><ul class="autori">${SC.map(s => `<li><b>${esc(s.n)}</b> ${credit(s)}</li>`).join('')}</ul></div></details>`;
+  segui('scopri', el.querySelectorAll('.pagina'), e => el.querySelector(`.fissi [data-i="${e.dataset.g}"]`));
+  if (scTarget) { const k = scTarget, t = $('#sc-' + k); scTarget = null; t && setTimeout(() => { if (curView !== 'scopri') return; t.scrollIntoView({ block: 'center' }); vaiA(t.querySelector('button')); luogoSheet(k); }, 40); }
+}
+// Un luogo: la foto intera, che cos'è, a che cosa stare attenti. Da qui si sfoglia al precedente e al successivo, nell'ordine del viaggio
+function luogoSheet(k) {
+  const L = [...SC].sort((a, b) => a.day - b.day), s = L.find(x => x.k === k); if (!s) return;
+  const pagina = s => {
+    const d = DAYS[s.day], j = d.stops.findIndex(x => x.foto === s.k), x = d.stops[j] || {}, n = L.indexOf(s), mia = !!Store.get('attese', s.k), vai = (y, verso) => y ? `<button type="button" class="${verso}" data-luogo="${y.k}"><small>${verso === 'sf-prima' ? 'Prima' : 'Dopo'}</small><b>${esc(y.n)}</b></button>` : '<span></span>';
+    return `<img class="lfoto" src="${imgURL(s.k)}" alt="${esc(s.n)}" width="${s.w}" height="${s.h}"><p class="credit">${credit(s)}</p>
+    <p class="lquando"><span><b>Giorno ${s.day + 1}</b>, ${fmtD(d.d)}</span> <span class="tag fonti">${esc(s.hook)}</span>${livTag(s)}</p><p>${esc(s.txt)}</p>${x.avv ? `<p class="avv"><b>Attenzione:</b> ${esc(x.avv)}</p>` : ''}${consiglio(x.tip)}
+    <div class="row"><button class="wish" type="button" data-act="wish" data-k="${s.k}" aria-pressed="${mia}">${heartSVG(mia)} Non vedo l'ora</button><button class="shr" type="button" data-act="story" data-k="${s.k}" aria-label="Condividi ${esc(s.n)} come storia">${shareSVG} Condividi</button>${window.Saga?.(s.k) || ''}<a class="btn ghost" href="#programma" data-act="open-day" data-i="${s.day}"${j < 0 ? '' : ` data-j="${j}"`}>Il giorno ${s.day + 1} →</a></div>${fonteHTML(x.fonte, `data-i="${s.day}" data-j="${j}"`)}
+    <nav class="sfoglia" aria-label="Altri luoghi">${vai(L[n - 1], 'sf-prima')}${vai(L[n + 1], 'sf-dopo')}</nav>`;
+  };
+  sheet(s.n, pagina(s), { mount: (b, chiudi) => {
+    const w = b.closest('.sheet'), pn = b.closest('.pn'), h = pn.querySelector('.hd h3'); w.classList.add('luogo'); w.dataset.k = s.k;
+    b.addEventListener('click', e => {
+      const v = e.target.closest('[data-luogo]'); if (e.target.closest('[data-act="open-day"],[data-esp-saga]')) return chiudi(); if (!v) return;   // chi va al giorno o apre il libro lascia il foglio
+      const y = L.find(x => x.k === v.dataset.luogo); w.dataset.k = y.k; h.textContent = y.n; pn.setAttribute('aria-label', y.n); b.innerHTML = pagina(y); pn.scrollTop = 0; vaiA(h);
+    });
+  }, fine: () => {   // chiuso il foglio si è sulla foto dell'ultimo luogo guardato, non del primo
+    const k = layer.dataset.luogo; delete layer.dataset.luogo; const t = curView === 'scopri' && k && $(`#sc-${k} button`); if (!t || k === s.k) return;
+    t.closest('.sc').scrollIntoView({ block: 'center' }); vaiA(t);
+  } });
 }
 
 // ——— GIOCHI: tutto su questo telefono, senza classifiche ———
@@ -1283,12 +1357,12 @@ const quizDone = () => T.quiz.map((_, k) => G('quiz_' + k)).filter(Boolean);
 const misTot = () => T.missioni.reduce((n, m) => n + !!m.s + !!m.p, 0), misFatte = () => T.missioni.reduce((n, _, d) => n + (G(`mis_${d}_s`) ? 1 : 0) + (G(`mis_${d}_p`) ? 1 : 0), 0);
 function renderGiochi() {
   const q = quizDone(), ok = q.filter(x => x.ok).length, nb = [...Array(16).keys()].filter(i => G('bingo_' + i)).length, bl = bingoLines(), P = passport();
-  $('#v-giochi').innerHTML = `<div class="ghead"><span class="hand">si gioca!</span><h2>Giochi</h2><p class="mute">Per le ore ${kmTot() ? 'in auto' : 'in viaggio'} e per guardarsi intorno. I risultati restano su questo telefono.</p></div>
+  $('#v-giochi').innerHTML = `<div class="ghead"><h2>Giochi</h2><p class="mute">Per le ore ${kmTot() ? 'in auto' : 'in viaggio'} e per guardarsi intorno. I risultati restano su questo telefono.</p></div>
   <div class="games">
-    ${T.quiz.length ? `<button class="gcard g2" type="button" data-act="g-quiz"><span class="gicon">?</span><span class="gtx"><small>${T.quiz.length} domande</small><b>Quiz del viaggio</b><span>${q.length ? `${ok} giuste su ${q.length} risposte` : 'Quanto ne sai prima di partire?'}</span></span></button>` : ''}
-    ${misTot() ? `<button class="gcard" type="button" data-act="g-mis"><span class="gicon m">${flagSVG}</span><span class="gtx"><small>Insieme e per conto tuo</small><b>Missioni</b><span>${misFatte()} fatte su ${misTot()}</span></span></button>` : ''}
-    ${T.bingo.length >= 16 ? `<button class="gcard" type="button" data-act="g-bingo"><span class="gicon b">${nb}<small>/16</small></span><span class="gtx"><small>${kmTot() ? 'Per i viaggi in auto' : 'Dal finestrino e a piedi'}</small><b>Bingo della strada</b><span>${nb ? `${bl} ${bl === 1 ? 'riga completa' : 'righe complete'}` : 'Chi avvista qualcosa tocca la casella'}</span></span></button>` : ''}
-    <a class="gcard" href="#mappa"><span class="gicon s">${P.seen.length}<small>/${P.all.length}</small></span><span class="gtx"><small>Timbri e badge</small><b>Passaporto</b><span>${P.badges.filter(b => b.done).length} badge su ${P.badges.length}</span></span></a>
+    ${T.quiz.length ? `<button class="gcard g2" type="button" data-act="g-quiz"><span class="gicon">?</span><span class="gtx"><b>Quiz del viaggio</b><span>${q.length ? `${ok} giuste su ${q.length} risposte, di ${T.quiz.length} domande` : `${T.quiz.length} domande: quanto ne sai${phase() === 'pre' ? ' prima di partire' : ''}?`}</span></span></button>` : ''}
+    ${misTot() ? `<button class="gcard" type="button" data-act="g-mis"><span class="gicon m">${flagSVG}</span><span class="gtx"><b>Missioni</b><span>${misFatte()} fatte su ${misTot()}, insieme e per conto tuo</span></span></button>` : ''}
+    ${T.bingo.length >= 16 ? `<button class="gcard" type="button" data-act="g-bingo"><span class="gicon b">${nb}<small>/16</small></span><span class="gtx"><b>Bingo della strada</b><span>${nb ? `${bl} ${bl === 1 ? 'riga completa' : 'righe complete'}` : `${kmTot() ? 'In auto' : 'Dal finestrino e a piedi'}: chi avvista qualcosa tocca la casella`}</span></span></button>` : ''}
+    <a class="gcard" href="#mappa"><span class="gicon s">${P.seen.length}<small>/${P.all.length}</small></span><span class="gtx"><b>Passaporto</b><span>I timbri dei luoghi visti. ${P.badges.filter(b => b.done).length} badge su ${P.badges.length}</span></span></a>
   </div>`;
 }
 function quizSheet() {
@@ -1322,9 +1396,10 @@ function quizSheet() {
   });
 }
 function misSheet() {
+  const oggi = phase() === 'during' ? dayIdx(today()) : -1;   // in viaggio il foglio si apre sulle missioni di oggi
   const riga = (d, k, lab, txt) => { const on = !!G(`mis_${d}_${k}`); return `<li class="${on ? 'done' : ''}"><input type="checkbox" id="ms-${d}-${k}" data-m="mis_${d}_${k}" ${on ? 'checked' : ''}><label for="ms-${d}-${k}"><b>${lab}</b><small>${esc(txt)}</small></label></li>`; };
-  sheet('Missioni', T.missioni.map((m, d) => DAYS[d] && (m.s || m.p) ? `<p class="dh"><b>${esc(dayLabel(d))}</b> · ${esc(DAYS[d].t)}</p><ul class="todo">${m.s ? riga(d, 's', 'Insieme', m.s) : ''}${m.p ? riga(d, 'p', 'Per conto tuo', m.p) : ''}</ul>` : '').join(''), {
-    mount: b => b.addEventListener('change', e => { const c = e.target.closest('[data-m]'); if (!c) return; c.checked ? Store.put('giochi', c.dataset.m, { t: Date.now() }) : Store.del('giochi', c.dataset.m); c.closest('li').classList.toggle('done', c.checked); })
+  sheet('Missioni', T.missioni.map((m, d) => DAYS[d] && (m.s || m.p) ? `<p class="dh"${d === oggi ? ' data-oggi' : ''}><b>${esc(dayLabel(d))}</b> · ${esc(DAYS[d].t)}</p><ul class="todo">${m.s ? riga(d, 's', 'Insieme', m.s) : ''}${m.p ? riga(d, 'p', 'Per conto tuo', m.p) : ''}</ul>` : '').join(''), {
+    mount: b => { b.addEventListener('change', e => { const c = e.target.closest('[data-m]'); if (!c) return; c.checked ? Store.put('giochi', c.dataset.m, { t: Date.now() }) : Store.del('giochi', c.dataset.m); c.closest('li').classList.toggle('done', c.checked); }); b.querySelector('[data-oggi]')?.scrollIntoView({ block: 'start', behavior: 'instant' }); }
   });
 }
 function bingoSheet() {
@@ -1358,16 +1433,21 @@ function party(icon, title, sub) {
 // Così un lettore di schermo legge le frasi con la voce giusta. Solo lingue che nel catalogo sono scritte con le loro lettere
 const LINGUE = { albanese: 'sq', croato: 'hr', finlandese: 'fi', francese: 'fr', inglese: 'en', islandese: 'is', norvegese: 'nb', portoghese: 'pt', spagnolo: 'es', tedesco: 'de' };
 // Le cose da prenotare in ordine di urgenza. componi.js dice il gruppo (q) e, dove la fonte lo scrive, la data (entro, o apre se prima non si può). Il viaggio d'esempio non li ha: resta un elenco solo
+// Quando serve una cosa, in giorni dall'arrivo: i voli, poi l'auto per il primo giorno in cui si guida, e ogni letto, corsa o visita al suo giorno. In viaggio quelle dei giorni passati vanno in fondo
+function serve(k) {
+  const g = k === 'volo' ? -2 : k === 'ingresso' ? -1 : k === 'auto' ? Math.max(0, DAYS.findIndex(d => d.drive || d.km)) - .5 : /^notte-/.test(k) ? +k.slice(6) + .5 : /^p-/.test(k) ? parseInt(k.slice(2)) - .2 : /^g-/.test(k) ? Math.max(0, DAYS.findIndex(d => d.stops.some(s => s.id === k.slice(2)))) : -.4;
+  return phase() === 'during' && g >= 0 && Math.floor(g) < dayIdx(today()) ? g + 1000 : g;
+}
 function gruppiTodo() {
   if (!T.todo.some(x => x[3]?.q)) return [{ t: '', nota: '', L: T.todo }];
   // Quello con la data già passata, o che si può già prenotare, sale tra le prime cose, subito dopo i voli
-  const G = q => T.todo.filter(x => x[3]?.q === q), P = G('primi'), D = G('data').map(([k, a, b, c]) => { const s = Componi.scadenza(c, today()); return { d: s.d, x: [k, a, phase() === 'pre' || s.d ? `${s.testo} ${b}` : b, c] }; });
-  const voli = P.some(x => x[0] === 'volo'), primi = [...P.filter(x => x[0] === 'volo'), ...D.filter(x => !x.d).map(x => x.x), ...P.filter(x => x[0] !== 'volo')];
+  const G = q => T.todo.filter(x => x[3]?.q === q), P = G('primi'), D = G('data').map(([k, a, b, c]) => { const s = Componi.scadenza(c, today()); return { d: s.d, tardi: s.tardi, x: [k, a, phase() === 'pre' || s.d ? `${s.testo} ${b}` : b, c] }; });
+  const voli = P.some(x => x[0] === 'volo'), ora = D.filter(x => !x.d).map(x => x.x), primi = [...P.filter(x => x[0] === 'volo'), ...ora, ...P.filter(x => x[0] !== 'volo')], conData = { t: 'Con una data', nota: '', L: D.filter(x => x.d).sort((a, b) => a.d < b.d ? -1 : 1).map(x => x.x) }, fine = { t: 'Prima di partire', nota: '', L: G('fine').filter(x => !x[3].ric) };
+  // Se un consiglio è già scaduto, o manca una settimana, le date consigliate non aiutano più: conta che cosa serve prima
+  if (D.some(x => x.tardi) || (pd(T.start) - pd(today())) / 864e5 <= 7) return [{ t: 'Da fare adesso', nota: 'In ordine di quando servono.', L: [...P, ...ora, ...G('dopo')].sort((a, b) => serve(a[0]) - serve(b[0])) }, conData, fine].filter(g => g.L.length);
   return [
     { t: 'Per primi', nota: [voli && 'I voli decidono le date.', primi.some(x => /^notte-/.test(x[0])) && 'In questo periodo i letti si prenotano con largo anticipo.'].filter(Boolean).join(' '), L: primi },
-    { t: 'Con una data', nota: '', L: D.filter(x => x.d).sort((a, b) => a.d < b.d ? -1 : 1).map(x => x.x) },
-    { t: voli ? 'Quando avete i voli' : 'Poi', nota: '', L: G('dopo') },
-    { t: 'Prima di partire', nota: '', L: G('fine').filter(x => !x[3].ric) }
+    conData, { t: voli ? 'Quando avete i voli' : 'Poi', nota: '', L: G('dopo') }, fine
   ].filter(g => g.L.length);
 }
 // Quello che può essere cambiato da quando lo abbiamo letto (fonti.js). ora: da guardare adesso; dopo: ha senso solo da "dal", due settimane prima. In viaggio restano le cose da oggi in poi, dopo niente.
@@ -1380,9 +1460,9 @@ function daRicontrollare() {
 const lettiQuando = L => { const Q = new Set(L.map(x => x[3].ric.fonte?.quando).filter(Boolean)); return Q.size === 1 ? [...Q][0] : ''; };
 const notaRicontrolla = L => { const q = lettiQuando(L); return q ? `Orari e prezzi li abbiamo letti ${q} e possono essere cambiati. Sotto ogni riga c'è il sito dove guardare.` : 'Orari e prezzi possono essere cambiati da quando li abbiamo letti. Sotto ogni riga ci sono la data e il sito dove guardare.'; };
 const daAnticipo = d => Componi.con('dal', d).replace(/^./, c => c.toUpperCase()) + ', due settimane prima';
-function ricontrollaHTML(H) {
-  const { ora, dopo, dal } = daRicontrollare(), ph = phase(); if (!ora.length && !dopo.length) return '';
-  return `${H('Ricontrollare')}${ph === 'pre' ? 'Da ricontrollare prima di partire' : 'Da ricontrollare, da oggi in poi'}</h2>${dopo.length ? '' : `<p class="small mute">${esc(notaRicontrolla(ora))}</p>`}${ora.length ? listaTodo('todo', ora) : ''}${dopo.length
+function ricontrollaHTML() {
+  const { ora, dopo, dal } = daRicontrollare(); if (!ora.length && !dopo.length) return '';
+  return `${dopo.length ? '' : `<p class="small mute">${esc(notaRicontrolla(ora))}</p>`}${ora.length ? listaTodo('todo', ora) : ''}${dopo.length
     ? `<details class="road" id="piu-avanti"><summary><span><b>${esc(daAnticipo(dal))}</b><small>${dopo.length === 1 ? 'Una cosa' : dopo.length + ' cose'} da riguardare: prima possono cambiare ancora</small></span></summary><div class="rbody"><p class="small mute">${esc(notaRicontrolla(dopo))}</p>${listaTodo('todo', dopo)}</div></details>` : ''}`;
 }
 // Per il PDF, che si stampa: tutto aperto, con scritto da quando guardare
@@ -1412,7 +1492,7 @@ const segreto = () => T.creato && Database.eCodice(T.id), chiave = () => segreto
 function linkHTML() {
   const via = '<button class="btn sec" type="button" data-act="togli">Togli da questo telefono</button>';
   if (!segreto()) return `<p class="small mute">Il link del viaggio contiene solo il percorso, la data e le tue sei risposte. Chi lo riceve può aprire il viaggio.</p>${via}`;
-  return `<p class="small mute">Questo viaggio si apre solo con il suo link: mandalo a chi parte con te. Daniele vede il percorso${VIAGGIO.pezzi?.v.modifiche ? ' con i giorni che avete cambiato' : ''}, la data, le risposte, in quanti siete, da dove partite e gli orari dei voli, non chi sei. Se nessuno lo apre per 12 mesi, si cancella da solo.</p>${chiave()
+  return `<p class="small mute">Questo viaggio si apre solo con il suo link: mandalo a chi parte con te. Daniele vede il percorso${VIAGGIO.pezzi?.v.modifiche ? ' con i giorni che avete cambiato' : ''}, la data, le risposte, in quanti siete, da dove partite e gli orari dei voli, non chi sei. Se nessuno lo apre per 12 mesi, si cancella da solo.</p><button class="btn sec manda" type="button" data-act="condividi">Manda il viaggio</button>${chiave()
     ? `<div class="box creatore"><b>Hai creato tu questo viaggio</b><p class="small">Puoi ${window.CAMBIA ? 'cambiarne i dettagli e ' : ''}cancellarlo per tutti, da questo telefono o con il tuo link personale. Salva il link in un posto sicuro e non mandarlo agli altri.</p><div class="row"><button class="btn sec" type="button" data-act="link-mio">Salva il mio link</button>${cambiaHTML('Cambia i dettagli')}${giorniHTML('')}<button class="btn sec" type="button" data-act="cancella">Cancella per tutti</button></div></div>` : ''}${via}`;
 }
 // Chi ha creato il viaggio ne cambia i dettagli finché non è finito. Serve il catalogo (pezzi, da loader.js) e si salva solo con la rete
@@ -1434,7 +1514,7 @@ async function dettagliSheet() {
   try { if (!window.Dettagli) await script('dettagli.js'); } catch (e) { return toast('Non riesco ad aprire il modulo: controlla la connessione e riprova'); }
   const { v, D, tempi, regole } = VIAGGIO.pezzi, { route } = Componi.percorso(v, VIAGGIO.pezzi), a = Abbina.adatta(route, D, v.r, regole.matching) || Abbina.adatta(route, D, v.r, regole.matching, true), via = v.start <= realToday();
   const p = {
-    route, D, tempi, regole, days: a.days, tolte: a.tolte, r: v.r, ora: v, chi: { persone: v.persone, citta: v.citta || 'altra' },
+    route, D, tempi, regole, days: a.days, tolte: a.tolte, r: v.r, ora: v, chi: { persone: v.persone, citta: v.citta || '' },
     // Il giorno di adesso va sempre bene. A viaggio cominciato si cambia solo il ritorno
     date: via ? [v.start] : [...new Set([v.start, ...Dettagli.date(route, D, v.r, regole)])].sort(),
     altroMese: `Questo viaggio è preparato per ${Abbina.MESI[v.r.mese - 1]}: per un altro mese creane uno nuovo.`
@@ -1484,39 +1564,58 @@ function todoTesto() {
 const amicoHTML = () => segreto() && !chiave() && !ls('amico') && phase() !== 'post' ? `<div class="box creatore" id="amico"><b>Questo è il vostro viaggio</b><p class="small">Un programma giorno per giorno, fatto con l'app I Viaggi di Daniele. L'app non prenota niente: in Info c'è che cosa prenotare e quando. Le tue scelte e le tue spunte restano su questo telefono.</p><div class="row"><button class="btn sec" type="button" data-act="amico-ok">Ho capito</button><a class="btn ghost" href="./">Crea un viaggio tuo</a></div></div>` : '';
 // Safari cancella quello che un sito tiene sul telefono dopo sette giorni d'uso senza toccare il sito (webkit.org/tracking-prevention), se non è nella schermata Home.
 // Chi ha creato il viaggio perderebbe la chiave: glielo si dice in cima, finché non salva il link o tocca "Non ora"
-const salvaLinkHTML = () => chiave() && !ls('link-mio') ? `<div class="box creatore" id="salvalink"><b>Salva il tuo link</b><p class="small">Con il tuo link personale ritrovi questo viaggio e puoi ${window.CAMBIA ? 'cambiarlo o ' : ''}cancellarlo per tutti. Alcuni browser, come Safari su iPhone, dimenticano i viaggi se non li apri per sette giorni. Tienilo per te: per gli altri c'è «Manda il viaggio».</p><div class="row"><button class="btn sec" type="button" data-act="link-mio">Salva il mio link</button><button class="btn ghost" type="button" data-act="link-dopo">Non ora</button></div></div>` : '';
+// Appena creato si dice prima di tutto che cosa si ha in mano: il viaggio è il suo link. Prima si manda agli altri, poi si tiene il proprio, che è un altro e non va mandato
+const salvaLinkHTML = () => { if (!chiave() || ls('link-mio')) return '';
+  const altri = Viaggi.mio(T.id)?.v?.persone !== 1 && !ls('mandato'), nuovo = phase() === 'pre';
+  return `<div class="box creatore" id="salvalink"><b>${nuovo ? 'Il viaggio è pronto' : 'Salva il tuo link'}</b>${altri && nuovo ? `<p class="small">Sta tutto in un link: chi lo riceve apre queste stesse pagine, senza iscriversi.</p><button class="btn wide" type="button" data-act="condividi">Manda il viaggio</button><p class="tuo"><b>Poi tieni il tuo link</b></p>` : ''}<p class="small">Serve solo a te: con quello ritrovi il viaggio e puoi ${window.CAMBIA ? 'cambiarlo o ' : ''}cancellarlo per tutti, quindi non mandarlo agli altri. Alcuni browser, come Safari su iPhone, dimenticano i viaggi se non li apri per sette giorni.</p><div class="row"><button class="btn sec" type="button" data-act="link-mio">Salva il mio link</button><button class="btn ghost" type="button" data-act="link-dopo">Non ora</button></div></div>`; };
 // A che punto è l'elenco: le stesse cose che conta il riquadro in cima al programma (contoHTML). Si aggiorna a ogni spunta
 const quanteFatte = () => { const n = daFare().length, f = n - mancaTodo().length; return `<p class="small">${f === n ? '<b>Tutto fatto.</b>' : `<b>${f} su ${n}</b> ${f === 1 ? 'fatta' : 'fatte'}`}</p><div class="prog" aria-hidden="true"><i style="width:${Math.round(f / n * 100)}%"></i></div>`; };
 const fatteHTML = () => phase() === 'pre' && daFare().length ? `<div class="fatte">${quanteFatte()}</div>` : '';
+// Gli avvisi di sicurezza non si chiudono mai, e il catalogo non dice quali righe di "Buono a sapersi" lo sono. Così si chiudono solo quelle che di sicuro non lo sono: prese, telefono, mance. Nel dubbio una riga resta aperta
+const TRANQUILLA = /^(Le prese (elettriche )?sono|La mancia|Le mance|Con un operatore italiano|Le offerte per il telefono|Chi porta un drone con la fotocamera si registra|L'acqua del rubinetto (di città e paesi |in Polonia )?si beve\b(?! quasi)|L'orologio è)|\bsi entra gratis\.$/;
+// Le notti da prenotare possono essere dieci: insieme in un riquadro, che dice quante sono fatte. Quelle da qui a dopodomani restano fuori, in vista
+const dormireQuante = (f, n) => f === n ? 'Tutti prenotati' : `${f} su ${n} ${f === 1 ? 'prenotato' : 'prenotati'}`;
+function prenotaHTML(L, g = 0) {
+  const s = ls('todo') || {}, tutte = L.filter(x => /^notte-/.test(x[0])), presto = x => { const n = (pd(DAYS[+x[0].slice(6)].d) - pd(today())) / 864e5; return n >= 0 && n <= 2; }, N = tutte.filter(x => !presto(x)), i = L.indexOf(N[0]); if (N.length < 4) return listaTodo('todo', L);
+  const prima = L.slice(0, i), dopo = L.slice(i).filter(x => !N.includes(x));
+  return `${prima.length ? listaTodo('todo', prima) : ''}<details class="road dormire" id="dormire-${g}"><summary><span><b>${N.length < tutte.length ? 'Le altre notti' : 'Dove dormire'}: ${N.length} posti</b><small>${dormireQuante(N.filter(x => s[x[0]]).length, N.length)}</small></span></summary><div class="rbody">${listaTodo('todo', N)}</div></details>${dopo.length ? listaTodo('todo', dopo) : ''}`;
+}
+// Info segue il momento: prima di partire è aperto quello che c'è da fare, in viaggio quello che serve lì. Il resto è una riga che si apre, e i pulsanti in cima portano a ogni parte
 function renderInfo() {
-  const H = v => `<h2 data-s="${v}">`;   // v: il nome breve, per l'indice in cima
-  const el = $('#v-info'), tm = temaGet(), inP = T.paese ? ' in ' + esc(T.paese) : '';
-  const gruppi = gruppiTodo(), lingua = LINGUE[T.lingua] ? ` lang="${LINGUE[T.lingua]}"` : '';
-  let liste = gruppi.length > 1 ? `${H('Prenotare')}Che cosa prenotare e quando</h2>${fatteHTML()}${gruppi.map(g => `<h3 class="gruppo">${g.t}</h3>${g.nota ? `<p class="small mute">${g.nota}</p>` : ''}${listaTodo('todo', g.L)}`).join('')}` : `${H('Prenotare')}Prima di partire</h2>${fatteHTML()}${listaTodo('todo', gruppi[0]?.L || [])}`;
-  if (promemoria().length) liste += `<button class="btn sec promemoria" type="button" data-act="ics">Promemoria nel calendario</button>`;
-  if (gruppi.length > 1) liste += ` <button class="btn sec promemoria" type="button" data-act="todo-manda">Manda l'elenco agli altri</button>`;
-  if (alloggi().soste.some(siManda)) liste += ` <button class="btn sec promemoria" type="button" data-act="alloggio-manda">Manda gli alloggi agli altri</button>`;
-  liste += ricontrollaHTML(H);
-  if (T.ingresso) liste += `${H('Documenti')}Entrare${inP}</h2><ul class="tips">${T.ingresso.map(([a, b]) => `<li><b>${esc(a)}.</b> ${esc(b)}</li>`).join('')}</ul>${fonteHTML(T.ingressoFonte)}`;
-  else if (T.ingresso === null) liste += `${H('Documenti')}Entrare${inP}</h2><p class="nota">Non abbiamo ancora controllato documenti, visto e regole sanitarie. Guarda la scheda del Paese su <a href="https://www.viaggiaresicuri.it" target="_blank" rel="noopener">viaggiaresicuri.it</a>, il sito del Ministero degli Esteri.</p>`;
-  const sapere = (T.sapere || []).length ? `${H('Da sapere')}Buono a sapersi</h2><ul class="tips">${T.sapere.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
-  const valigia = `${H('Valigia')}Valigia</h2>${phase() === 'pre' ? '<p class="small" id="meteo-valigia"></p>' : ''}${T.tempo ? `<p class="small mute">${esc(T.tempo)}</p>` : ''}${listaTodo('bag', T.valigia)}`;
-  let numeri = `${H('Emergenze')}Emergenze${inP}</h2><div class="grid2">${T.emergenze.map(([n, w]) => `<div class="box"><a class="sos${n.length > 6 ? ' lungo' : ''}" href="${telHref(n)}">${esc(n)}</a><b>${esc(w)}</b></div>`).join('')}</div>${ambHTML()}`;
-  if (T.guida.length) numeri += `${H('Guidare')}Guidare${inP}</h2><ul class="tips">${T.guida.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
-  if (!EURO) numeri += `${H('Cambio')}Cambio</h2><div class="box conv"><div><label for="nok">${esc((T.valuta.nome || VAL).replace(/^./, c => c.toUpperCase()))} (${VAL})</label><input id="nok" type="number" inputmode="decimal" value="1000"></div><div><label for="eur">Euro (€)</label><input id="eur" type="number" inputmode="decimal"></div><p class="small mute" style="grid-column:1/-1;margin:0">Cambio indicativo: 1 € = ${String(T.valuta.cambio).replace('.', ',')} ${esc(T.valuta.simbolo)}</p></div>`;
-  if (T.frasi.length) numeri += `${H('Frasi')}Due parole${T.lingua ? ' di ' + esc(T.lingua) : ''}</h2><ul class="phr">${T.frasi.map(([a, b, c]) => `<li><b${lingua}>${esc(a)}</b><span>${esc(b)}${c ? `<br><small class="mute">si dice: ${esc(c)}</small>` : ''}</span></li>`).join('')}</ul>`;
-  // Prima di partire si comincia da quello che c'è da fare. In viaggio e dopo, chi apre Info cerca numeri, strada e parole: le liste vanno in fondo, chiuse
-  let h = phase() === 'pre' ? liste + speseHTML() + sapere + valigia + numeri : `${phase() === 'post' ? speseHTML() + numeri : numeri + speseHTML()}${sapere}<details class="road" id="liste"><summary><span><b>Prenotazioni, documenti e valigia</b><small>Le liste di prima della partenza, con le vostre spunte</small></span></summary><div class="rbody">${liste}${valigia}</div></details>`;
+  const el = $('#v-info'), tm = temaGet(), inP = T.paese ? ' in ' + esc(T.paese) : '', ph = phase(), pre = ph === 'pre', qui = ph === 'during', vicino = pre && (pd(T.start) - pd(today())) / 864e5 <= 14;
+  // nome: quello breve, per l'indice. sotto: che cosa c'è dentro, da leggere quando è chiusa
+  const parte = (nome, titolo, sotto, html, aperta) => html ? `<details class="voceinfo" id="p-${nome.toLowerCase().replace(/\W/g, '-')}"${aperta ? ' open' : ''}><summary><span><h2 data-s="${nome}">${titolo}</h2><small>${sotto}</small></span></summary><div class="dentro">${html}</div></details>` : '';
+  const fissa = (nome, titolo, html) => html ? `<h2 data-s="${nome}">${titolo}</h2>${html}` : '', righe = L => `<ul class="tips">${L.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`, cose = n => n === 1 ? 'Una cosa' : n + ' cose';
+  const gruppi = gruppiTodo(), lingua = LINGUE[T.lingua] ? ` lang="${LINGUE[T.lingua]}"` : '', manca = mancaTodo().length, R = daRicontrollare(), nR = R.ora.length + R.dopo.length, fatte = ls('todo') || {};
+  const manda = [promemoria().length && '<button class="btn sec" type="button" data-act="ics">Promemoria nel calendario</button>', gruppi.length > 1 && '<button class="btn sec" type="button" data-act="todo-manda">Manda l\'elenco agli altri</button>', alloggi().soste.some(siManda) && '<button class="btn sec" type="button" data-act="alloggio-manda">Manda gli alloggi agli altri</button>'].filter(Boolean).join('');
+  const prenotare = parte('Prenotare', gruppi.length > 1 ? 'Che cosa prenotare e quando' : 'Prima di partire', pre ? manca ? 'Voli, alloggi, biglietti' : 'Tutto fatto' : 'L\'elenco di prima, con le vostre spunte',
+    `${fatteHTML()}${gruppi.length > 1 ? gruppi.map((g, i) => `<h3 class="gruppo">${g.t}</h3>${g.nota ? `<p class="small mute">${g.nota}</p>` : ''}${prenotaHTML(g.L, i)}`).join('') : prenotaHTML(gruppi[0]?.L || [])}${manda ? `<div class="row invia">${manda}</div>` : ''}`, pre && manca);
+  const ricontrollare = parte('Ricontrollare', pre ? 'Da ricontrollare prima di partire' : 'Da ricontrollare, da oggi in poi', !nR ? '' : R.ora.length ? `${cose(R.ora.length)}: prezzi e orari possono cambiare` : `${cose(nR)}, ${esc(daAnticipo(R.dal).replace('D', 'd'))}`, ricontrollaHTML(), pre && R.ora.some(x => !fatte[x[0]]));
+  const ingresso = T.ingresso?.filter(([a]) => a !== 'Sicurezza');
+  const documenti = parte('Documenti', `Entrare${inP}`, 'Documenti, visto, salute', ingresso ? `<ul class="tips">${ingresso.map(([a, b]) => `<li><b>${esc(a)}.</b> ${esc(b)}</li>`).join('')}</ul>${fonteHTML(T.ingressoFonte)}`
+    : T.ingresso === null ? '<p class="nota">Non abbiamo ancora controllato documenti, visto e regole sanitarie. Guarda la scheda del Paese su <a href="https://www.viaggiaresicuri.it" target="_blank" rel="noopener">viaggiaresicuri.it</a>, il sito del Ministero degli Esteri.</p>' : '', pre);
+  const valigia = parte('Valigia', 'Valigia', `${cose(T.valigia.length)} da portare`, `${pre ? '<p class="small" id="meteo-valigia"></p>' : ''}${T.tempo ? `<p class="small mute">${esc(T.tempo)}</p>` : ''}${listaTodo('bag', T.valigia)}`, vicino);
+  const emergenze = fissa('Emergenze', `Emergenze${inP}`, `<div class="grid2 numerisos">${T.emergenze.map(([n, w]) => `<div class="box"><a class="sos${n.length > 6 ? ' lungo' : ''}" href="${telHref(n)}">${esc(n)}</a><b>${esc(w)}</b></div>`).join('')}</div>${ambHTML()}`);
+  const sicurezza = fissa('Sicurezza', 'Sicurezza', (T.ingresso || []).filter(([a]) => a === 'Sicurezza').map(([, b]) => `<p class="avvinfo">${esc(b)}</p>${fonteHTML(T.ingressoFonte)}`).join(''));
+  // Regole e avvisi: aperti prima e durante. Dopo il viaggio non servono più, e si chiudono
+  const avvisi = (nome, titolo, sotto, html) => ph === 'post' ? parte(nome, titolo, sotto, html) : fissa(nome, titolo, html);
+  const guidare = avvisi('Guidare', `Guidare${inP}`, 'Limiti, strade, regole', T.guida.length ? righe(T.guida) : '');
+  const S = T.sapere || [], tranquille = S.filter(x => TRANQUILLA.test(x)), altre = S.filter(x => !TRANQUILLA.test(x));
+  const sapere = avvisi('Da sapere', 'Buono a sapersi', `${cose(S.length)} utili sul posto`, `${altre.length ? righe(altre) : ''}${tranquille.length ? altre.length ? `<details class="road" id="pratiche"><summary><span><b>Prese, telefono, mance e simili</b><small>${cose(tranquille.length)}</small></span></summary><div class="rbody">${righe(tranquille)}</div></details>` : righe(tranquille) : ''}`);
+  const cambio = parte('Cambio', 'Cambio', `Da ${esc(T.valuta.nome || VAL)} a euro`, EURO ? '' : `<div class="box conv"><div><label for="nok">${esc((T.valuta.nome || VAL).replace(/^./, c => c.toUpperCase()))} (${VAL})</label><input id="nok" type="number" inputmode="decimal" value="1000"></div><div><label for="eur">Euro (€)</label><input id="eur" type="number" inputmode="decimal"></div><p class="small mute" style="grid-column:1/-1;margin:0">Cambio indicativo: 1 € = ${String(T.valuta.cambio).replace('.', ',')} ${esc(T.valuta.simbolo)}</p></div>`, qui);
+  const frasi = parte('Frasi', `Due parole${T.lingua ? ' di ' + esc(T.lingua) : ''}`, 'Salutare, ringraziare, chiedere', T.frasi.length ? `<ul class="phr">${T.frasi.map(([a, b, c]) => `<li><b${lingua}>${esc(a)}</b><span>${esc(b)}${c ? `<br><small class="mute">si dice: ${esc(c)}</small>` : ''}</span></li>`).join('')}</ul>` : '', qui);
+  const spese = parte('Spese', 'Spese in comune', 'Chi ha pagato, chi deve dare', speseHTML(), !pre);
+  let h = pre ? prenotare + ricontrollare + documenti + valigia + emergenze + sicurezza + guidare + sapere + cambio + frasi + spese
+    : qui ? emergenze + cambio + spese + frasi + sicurezza + guidare + sapere + ricontrollare + prenotare + documenti + valigia
+      : spese + emergenze + sicurezza + guidare + cambio + frasi + sapere + prenotare + documenti + valigia;
+  if (T.creato) h += parte('Il link', 'Questo viaggio', chiave() ? 'I tuoi link, i dettagli, cancellarlo' : 'Il link, toglierlo da questo telefono', linkHTML());
+  h += parte('App e dati', 'App e dati', 'Aspetto, senza rete, privacy', `<h3>Aspetto</h3><div class="seg tema" role="group" aria-label="Tema dell'app">${[['auto', 'Automatico'], ['chiaro', 'Chiaro'], ['scuro', 'Scuro']].map(([k, n]) => `<button type="button" data-act="tema" data-k="${k}" aria-pressed="${k === tm}">${n}</button>`).join('')}</div><p class="small mute" style="margin:4px 0 0">Automatico segue l'impostazione del telefono.</p>
+    <h3>Senza rete</h3><div class="box" id="rete">${reteHTML()}</div>${installHTML()}
+    <h3>I tuoi dati</h3><p class="small mute">Spunte, giochi, timbri, note, spese e alloggi salvati restano solo su questo telefono, finché non li mandi tu. Non servono nome, email o numero. <a href="?privacy">Privacy: che cosa si salva e dove</a></p>`);
   h += chiediHTML();
-  h += `${H('App e dati')}Aspetto</h2><div class="seg tema" role="group" aria-label="Tema dell'app">${[['auto', 'Automatico'], ['chiaro', 'Chiaro'], ['scuro', 'Scuro']].map(([k, n]) => `<button type="button" data-act="tema" data-k="${k}" aria-pressed="${k === tm}">${n}</button>`).join('')}</div><p class="small mute" style="margin:4px 0 0">Automatico segue l'impostazione del telefono.</p>`;
-  h += `<h2>Senza rete</h2><div class="box" id="rete">${reteHTML()}</div>`;
-  h += installHTML();
-  h += `<h2>I tuoi dati</h2><p class="small mute">Spunte, giochi, timbri, note, spese e alloggi salvati restano solo su questo telefono, finché non li mandi tu. Non servono nome, email o numero. <a href="?privacy">Privacy: che cosa si salva e dove</a></p>`;
-  if (T.creato) h += linkHTML();
   h += `<p class="ver">${T.creato ? '' : 'Prezzi e orari vanno ricontrollati prima di partire. '}Previsioni meteo: <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>, licenza CC BY 4.0.</p><p class="ver" style="margin-top:8px">App <span data-appver>—</span> · <button type="button" class="lnk" data-agg>Controlla aggiornamenti</button></p>`;
-  // Le sezioni sono tante: in cima un pulsante per ognuna, nell'ordine della pagina
   const voci = [...h.matchAll(/<h2 data-s="([^"]+)"/g)].map(x => x[1]);
-  el.innerHTML = `${domandaHTML()}<nav class="chips fissi indice" aria-label="Le parti di Info">${voci.map(v => `<button type="button" data-act="info-vai" data-k="${v}">${v}</button>`).join('')}</nav>${h}`; if (phase() === 'pre') meteoValigia();
+  el.innerHTML = `${domandaHTML()}<nav class="chips fissi indice" aria-label="Le parti di Info">${voci.map(v => `<button type="button" data-act="info-vai" data-k="${v}">${v}</button>`).join('')}</nav>${h}`; if (pre) meteoValigia();
   segui('info', el.querySelectorAll('h2[data-s]'), e => el.querySelector(`.indice [data-k="${CSS.escape(e.dataset.s)}"]`));
   if (!rete.manca && !rete.ferma) reteGuarda();
   const nok = $('#nok'), eur = $('#eur');
@@ -1551,7 +1650,7 @@ const standalone = () => matchMedia('(display-mode: standalone)').matches || nav
 const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 function installHTML() {
   if (standalone()) return '';
-  return `<h2>Mettilo sul telefono</h2><div class="box"><p style="margin:0 0 10px">Aggiungi il viaggio alla schermata Home: si apre come un'app e funziona anche senza rete.</p>${installEvt ? `<button class="btn" type="button" data-act="install">Aggiungi al telefono</button>` : isIOS() ? `<p class="small mute" style="margin:0">Su iPhone: apri questa pagina con <b>Safari</b>, tocca <b>Condividi</b> (il quadrato con la freccia), poi <b>Aggiungi alla schermata Home</b>. Fallo presto: nell'icona spunte, timbri, giochi, spese e alloggi salvati ripartono da zero, ma restano. In Safari si possono cancellare dopo sette giorni senza aprire il viaggio.</p>` : `<p class="small mute" style="margin:0">Su Android: menu del browser (i tre puntini), poi <b>Installa app</b> o <b>Aggiungi a schermata Home</b>.</p>`}</div>`;
+  return `<h3>Mettilo sul telefono</h3><div class="box"><p style="margin:0 0 10px">Aggiungi il viaggio alla schermata Home: si apre come un'app e funziona anche senza rete.</p>${installEvt ? `<button class="btn" type="button" data-act="install">Aggiungi al telefono</button>` : isIOS() ? `<p class="small mute" style="margin:0">Su iPhone: apri questa pagina con <b>Safari</b>, tocca <b>Condividi</b> (il quadrato con la freccia), poi <b>Aggiungi alla schermata Home</b>. Fallo presto: nell'icona spunte, timbri, giochi, spese e alloggi salvati ripartono da zero, ma restano. In Safari si possono cancellare dopo sette giorni senza aprire il viaggio.</p>` : `<p class="small mute" style="margin:0">Su Android: menu del browser (i tre puntini), poi <b>Installa app</b> o <b>Aggiungi a schermata Home</b>.</p>`}</div>`;
 }
 
 // ——— Senza rete: foto e previsioni si salvano sul telefono, e in Info si legge a che punto siamo ———
@@ -1633,8 +1732,9 @@ document.addEventListener('click', async e => {
     case 'g-mis': misSheet(); break;
     case 'g-bingo': bingoSheet(); break;
     case 'scopri-go': scTarget = a.dataset.k; if (curView === 'scopri') { e.preventDefault(); renderScopri(); } break;
-    case 'sc-giorno': { const t = $('#sc-' + SC.find(s => s.day === i).k); t.scrollIntoView({ behavior: morbido(), block: 'start' }); vaiA(t.querySelector('h3')); break; }
-    case 'wish': Store.get('attese', a.dataset.k) ? Store.del('attese', a.dataset.k) : Store.put('attese', a.dataset.k, { t: Date.now() }); break;
+    case 'sc-giorno': { accendi(scelto = a); const t = $('#sc-' + SC.find(s => s.day === i).k); t.closest('.pagina').scrollIntoView({ behavior: morbido(), block: 'start' }); vaiA(t.querySelector('button')); break; }
+    case 'luogo': luogoSheet(a.dataset.k); break;
+    case 'wish': Store.get('attese', a.dataset.k) ? Store.del('attese', a.dataset.k) : Store.put('attese', a.dataset.k, { t: Date.now() }); { const si = !!Store.get('attese', a.dataset.k); a.setAttribute('aria-pressed', si); a.querySelector('svg').outerHTML = heartSVG(si); } break;
     case 'fonte': fonteSheet(DAYS[i].stops[+a.dataset.j]); break;
     case 'costo-fonti': costoSheet(); break;
     case 'ritardo': ritardoSheet(i); break;
@@ -1642,7 +1742,7 @@ document.addEventListener('click', async e => {
     case 'ritardo-via': ls('ritardo', null); resta(renderProg); vaiA($('.rifai')); break;
     case 'stamp': { const k = stopKey(i, +a.dataset.j); Store.get('timbri', k) ? Store.del('timbri', k) : Store.put('timbri', k, { t: Date.now() }); break; }
     case 'opz': scelta(a.dataset.opt) === a.dataset.v ? Store.del('facoltative', a.dataset.opt) : Store.put('facoltative', a.dataset.opt, { v: a.dataset.v }); break;
-    case 'fact': factIdx[i] = (factIdx[i] || 0) + 1; { const box = a.closest('.day'); if (box) resta(() => { box.outerHTML = dayHTML(DAYS[i], i); }); } break;
+    case 'fact': factIdx[i] = (factIdx[i] || 0) + 1; { const box = a.closest('.day'); if (box) resta(() => { box.outerHTML = dayHTML(DAYS[i], i, !!box.closest('#acc')); }); } break;
     case 'acc': {
       // Il titolo di un giorno aperto resta in vista mentre si scorre: chiudendolo da lì si resta su quel giorno, non in fondo alla pagina
       const y = a.getBoundingClientRect().top; openDays.has(i) ? openDays.delete(i) : openDays.add(i); resta(renderProg);
@@ -1657,11 +1757,12 @@ document.addEventListener('click', async e => {
     case 'msel': msel = a.dataset.i === '' ? null : i; if (location.hash !== '#mappa') location.hash = '#mappa'; resta(renderMap); break;
     case 'mapmode': if (mapLive() && gmState === 'fail') { gmState = 'idle'; $('#gmnote').hidden = true; renderMap(); break; } ls('mapmode', mapLive() ? 'svg' : 'live'); if (!mapLive() && gm) { gm.remove(); gm = null; gmState = 'idle'; gmBaseMk = []; } if (mapLive()) gmState = 'idle'; renderMap(); break;
     case 'story': storyPlace(a.dataset.k); break;
-    case 'info-vai': infoVai(a.dataset.k); break;
+    case 'info-vai': accendi(scelto = a); infoVai(a.dataset.k); break;
     case 'info-apri': setTimeout(() => infoVai(a.dataset.k), 60); break;
     case 'domanda': domandaSheet(); break;
     case 'ics': calendarExport(); break;
     case 'pdf': pdfSheet(); break;
+    case 'manifesto': manifestoSheet(); break;
     case 'ricordo': e.preventDefault(); ricordoSheet(); break;
     case 'andata': e.preventDefault(); andataSheet(); break;
     case 'cambiato': cambiatoSheet(DAYS[i].stops[+a.dataset.j]); break;
@@ -1679,9 +1780,9 @@ document.addEventListener('click', async e => {
     case 'spese-chi': gruppoSheet(); break;
     case 'spese-manda': mandaSpese(); break;
     case 'spese-vai': speseVai(); break;
-    case 'condividi': manda(new URL('?v=' + T.id, location.href).href, 'Link copiato: incollalo in un messaggio', `${T.titolo}, ${dayRange()}`); break;
+    case 'condividi': manda(new URL('?v=' + T.id, location.href).href, 'Link copiato: incollalo in un messaggio', `${T.titolo}, ${dayRange()}`).then(ok => { if (!ok || !chiave() || ls('mandato')) return; ls('mandato', 1); const c = $('#salvalink'); if (c) { c.outerHTML = salvaLinkHTML(); vaiA($('#salvalink [data-act="link-mio"]')); } }); break;
     case 'link-mio': manda(new URL(`?v=${T.id}#creatore=${chiave()}`, location.href).href, 'Il tuo link è copiato: incollalo in una nota, solo per te').then(ok => { if (ok) { ls('link-mio', 1); $('#salvalink')?.remove(); } }); break;
-    case 'link-dopo': ls('link-mio', 1); $('#salvalink')?.remove(); toast('Va bene: lo trovi in fondo a Info'); break;
+    case 'link-dopo': ls('link-mio', 1); $('#salvalink')?.remove(); toast('Va bene: lo trovi in Info, in «Questo viaggio»'); break;
     case 'amico-ok': ls('amico', 1); $('#amico')?.remove(); break;
     case 'scelte': mandaTesto(scelteTesto(), 'Le tue scelte sono copiate: incollale nel gruppo'); break;
     case 'todo-manda': mandaTesto(todoTesto(), 'L\'elenco è copiato: incollalo nel gruppo'); break;
@@ -1701,6 +1802,7 @@ document.addEventListener('change', e => {
   const a = e.target.closest('[data-lista]'); if (!a) return;
   const s = ls(a.dataset.lista) || {}; s[a.dataset.k] = a.checked; ls(a.dataset.lista, s); a.closest('li').classList.toggle('done', a.checked);
   const f = $('.fatte'); if (f && a.dataset.lista === 'todo') f.innerHTML = quanteFatte();
+  const d = a.closest('.dormire'); if (d) d.querySelector('summary small').textContent = dormireQuante(d.querySelectorAll(':checked').length, d.querySelectorAll('input').length);
 });
 
 // ——— navigazione e ridisegno ———
@@ -1712,9 +1814,10 @@ function route() {
   document.querySelectorAll('nav.tabs a').forEach(a => a.hash === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   RENDER[v](); renderHeader();
   if (!changed) return;
+  layer.querySelector('.luogo')?._close();   // con "indietro" il foglio di un luogo non resta sopra un'altra sezione
   scrollTo(0, 0); if (prima) return;
   const da = history.state;   // c'è solo tornando indietro. Un attimo dopo, come in resta()
-  vaiA(stesso(partenze[da?.n]) || $(`#v-${v} h2`)); if (da?.y) queueMicrotask(() => scrollTo(0, da.y));   // se no, cambiata sezione si riparte dal suo titolo
+  vaiA(stesso(partenze[da?.n]) || da?.l && $(`#sc-${da.l} button`) || $(`#v-${v} h2`)); if (da?.y) queueMicrotask(() => scrollTo(0, da.y));   // se no, cambiata sezione si riparte dal suo titolo
 }
 let pend = false;
 function schedule() { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; resta(RENDER[curView]); }); }
