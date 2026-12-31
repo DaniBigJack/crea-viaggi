@@ -74,18 +74,17 @@ addEventListener('hashchange', e => { if (TRASLOCO && location.hash.startsWith('
 window.pronta = (function apri() {
   const ESEMPI = { 'albania-sud': 'catalogo/albania-sud' };
   // Qui app.js non c'è: SOS, le sezioni in basso e il tema non risponderebbero, quindi non si vedono
-  const avviso = (t, p) => { document.body.classList.remove('viaggio'); document.getElementById('temabtn').hidden = true; document.getElementById('v-programma').innerHTML = `<div class="empty"><h2>${t}</h2><p>${p}</p><a class="btn" href="./">Torna all'inizio</a></div>`; };
+  const avviso = (t, p) => { document.body.classList.remove('viaggio', 'domanda'); document.getElementById('crea').hidden = true; document.getElementById('temabtn').hidden = true; document.getElementById('v-programma').innerHTML = `<div class="empty"><h2>${t}</h2><p>${p}</p><a class="btn" href="./">Torna all'inizio</a></div>`; };
   // async = false: i file si scaricano tutti insieme ma si eseguono nell'ordine in cui sono scritti, e l'ordine conta
-  const carica = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.async = false; s.src = src; s.onload = ok; s.onerror = () => ko(new Error(src)); document.head.appendChild(s); });
-  const inFila = L => Promise.all(L.map(carica));
+  // poi = true: prima le foto e il resto, sono file che servono fra un attimo
+  const carica = (src, poi) => new Promise((ok, ko) => { const s = document.createElement('script'); s.async = false; if (poi) s.fetchPriority = 'low'; s.src = src; s.onload = ok; s.onerror = () => ko(new Error(src)); document.head.appendChild(s); });
+  const inFila = (L, poi) => Promise.all(L.map(x => carica(x, poi)));
   // Chi arriva dal vecchio indirizzo dell'app porta con sé i suoi viaggi, dopo #trasloco= (trasloco.js). Prima si toglie tutto dall'indirizzo, perché ci sono anche le chiavi, poi si mette al suo posto e si parte
   const [trasloco, pacco, resto] = TRASLOCO && location.hash.match(/^#trasloco=([\w-]*)~?(.*)$/) || [];
   if (trasloco) {
     history.replaceState(null, '', location.pathname + location.search + (resto && '#' + resto));
     return carica('trasloco.js').then(() => Trasloco.metti(pacco, localStorage)).then(n => { temaSet(temaGet()); if (n) Trasloco.avviso(n); }).catch(e => console.error(e)).then(apri);
   }
-  // Si comincia a scaricare quello che servirà fra poco, senza aspettare che tocchi a lui. "poi" = dopo il resto
-  const presto = (L, poi) => L.forEach(href => document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: /\.css$/.test(href) ? 'style' : 'script', href, fetchPriority: poi ? 'low' : 'auto' })));
   // I quattro caratteri e lo stile del libro servono solo dentro un viaggio
   const stileLibro = () => new Promise(ok => { const l = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'esperimenti.css', onload: ok, onerror: ok }); document.head.append(l); vecchiColori(l); });
   const json = f => fetch('catalogo/' + f).then(x => { if (!x.ok) throw new Error(f + ' ' + x.status); return x.json(); });
@@ -100,7 +99,7 @@ window.pronta = (function apri() {
   if (!q.has('daniele')) document.head.append(Object.assign(document.createElement('meta'), { httpEquiv: 'Content-Security-Policy', content: "script-src 'self'; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'none'" }));
   // Gli alloggi, le note e le spese scritti su questo telefono non spariscono perché un altro ha cancellato il viaggio: dentro ci sono i codici delle prenotazioni, e chi deve ancora dei soldi a chi. Si leggono qui, e li toglie solo chi li ha scritti
   const cancellato = async () => {
-    const { alloggi, note, spese, gruppo } = Viaggi.scritti(v), conti = spese.length > 0 && await inFila(['alloggi.js', 'spese.js']).then(() => true, () => false), il = (p, d) => Componi.con(p, d), nuovo = (tag, textContent, altro) => Object.assign(document.createElement(tag), { textContent, ...altro });
+    const { alloggi, note, spese, gruppo } = Viaggi.scritti(v), conti = spese.length > 0 && await inFila(['alloggi.js', 'spese.js']).then(() => true, () => false), il = (p, d) => Abbina.con(p, d), nuovo = (tag, textContent, altro) => Object.assign(document.createElement(tag), { textContent, ...altro });
     if (!alloggi.length && !note.length && !spese.length) return avviso('Questo viaggio non c\'è più', 'È stato cancellato da chi l\'ha creato, oppure nessuno lo apriva da 12 mesi. Se hai appena ricevuto il link, controlla che sia intero.');
     avviso('Questo viaggio non c\'è più', 'È stato cancellato da chi l\'ha creato, oppure nessuno lo apriva da 12 mesi. Quello che avevi scritto tu è ancora su questo telefono.');
     const righe = [...alloggi.sort((a, b) => a.da < b.da ? -1 : 1).map(x => [x.nome, `${x.dove}, ${il('dal', x.da)} ${il('al', x.a)}`, x.indirizzo, x.codice && 'Codice: ' + x.codice]), ...note.sort((a, b) => a.d < b.d ? -1 : 1).map(x => ['Nota per ' + il('il', x.d), x.testo]), ...(conti ? contiRighe(spese, gruppo) : [])].map(r => r.filter(Boolean));
@@ -113,7 +112,7 @@ window.pronta = (function apri() {
   };
   const contiRighe = (spese, gruppo) => {
     const n = k => gruppo.find(p => p.id === k)?.n || '?', { tot, di } = Spese.conti(spese);
-    return [['Le spese in comune', `${Spese.soldi(tot)} in tutto`, ...Spese.pareggia(di).map(r => Spese.daDare(r, n))], ...spese.sort((a, b) => a.d < b.d ? -1 : 1).map(x => [x.pari ? Spese.ridati(x, n) : x.t || 'Spesa', `${Spese.soldi(x.c)}, ${Componi.con('il', x.d)}`, !x.pari && Spese.chiPaga(x, n)])];
+    return [['Le spese in comune', `${Spese.soldi(tot)} in tutto`, ...Spese.pareggia(di).map(r => Spese.daDare(r, n))], ...spese.sort((a, b) => a.d < b.d ? -1 : 1).map(x => [x.pari ? Spese.ridati(x, n) : x.t || 'Spesa', `${Spese.soldi(x.c)}, ${Abbina.con('il', x.d)}`, !x.pari && Spese.chiPaga(x, n)])];
   };
   const nonTrovato = () => avviso('Viaggio non trovato', 'Il link è incompleto o sbagliato.');
   const sparito = () => avviso('Questo viaggio non si apre più', 'Il percorso che usava non è più nel nostro catalogo. Se qualcuno del gruppo lo ha già aperto sul suo telefono, lì si apre ancora: da Info si può salvare il PDF e mandarlo a tutti.');
@@ -134,7 +133,7 @@ window.pronta = (function apri() {
   // Alla prima visita il service worker non c'è ancora: questi file si salvano da qui, così il viaggio si riapre senza rete
   const tieni = L => { if (window.caches) caches.open('creaviaggi-dati').then(c => Promise.all(L.map(async u => await c.match(u) || c.add(u)))).catch(() => {}); };
   const oggi = () => new Date().toLocaleDateString('sv-SE');
-  const SCHERMATE = ['art.js', 'archivio.js', 'alloggi.js', 'note.js', 'spese.js', 'cartina.js', 'app.js', 'esperimenti.js'];
+  const SCHERMATE = FILE.schermate, presto = window.presto;
 
   if (t) {
     if (!Object.hasOwn(ESEMPI, t)) return nonTrovato();
@@ -152,31 +151,43 @@ window.pronta = (function apri() {
     return inFila(['config.js', 'privacy.js']).catch(errore);
   }
   if (!v) {
-    return inFila(['config.js', 'partner.js', 'database.js', 'costi.js', 'abbina.js', 'fonti.js', 'voli.js', 'componi.js', 'scambi.js', 'controlla.js', 'modifiche.js', 'viaggi.js', 'dettagli.js', 'parole.js', 'cambia.js', 'chiedi.js', 'scena.js', 'cartina.js', 'salvati.js', 'racconto.js', 'ritocchi.js', 'verifica.js', 'crea.js']).catch(riprova('Non riesco ad aprire la pagina'));
+// In due parti: prima quello che serve alle domande e alle mete, così si vedono presto; il resto (leggere una frase, comporre un viaggio) arriva dietro. Quando chiederlo lo decide crea.js (serve)
+    // Il titolo della prima pagina si vede subito, e la pagina vera (crea.js, domanda) ci si mette sopra uguale. Solo a chi comincia: gli altri vanno altrove
+    window.INIZIO = '<h2 aria-describedby="intro">Che viaggio vuoi fare?</h2><p id="intro">Raccontalo o rispondi a sei domande: ti proponiamo fino a cinque viaggi già pronti, giorno per giorno.</p>';
+    let nuovo; try { nuovo = /^(null|{})$/.test(localStorage.getItem('crea-viaggi:risposte')); } catch (e) {}
+    if (nuovo && /^(#1?)?$/.test(location.hash)) {
+      const c = document.getElementById('crea'); c.innerHTML = `<div class="testa"><div class="passi" aria-hidden="true"><i class="ora"></i>${'<i></i>'.repeat(5)}</div><div class="scritta">${INIZIO}</div></div><div class="foglio attesa"></div>`; c.hidden = false; temaIcon(); document.body.classList.add('domanda');
+    }
+    let ok, resto; const tutti = new Promise(x => { ok = x; });
+    window.Resto = () => { if (!resto) { resto = inFila(FILE.resto, true); resto.catch(() => {}).then(ok); } return resto; };
+    return inFila(FILE.prima).then(() => tutti).catch(riprova('Non riesco ad aprire la pagina'));
   }
   // Su iPhone l'icona nella schermata Home apre la pagina iniziale del manifest: senza manifest apre questo viaggio
   if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.querySelector('link[rel=manifest]')?.remove();
-  stileLibro(); presto(['chiedi.js', ...SCHERMATE.slice(0, -1)]); presto(SCHERMATE.slice(-1), true);
-  if (/^\w{22}$/.test(v)) document.head.append(Object.assign(document.createElement('link'), { rel: 'preconnect', href: 'https://firestore.googleapis.com', crossOrigin: '' }));
   return (async () => {
-    await inFila(['config.js', 'partner.js', 'database.js', 'costi.js', 'abbina.js', 'fonti.js', 'voli.js', 'ritardo.js', 'tempo.js', 'componi.js', 'scambi.js', 'controlla.js', 'modifiche.js', 'viaggi.js']);
+// Con i primi file si chiede già il viaggio al database, mentre arrivano gli altri
+const resto = () => { const p = inFila(FILE.componi); p.catch(() => {}); stileLibro(); presto(['chiedi.js', ...SCHERMATE.slice(0, -1)]); presto(SCHERMATE.slice(-1), true); return p; };   // l'errore si vede più sotto, quando servono
+    const primi = inFila(FILE.viaggio); let altri = !/^\w{22}$/.test(v) && resto();   // un viaggio del database si chiede per primo: il resto si scarica mentre risponde
+    await primi;
     const segreto = Database.eCodice(v), noto = segreto && Viaggi.mio(v);
     if (noto?.finito) return cancellato();
     // #creatore=… è il link di chi ha creato il viaggio, con la chiave per cambiarlo e cancellarlo
     const k = segreto && (location.hash.match(/^#creatore=(\w{22})$/) || [])[1];
     let rec = segreto ? noto && Viaggi.dati(noto) : Viaggi.leggi(v), db = null;
     // Solo la destinazione di questo viaggio, più la sua mappa. Se la si conosce già si comincia subito, mentre il database risponde: su una rete lenta le due attese non si sommano
+    const breve = json('breve.json'); breve.catch(() => {});
     const leggiMeta = async id => {
-      const cat = await Abbina.carica(json), S = cat.destinazioni.find(D => D.id === id);
-      if (!S) throw new Error('destinazione non trovata: ' + id);
-      presto(['mappa.js', ...(S.drawings ? ['disegni.js'] : [])].map(f => `catalogo/${id}/${f}`));
-      return [cat, S, ...await Promise.all([Abbina.completa(json, id), ...['extra', 'libro', 'tempi'].map(f => json(`${id}/${f}.json`))])];
+      const cat = await breve;   // le regole, e quali destinazioni ci sono: il sommario con tutti i viaggi qui non serve
+      if (!(id in cat.disegni)) throw new Error('destinazione non trovata: ' + id);
+      presto(['mappa.js', ...(cat.disegni[id] ? ['disegni.js'] : [])].map(f => `catalogo/${id}/${f}`));
+      return [cat, ...await Promise.all([Abbina.completa(json, id), ...['extra', 'libro', 'tempi'].map(f => json(`${id}/${f}.json`))])];
     };
     const inAnticipo = rec && { dest: rec.dest, p: leggiMeta(rec.dest) };
     inAnticipo?.p.catch(() => {});   // l'errore si vede più sotto, quando i file servono
     if (segreto) {
       const attesa = !rec && setTimeout(() => { const p = document.querySelector('#v-programma .empty'); if (p) p.textContent = 'Ci vuole più del solito: la rete è lenta…'; }, 4000);
       const chiesto = Database.prendi(v).finally(() => clearTimeout(attesa)), via = async () => { await Viaggi.finito(v); cancellato(); };
+      altri ||= resto();
       // Un viaggio già aperto qui si apre subito anche se la rete è lenta o manca. Appena arriva la risposta si guarda se è stato cancellato, o cambiato da chi l'ha creato
       const x = await (rec ? Promise.race([chiesto.catch(() => 'aspetta'), new Promise(ok => setTimeout(ok, k ? 12000 : 2500, 'aspetta'))]) : chiesto.catch(e => { if (e.stato === 'PERMISSION_DENIED') return null; throw e; }));
       if (x === null) return via();
@@ -195,9 +206,10 @@ window.pronta = (function apri() {
     if (!rec) return nonTrovato();
     // Se manca qualcosa della destinazione si usa l'ultima copia buona
     let dati, pezzi;
+    await (altri ||= resto());
     try {
-      const [cat, S, D, extra, libro, tempi] = await (inAnticipo?.dest === rec.dest ? inAnticipo.p : leggiMeta(rec.dest));
-      dati = { trip: Componi.componi(v, rec, { D, extra, libro, tempi, regole: cat.regole }), disegni: !!S.drawings, v: rec };
+      const [cat, D, extra, libro, tempi] = await (inAnticipo?.dest === rec.dest ? inAnticipo.p : leggiMeta(rec.dest));
+      dati = { trip: Componi.componi(v, rec, { D, extra, libro, tempi, regole: cat.regole }), disegni: cat.disegni[rec.dest], v: rec };
       // Il programma si ricompone ogni volta: può essere cambiato perché chi ha creato il viaggio ha cambiato i dettagli, o per una correzione nel catalogo. Nei due casi si dice, per tutto il giorno
       const prima = await Viaggi.leggiCopia(v), vecchio = prima?.v || (noto && Viaggi.dati(noto)), T1 = prima?.trip, T2 = dati.trip, giorni = t => JSON.stringify(t.days.map(d => [d.d, d.base, d.stops.map(s => [s.id, s.h])]));
       const cambiato = segreto && vecchio && JSON.stringify(vecchio) !== JSON.stringify(rec);
