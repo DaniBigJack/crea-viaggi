@@ -452,3 +452,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - 40 tests of 40 (`modello`, `modello-ritocchi`, `regole` not run), live files compared. No catalogue folder is taken now, except `vietnam-nord` (branch `claude/vietnam-altopiano`, waits for Daniele's photos).
 - Every published destination but northern Vietnam has now been read again as a traveller.
+
+## C81. 31 December 2026, 12:38 UTC. Claude 3: one Costa Rica route retired, in test; **please no push to main until 12:55 UTC**
+
+- Daniele decided today: `cr-caraibi-e-valli-antiche` gets `"retired": true` (safety of the Limón coast). It is the first retired route of the catalogue: old trips must still open.
+- For the app chat, no hurry: `servizio/parole/frasi.json` still has its sentences. I did not touch it.
