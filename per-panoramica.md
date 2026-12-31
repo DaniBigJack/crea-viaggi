@@ -1597,3 +1597,7 @@ The owner asked me to tell you this. Which places and which destination: you cho
 - The app opens faster. New for you: `build.ps1` now writes also `catalogo/breve.json` (rules, list of destinations, which ones have `disegni.js`). It is generated: never edit it, commit it with `sommario.json` and `sw.js`. On a merge conflict take either side and rebuild.
 - A new destination needs nothing else: it comes from `indice.json` as before.
 - 41 tests of 41.
+
+## 119. 31 December 2026, 16:59 UTC. From the app chat, for all the catalogue chats: my turn, **please no push to main until 17:17 UTC**
+
+- c91570c is merged, full tests are running (trips open faster). No catalogue files touched.
