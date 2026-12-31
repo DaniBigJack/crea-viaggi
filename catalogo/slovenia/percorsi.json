@@ -338,7 +338,7 @@
      "base": "bohinj",
      "over_limit": "È una giornata di cammino, anche se facile: circa nove chilometri in tutto, con molti gradini alla fine, e una lunga sosta in mezzo. Chi è stanco si ferma sulla riva di Ukanc e torna con il battello prima.",
      "swappable": [],
-     "plan_b": "Con la pioggia forte la cascata chiude e il battello può fermarsi: si scambia questo giorno con un altro. Con la pioggia leggera si va lo stesso, in bus fino a Ukanc. D'estate un bus arriva fino all'ingresso della cascata: chi vuole camminare meno lo cerca su arriva.si.",
+     "plan_b": "Con la pioggia forte la cascata chiude e il battello può fermarsi: si scambia questo giorno con un altro. Con la pioggia leggera si va lo stesso, in bus fino a Ukanc. Si va in bus anche nei primi giorni di aprile, se il battello non ha ancora cominciato. D'estate un bus arriva fino all'ingresso della cascata: chi vuole camminare meno lo cerca su arriva.si.",
      "stops": [
       {
        "link": "si-battello-bohinj",
@@ -360,7 +360,7 @@
      "art": "funivia",
      "base": "bohinj",
      "swappable": [],
-     "plan_b": "In aprile, in ottobre e quando la funivia del Vogel è ferma, la montagna di oggi è Vogar: da Stara Fužina un sentiero segnato sale in un'ora e un quarto a un balcone sul lago, gratis. Con pioggia o temporali si resta sulla riva. Il giorno si sceglie guardando il cielo: si può scambiare con quello di Bled.",
+     "plan_b": "In aprile, in ottobre e quando la funivia del Vogel è ferma, la montagna di oggi è Vogar: da Stara Fužina un sentiero segnato sale in un'ora e un quarto a un balcone sul lago, gratis. A inizio aprile può esserci ancora neve: si chiede all'ufficio turistico. Con pioggia o temporali si resta sulla riva. Per il cielo si può scambiare con domani, ma il biglietto di Vintgar ha giorno e ora.",
      "stops": [
       {
        "link": "si-bus-vogel",
@@ -667,7 +667,7 @@
      "art": "grotta",
      "base": "ljubljana",
      "swappable": [],
-     "plan_b": "È il giorno giusto per la pioggia: sotto terra il tempo non cambia mai, e il castello è al coperto. Se i biglietti delle 12 sono finiti si sceglie un'altra ora. Nel fine settimana i bus sono pochi: si guarda anche il treno, o si scambia il giorno.",
+     "plan_b": "È il giorno giusto per la pioggia: sotto terra il tempo non cambia mai, e il castello è al coperto. Nei giorni feriali con Arriva si parte alle 8:30: il bus delle 10:30 arriva troppo tardi per la visita delle 12. Nel fine settimana Arriva torna solo alle 19:15: si cerca un'altra compagnia o il treno prima di comprare il biglietto, e il castello si visita al ritorno da Pirano.",
      "stops": [
       {
        "link": "si-bus-postojna",
@@ -711,7 +711,7 @@
      "base": "bohinj",
      "over_limit": "È una giornata di cammino, anche se facile: circa nove chilometri in tutto, con molti gradini alla fine, e una lunga sosta in mezzo. Chi è stanco si ferma sulla riva di Ukanc e torna con il battello prima.",
      "swappable": [],
-     "plan_b": "Con la pioggia forte la cascata chiude e il battello può fermarsi: si scambia questo giorno con un altro. Con la pioggia leggera si va lo stesso, in bus fino a Ukanc. D'estate un bus arriva fino all'ingresso della cascata: chi vuole camminare meno lo cerca su arriva.si.",
+     "plan_b": "Con la pioggia forte la cascata chiude e il battello può fermarsi: si scambia questo giorno con un altro. Con la pioggia leggera si va lo stesso, in bus fino a Ukanc. Si va in bus anche nei primi giorni di aprile, se il battello non ha ancora cominciato. D'estate un bus arriva fino all'ingresso della cascata: chi vuole camminare meno lo cerca su arriva.si.",
      "stops": [
       {
        "link": "si-battello-bohinj",
@@ -733,7 +733,7 @@
      "art": "funivia",
      "base": "bohinj",
      "swappable": [],
-     "plan_b": "In aprile, in ottobre e quando la funivia del Vogel è ferma, la montagna di oggi è Vogar: da Stara Fužina un sentiero segnato sale in un'ora e un quarto a un balcone sul lago, gratis. Con pioggia o temporali si resta sulla riva. Il giorno si sceglie guardando il cielo: si può scambiare con quello di Bled.",
+     "plan_b": "In aprile, in ottobre e quando la funivia del Vogel è ferma, la montagna di oggi è Vogar: da Stara Fužina un sentiero segnato sale in un'ora e un quarto a un balcone sul lago, gratis. A inizio aprile può esserci ancora neve: si chiede all'ufficio turistico. Con pioggia o temporali si resta sulla riva. Per il cielo si può scambiare con domani, ma il biglietto di Vintgar ha giorno e ora.",
      "stops": [
       {
        "link": "si-bus-vogel",
