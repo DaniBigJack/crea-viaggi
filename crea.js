@@ -616,19 +616,22 @@ function uno(id) {
   return x ? A.uno(x, D, r, R(), mese0()) : null;
 }
 // #apri-<id>: chi arriva da una pagina del sito (strumenti/pagine.js) vede subito quel viaggio. Se le sue risposte non vanno bene, o non ci sono, valgono quelle del viaggio.
-// #apri-<id>.<risposte>[.<variante>[.<tappe>[.<giorni cambiati>]]] viene da "Manda a chi viene con te": valgono le risposte di chi manda, così tutti vedono lo stesso viaggio. Quelle di prima si possono rimettere
+// #apri-<id>.<risposte>[.<variante>[.<tappe>[.<giorni cambiati>]]][.p<in quanti>] viene da "Manda a chi viene con te": valgono le risposte di chi manda, così tutti vedono lo stesso viaggio. Quelle di prima si possono rimettere
+// In quanti si è (.p4) è il numero che chi manda ha accanto al prezzo; i link di prima non ce l'hanno. Un'app non ancora aggiornata la prende per una variante che non c'è, e apre lo stesso il viaggio
 function apri(codice) {
-  const [id, n, via, cambiate, giorni] = codice.split('.'), D = cat.destinazioni.find(D => D.routes.some(x => x.id === id));
+  const [, resto, siamo] = codice.match(/^(.*?)(?:\.p(\d{1,2}))?$/), [id, n, via, cambiate, giorni] = resto.split('.'), D = cat.destinazioni.find(D => D.routes.some(x => x.id === id));
   if (!D) return location.replace('#');
   const mie = mancante() < 0 ? { ...r } : null, sue = V.risposte(n);
   if (sue) { r = sue; ospite = mie && V.numeri(mie) === V.numeri(sue) ? '' : V.numeri(sue); }   // con le stesse risposte è il proprio link, riaperto
   if (sue && uno(id)) { if (via) varianti[id] = via; if (cambiate && window.SU_MISURA) misura[id] = { gusti: new Set(), ids: cambiate.split('~'), detto: '' }; if (giorni && window.MODIFICHE) cambi[id] = window.Cambia.nuovo(giorni); }   // una variante, o un cambio, che non va più li toglie viaggio()
   else if (r = mie || {}, !mie || !uno(id)) r = A.risposte(D.routes.find(x => x.id === id), D, R());
   prima = mie && !stesse(mie, r) ? mie : null; chiPrima = null; salva();
+  if (sue && siamo >= V.PERSONE[0] && siamo <= V.PERSONE[1] && Number(siamo) !== chi.persone) { chiPrima = prima && chi; chi = { ...chi, persone: Number(siamo) }; salvaChi(); }
   location.replace('#viaggio-' + id);
 }
 // Il link di una proposta, prima che il viaggio esista: porta con sé le risposte, la variante e le tappe cambiate
-const codiceOra = () => S.codice({ id: prova.id, r: prova.r, via: varianti[prova.id], s: prova.scambiati, m: prova.modifiche }), linkProposta = () => location.href.split('#')[0] + '#apri-' + codiceOra();
+const codiceOra = () => S.codice({ id: prova.id, r: prova.r, via: varianti[prova.id], s: prova.scambiati, m: prova.modifiche });
+const linkProposta = () => location.href.split('#')[0] + '#apri-' + codiceOra() + '.p' + quanti();
 const mandaProposta = b => { const url = linkProposta(); return manda({ title: prova.route.name, url }, url, b, 'Il link', 'Link copiato'); };
 async function manda(cosa, testo, b, titolo, detto) {
   const prima = b.textContent;

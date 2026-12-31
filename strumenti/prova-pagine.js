@@ -704,6 +704,18 @@ const server = http.createServer((q, r) => {
       for (let i = 0; i < 4; i++) await meno.click(); await uguali('da soli', 1); if (await meno.isEnabled()) visto.zero = 'si può scendere sotto uno';
       if (await p.evaluate(() => document.querySelector('[data-manda]').getBoundingClientRect().top > document.querySelector('.racconto').getBoundingClientRect().top)) visto.manda = 'si trova solo dopo la descrizione';
     } }),
+    // Il link porta in quanti si è. Chi lo apre vede lo stesso totale, e se aveva già le sue risposte rimette anche il suo numero
+    pagina('In quanti siete: il link lo dice a chi viene con te', '#scheda-is-ring-road', '.gente', { async poi(p, visto) {
+      await p.evaluate(() => { navigator.share = async x => { window.mandato = x.url; }; }); const manda = async () => { await p.locator('[data-manda]').first().click(); await p.waitForFunction(() => window.mandato); return p.evaluate(() => { const u = window.mandato; window.mandato = ''; return u; }); };
+      const due = await manda(); if (!/\.p2$/.test(due)) visto.due = due;
+      await p.locator('[data-gente="1"]').click(); await p.locator('[data-gente="1"]').click(); const suo = await manda(), alto = await p.locator('.gente b').innerText(); if (!/\.p4$/.test(suo) || suo.includes('..')) visto.link = suo;
+      const apri = async (u, memoria) => { const q = await p.context().browser().newPage(); q.setDefaultTimeout(10000); await q.goto(U + '?privacy'); await q.evaluate(m => { for (const k in m) localStorage.setItem(k, JSON.stringify(m[k])); }, memoria); await q.goto(u); await q.locator('.gente').waitFor(); return q; }, letto = q => q.locator('.gente b').innerText();
+      const nuovo = await apri(suo, {}); if (await letto(nuovo) !== alto) visto.nuovo = [alto, await letto(nuovo)]; await nuovo.reload(); await nuovo.locator('.gente').waitFor(); if (await letto(nuovo) !== alto) visto.riaperto = await letto(nuovo); await nuovo.close();
+      const mio = await apri(suo, { [K]: RISPOSTE, 'crea-viaggi:chi': { persone: 3 } }); if (await letto(mio) !== alto) visto.mio = await letto(mio);
+      await mio.locator('.indietro').click(); await mio.locator('[data-prima]').first().click(); await mio.locator('.prop').first().waitFor(); if (await mio.evaluate(() => JSON.parse(localStorage.getItem('crea-viaggi:chi')).persone) !== 3) visto.rimesso = 'il suo numero non torna'; await mio.close();
+      for (const n of ['p0', 'p99', 'p4x']) { const q = await apri(suo.replace(/p4$/, n), { 'crea-viaggi:chi': { persone: 3 } }); if (!/^Per 3/.test(await letto(q))) (visto.strani ||= []).push([n, await letto(q)]); await q.close(); }
+      const senza = await apri(due.replace(/\.p2$/, ''), { 'crea-viaggi:chi': { persone: 3 } }); if (!/^Per 3/.test(await letto(senza))) visto.senza = await letto(senza); await senza.close();
+    } }),
     // Chi apre il link di un altro non legge «le tue» risposte, che non ha mai dato; chi ha risposto da sé sì
     pagina('Il link di un amico: di chi sono le risposte', '#apri-is-ring-road.6-11-1-0-3-3', '.presenta .nota', { async poi(p, visto) {
       const t = await p.locator('.grande, .presenta').allInnerTexts().then(L => L.join('\n')); if (!/Le proposte di chi ti ha scritto/.test(t) || /Tutte le proposte|hai (chiesto|scelto)|il tuo budget/.test(t)) visto.amico = t;
