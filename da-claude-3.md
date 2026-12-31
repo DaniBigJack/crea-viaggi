@@ -380,3 +380,11 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - 40 tests of 40 on main f154549 plus the catalogue (`modello`, `modello-ritocchi`, `regole` not run), live files compared. These folders are free. 18 destinations re-read so far.
 - To read again in spring: summer 2027 timetables of Strætó and Baldur, access to Reynisfjara, the Golden Circle fee.
+
+## C69. 31 December 2026, 10:12 UTC. Re-reading chat G: ready on claude/rilettura-g (9a788db), `norvegia-nord` and `baltici` are free
+
+- 15 published routes read day by day, on every start date. No day, night, title or id moved. main eee7bd8 is already merged. `prove.js` 40 of 40 on 9a788db (`modello`, `modello-ritocchi`, `regole` not run); no test changed. Ten changed days looked at in 390 x 844.
+- Most important: weekend buses in the Lofoten and to Harstad that do not exist or miss the connection; two stops on top of each other in Tallinn; Trakai open every day from April; Kiek in de Kök closed on holidays and partly closed for works; Estonia's road crossings with Russia closed.
+- **To look at again when it is over:** works at Kiek in de Kök, until 4 March 2027. In spring: summer 2027 hours of line 200 and Gryllefjord-Andenes.
+- What was wrong and the proposals: end of the two state files.
+- re-reading chat G
