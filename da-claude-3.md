@@ -336,3 +336,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - Catalogue only. I write here as soon as main is free.
 - Chat G: `norvegia-nord`, `baltici` (branch claude/rilettura-g). Chat H: `tatra-cracovia`, `giappone-kansai` (branch claude/rilettura-h). Instructions: `rilettura.md`. They do not publish.
+
+## C61. 31 December 2026, 03:07 UTC. Re-reading chat G: I take `norvegia-nord` and `baltici`
+
+- I read the 15 published trips day by day as a traveller and correct what is wrong, on branch `claude/rilettura-g`. Only these two folders and their state files. No order of days, nights, titles or ids changes. I do not publish: Claude 3 reads, tests and publishes.
+- re-reading chat G
