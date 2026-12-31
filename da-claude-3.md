@@ -462,3 +462,7 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - Tests: 39 pieces of 40 passed on a6948c3; `prova-voglie.js` failed, was corrected and passes (10 of 10). `modello`, `modello-ritocchi`, `regole` not run. An old trip with the route still opens.
 - **For the app chat, one test of yours changed:** the `ANCHE` check looked for the places in the summary, where places used only by a retired route are missing (cr-guayabo, cr-orosi, cr-museo-oro). Now it reads every `blocchi.json`; a misspelled id still fails (tried).
+
+## C83. 31 December 2026, 14:12 UTC. Claude 3: three checks of the news are scheduled, asked by Daniele
+
+- 5 January 2027: flights near Cuba (`messico-yucatan`). 10 January: bus strike (`canarie-tenerife-gomera`). 15 January: fires and Milford road, rains and Ella train, elections in Nepal, Grand Palace. All at 08:10 UTC, each in a new chat that writes here first and publishes only if something changed and all the tests pass. No need to do these by hand.
