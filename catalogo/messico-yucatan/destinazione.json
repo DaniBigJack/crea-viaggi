@@ -82,10 +82,12 @@
     -86.8769
    ],
    "before_min": 180,
-   "to_town": "Puerto Morelos è a circa 20 minuti: ci si va con un taxi dell'aeroporto, pagato prima al banco ufficiale, o con un trasferimento privato. In autobus si passa da Cancún: l'ADO porta alla stazione del centro in 45-65 minuti, poi si prende un autobus di seconda classe per Playa del Carmen e si chiede di scendere a Puerto Morelos.",
+   "to_town": "Per il centro di Cancún c'è l'autobus ADO, 45-65 minuti fino alla stazione. Puerto Morelos è a circa 20 minuti: ci si va con un taxi dell'aeroporto o con un trasferimento privato. Alcuni autobus ADO fermano anche lì, circa sei al giorno, ma sulla strada statale, a circa 3 km dal mare: poi serve un taxi. In aeroporto il taxi si paga prima, al banco ufficiale.",
    "sources": [
     "https://caribemexicano.travel/destinos/puerto-morelos",
     "https://en.wikivoyage.org/wiki/Puerto_Morelos",
+    "https://visit-caribbean.com/cancun-airport-to-puerto-morelos/",
+    "https://mexicanote.com/estados/quintana-roo/cancun/aeropuerto-al-centro/",
     "https://international.ado.com.mx/ado-bus/cancun-airport-to-valladolid",
     "https://www.viaggiaresicuri.it/schede_paese/pdf/MEX.pdf",
     "https://www.gov.uk/foreign-travel-advice/mexico/safety-and-security"
@@ -114,6 +116,7 @@
     "car": {"eur": 51, "sources": ["https://www.cestujlevne.com/pruvodce/mexiko/yucatan/pujceni-auta", "https://thetraveler.org/yucatan-peninsula-road-trip-guide-cenotes-ruins-beaches/", "https://www.machupicchu.org/2-weeks-in-yucatan-2026-ultimate-road-trip-itinerary-through-ruins-cenotes-beaches.htm"], "checked_at": "2026-12-24"},
     "car_big": {"eur": 72, "sources": ["https://www.cestujlevne.com/pruvodce/mexiko/yucatan/pujceni-auta", "https://www.machupicchu.org/2-weeks-in-yucatan-2026-ultimate-road-trip-itinerary-through-ruins-cenotes-beaches.htm"], "checked_at": "2026-12-24"},
     "fuel": {"eur": 1.19, "sources": ["https://www.poresto.com/quintana-roo/2026/8/4/quintana-roo-continua-con-gasolina-y-diesel-entre-los-mas-caros-de-mexico.html"], "checked_at": "2026-12-24"},
+    "local": {"eur":3,"sources":["https://isla-mujeres.net/getting-to-isla-mujeres/","https://travelbuddy.mx/how-to-get-to-isla-mujeres-from-cancun-airport-2026-3-ways-compared/"],"checked_at":"2026-12-30"},
     "food": {"eur": 36, "sources": ["https://www.machupicchu.org/2-weeks-in-yucatan-2026-ultimate-road-trip-itinerary-through-ruins-cenotes-beaches.htm", "https://www.voyagemexique.info/en/yucatan-travel-budget/"], "checked_at": "2026-12-24"},
     "bed": {"eur": [43, 62], "sources": ["https://www.machupicchu.org/2-weeks-in-yucatan-2026-ultimate-road-trip-itinerary-through-ruins-cenotes-beaches.htm", "https://www.voyagemexique.info/en/yucatan-travel-budget/"], "checked_at": "2026-12-24"}
   },
@@ -376,6 +379,45 @@
     ],
     "checked_at": "2026-12-24"
    }
+  },
+  {
+   "id": "cancun",
+   "name": "Cancún",
+   "ll": [
+    21.1619,
+    -86.8515
+   ],
+   "bed": {
+    "eur": [
+     75,
+     100
+    ],
+    "sources": [
+     "https://hotelierschoice.com/guides/cancun/downtown/",
+     "https://lesdeuxpiedsdehors.com/en/where-to-stay/mexico/cancun/downtown/"
+    ],
+    "checked_at": "2026-12-30"
+   },
+   "sleep": {
+    "area": "In centro, tra la stazione degli autobus ADO e il Parque de las Palapas",
+    "why": "L'autobus dell'aeroporto arriva qui, si cena a piedi e il molo per Isla Mujeres è a 10-15 minuti di taxi. Costa meno della zona dei grandi alberghi sulla spiaggia.",
+    "avoid": "La sera non si ferma un taxi per strada: lo si fa chiamare dall'albergo o dal ristorante.",
+    "parking": null,
+    "busy": [
+     12,
+     1,
+     2,
+     3,
+     4
+    ],
+    "search": "Cancún centro, Quintana Roo, Messico",
+    "sources": [
+     "https://caribemexicano.travel/destinos/cancun",
+     "https://hotelierschoice.com/guides/cancun/downtown/",
+     "https://www.viaggiaresicuri.it/schede_paese/pdf/MEX.pdf"
+    ],
+    "checked_at": "2026-12-30"
+   }
   }
  ],
  "hubs": [
@@ -435,6 +477,18 @@
   "checked_at": "2026-12-24"
  },
  "periods": [
+  { "name": "Voli in ritardo", "from": "2026-12-31", "to": "2027-01-15",
+   "text": "Per l'azione militare degli Stati Uniti a Cuba, fino al 4 gennaio si consiglia alle compagnie europee di non volare nel cielo di Cuba. Il 30 dicembre a Cancún c'erano 68 voli in ritardo. La situazione può cambiare: si chiede alla compagnia prima di partire, all'andata e al ritorno.",
+   "sources": ["https://www.air-journal.fr/en/2026-12-29-us-strikes-on-cuba-the-faa-has-banned-flights-over-the-island-whilst-easa-recommends-avoiding-the-area-until-4-january-5285972.html", "https://noticaribe.com.mx/2026/12/30/suspendidos-vuelos-a-la-habana-restricciones-aereas-por-conflicto-entre-eu-y-cuba-mantienen-demoras-y-cancelaciones-en-cancun/", "https://www.gov.uk/foreign-travel-advice/cuba"], "checked_at": "2026-12-31" },
+  { "name": "Pellegrini sulle strade", "from": "12-01", "to": "12-12",
+   "text": "Per la festa della Madonna di Guadalupe, il 12 dicembre, migliaia di persone vanno ai santuari di corsa o in bicicletta lungo le strade, anche con bambini. Chi guida rallenta, lascia spazio e non sorpassa i gruppi.",
+   "sources": ["https://elmomentoyucatan.mx/piden-precaucion-ante-paso-de-antorchistas-en-carreteras-de-yucatan/", "https://www.yucatan.com.mx/merida/2026/12/01/prevencion-antorchista-en-merida-recomendaciones-viales-para-fieles-y-automovilistas.html"], "checked_at": "2026-12-31" },
+  { "name": "Carnevale di Mérida", "from": "2027-02-03", "to": "2027-02-10", "bases": ["merida"],
+   "text": "La festa è a Xmatkuil, alla periferia della città: ingresso e parcheggio sono gratis, e ci sono autobus gratuiti da diversi punti di Mérida.",
+   "sources": ["https://www.poresto.com/yucatan/merida/2026/11/11/cecilia-patron-presenta-oceano-tematica-carnaval-merida.html"], "checked_at": "2026-12-31" },
+  { "name": "Equinozio a Chichén Itzá", "from": "2027-03-20", "to": "2027-03-21", "bases": ["valladolid"],
+   "text": "Moltissima gente va a Chichén Itzá per il serpente d'ombra del pomeriggio. Nel 2026, in uno di quei giorni, il sito apriva alle 9 invece che alle 8: qualche giorno prima si guarda l'avviso dell'INAH. Chi vuole calma va a Ek Balam.",
+   "sources": ["https://www.poresto.com/yucatan/2026/3/13/gobierno-de-mexico-y-de-yucatan-colaboraran-en-el-operativo-equinoccio-de-primavera-en-chichen-itza.html"], "checked_at": "2026-12-31" },
   { "name": "Natale e Capodanno", "from": "12-21", "to": "01-05",
    "text": "Le scuole messicane sono chiuse all'incirca in questi giorni, e sulla costa c'è molta gente. Si prenota molto prima.",
    "sources": ["https://www.gob.mx/sep/prensa/boletin-235-publica-sep-calendario-escolar-2026-2027-para-educacion-basica-y-normal?idiom=es"], "checked_at": "2026-12-25" },
@@ -443,6 +497,14 @@
    "sources": ["https://www.gob.mx/sep/prensa/boletin-235-publica-sep-calendario-escolar-2026-2027-para-educacion-basica-y-normal?idiom=es", "https://en.wikipedia.org/wiki/List_of_dates_for_Easter"], "checked_at": "2026-12-25" }
  ],
  "good_to_know": [
+  {
+   "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+   "text": "Con ragazzi sotto i 18 anni si porta l'atto di nascita con i nomi dei genitori, meglio plurilingue: dal 14 novembre 2026 alberghi e agenzie devono controllare la parentela, e senza documenti possono rifiutare la camera. Se manca un genitore serve anche il suo consenso con la firma autenticata. Prima di partire si chiede all'albergo che cosa vuole vedere."
+  },
+  {
+   "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+   "text": "Con piogge molto forti o un uragano vicino le rovine possono chiudere tutte insieme, anche per qualche giorno: l'avviso esce sul sito dell'INAH."
+  },
   {
    "months": [
     12,
@@ -644,9 +706,9 @@
  ],
  "entry": {
   "documents": "Serve il passaporto, valido ancora almeno sei mesi dall'arrivo. Il controllo può chiedere la prenotazione dell'alloggio, il volo d'uscita e i mezzi per il soggiorno: si tengono a portata di mano. Con uno scalo negli Stati Uniti serve l'ESTA, anche solo per il transito; con uno scalo in Canada si controlla se serve l'eTA. Le sigarette elettroniche e le ricariche non si possono portare.",
-  "visa": "Non serve per turismo fino a 180 giorni, ma i giorni li decide il controllo: si legge subito il timbro o il biglietto dei varchi elettronici e lo si conserva fino all'uscita. Il Quintana Roo chiede anche la tassa Visitax, circa 15-21 dollari a persona: spesso la raccoglie l'albergo, altrimenti si paga sul sito ufficiale. La ricevuta si tiene: può essere chiesta in aeroporto alla partenza.",
+  "visa": "Non serve per turismo fino a 180 giorni, ma i giorni li decide il controllo: si legge subito il timbro o il biglietto dei varchi elettronici e lo si conserva fino all'uscita. Il Quintana Roo chiede anche la tassa Visitax, circa 21 dollari a persona, bambini compresi: si paga prima di partire, solo in rete, sul sito ufficiale visitax.gob.mx. La ricevuta si tiene: può essere chiesta in aeroporto alla partenza.",
   "health": "Nessuna vaccinazione obbligatoria. Ci sono dengue in forte aumento, chikungunya e Zika: ci si protegge dalle zanzare. Non si beve l'acqua del rubinetto, si evitano ghiaccio e cibo di strada. Le cure private costano moltissimo: serve un'assicurazione con spese mediche e rimpatrio.",
-  "safety": "A Cancún, Playa del Carmen e Tulum sono frequenti i furti di soldi e documenti. Si usano solo taxi dell'aeroporto, dell'albergo o delle stazioni ufficiali. In auto si viaggia solo di giorno, sulle strade principali. In mare ci sono correnti forti e spiagge senza bagnini. In lagune e mangrovie vivono coccodrilli: si nuota solo dove è permesso e non si cammina sulla riva. L'uso di droga è reato.",
+  "safety": "A Cancún, Playa del Carmen e Tulum sono frequenti i furti di soldi e documenti: la Farnesina raccomanda di uscire il meno possibile dall'albergo. Solo taxi dell'aeroporto, dell'albergo o delle stazioni ufficiali. In auto solo di giorno, sulle strade principali. In mare ci sono correnti forti e spiagge senza bagnini. In lagune e mangrovie vivono coccodrilli: si nuota solo dove è permesso. L'uso di droga è reato.",
   "sources": [
    "https://www.viaggiaresicuri.it/schede_paese/pdf/MEX.pdf",
    "https://www.gov.uk/foreign-travel-advice/mexico/entry-requirements",
@@ -656,7 +718,7 @@
    "https://www.cbp.gov/travel/international-visitors/esta/frequently-asked-questions-about-visa-waiver-program-vwp-and-electronic-system-travel",
    "https://www.viaggiaresicuri.it/schede_paese/pdf/CAN.pdf"
   ],
-  "checked_at": "2026-12-24",
+  "checked_at": "2026-12-31",
   "border": true
  },
  "driving": {

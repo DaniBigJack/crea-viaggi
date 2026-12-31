@@ -99,7 +99,7 @@
        "at": "19:30"
       }
      ],
-     "plan_b": "La mattina è libera, per la spiaggia. Chi arriva stanco cena vicino all'albergo: Chinatown c'è anche l'ultima sera."
+     "plan_b": "La mattina è libera, per la spiaggia. Se il treno è pieno ne parte uno lento, senza prenotazione, alle 14:56 (15:12 dal 15 marzo 2027): arriva a Hua Lamphong la sera. Chi arriva stanco cena vicino all'albergo: Chinatown c'è anche l'ultima sera."
     },
     {
      "title": "Il treno lento per Ayutthaya",
@@ -115,7 +115,7 @@
        "at": "15:00"
       }
      ],
-     "plan_b": "Se si perde il treno ce ne sono altri alle 11:15 e alle 12:00. Con pioggia si aspetta: di solito passa in fretta."
+     "plan_b": "Se si perde il treno ce ne sono altri alle 11:15 e alle 12:00. Con pioggia si aspetta: di solito passa in fretta. A marzo il pomeriggio arriva a 35 gradi: si comincia verso le 16, il tempio chiude alle 18."
     },
     {
      "title": "Tre torri e ritorno in città",
@@ -307,7 +307,7 @@
        "at": "15:00"
       }
      ],
-     "plan_b": "Se si perde il treno ce ne sono altri alle 11:15 e alle 12:00."
+     "plan_b": "Se si perde il treno ce ne sono altri alle 11:15 e alle 12:00. A marzo il pomeriggio arriva a 35 gradi: si comincia verso le 16, il tempio chiude alle 18."
     },
     {
      "title": "Torri di mattoni e uno stagno",
@@ -643,7 +643,7 @@
        "at": "12:30"
       }
      ],
-     "plan_b": "Dopo il volo lungo si va piano: due visite, e il pomeriggio libero. Con pioggia si resta al coperto nel Wat Pho."
+     "plan_b": "Dopo il volo lungo si va piano: due visite, e il pomeriggio libero. Se il Grande Palazzo è chiuso per una cerimonia, si scambia con un altro giorno a Bangkok: i biglietti si vendono dalle 8:30 alle 15:30. Con pioggia si resta al coperto nel Wat Pho."
     },
     {
      "title": "Il tempio sul fiume e la notte in treno",
@@ -663,7 +663,7 @@
        ]
       }
      ],
-     "plan_b": "Le valigie restano in albergo fino al pomeriggio: verso le 17:30 si va alla stazione nuova, che è a circa 50 minuti. Se le cuccette sono finite ci sono altri treni alle 18:50 e dopo le 20.",
+     "plan_b": "Le valigie restano in albergo fino al pomeriggio: verso le 17:30 si va alla stazione nuova, che è a circa 50 minuti. Se le cuccette sono finite ci sono altri treni alle 18:50 e dopo le 20. A dicembre e gennaio le alluvioni possono fermare i treni del sud: il giorno prima si chiede in stazione. Se sono fermi si cambia meta: Hua Hin, sul mare, è a quattro ore, e si chiede se il treno ci arriva.",
      "keep": "Il treno di notte è prenotato per questa sera.",
      "waiting": [
       "th-jim-thompson"
@@ -1124,7 +1124,7 @@
        "at": "12:30"
       }
      ],
-     "plan_b": "Dopo il volo lungo si va piano: due visite, e il pomeriggio libero. Con pioggia si resta al coperto nel Wat Pho."
+     "plan_b": "Dopo il volo lungo si va piano: due visite, e il pomeriggio libero. Se il Grande Palazzo è chiuso per una cerimonia, si scambia con un altro giorno a Bangkok: i biglietti si vendono dalle 8:30 alle 15:30. Con pioggia si resta al coperto nel Wat Pho."
     },
     {
      "title": "Il ponte sul fiume Kwai",
@@ -1224,7 +1224,7 @@
        ]
       }
      ],
-     "plan_b": "Le valigie restano in albergo fino al pomeriggio: verso le 17:30 si va alla stazione nuova, che è a circa 50 minuti. Se le cuccette sono finite ci sono altri treni alle 18:50 e dopo le 20.",
+     "plan_b": "Le valigie restano in albergo fino al pomeriggio: verso le 17:30 si va alla stazione nuova, che è a circa 50 minuti. Se le cuccette sono finite ci sono altri treni alle 18:50 e dopo le 20. A dicembre e gennaio le alluvioni possono fermare i treni del sud: il giorno prima si chiede in stazione. Se sono fermi si cambia meta: Hua Hin, sul mare, è a quattro ore, e si chiede se il treno ci arriva.",
      "keep": "Il treno di notte è prenotato per questa sera."
     },
     {
@@ -1415,7 +1415,7 @@
        "at": "15:30"
       }
      ],
-     "plan_b": "Con pioggia o troppo caldo si resta al coperto nel Wat Pho e si rimanda il Wat Arun: lo si guarda dalla riva, illuminato. Se il Grande Palazzo è chiuso per una cerimonia, si scambia con un altro giorno a Bangkok."
+     "plan_b": "Con pioggia o troppo caldo si resta al coperto nel Wat Pho e si rimanda il Wat Arun: lo si guarda dalla riva, illuminato. Se il Grande Palazzo è chiuso per una cerimonia si comincia dal Wat Pho, e il palazzo si prova l'ultima mattina alle 8:30, se il volo è di sera."
     },
     {
      "title": "La testa tra le radici",
@@ -1431,7 +1431,7 @@
        "at": "15:00"
       }
      ],
-     "plan_b": "Se si perde il treno ce ne sono altri alle 11:15 e alle 12:00."
+     "plan_b": "Se si perde il treno ce ne sono altri alle 11:15 e alle 12:00. A marzo il pomeriggio arriva a 35 gradi: si comincia verso le 16, il tempio chiude alle 18."
     },
     {
      "title": "Tre torri, un treno e Chinatown",
@@ -1682,7 +1682,7 @@
      "title": "La testa tra le radici",
      "art": "thradici",
      "base": "ayutthaya",
-     "plan_b": "Se si perde il treno ce ne sono altri alle 11:15 e alle 12:00.",
+     "plan_b": "Se si perde il treno ce ne sono altri alle 11:15 e alle 12:00. A marzo il pomeriggio arriva a 35 gradi: si comincia verso le 16, il tempio chiude alle 18.",
      "stops": [
       {
        "link": "th-treno-ayutthaya",
@@ -1838,7 +1838,7 @@
      "art": "thtramonto",
      "base": "bangkok",
      "kind": "transfer",
-     "plan_b": "Se il treno è pieno c'è quello lento, senza prenotazione: l'ora si chiede in stazione il giorno prima. La mattina è libera, per la spiaggia.",
+     "plan_b": "Se il treno è pieno ne parte uno lento, senza prenotazione, alle 14:56 (15:12 dal 15 marzo 2027): arriva a Hua Lamphong la sera. L'ora si controlla in stazione il giorno prima. La mattina è libera, per la spiaggia.",
      "stops": [
       {
        "link": "th-treno-hua-hin",

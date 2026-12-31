@@ -242,3 +242,21 @@ Corrected, the most serious first:
 
 - `pl-wieliczka` 09:00-14:00: the official page of the Tourist Route, read on 29 December 2026, says "open from 09:00 am to 05:00 pm". The visit with the museum is 3 hours. Another official page says that the hours depend on the day: the ticket decides. The trips go at 10:00.
 - **Left empty:** `pl-sukiennice` (each stall has its own hours; search results say 10-18 or 10-20) and `pl-sant-adalberto` (krakow.travel, read again: only the museum below, June to September, Monday to Saturday 10-16).
+
+## Read again as a traveller, 31 December 2026
+
+All 12 routes, day by day, computed with the code of the app on every start date from January 2027. No day, night, title or id moved.
+
+**Corrected**
+- **Salt mine: closed also on 1 January, Easter Sunday, 1 November and 24 December** (we had only 25 December). Source: the mine's own visiting rules, in force since 1 January 2026, PDF on api.kopalnia.pl. The app now swaps two days, or says that it is not possible. The texts of Christmas, New Year, Easter and 1 November say it too. **To read again with the rules of 2027.**
+- 24 December is a public holiday since 2025 (pit.pl): shops shut for three days. Now said, with a line the day before. The same line for the May bridge: in 2027 the 2nd is a Sunday, three days without shops. New period: Corpus Christi, 27 May 2027.
+- Funicular to Hrebienok: in June 8:00-18:30, not from 7:00 (timetable of the operator for 2026, vt.sk, PDF).
+- Strążyska: the visit starts by 11:00 (was 13:00), because the storms of June and July come around midday and there is an hour of road to walk back. Our choice.
+- `pl-zakopane-valle`, day 3: the plan B spoke of seeing the Strążyska "again", but this trip never goes there.
+- Walls: ticket 22 zloty, like the Barbican (it said 18).
+
+**Looked at, right as it is:** nothing ends in the dark but squares, the train and a church; winter trips stay off the trails and end before April; October trips end before the rafts stop; returns from the valleys; nights before the flight. **Slovak trails above the huts:** the closing now ends on 31 May, not 15 June (teraz.sk, 31 May 2026); our loop is below the huts and starts in June. The stretch Hrebienok-Rainerova chata, shut since 2023, is open again since 1 August 2026 (TASR, seen in a search). A page about a damaged funicular is of April 2022: not used. Auschwitz is in no route.
+
+**Not read:** the mine's page with the hours of each day; krakow.pl (refused by the network); maintenance days of the funicular in 2027 (the page of the operator answers 404).
+
+**Proposal:** a date for the Polish winter school holidays when an official page opens.

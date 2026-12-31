@@ -23,6 +23,7 @@
    "difficulty": 1,
    "wild": 1,
    "cost_eur": 0,
+   "car_free": true,
    "optional": false,
    "weather": false,
    "open": "any",
@@ -140,8 +141,8 @@
    "duration_h": 1,
    "difficulty": 1,
    "wild": 1,
-   "cost_eur": 3,
-   "cost_note": "60 pesos (2024).",
+   "cost_eur": 7,
+   "cost_note": "150 pesos gli adulti, 75 i bambini (2026).",
    "optional": false,
    "weather": false,
    "open": [
@@ -155,9 +156,10 @@
    "photo": "zaci",
    "level": "researched",
    "sources": [
-    "https://en.wikivoyage.org/wiki/Valladolid_(Mexico)"
+    "https://en.wikivoyage.org/wiki/Valladolid_(Mexico)",
+    "https://yucatan.guide/es/posts/cenote-zaci-guide/"
    ],
-   "checked_at": "2026-12-24"
+   "checked_at": "2026-12-31"
   },
   {
    "id": "mx-chichen-itza",
@@ -181,12 +183,12 @@
    "difficulty": 1,
    "wild": 1,
    "cost_eur": 33,
-   "cost_note": "Due biglietti: 105 pesos all'INAH e 592 allo Stato dello Yucatán (dicembre 2026). Cambiano ogni gennaio. La domenica chi vive in Messico non paga quello dell'INAH: c'è più gente.",
+   "cost_note": "Due biglietti: 105 pesos all'INAH e 592 allo Stato dello Yucatán (dicembre 2026). Quelli del 2027 non sono ancora usciti. La domenica chi vive in Messico non paga quello dell'INAH: c'è più gente.",
    "optional": false,
    "weather": false,
    "open": [
     "08:00",
-    "14:00"
+    "13:00"
    ],
    "text": "Fu la capitale di un vasto territorio. La piramide di Kukulkán è costruita sul sole: agli equinozi le ombre scendono lungo la scala come un serpente. Ci sono anche il grande campo del gioco della palla, il tempio dei Guerrieri e l'osservatorio.",
    "warning": "Dal 2006 non si sale sulle piramidi. Poca ombra: cappello e acqua, e meglio andare all'apertura.",
@@ -199,7 +201,7 @@
     "https://en.wikivoyage.org/wiki/Chichen_Itza",
     "https://www.yucatan.com.mx/merida/2026/01/02/tarifas-en-zonas-arqueologicas-de-yucatan-en-2026-hasta-691-por-persona.html"
    ],
-   "checked_at": "2026-12-24"
+   "checked_at": "2026-12-31"
   },
   {
    "id": "mx-ek-balam",
@@ -222,8 +224,8 @@
    "duration_h": 2.5,
    "difficulty": 2,
    "wild": 2,
-   "cost_eur": 32,
-   "cost_note": "210 pesos all'INAH e 481 allo Stato dello Yucatán (2026). Il parcheggio costa 100 pesos per auto.",
+   "cost_eur": 33,
+   "cost_note": "215 pesos all'INAH (2027) e 481 allo Stato dello Yucatán (2026). Il parcheggio costa 100 pesos per auto.",
    "optional": false,
    "weather": false,
    "open": [
@@ -242,7 +244,7 @@
     "https://yucatantoday.com/en/blog/ek-balam",
     "https://yucatan.travel/experiencia/087-el-reino-de-ek-balam"
    ],
-   "checked_at": "2026-12-24"
+   "checked_at": "2026-12-31"
   },
   {
    "id": "mx-rio-lagartos",
@@ -345,6 +347,7 @@
    "difficulty": 1,
    "wild": 1,
    "cost_eur": 0,
+   "car_free": true,
    "optional": false,
    "weather": false,
    "open": "any",
@@ -380,8 +383,9 @@
    "duration_h": 2,
    "difficulty": 1,
    "wild": 1,
-   "cost_eur": 3,
-   "cost_note": "65 pesos il museo.",
+   "cost_eur": 10,
+   "cost_note": "215 pesos il museo per gli stranieri (2027). Il viale è libero.",
+   "car_free": true,
    "optional": true,
    "alternative": "Passeggiare solo lungo il viale, che è libero.",
    "weather": false,
@@ -400,9 +404,10 @@
    "sources": [
     "https://yucatan.travel/experiencia/140-museo-regional-de-antropologia-de-yucatan-palacio-canton",
     "https://yucatantoday.com/en/blog/the-henequen-mansions-of-paseo-de-montejo",
-    "https://en.wikivoyage.org/wiki/M%C3%A9rida_(Yucat%C3%A1n)"
+    "https://en.wikivoyage.org/wiki/M%C3%A9rida_(Yucat%C3%A1n)",
+    "https://www.inah.gob.mx/museos/museo-regional-de-antropologia-de-yucatan-palacio-canton"
    ],
-   "checked_at": "2026-12-24"
+   "checked_at": "2026-12-31"
   },
   {
    "id": "mx-celestun",
@@ -464,8 +469,8 @@
    "duration_h": 3,
    "difficulty": 1,
    "wild": 2,
-   "cost_eur": 9,
-   "cost_note": "200 pesos gli adulti, 150 i bambini, con quattro cenote.",
+   "cost_eur": 21,
+   "cost_note": "Da 250 a 450 pesos gli adulti secondo le pagine (2026): qui si conta il prezzo più alto. Il giubbotto è compreso.",
    "optional": false,
    "weather": false,
    "open": [
@@ -479,9 +484,11 @@
    "photo": "homun",
    "level": "researched",
    "sources": [
-    "https://yucatantoday.com/en/blog/the-ultimate-guide-to-visit-the-cenotes-in-homun-yucatan"
+    "https://yucatantoday.com/en/blog/the-ultimate-guide-to-visit-the-cenotes-in-homun-yucatan",
+    "https://meridaexperiences.com/guia-mejores-cenotes-yucatan/",
+    "https://www.casaloltun.com/goto/cenotes-santa-barbara"
    ],
-   "checked_at": "2026-12-24"
+   "checked_at": "2026-12-31"
   },
   {
    "id": "mx-mayapan",
@@ -513,16 +520,19 @@
     "08:00",
     "15:00"
    ],
+   "closed_dates": ["2026-12-31/2027-03-31", "2027-04-01/2027-06-30", "2027-07-01/2027-09-30", "2027-10-01/2027-12-31"],
    "text": "L'ultima grande capitale dei Maya, tra il 1200 e il 1450: dentro le mura c'erano circa 4.000 edifici e 12.000 abitanti. La piramide principale copia quella di Chichén Itzá, ma qui i visitatori sono pochi.",
-   "warning": "Poca ombra: cappello e acqua, e meglio andare all'apertura.",
+   "warning": "È chiusa dal 2024 per una lite tra l'INAH e il paese vicino, senza una data di riapertura. Il sito dell'INAH la dà ancora aperta: ci si va solo se un giornale locale dice che ha riaperto.",
    "art": "piramide",
    "photo": "mayapan",
    "level": "researched",
    "sources": [
     "https://www.inah.gob.mx/zonas/zona-arqueologica-de-mayapan",
-    "https://yucatantoday.com/en/blog/the-importance-of-mayapan"
+    "https://yucatantoday.com/en/blog/the-importance-of-mayapan",
+    "https://www.poresto.com/yucatan/2026/6/29/mayapan-loltun-y-balankanche-acumulan-anos-cerrados-por-conflictos-agrarios-y-secuelas-de-huracanes.html",
+    "https://www.yucatan.com.mx/merida/2026/09/02/con-el-cierre-de-sitios-turisticos-todos-pierden.html"
    ],
-   "checked_at": "2026-12-24"
+   "checked_at": "2026-12-31"
   },
   {
    "id": "mx-uxmal",
@@ -551,10 +561,10 @@
    "weather": false,
    "open": [
     "08:00",
-    "13:30"
+    "13:00"
    ],
    "text": "La più bella delle città maya in stile Puuc: facciate intere di pietre intagliate a greche e maschere di Chac, il dio della pioggia. La Piramide dell'Indovino è alta 35 metri: secondo la leggenda fu costruita in una notte. Il palazzo del Governatore è un mosaico di pietra lunghissimo.",
-   "warning": "Sulla Piramide dell'Indovino non si sale. Poca ombra: cappello e acqua, e meglio andare all'apertura.",
+   "warning": "Chiude alle 16, prima delle altre rovine. Sulla Piramide dell'Indovino non si sale. Poca ombra: cappello e acqua, e meglio andare all'apertura.",
    "chapter": "uxmal",
    "art": "piramide",
    "photo": "uxmal",
@@ -564,7 +574,7 @@
     "https://www.yucatan.com.mx/merida/2026/01/02/tarifas-en-zonas-arqueologicas-de-yucatan-en-2026-hasta-691-por-persona.html",
     "https://en.wikivoyage.org/wiki/Uxmal"
    ],
-   "checked_at": "2026-12-24"
+   "checked_at": "2026-12-31"
   },
   {
    "id": "mx-kabah",
@@ -588,7 +598,7 @@
    "difficulty": 1,
    "wild": 2,
    "cost_eur": 30,
-   "cost_note": "155 pesos all'INAH e 481 allo Stato dello Yucatán (2026).",
+   "cost_note": "165 pesos all'INAH (2027) e 481 allo Stato dello Yucatán (2026).",
    "optional": true,
    "alternative": "Restare più a lungo a Uxmal, che ha lo stesso stile.",
    "weather": false,
@@ -607,7 +617,7 @@
     "https://www.yucatan.com.mx/merida/2026/01/02/tarifas-en-zonas-arqueologicas-de-yucatan-en-2026-hasta-691-por-persona.html",
     "https://yucatantoday.com/en/blog/kabah-maya-archaeological-site-yucatan"
    ],
-   "checked_at": "2026-12-24"
+   "checked_at": "2026-12-31"
   },
   {
    "id": "mx-sayil",
@@ -708,7 +718,7 @@
    "difficulty": 2,
    "wild": 3,
    "cost_eur": 10,
-   "cost_note": "210 pesos all'INAH (2026).",
+   "cost_note": "215 pesos all'INAH (2027).",
    "optional": false,
    "weather": false,
    "open": [
@@ -725,7 +735,7 @@
     "https://www.inah.gob.mx/zonas/zona-arqueologica-edzna",
     "https://en.wikivoyage.org/wiki/Campeche"
    ],
-   "checked_at": "2026-12-24"
+   "checked_at": "2026-12-31"
   },
   {
    "id": "mx-calakmul",
@@ -748,13 +758,13 @@
    "duration_h": 4,
    "difficulty": 3,
    "wild": 5,
-   "cost_eur": 20,
-   "cost_note": "210 pesos all'INAH e 225 per la riserva (2026). All'ingresso può esserci anche una quota locale: importo non verificato.",
+   "cost_eur": 21,
+   "cost_note": "215 pesos all'INAH (2027) e 225 per la riserva (2026). All'ingresso può esserci anche una quota locale: importo non verificato.",
    "optional": false,
    "weather": false,
    "open": [
     "08:00",
-    "13:00"
+    "10:30"
    ],
    "text": "La grande rivale di Tikal, sede della dinastia Kaan, sta in fondo a 60 chilometri di strada nella foresta. Dalla cima della Struttura II, quando si può salire, si vede solo un mare di alberi. Sui rami si muovono le scimmie urlatrici e le scimmie ragno.",
    "warning": "Gradini alti e ripidi: all'ingresso si chiede dove si può salire. Lungo la strada ci sono buche e animali: si guida piano e si parte con il pieno, acqua, cibo e repellente. Si lascia il sito entro le 14, per arrivare con la luce.",
@@ -767,7 +777,7 @@
     "https://descubreanp.conanp.gob.mx/es/conanp/ANP?suri=20",
     "https://en.wikivoyage.org/wiki/Calakmul"
    ],
-   "checked_at": "2026-12-24"
+   "checked_at": "2026-12-31"
   },
   {
    "id": "mx-becan",
@@ -790,8 +800,8 @@
    "duration_h": 1.5,
    "difficulty": 2,
    "wild": 2,
-   "cost_eur": 7,
-   "cost_note": "155 pesos all'INAH (2026).",
+   "cost_eur": 8,
+   "cost_note": "165 pesos all'INAH (2027).",
    "optional": false,
    "weather": false,
    "open": [
@@ -808,7 +818,7 @@
     "https://www.inah.gob.mx/zonas/zona-arqueologica-de-becan",
     "https://en.wikivoyage.org/wiki/Xpujil"
    ],
-   "checked_at": "2026-12-24"
+   "checked_at": "2026-12-31"
   },
   {
    "id": "mx-chicanna",
@@ -832,7 +842,7 @@
    "difficulty": 1,
    "wild": 2,
    "cost_eur": 7,
-   "cost_note": "145 pesos all'INAH (2026).",
+   "cost_note": "150 pesos all'INAH (2027).",
    "optional": true,
    "alternative": "Restare più a lungo a Becán, che è vicina.",
    "weather": false,
@@ -848,7 +858,7 @@
     "https://www.inah.gob.mx/zonas/zona-arqueologica-chicanna",
     "https://en.wikivoyage.org/wiki/Xpujil"
    ],
-   "checked_at": "2026-12-24"
+   "checked_at": "2026-12-31"
   },
   {
    "id": "mx-balamku",
@@ -872,7 +882,7 @@
    "difficulty": 1,
    "wild": 3,
    "cost_eur": 7,
-   "cost_note": "145 pesos all'INAH (2026).",
+   "cost_note": "150 pesos all'INAH (2027).",
    "optional": true,
    "alternative": "Tirare dritto e arrivare prima a Conhuás.",
    "weather": false,
@@ -889,7 +899,7 @@
     "https://www.inah.gob.mx/zonas/zona-arqueologica-de-balamku",
     "https://en.wikivoyage.org/wiki/Xpujil"
    ],
-   "checked_at": "2026-12-24"
+   "checked_at": "2026-12-31"
   },
   {
    "id": "mx-kohunlich",
@@ -913,7 +923,7 @@
    "difficulty": 2,
    "wild": 3,
    "cost_eur": 10,
-   "cost_note": "210 pesos all'INAH (2026).",
+   "cost_note": "215 pesos all'INAH (2027).",
    "optional": false,
    "weather": false,
    "open": [
@@ -928,9 +938,10 @@
    "level": "researched",
    "sources": [
     "https://www.inah.gob.mx/zonas/zona-arqueologica-kohunlich",
-    "https://caribemexicano.travel/destinos/bacalar"
+    "https://caribemexicano.travel/destinos/bacalar",
+    "https://www.poresto.com/quintana-roo/2026/12/30/zonas-arqueologicas-museos-quintana-roo-seran-nuevas-tarifas.html"
    ],
-   "checked_at": "2026-12-24"
+   "checked_at": "2026-12-31"
   },
   {
    "id": "mx-dzibanche",
@@ -953,8 +964,8 @@
    "duration_h": 1.5,
    "difficulty": 2,
    "wild": 4,
-   "cost_eur": 7,
-   "cost_note": "155 pesos all'INAH (2026).",
+   "cost_eur": 8,
+   "cost_note": "165 pesos all'INAH (2027).",
    "optional": true,
    "alternative": "Fermarsi solo a Kohunlich e arrivare prima in laguna.",
    "weather": false,
@@ -970,9 +981,10 @@
    "level": "researched",
    "sources": [
     "https://www.inah.gob.mx/zonas/zona-arqueologica-de-dzibanche-kinichna",
-    "https://caribemexicano.travel/destinos/bacalar"
+    "https://caribemexicano.travel/destinos/bacalar",
+    "https://www.poresto.com/quintana-roo/2026/12/30/zonas-arqueologicas-museos-quintana-roo-seran-nuevas-tarifas.html"
    ],
-   "checked_at": "2026-12-24"
+   "checked_at": "2026-12-31"
   },
   {
    "id": "mx-bacalar",
@@ -1034,7 +1046,7 @@
    "difficulty": 1,
    "wild": 1,
    "cost_eur": 13,
-   "cost_note": "265 pesos in tutto per gli stranieri da luglio 2026, circa 13 €: 100 per il Parque del Jaguar, 65 per il parco nazionale e 100 per le rovine. Nel 2027 la parte delle rovine può salire un po'.",
+   "cost_note": "265 pesos in tutto per gli stranieri, circa 13 €: 100 per il Parque del Jaguar, 65 per il parco nazionale e 100 per le rovine. Nel 2027 rovine e parco nazionale non aumentano, e sotto i 18 anni sono gratis. Un giornale scrive 215 per le rovine: si chiede alla cassa.",
    "optional": false,
    "weather": false,
    "open": [
@@ -1047,8 +1059,10 @@
    "art": "tulum",
    "photo": "tulum",
    "level": "researched",
-   "sources": ["https://www.inah.gob.mx/zonas/99-zona-arqueologica-de-tulum", "https://www.yucatan.com.mx/mexico/2026/08/04/zona-arqueologica-de-tulum-tendra-nuevo-precio-de-entrada-estas-son-las-tarifas-2026.html", "https://descubreanp.conanp.gob.mx/es/conanp/ANP?suri=169", "https://en.wikivoyage.org/wiki/Tulum", "https://sidof.segob.gob.mx/notas/docFuente/5793917", "https://www.ejecentral.com.mx/nuestro-eje/plan-tulum-renace-entrada-gratis-al-parque-del-jaguar-y-nuevas-tarifas-para-la-zona-arqueologica?p=62"],
-   "checked_at": "2026-12-26"
+   "sources": ["https://www.inah.gob.mx/zonas/99-zona-arqueologica-de-tulum", "https://www.yucatan.com.mx/mexico/2026/08/04/zona-arqueologica-de-tulum-tendra-nuevo-precio-de-entrada-estas-son-las-tarifas-2026.html", "https://descubreanp.conanp.gob.mx/es/conanp/ANP?suri=169", "https://en.wikivoyage.org/wiki/Tulum", "https://sidof.segob.gob.mx/notas/docFuente/5793917", "https://www.ejecentral.com.mx/nuestro-eje/plan-tulum-renace-entrada-gratis-al-parque-del-jaguar-y-nuevas-tarifas-para-la-zona-arqueologica?p=62",
+    "https://quintafuerza.mx/quintana-roo/tulum/zona-arqueologica-de-tulum-acceso-gratuito-menores-18-anos-2027/",
+    "https://www.poresto.com/quintana-roo/2026/12/30/zonas-arqueologicas-museos-quintana-roo-seran-nuevas-tarifas.html"],
+   "checked_at": "2026-12-31"
   },
   {
    "id": "mx-tulum-spiaggia",
@@ -1110,7 +1124,7 @@
    "difficulty": 2,
    "wild": 2,
    "cost_eur": 10,
-   "cost_note": "210 pesos all'INAH (2026). La bicicletta costa circa 80 pesos (2025).",
+   "cost_note": "215 pesos all'INAH (2027). La bicicletta costa circa 80 pesos (2025).",
    "optional": false,
    "weather": false,
    "open": [
@@ -1130,9 +1144,10 @@
    "level": "researched",
    "sources": [
     "https://www.inah.gob.mx/zonas/515-zona-arqueologica-de-coba",
-    "https://en.wikivoyage.org/wiki/Coba"
+    "https://en.wikivoyage.org/wiki/Coba",
+    "https://www.poresto.com/quintana-roo/2026/12/30/zonas-arqueologicas-museos-quintana-roo-seran-nuevas-tarifas.html"
    ],
-   "checked_at": "2026-12-24"
+   "checked_at": "2026-12-31"
   },
   {
    "id": "mx-muyil",
@@ -1156,7 +1171,7 @@
    "difficulty": 1,
    "wild": 3,
    "cost_eur": 7,
-   "cost_note": "145 pesos all'INAH (2026). La passerella verso la laguna può essere a pagamento.",
+   "cost_note": "150 pesos all'INAH (2027). La passerella verso la laguna può essere a pagamento.",
    "optional": false,
    "weather": false,
    "open": [
@@ -1171,9 +1186,10 @@
    "sources": [
     "https://www.inah.gob.mx/zonas/zona-arqueologica-de-muyil",
     "https://caribemexicano.travel/destinos/maya-kaan",
-    "https://en.wikivoyage.org/wiki/Tulum"
+    "https://en.wikivoyage.org/wiki/Tulum",
+    "https://www.poresto.com/quintana-roo/2026/12/30/zonas-arqueologicas-museos-quintana-roo-seran-nuevas-tarifas.html"
    ],
-   "checked_at": "2026-12-24"
+   "checked_at": "2026-12-31"
   },
   {
    "id": "mx-holbox",
@@ -1245,7 +1261,7 @@
     "16:00"
    ],
    "text": "Vasche di una salina dove l'acqua diventa rosa mentre il sale cristallizza. Il colore è più forte con il sole, pallido con le nuvole. Si visita con il parco turistico, passeggiando tra i bacini.",
-   "warning": "Nelle acque rosa non si entra: è una salina.",
+   "warning": "Nelle acque rosa non si entra: è una salina. Oltre il cancello si passa solo con le guide autorizzate del posto: nell'agosto 2026 dei turisti con un'altra guida sono stati fermati all'ingresso.",
    "chapter": "las-coloradas",
    "art": "fenicottero",
    "photo": "las-coloradas",
@@ -1253,9 +1269,10 @@
    "sources": [
     "https://yucatan.travel/experiencia/035-mar-en-rosa-en-las-coloradas",
     "https://yucatantoday.com/en/blog/las-coloradas-tourist-park",
-    "https://yucatantoday.com/en/blog/las-coloradas"
+    "https://yucatantoday.com/en/blog/las-coloradas",
+    "https://www.poresto.com/yucatan/2026/8/4/enfrentamiento-en-las-coloradas-turistas-alemanes-pagan-mil-300-pesos-de-un-tour-y-les-niegan-el-acceso-a-la-reserva.html"
    ],
-   "checked_at": "2026-12-24"
+   "checked_at": "2026-12-31"
   },
   {
    "id": "mx-celestun-spiaggia",
@@ -1292,6 +1309,101 @@
     "https://en.wikivoyage.org/wiki/Celest%C3%BAn"
    ],
    "checked_at": "2026-12-24"
+  },
+  {
+   "id": "mx-gita-uxmal",
+   "destination": "messico-yucatan",
+   "base": "merida",
+   "name": "Uxmal e Kabah in gita",
+   "category": "maya",
+   "ll": [
+    20.3594,
+    -89.7714
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 9.5,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 127.8,
+   "cost_note": "1.469 pesos la gita con guida, pranzo e museo del cacao (a dicembre 2026 in offerta a 1.175), più i biglietti delle rovine, da pagare in contanti: 604 pesos a Uxmal e fino a 646 a Kabah. Per Kabah la guida ne dice 155: qui si conta il prezzo più alto.",
+   "optional": true,
+   "alternative": "Una giornata lenta a Mérida: il mercato, un caffè sotto i portici e il viale delle ville.",
+   "weather": false,
+   "guide": true,
+   "pickup": true,
+   "book_ahead": true,
+   "open": [
+    "08:00",
+    "08:20"
+   ],
+   "text": "Due città maya della foresta, con guida e furgone. A Uxmal ci sono la Piramide dell'Indovino e palazzi interi di pietre intagliate; a Kabah il tempio delle maschere di Chaac, il dio della pioggia. Dopo il pranzo si visita un museo del cacao tra i giardini. Si sale al Parque Santa Ana o davanti all'hotel Fiesta Americana, tra il centro e il Paseo de Montejo. Si torna verso le 17:30.",
+   "warning": "Poca ombra: cappello e acqua. Sui gradini si sale solo dove è permesso, e non quando sono bagnati. Servono contanti in pesos e il passaporto. Con meno di 3 persone la gita si annulla e i soldi tornano; chi rinuncia a meno di 72 ore dalla partenza li perde.",
+   "chapter": "uxmal",
+   "art": "piramide",
+   "photo": "uxmal",
+   "level": "researched",
+   "sources": [
+    "https://tourenmerida.com/tours/226",
+    "https://tourenmerida.com/terminos-condiciones",
+    "https://www.inah.gob.mx/zonas/110-zona-arqueologica-de-uxmal",
+    "https://www.inah.gob.mx/zonas/zona-arqueologica-de-kabah",
+    "https://www.yucatan.com.mx/merida/2026/01/02/tarifas-en-zonas-arqueologicas-de-yucatan-en-2026-hasta-691-por-persona.html"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "id": "mx-gita-celestun",
+   "destination": "messico-yucatan",
+   "base": "merida",
+   "name": "I fenicotteri di Celestún in gita",
+   "category": "natura",
+   "ll": [
+    20.8581,
+    -90.3838
+   ],
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "duration_h": 9.25,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": 86.6,
+   "cost_note": "1.844 pesos con guida, barca e pranzo (a dicembre 2026 in offerta a 1.475). Le bevande si pagano a parte.",
+   "optional": true,
+   "alternative": "Restare a Mérida, tra la Plaza Grande e il Paseo de Montejo.",
+   "weather": true,
+   "guide": true,
+   "pickup": true,
+   "book_ahead": true,
+   "open": [
+    "08:00",
+    "08:20"
+   ],
+   "text": "Un furgone porta al mare in un'ora e mezza. Poi due ore di barca in un estuario calmo, tra le mangrovie. La maggior parte dei fenicotteri ci passa l'inverno, da novembre a marzo: ad aprile se ne vedono meno. Dopo il pranzo ci sono circa tre ore di spiaggia. Si sale al Parque Santa Ana o davanti all'hotel Fiesta Americana, tra il centro e il Paseo de Montejo. Si torna verso le 17:15.",
+   "warning": "La barca resta lontana dai fenicotteri per non farli scappare. Nella riserva ci sono coccodrilli: ci si bagna solo dove dice la guida. Serve il repellente. Con meno di 3 persone la gita si annulla e i soldi tornano; chi rinuncia a meno di 72 ore dalla partenza li perde.",
+   "chapter": "celestun",
+   "art": "fenicottero",
+   "photo": "celestun",
+   "level": "researched",
+   "sources": [
+    "https://tourenmerida.com/tours/229",
+    "https://tourenmerida.com/terminos-condiciones",
+    "https://yucatantoday.com/en/blog/flamingos-in-yucatan",
+    "https://en.wikivoyage.org/wiki/Celest%C3%BAn"
+   ],
+   "checked_at": "2026-12-30"
   }
  ]
 }

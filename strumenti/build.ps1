@@ -61,6 +61,8 @@ $rows = foreach ($id in (Read-Cat 'indice.json').destinations) {
   $names = @{}; foreach ($a in $d.airports) { $names[$a.code] = $a.name }; foreach ($p in @($d.hubs) + @($d.bases) + $all) { if ($p) { $names[$p.id] = $p.name } }
   $places = [ordered]@{}; foreach ($l in $links) { foreach ($p in $l.from, $l.to) { $places[$p] = $names[$p] } }
   $covers = [ordered]@{}; foreach ($r in $routes) { $covers[$r.photo] = Get-Part $photos.($r.photo) @('author', 'licence', 'licence_url', 'url') }
+  $slept = @($routes | ForEach-Object { $_.days } | ForEach-Object { $_.base } | Where-Object { $_ })
+  $sleep = [ordered]@{}; foreach ($b in $d.bases) { if ($slept -ccontains $b.id) { $sleep[$b.id] = @($b.name, [math]::Round($b.ll[0], 3), [math]::Round($b.ll[1], 3)) } }
   $row = [ordered]@{
     id = $id
     dest = [ordered]@{ name = $d.name; country = $d.country; towns = @($d.bases | ForEach-Object { $_.name }); climate = Get-Part $d.climate @('tmax_c', 'tmin_c') }   # country and towns: racconto.js knows which places a sentence names
@@ -68,10 +70,13 @@ $rows = foreach ($id in (Read-Cat 'indice.json').destinations) {
       $x = Get-Part $_ @('id', 'name', 'photo', 'months', 'difficulty', 'wild', 'vehicle', 'budget_day_eur')
       $x.cost = Get-Cost $_ $d
       if ($_.climate) { $x.climate = Get-Part $_.climate @('tmax_c', 'tmin_c') }
+      $x.beds = @(); $last = $null   # where one sleeps, in order: [place, nights]. The road drawn on every card (Cartina.strada)
+      foreach ($day in $_.days) { if (!$day.base) { continue }; if ($day.base -ceq $last) { $x.beds[-1][1]++ } else { $x.beds += , @($day.base, 1); $last = $day.base } }
       $x.days = @($_.days | ForEach-Object { $y = [ordered]@{ stops = @($_.stops | Where-Object { $_ } | ForEach-Object { Get-Part $_ @('block', 'link', 'back') }) }; if ($_.over_limit) { $y.over_limit = 1 }; $y })
       $x })
     blocks = @($all | Where-Object { $usedB -ccontains $_.id } | ForEach-Object { $x = Get-Part $_ @('id', 'name', 'months', 'difficulty', 'cost_eur', 'optional', 'photo', 'category'); if ($_.walk) { $x.walk = Get-Part $_.walk @('km', 'hours') }; if ($_.alternative) { $x.alternative = 1 }; if ($_.level -ceq 'visited') { $x.visited = 1 }; $x })
     links = @($links | ForEach-Object { Get-Part $_ @('id', 'by', 'from', 'to', 'months', 'cost_eur', 'overnight') })
+    sleep = $sleep
     photos = $covers
     places = $places
   }

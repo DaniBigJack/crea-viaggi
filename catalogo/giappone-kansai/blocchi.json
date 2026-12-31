@@ -1002,16 +1002,17 @@
       "chapter": "amanohashidate",
       "level": "researched",
       "sources": [
+        "https://www.viewland.jp/en/?p=268",
         "https://www.japan-guide.com/e/e3992.html",
         "https://www.japan-guide.com/e/e3991.html"
       ],
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-31",
       "walk": {
         "km": 3,
         "up_m": null,
         "hours": 0.75
       },
-      "warning": "La salita a View Land chiude qualche giorno all'anno per manutenzione. In inverno si ferma alle 17 e i biglietti finiscono mezz'ora prima."
+      "warning": "La salita a View Land chiude qualche giorno all'anno per manutenzione. Dal 21 ottobre al 20 febbraio chiude alle 16:30, poi fino al 20 luglio alle 17: si sale per prima cosa."
     },
     {
       "id": "jp-ine",
@@ -1239,17 +1240,18 @@
       "chapter": "hosshinmon",
       "level": "researched",
       "sources": [
+        "https://www2.tb-kumano.jp/en/transport/pdf/Tanabe-Hongu-Hosshinmon-oji-bus.pdf",
         "https://www.tb-kumano.jp/en/kumano-kodo/nakahechi/tsugizakura-oji-to-kumano-hongu-taisha/hosshinmon-oji-to-kumano-hongu-taisha/",
         "https://www.japan-guide.com/e/e4953.html",
         "https://www.tb-kumano.jp/en/kumano-kodo/tips/"
       ],
-      "checked_at": "2026-12-24",
+      "checked_at": "2026-12-31",
       "walk": {
         "km": 7.5,
         "up_m": 190,
         "hours": 3
       },
-      "warning": "Si parte con il bus da Hongu, 20 minuti: ne passano pochi, l'orario si controlla il giorno prima. Dopo piogge forti il sentiero può essere chiuso. Servono acqua, scarpe con la suola buona e giacca per la pioggia, qui frequente."
+      "warning": "Si parte con il bus da Hongu, un quarto d'ora: 8:20, 9:30, 10:30 e 12:15 (orario del 19 settembre 2026, da ricontrollare il giorno prima). Più tardi non si va: in autunno si finirebbe con il buio. Dopo piogge forti il sentiero può essere chiuso. Servono acqua, scarpe con la suola buona e giacca per la pioggia, qui frequente."
     },
     {
       "id": "jp-yunomine",
@@ -1284,7 +1286,7 @@
       "weather": false,
       "open": [
         "06:00",
-        "19:30"
+        "17:30"
       ],
       "text": "Un villaggio minuscolo in fondo a una valle che fuma. Tsuboyu è una capanna di legno sul torrente, con una vasca per una o due persone: mezz'ora e poi tocca ad altri. I pellegrini si lavavano qui da secoli. In una vasca comune, nell'acqua della sorgente, si cuociono le uova.",
       "photo": "yunomine",
@@ -1292,11 +1294,12 @@
       "chapter": "yunomine",
       "level": "researched",
       "sources": [
+        "https://www2.tb-kumano.jp/en/transport/pdf/Hongu-Kawayu-Yunomine-bus.pdf",
         "https://www.tb-kumano.jp/en/places/yunomine/",
         "https://www.japan-guide.com/e/e4953.html"
       ],
-      "checked_at": "2026-12-24",
-      "warning": "Non si prenota: si prende un numero e si aspetta il proprio turno, nei giorni pieni anche a lungo. Niente costume, sapone o shampoo. Ogni tanto chiude per pulizia."
+      "checked_at": "2026-12-31",
+      "warning": "Non si prenota: si prende un numero e si aspetta il proprio turno, nei giorni pieni anche a lungo. Niente costume, sapone o shampoo. Ogni tanto chiude per pulizia. Chi dorme a Hongu torna con il bus: 17:01, 18:35 e l'ultimo 19:21 (orario del 1° aprile 2026)."
     },
     {
       "id": "jp-nachi",
@@ -1339,11 +1342,12 @@
       "chapter": "nachi",
       "level": "researched",
       "sources": [
+        "https://www2.tb-kumano.jp/en/transport/pdf/Nachi-Kii-Katsuura-bus.pdf",
         "https://www.japan-guide.com/e/e4955.html",
         "https://www.tb-kumano.jp/en/kumano-kodo/nakahechi/daimon-zaka/"
       ],
-      "checked_at": "2026-12-24",
-      "warning": "La salita è tutta a gradini, anche dopo Daimon-zaka: altri 20 minuti fino al santuario. La pagoda apre dalle 9 alle 16, ultimo ingresso alle 15:40."
+      "checked_at": "2026-12-31",
+      "warning": "La salita è tutta a gradini, anche dopo Daimon-zaka: altri 20 minuti fino al santuario. La pagoda apre dalle 9 alle 16, ultimo ingresso alle 15:40. Per tornare a Kii-Katsuura ci sono bus alle 15:42, 16:27 e 17:12; l'ultimo è alle 18:04 (orario del 1° aprile 2026)."
     },
     {
       "id": "jp-parco-castello",

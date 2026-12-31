@@ -112,7 +112,7 @@
           "title": "Bradipi e spiagge chiare",
           "art": "palme",
           "base": "manuel-antonio",
-          "plan_b": "Il parco chiude un giorno alla settimana. Se capita oggi si sta sulla spiaggia pubblica di Espadilla, fuori dal parco, e si anticipa la visita o si sposta la data del viaggio. Il biglietto ha un'ora: se piove si va lo stesso, con il poncho, si cammina nella foresta e le spiagge si lasciano per ultime.",
+          "plan_b": "Il parco chiude un giorno alla settimana. Se capita oggi ci si va ieri: si salta Carara, si parte da Monteverde alle 7 e si prende il biglietto per mezzogiorno, se c'è. Oggi allora si sta sulla spiaggia pubblica di Espadilla, fuori dal parco. Il biglietto ha un'ora: se piove si va lo stesso, con il poncho, si cammina nella foresta e le spiagge si lasciano per ultime.",
           "stops": [
             {
               "block": "cr-manuel-antonio",
@@ -134,6 +134,7 @@
     {
       "id": "cr-caraibi-e-valli-antiche",
       "name": "Caraibi e valli antiche",
+      "retired": true,
       "text": "L'altra Costa Rica: un villaggio senza strade tra i canali, il calypso di Puerto Viejo, una città perduta nella foresta e un vulcano sopra le nuvole. Funziona anche a settembre e ottobre, quando sul Pacifico piove di più.",
       "photo": "canali",
       "months": [
@@ -174,7 +175,7 @@
           "base": "tortuguero",
           "kind": "transfer",
           "drive_h": 3.2,
-          "plan_b": "Tappa di più di tre ore con una pausa a metà: si parte alle 7:30. Se si perde la barca delle 12:30 ce n'è una alle 16:30, che arriva con il buio.",
+          "plan_b": "Tappa di più di tre ore con una pausa a metà: si parte alle 7:30. Se si perde la barca delle 12:30 ce n'è una alle 16:30, che arriva con il buio. Dopo molta pioggia la strada verso i Caraibi può chiudere per una frana: la sera prima si chiede in albergo se è aperta.",
           "stops": [
             {
               "link": "cr-barca-tortuguero",
@@ -375,7 +376,7 @@
             "cr-nauyaca",
             "cr-isla-cano"
           ],
-          "plan_b": "L'ora vera dipende dalla marea: si chiede ieri e si scambiano barca e passeggiata. Se il mare è mosso, niente barca.",
+          "plan_b": "L'ora vera dipende dalla marea: si guarda prima di prenotare la barca, e se serve si scambiano barca e passeggiata. Se il mare è mosso, niente barca.",
           "stops": [
             {
               "block": "cr-marino-ballena",
@@ -391,7 +392,7 @@
           "title": "Le sfere di pietra e la barca per Drake",
           "art": "sfere",
           "base": "drake",
-          "plan_b": "Il lunedì Finca 6 è chiusa: si va dritti a Sierpe. Se si perde la barca delle 11:30 c'è quella delle 16. Con mare grosso si dorme a Sierpe.",
+          "plan_b": "Il lunedì Finca 6 è chiusa: si va dritti a Sierpe. Se si perde la barca delle 11:30 c'è quella delle 16, ma arriva quando fa buio e si sbarca sulla spiaggia: solo con il mare calmo, e avvisando l'alloggio. Se no si dorme a Sierpe e si avvisa la guida del Corcovado.",
           "stops": [
             {
               "block": "cr-sfere",
@@ -403,7 +404,7 @@
             },
             {
               "block": "cr-baia-drake",
-              "at": "15:00"
+              "at": "14:30"
             }
           ]
         },
@@ -425,7 +426,7 @@
           "base": "manuel-antonio",
           "kind": "transfer",
           "drive_h": 2.3,
-          "plan_b": "Se la barca della mattina è piena o il mare è mosso si prende quella delle 14:30, ma allora si dorme a Uvita: non si guida con il buio.",
+          "plan_b": "Se la barca della mattina è piena o il mare è mosso si prende quella delle 14:30, ma allora ci si ferma a Uvita, a meno di un'ora, o a Sierpe se la barca arriva tardi: non si guida con il buio.",
           "stops": [
             {
               "link": "cr-barca-drake",
@@ -438,7 +439,7 @@
           "title": "Bradipi e spiagge chiare",
           "art": "palme",
           "base": "manuel-antonio",
-          "plan_b": "Il parco chiude un giorno alla settimana: se capita oggi si scambia con la spiaggia e si sposta la visita al pomeriggio di ieri o a domani mattina presto. Il biglietto ha un'ora: se piove si va lo stesso, con il poncho, si cammina nella foresta e le spiagge si lasciano per ultime.",
+          "plan_b": "Il parco chiude un giorno alla settimana: se capita oggi si scambia con la spiaggia e si sposta la visita al pomeriggio di ieri o a domani mattina presto, saltando Carara. Il biglietto ha un'ora: se piove si va lo stesso, con il poncho, si cammina nella foresta e le spiagge si lasciano per ultime.",
           "stops": [
             {
               "block": "cr-manuel-antonio",
@@ -541,7 +542,7 @@
           "art": "carreta",
           "base": null,
           "kind": "departure",
-          "plan_b": "Se il volo è di pomeriggio c'è tempo per il Museo dell'Oro la mattina, sotto la piazza del teatro.",
+          "plan_b": "Se il volo è nel tardo pomeriggio o la sera c'è tempo per il Museo dell'Oro la mattina, sotto la piazza del teatro.",
           "stops": []
         }
       ]
@@ -655,7 +656,7 @@
           "art": "cascata",
           "base": "alajuela",
           "kind": "transfer",
-          "plan_b": "Se piove forte si lascia la cascata, perché i gradini sono bagnati, e si resta in paese fino al pulmino. Se il pulmino non ha posto c'è l'autobus diretto delle 12:45: arriva a San José dopo 4 ore, e da lì si va ad Alajuela in taxi. L'orario è del 2023: si ricontrolla al terminal il giorno prima.",
+          "plan_b": "Se piove forte si lascia la cascata, perché i gradini sono bagnati, e si resta in paese fino al pulmino. Se il pulmino non ha posto c'è l'autobus diretto delle 12:45: arriva a San José verso le 17, poco prima del buio, e al terminal si prende subito un taxi ufficiale per Alajuela. L'orario è del 2023: si ricontrolla al terminal il giorno prima.",
           "stops": [
             {
               "link": "cr-taxi-cascata",
@@ -972,7 +973,7 @@
           "art": "nebbia",
           "base": "monteverde",
           "kind": "transfer",
-          "plan_b": "Se la barca della mattina è piena c'è quella delle 14:30 circa, ma si arriva verso il tramonto. Il pomeriggio è libero: molte attività si raggiungono a piedi da Santa Elena.",
+          "plan_b": "Se la barca della mattina è piena c'è quella delle 14:30 circa, ma si arriva quando fa buio. Il pomeriggio è libero: molte attività si raggiungono a piedi da Santa Elena.",
           "stops": [
             {
               "link": "cr-taxi-barca-taxi",
@@ -1017,7 +1018,7 @@
           "stops": [
             {
               "block": "cr-manuel-antonio",
-              "at": "07:00"
+              "at": "08:00"
             }
           ]
         },

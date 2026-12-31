@@ -28,11 +28,11 @@
   const fill = () => document.querySelectorAll('[data-appver]').forEach(e => { if (verTxt && e.textContent !== verTxt) e.textContent = verTxt; });
   addEventListener('DOMContentLoaded', () => { installata().then(v => { verTxt = v ? v.slice(0, 7) : ''; fill(); }); new MutationObserver(fill).observe(document.body, { childList: true, subtree: true }); });
   document.addEventListener('click', async e => {
-    const b = e.target.closest('[data-agg]'); if (!b || b.disabled) return;
-    const t = b.textContent; b.disabled = true; b.textContent = 'Controllo…';
+    const b = e.target.closest('[data-agg]'); if (!b || b.ariaDisabled === 'true') return;
+    const t = b.textContent; b.ariaDisabled = 'true'; b.textContent = 'Controllo…';   // non "disabled": la tastiera perderebbe il posto
     const r = window.appControlla ? await window.appControlla().catch(() => 'errore') : 'offline';
     b.textContent = r === 'ok' ? 'Hai già l\'ultima versione ✓' : r === 'aggiorno' ? 'Aggiorno…' : 'Serve la connessione, riprova';
-    if (r !== 'aggiorno') setTimeout(() => { b.textContent = t; b.disabled = false; }, 3500);
+    if (r !== 'aggiorno') setTimeout(() => { b.textContent = t; b.ariaDisabled = null; }, 3500);
   });
   // Alla prima visita l'app si salva sul telefono (circa 1 MB) solo dopo che la pagina è pronta e si vedono le prime foto: con una rete lenta se la contenderebbero
   const prima = !navigator.serviceWorker.controller, calma = () => prima ? Promise.resolve(window.pronta).then(() => pausa(3000)) : Promise.resolve();

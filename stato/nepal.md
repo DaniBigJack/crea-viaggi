@@ -254,3 +254,29 @@ Not needed: airlines, ntnc.org.np and dnpwc.gov.np (we do not go into the parks)
 4. A picture of the old street of Bandipur and one of Panauti; otherwise draft blocks without a photo.
 5. Begnas: km or hours of a walk, otherwise it is only a visit.
 6. The hours of the walk Nagarkot-Bhaktapur on a page (today only the km).
+
+## Facts that said "da verificare", 30 December 2026 (facts chat)
+
+- Changu Narayan hours and the two taxi prices: no official page to look for. Unchanged.
+
+## Read again as a traveller, 31 December 2026
+
+Both routes, day by day, with the hours the app shows, on every start date it offers. Order of days, nights, titles and ids are the same.
+
+**Corrected**
+- **A walk that ended after sunset.** The steps of Kali in Dhulikhel ran from 15:30 to 17:30: in November and December the sun sets a little after 17:00. Now the old town is at 13:00 and the steps at 15:00, the last hour the app allows.
+- **The tower of Nagarkot "at dawn"** (`plan_b` of both routes) meant 4 km on an unlit road with cars. Now: leave when it is already light, and ask the taxi for an hour later. Thani Mai at sunset, in Bandipur: come down with a torch, not alone.
+- **Local elections 2027.** No date yet. The law says by 19 March, the commission proposes the second week of May (kathmandupost.com, 12 December 2026); provinces are due around November. For the vote of 5 March 2026 no car or bus could move on 4 and 5 March, flights could (kathmandupost.com, 26 February 2026). New line for January to April and November.
+- **Dashain and Tihar 2027 are now `periods`:** 6 to 12 October (main day 10 October) and 27 to 31 October (Laxmi Puja 29 October). Expected dates, on two pages each: hopnepal.com and drikpanchang.com; drikpanchang.com and thelongestwayhome.com. The general line in `good_to_know` is gone.
+- **Fog** can close the airport of Kathmandu on winter mornings (kathmandupost.com, 29 January 2026): new line, December to February.
+- **Museum of Patan:** a guide of 2023 says 10:30-17:30; shepherdholidays.com says 10:30-16:30, closed on Tuesday and on public holidays. Its own site does not open. Shorter hours taken for `open`, the disagreement is in the `warning`, and both days have a `plan_b`. It is not in `closed_days`: one seller's page is not enough.
+
+**Looked at and right:** all other walks end at least an hour before sunset; Bhaktapur museum on Tuesday; the 6:00 taxi for the bus of 7:00; two stages back and a free day before the flight; altitude (highest place 2,164 m); no domestic flight; no route from May to September; viaggiaresicuri.it, still the page of 3 November 2026.
+
+**Read again:** date of the local elections (January 2027: then a `period` with `before`); official dates of Dashain and Tihar (April 2027, new calendar); Patan Museum.
+
+**Only proposals**
+- In Dashain "Nepal, colline e un lago" has two long bus days on the fullest roads of the year. `avoid: true` on that period would make the app propose other dates, but it would move the valley trip too, which holds.
+- The state of the Prithvi highway: no news after October was found today either.
+
+**Tests, 31 December 2026:** `prove.js` 40 of 40 on 1c1811c (`modello`, `modello-ritocchi`, `regole` not run). Nine trips of the two destinations opened at 390x844, every day and section: no page error, nothing wider than the screen.

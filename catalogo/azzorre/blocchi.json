@@ -74,7 +74,7 @@
       "art": "lagofuoco",
       "chapter": "lagoa-fogo",
       "level": "researched",
-      "sources": ["https://byacores.com/en/lake-of-fire/", "https://azoresgetaways.com/en-eu/destinations/azores/sao-miguel/lagoa-do-fogo"],
+      "sources": ["https://byacores.com/en/lake-of-fire/", "https://byacores.com/lagoa-fogo/", "https://azoresgetaways.com/en-eu/destinations/azores/sao-miguel/lagoa-do-fogo"],
       "checked_at": "2026-12-26"
     },
     {
@@ -168,7 +168,7 @@
       "difficulty": 2,
       "wild": 3,
       "cost_eur": 3,
-      "cost_note": "Zona delle fumarole: circa 3 € a persona, da verificare. A piedi dal lago è gratis.",
+      "cost_note": "Zona delle fumarole: 3 € a persona, gratis sotto i 12 anni (sito del comune di Povoação, dicembre 2026). A piedi dal lago è gratis.",
       "optional": false,
       "weather": false,
       "warning": "Per mangiare il cozido si prenota il giorno prima in uno dei ristoranti del paese. Vicino alle fumarole il terreno scotta.",
@@ -186,9 +186,10 @@
       "sources": [
         "https://fullsuitcase.com/furnas-azores/",
         "https://guidekin.com/journal/sao-miguel-azores-guide/",
-        "https://trails.visitazores.com/en/trails-of-azores/sao-miguel/lagoa-das-furnas"
+        "https://trails.visitazores.com/en/trails-of-azores/sao-miguel/lagoa-das-furnas",
+        "https://www.cm-povoacao.pt/index.php/servicos-municipais/lagoa-das-furnas/acerca-da-lagoa-das-furnas"
       ],
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-30"
     },
     {
       "id": "az-terra-nostra",
@@ -331,7 +332,7 @@
       "cost_eur": 0,
       "optional": false,
       "weather": false,
-      "warning": "Non c'è ombra e sulla lava si inciampa: scarpe chiuse, acqua e cappello. Chi non vuole fare il sentiero intero torna indietro dal mulino.",
+      "warning": "Non c'è ombra e sulla lava si inciampa: scarpe chiuse, acqua e cappello. Il sentiero finisce lontano dalla partenza: chi ha lasciato l'auto lì torna in taxi, oppure gira al mulino.",
       "open": "light",
       "walk": {
         "km": 7,
@@ -403,7 +404,7 @@
       "art": "montepico",
       "chapter": "montagna",
       "level": "researched",
-      "sources": ["https://montanhapico.azores.gov.pt/store/PortariaN64-2023-EN.pdf", "https://huntingforbliss.com/?p=4028"],
+      "sources": ["https://montanhapico.azores.gov.pt/store/PortariaN64-2023-EN.pdf", "https://huntingforbliss.com/?p=4028", "https://byacores.com/en/montanha-do-pico/"],
       "checked_at": "2026-12-26"
     },
     {

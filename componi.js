@@ -10,8 +10,8 @@
   const Maiu = s => s[0].toUpperCase() + s.slice(1);
   const ore = h => { const m = Math.round(h * 60), o = Math.floor(m / 60), r = m % 60; return [o && o + ' h', r && r + ' min'].filter(Boolean).join(' '); };
   // I centesimi sono due o nessuno: "4,80 €", non "4,8 €"
-  const euro = n => n.toLocaleString('it-IT', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }) + ' €';
-  const num = n => n.toLocaleString('it-IT');
+  const euro = n => n.toLocaleString('it-IT', { useGrouping: 'always', minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }) + ' €';   // sempre il punto delle migliaia: da solo Chrome scrive 2640 e Safari 2.640
+  const num = n => n.toLocaleString('it-IT', { useGrouping: 'always' });
   const punto = s => /[.!?]$/.test(s) ? s : s + '.';
   const FATICA = ['Facilissima', 'Facile', 'Media', 'Impegnativa', 'Molto impegnativa'];
   const AUTO = ['car', '4x4'];
@@ -123,7 +123,7 @@
     return L.length ? `Fuori dal conto, perché non ne abbiamo il prezzo: ${elenco(L)}.` : '';
   }
   function costo(route, days, D, m, n, K) {
-    const eur = n => n.toLocaleString('it-IT', { maximumFractionDigits: 0 }) + ' €', cose = days.flatMap(d => d.programma).map(x => x.b || x.l).filter(Boolean);
+    const eur = n => n.toLocaleString('it-IT', { useGrouping: 'always', maximumFractionDigits: 0 }) + ' €', cose = days.flatMap(d => d.programma).map(x => x.b || x.l).filter(Boolean);
     const x = Costi.calcola(route, D, { mese: m, persone: n, biglietti: cose.reduce((s, y) => s + (y.cost_eur || 0), 0) }, K); if (!x) return null;
     const facolt = cose.reduce((s, y) => s + (y.optional && y.cost_eur || 0), 0);   // il conto le tiene dentro: si dice, e si dice quanto pesano
     const [anno, quando] = x.data.split('-'), fuori = fuoriConto(days), voi = n === 1 ? 'una persona' : n + ' persone';
@@ -397,7 +397,7 @@
   // Una cosa da prenotare con la sua data, vista oggi. d: il giorno che conta. subito: è già ora
   function scadenza(c, oggi) {
     if (c?.apre) return c.apre > oggi ? { d: c.apre, apre: true, testo: `Si prenota da circa ${con('il', c.apre)}.` } : { subito: true, testo: 'Si può già prenotare.' };
-    if (c?.entro) return c.entro >= oggi ? { d: c.entro, testo: `Entro ${con('il', c.entro)}.` } : { subito: true, testo: `Subito: il consiglio è di farlo entro ${con('il', c.entro)}.` };
+    if (c?.entro) return c.entro >= oggi ? { d: c.entro, testo: `Entro ${con('il', c.entro)}.` } : { subito: true, tardi: true, testo: 'È tardi: fatelo oggi.' };
     return null;
   }
 

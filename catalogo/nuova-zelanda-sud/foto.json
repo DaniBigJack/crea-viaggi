@@ -216,6 +216,46 @@
       "url": "https://commons.wikimedia.org/wiki/File:That_Wanaka_Tree,_New_Zealand.jpg",
       "w": 1024,
       "h": 682
+    },
+    "steampunk": {
+      "author": "Andy king50",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Steampunk_HQ_Oamaru.JPG",
+      "w": 800,
+      "h": 569
+    },
+    "dunedin-stazione": {
+      "author": "jokertrekker",
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Dunedin_railway_station_-_panoramio.jpg",
+      "w": 800,
+      "h": 533
+    },
+    "crociera-albatri": {
+      "author": "Alexander T Carroll",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Thalassarche_cauta_Taiaroa_Head.jpg",
+      "w": 800,
+      "h": 600
+    },
+    "museo-otago": {
+      "author": "Grutness at English Wikipedia",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:OtagoMuseum1.jpg",
+      "w": 800,
+      "h": 500
+    },
+    "new-brighton": {
+      "author": "Rabs003",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:New_Brighton_Pier,_Christchurch.jpg",
+      "w": 800,
+      "h": 600
     }
   }
 }

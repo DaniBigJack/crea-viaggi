@@ -121,9 +121,10 @@
    "cost_eur": 36.2,
    "cost_note": "Da 200 lari per tutta l'auto con autista (2026): qui divisi per due.",
    "text": "Due ore di strada, da porta a porta, con una sosta per il pane dolce di Surami. Chi ha pazienza e poco budget prende il treno: 2 lari, quattro ore, ma parte solo alle 6:35 e alle 18:45. Il furgone da Didube costa 15 lari e parte ogni ora, dalle 8 alle 19.",
-   "warning": "La Farnesina chiede estrema cautela con i furgoni collettivi (marshrutka), per come guidano.",
+   "warning": "La Farnesina chiede estrema cautela con i furgoni collettivi (marshrutka), per come guidano. L'autostrada E60 passa vicino alla linea con l'Ossezia del Sud, sconsigliata: ci si resta sopra, senza deviazioni verso nord.",
    "book_ahead": true,
    "sources": [
+    "https://travel.gc.ca/destinations/georgia",
     "https://wander-lush.org/tbilisi-to-borjomi/"
    ],
    "checked_at": "2026-12-28"
@@ -154,7 +155,7 @@
    "cost_note": "Un quarto della giornata in auto Borjomi - Rabati - Vardzia e ritorno. Da Borjomi il prezzo non è scritto: vale quello da Tbilisi e ritorno, più lungo, circa 100 dollari per tutta l'auto, divisi per due (2026). Dovrebbe costare meno: si chiede prima, e anche quanto costa fermarsi a Rabati senza andare a Vardzia.",
    "text": "Un'auto con autista per tutta la giornata: aspetta durante le visite e riporta a Borjomi. La strada segue il fiume Mtkvari tra le montagne. Si prenota online; d'estate aiuta anche l'ufficio del turismo di Borjomi.",
    "book_ahead": true,
-   "warning": "D'inverno si chiede all'autista se la strada è pulita: in montagna può esserci neve o ghiaccio.",
+   "warning": "D'inverno si chiede all'autista se la strada è pulita: in montagna può esserci neve o ghiaccio. A dicembre e gennaio si riparte da Rabati entro le 16:30, perché il sole tramonta prima delle 18.",
    "sources": [
     "https://wander-lush.org/how-to-get-to-vardzia-georgia/",
     "https://wander-lush.org/day-trips-from-borjomi-georgia/"

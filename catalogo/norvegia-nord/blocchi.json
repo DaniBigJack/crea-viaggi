@@ -29,18 +29,19 @@
       "difficulty": 1,
       "wild": 1,
       "cost_eur": 0,
-      "cost_note": "La passeggiata è gratuita. Il prezzo del museo della guerra non è stato trovato.",
+      "cost_note": "La passeggiata è gratuita. Il museo della guerra costa 150 corone, circa 14 euro (50 dai 7 ai 15 anni).",
       "optional": false,
       "weather": false,
-      "text": "Il paese più grande delle Lofoten: 4.500 abitanti, un porto pieno di barche e montagne appena dietro le case. Al parco di Langåsen, gratuito e sempre aperto, c'è una piccola copia della famosa «capra» di roccia. Vicino all'attracco dei battelli c'è anche il museo della guerra: orari da controllare.",
+      "text": "Il paese più grande delle Lofoten: 4.500 abitanti, un porto pieno di barche e montagne appena dietro le case. Al parco di Langåsen, gratuito e sempre aperto, c'è una piccola copia della famosa «capra» di roccia. Vicino all'attracco dei battelli c'è il museo della guerra: dal 16 agosto al 31 dicembre 2026 apriva solo la sera, 18:30-22:15.",
       "photo": "svolvaer",
       "art": "porto",
       "chapter": "svolvaer",
       "level": "researched",
       "sources": [
-        "https://en.wikivoyage.org/wiki/Lofoten"
+        "https://en.wikivoyage.org/wiki/Lofoten",
+        "https://www.museumnord.no/en/our-venues/lofoten-war-memorial-museum/"
       ],
-      "checked_at": "2026-12-25",
+      "checked_at": "2026-12-30",
       "open": "any",
       "car_free": true
     },
@@ -116,8 +117,10 @@
       "difficulty": 1,
       "wild": 2,
       "cost_eur": 0,
+      "cost_note": "Il villaggio è gratuito. Il museo delle Lofoten costa 130 corone, circa 12 euro (70 dai 3 ai 15 anni).",
       "optional": false,
       "weather": false,
+      "warning": "Il museo delle Lofoten è aperto ogni giorno, 10-18 da giugno ad agosto e 10-16 a settembre: a settembre si comincia da lì. Gli orari dell'acquario si controllano prima.",
       "text": "Il villaggio di pescatori più antico delle Lofoten. Qui vicino sorgeva Vågar, la prima città conosciuta del nord della Norvegia, cresciuta con il commercio del merluzzo secco. Oggi è un porticciolo tranquillo, con caffè, l'acquario e il museo delle Lofoten poco fuori dal centro.",
       "photo": "kabelvag",
       "art": "porto",
@@ -125,7 +128,8 @@
       "level": "researched",
       "sources": [
         "https://en.wikivoyage.org/wiki/Lofoten",
-        "https://en.wikipedia.org/wiki/Kabelv%C3%A5g"
+        "https://en.wikipedia.org/wiki/Kabelv%C3%A5g",
+        "https://www.museumnord.no/vare-museer/lofotmuseet/"
       ],
       "checked_at": "2026-12-25",
       "open": "any",
@@ -329,10 +333,10 @@
       "difficulty": 1,
       "wild": 2,
       "cost_eur": 0,
-      "cost_note": "La spiaggia è gratuita. Prezzo del parcheggio non trovato.",
+      "cost_note": "La spiaggia è gratuita. Il parcheggio si paga: prezzo non trovato.",
       "optional": false,
       "weather": false,
-      "warning": "È un'area protetta: si parcheggia solo negli spazi segnati. L'acqua è fredda anche d'estate. Il parcheggio può essere a pagamento: prezzo non trovato.",
+      "warning": "È un'area protetta: si parcheggia solo negli spazi segnati. L'acqua è fredda anche d'estate. Il parcheggio è a pagamento, al parchimetro o con l'app EasyPark (zona 49710): prezzo non trovato.",
       "text": "Sabbia chiara e acqua verde tra le montagne: per il giornale norvegese Dagbladet è la spiaggia più bella del Paese. Si cammina sulla riva, ci si siede al caffè e si guarda la luce che cambia. Ci sono circa 100 parcheggi e servizi aperti tutto l'anno.",
       "photo": "haukland",
       "art": "spiaggia",
@@ -340,9 +344,10 @@
       "level": "researched",
       "sources": [
         "https://www.nasjonaleturistveger.no/en/routes/lofoten/hauklandstranda/",
-        "https://en.wikivoyage.org/wiki/Lofoten"
+        "https://en.wikivoyage.org/wiki/Lofoten",
+        "https://www.vestvagoy.kommune.no/miljo-og-infrastruktur/parkering/parkeringsplasser/"
       ],
-      "checked_at": "2026-12-25",
+      "checked_at": "2026-12-30",
       "open": "light"
     },
     {
@@ -461,16 +466,17 @@
       "difficulty": 1,
       "wild": 2,
       "cost_eur": 0,
-      "cost_note": "Il villaggio è gratuito. I prezzi dei due musei non sono stati trovati.",
+      "cost_note": "Il villaggio è gratuito. Il museo dei pescatori costa 165 corone, circa 16 euro (120 dai 6 ai 17 anni), dal 18 maggio al 30 settembre 2027. Il prezzo di quello dello stoccafisso non è stato trovato.",
       "optional": false,
       "weather": false,
-      "warning": "Il sentiero intorno al lago è sassoso e bagnato: basta affacciarsi alla riva. I musei cambiano orario con la stagione, e uno può essere chiuso: si controlla prima. La foto è presa da un sentiero di montagna che non fa parte della visita.",
+      "warning": "Il sentiero intorno al lago è sassoso e bagnato: basta affacciarsi alla riva. Il museo dei pescatori è aperto ogni giorno 10-18, dal 18 maggio al 30 settembre 2027. Quello dello stoccafisso può essere chiuso: si controlla prima. La foto è presa da un sentiero di montagna che non fa parte della visita.",
       "text": "Un villaggio con il nome di una sola lettera, che vuol dire «ruscello»: qui finisce la strada delle Lofoten. Case di legno su palafitte, un museo del villaggio dei pescatori e uno dello stoccafisso. A due passi c'è il lago Ågvatnet, chiuso tra le montagne.",
       "photo": "aa",
       "art": "lago",
       "chapter": "aa",
       "level": "researched",
       "sources": [
+        "https://www.museumnord.no/vare-museer/norsk-fiskevaersmuseum/",
         "https://en.wikivoyage.org/wiki/Lofoten"
       ],
       "checked_at": "2026-12-25",
@@ -507,7 +513,7 @@
       "cost_note": "Da fuori è gratuita. Il prezzo del centro storico non è stato trovato.",
       "optional": false,
       "weather": false,
-      "warning": "Gli orari per entrare nella chiesa e nel centro storico vanno controllati prima.",
+      "warning": "Gli orari per entrare nella chiesa e nel centro storico vanno controllati prima. La domenica l'autobus 10 passa solo la sera (orario di giugno 2027): si va a piedi, 45 minuti lungo il mare, o in taxi.",
       "text": "La chiesa medievale di pietra più a nord della Norvegia, finita verso il 1440, guarda il mare da una piccola penisola. Qui abitavano capi vichinghi: il centro storico accanto racconta oltre 2.000 anni di questa terra. Dal centro di Harstad ci vogliono 15 minuti in autobus.",
       "photo": "trondenes",
       "art": "chiesa",
@@ -851,21 +857,23 @@
       "duration_h": 1.5,
       "difficulty": 1,
       "wild": 1,
-      "cost_eur": null,
-      "cost_note": "Prezzo da controllare: non trovato su una pagina aperta da noi.",
+      "cost_eur": 37,
+      "cost_note": "395 corone, circa 37 euro; 220 corone dai 3 ai 15 anni (sito di Polaria, dicembre 2026).",
       "optional": false,
       "weather": false,
-      "warning": "Orari da controllare prima. Nelle vasche le foche vivono in cattività: c'è chi preferisce non andarci.",
+      "warning": "Nelle vasche le foche vivono in cattività: c'è chi preferisce non andarci. Il 24 dicembre chiude alle 16, il 17 maggio apre alle 12.",
       "text": "Un edificio che sembra una fila di lastre di ghiaccio cadute l'una sull'altra. Dentro ci sono l'acquario più a nord del mondo, le foche barbate, un cinema panoramico e la vita sulle isole Svalbard. È al caldo, a pochi passi dal centro: perfetto con il brutto tempo.",
       "photo": "polaria",
       "art": "molo",
       "chapter": "polaria",
       "level": "researched",
+      "open": ["10:00", "15:30"],
       "sources": [
         "https://en.wikipedia.org/wiki/Polaria",
-        "https://en.wikivoyage.org/wiki/Troms%C3%B8"
+        "https://en.wikivoyage.org/wiki/Troms%C3%B8",
+        "https://polaria.no/en/practical-information/"
       ],
-      "checked_at": "2026-12-25",
+      "checked_at": "2026-12-30",
       "car_free": true
     },
     {
@@ -936,7 +944,7 @@
       "optional": true,
       "alternative": "Con il cielo sereno si può guardare gratis da un punto più buio della città, a piedi, senza allontanarsi dalle strade.",
       "weather": true,
-      "warning": "L'aurora non è mai garantita. Si torna molto tardi e fa molto freddo. Meglio una guida che guidare di notte sul ghiaccio.",
+      "warning": "L'aurora non è mai garantita. A fine marzo il buio arriva solo verso le 21, e dal 28 marzo 2027, con l'ora legale, verso le 22: l'ora della partenza si chiede alla guida. Si torna molto tardi e fa molto freddo. Meglio una guida che guidare di notte sul ghiaccio.",
       "text": "Una guida e un pulmino cercano un pezzo di cielo senza nuvole, anche a molta distanza da Tromsø. Si aspetta al buio, con le tute calde. L'aurora si vede di solito tra le 18 e mezzanotte, ma dipende dalle nuvole: può anche non arrivare.",
       "photo": "aurora",
       "art": "aurora",

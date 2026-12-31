@@ -17,7 +17,7 @@
       "https://open.er-api.com/v6/latest/EUR"
     ]
   },
-  "text": "Ghiacciai e fiordi, laghi turchesi, foreste di felci, balene e spiagge dorate. Un viaggio in auto dall'altra parte del mondo, da novembre ad aprile, quando laggiù è estate.",
+  "text": "Ghiacciai e fiordi, laghi turchesi, foreste di felci, balene e spiagge dorate. Un viaggio dall'altra parte del mondo: in auto da novembre ad aprile, quando laggiù è estate, o piano piano in autobus, tutto l'anno.",
   "cover": "hooker",
   "categories": {
     "citta": "Città",
@@ -34,7 +34,8 @@
     "stelle": "Stelle",
     "grotta": "Grotta",
     "strada": "Strada panoramica",
-    "natura": "Natura"
+    "natura": "Natura",
+    "museo": "Museo"
   },
   "counters": [
     [
@@ -169,6 +170,7 @@
     "car_big": {"eur": [77, 131], "sources": ["https://thenaturestrail.com/south-island-trip-cost.php", "https://www.cooeetours.com.au/new-zealand-travelling/blogs/new-zealand-travel-costs.html"], "checked_at": "2026-12-24"},
     "fuel": {"eur": 1.48, "sources": ["https://www.mbie.govt.nz/building-and-energy/energy-and-natural-resources/energy-statistics-and-modelling/energy-statistics/weekly-fuel-price-monitoring/price-for-fuel-response-support"], "checked_at": "2026-12-24"},
     "food": {"eur": 42, "sources": ["https://thenaturestrail.com/south-island-trip-cost.php", "https://www.newzealandatoz.com/nz-14-day-south-island", "https://www.newzealand-spirit.com/itineraries/7-day-south-island-itinerary/"], "checked_at": "2026-12-24"},
+    "local": {"eur": 2, "sources": ["https://www.metroinfo.co.nz/payments-and-fares/fares/", "https://www.orc.govt.nz/orbus/fares"], "checked_at": "2026-12-30"},
     "bed": {"eur": [86, 114], "sources": ["https://www.cooeetours.com.au/new-zealand-travelling/blogs/new-zealand-travel-costs.html", "https://lifetimes.co.nz/blog/trip-planning/how-much-does-a-trip-to-new-zealand-really-cost-per-day-per-itinerary-breakdown", "https://newzealandatoz.com/nz-accommodation-prices", "https://thenaturestrail.com/south-island-trip-cost.php"], "checked_at": "2026-12-24"}
   },
   "bases": [
@@ -449,6 +451,34 @@
     "checked_at": "2026-12-23"
   },
   "periods": [
+    {
+      "name": "Incendi a ovest di Christchurch",
+      "from": "2026-12-30",
+      "to": "2027-01-31",
+      "bases": [
+        "christchurch"
+      ],
+      "text": "A Natale 2026 grandi incendi hanno bruciato la zona di West Melton, a ovest di Christchurch, ed è stato dichiarato lo stato di emergenza. Prima di partire, e prima di prendere la strada 73 verso Arthur's Pass, si guarda se ci sono ancora divieti: cdemcanterbury.govt.nz per gli avvisi, journeys.nzta.govt.nz per le strade.",
+      "sources": [
+        "https://www.cdemcanterbury.govt.nz/",
+        "https://www.1news.co.nz/2026/12/25/like-the-apocalypse-canterbury-blaze-grows-to-2900ha/"
+      ],
+      "checked_at": "2026-12-30"
+    },
+    {
+      "name": "Lavori sulla SH6 a Granity Narrows",
+      "from": "2027-02-09",
+      "to": "2027-03-05",
+      "bases": [
+        "kaiteriteri",
+        "punakaiki"
+      ],
+      "text": "Tra Kaiteriteri e Punakaiki, dopo Kawatiri e prima di Murchison, la strada è chiusa dal lunedì al venerdì dalle 9:15 alle 15. Si passa solo per 15 minuti alle 10, 11, 12, 13 e 14, e non c'è una deviazione: si arriva lì un po' prima di una di queste ore. Le date possono cambiare: si guarda journeys.nzta.govt.nz.",
+      "sources": [
+        "https://www.journeys.nzta.govt.nz/traffic-bulletins/daytime-closures-on-state-highway-6-at-granity-narrows-from-february"
+      ],
+      "checked_at": "2026-12-31"
+    },
     { "name": "Natale", "before": "La spesa si fa oggi: domani i supermercati sono chiusi.", "from": "12-25", "to": "12-25",
       "text": "I negozi sono chiusi, supermercati compresi. Restano aperti di solito solo distributori, farmacie, piccoli alimentari, bar e ristoranti: la spesa si fa prima. Non partono le uscite per le balene di Kaikōura e sono chiuse le terme di Hanmer Springs.",
       "sources": ["https://en.wikipedia.org/wiki/Public_holidays_in_New_Zealand", "https://whalewatch.co.nz/our-tours/faqs/", "https://hanmersprings.co.nz/plan-your-visit/opening-hours/"], "checked_at": "2026-12-25" },
@@ -511,7 +541,7 @@
       ],
       "text": "Alla frontiera i controlli su cibo, piante, animali e terra sono severissimi. Scarponi, bastoncini e tenda si puliscono bene prima di partire e si dichiarano. Nel dubbio si dichiara sempre: per chi sbaglia c'è una multa immediata di 400 dollari neozelandesi."
     },
-    { "months": [10, 11, 12, 1, 2, 3, 4], "blocks": ["nz-milford-sound"], "text": "Milford Sound è affollata soprattutto dalle 9:30 alle 13:30: il parco consiglia di arrivare dopo le 13:30. Dal 27 dicembre 2026 al 10 gennaio 2027 c'è un bus gratuito da Knobs Flat, da prenotare online." },
+    { "months": [10, 11, 12, 1, 2, 3, 4], "blocks": ["nz-milford-sound"], "text": "Milford Sound è affollata soprattutto dalle 9:30 alle 13:30: il parco consiglia di arrivare dopo le 13:30. Con la barca delle 15:25 però si torna tardi: va bene quando le giornate sono lunghe, fino a metà marzo. Per quella delle 13:00 si parte presto e si lascia tempo per il parcheggio. Dal 27 dicembre 2026 al 10 gennaio 2027 c'è un bus gratuito da Knobs Flat, da prenotare online." },
     {
       "months": [
         5,
@@ -561,7 +591,7 @@
       ],
       "text": "Dal 2026 molti parcheggi del parco si pagano, solo con carta: di solito 2,50 dollari neozelandesi ogni mezz'ora, di più a Milford e nella valle Hooker. I primi minuti sono gratuiti."
     },
-    {"months":[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],"text":"In Nuova Zelanda la mancia non si usa. Chi paga con la carta può trovare un piccolo supplemento sul prezzo."},
+    {"months":[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],"text":"In Nuova Zelanda la mancia non si usa. Nei giorni di festa bar e ristoranti possono chiedere un supplemento, e lo devono dire prima: tra questi 1 e 2 gennaio, 6 febbraio, venerdì santo, lunedì di Pasqua, 25 aprile, 25 e 26 dicembre. Se la festa cade nel fine settimana, a volte vale il lunedì dopo. Chi paga con la carta può trovare un piccolo supplemento sul prezzo."},
     {"months":[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],"text":"L'acqua del rubinetto di città e paesi si beve."},
     {"months":[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],"text":"Le offerte per il telefono valide nell'Unione europea non coprono la Nuova Zelanda: prima di accendere i dati si chiede il prezzo al proprio operatore."},
     {"months":[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],"text":"Nei parchi nazionali un drone di qualunque peso vuole un permesso, e nel Fiordland e in quasi tutti gli altri parchi viene rifiutato."}
@@ -670,7 +700,7 @@
   "driving": {
     "rules": [
       "Si guida a sinistra e si sorpassa a destra. Agli incroci e nelle rotonde ci si ripete: tenere la sinistra.",
-      "Il primo giorno, dopo il volo lungo, non si guida per ore: si ritira l'auto e si dorme vicino all'aeroporto.",
+      "Il primo giorno, dopo il volo lungo, non si guida per ore. Chi è stanco va in albergo in autobus o in taxi e ritira l'auto il giorno dopo: a sinistra, col sonno, si sbaglia facilmente.",
       "Con la patente italiana serve il permesso internazionale di guida oppure una traduzione in inglese.",
       "Il limite generale fuori città è 100 km/h. Vale sempre il cartello, e sulle strade di montagna si va più piano.",
       "Alcol: 50 mg per 100 ml di sangue; zero sotto i 20 anni.",

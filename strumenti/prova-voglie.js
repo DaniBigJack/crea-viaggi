@@ -53,7 +53,8 @@ else (async () => {
   // ——— quello che si dice di un viaggio viene dal catalogo ———
   const categorie = [...new Set(cat.destinazioni.flatMap(D => Object.values(D.blocks).map(b => b.category)))], nuove = categorie.filter(c => !A.NESSUNO.has(c) && !Object.values(A.GENERI).some(G => G.has(c)));
   if (nuove.length) console.log('guarda categorie che nessun desiderio conosce (GENERI o NESSUNO in abbina.js): ' + nuove.join(', '));
-  const luoghi = cat.destinazioni.flatMap(D => Object.values(D.blocks)), persi = Object.values(A.ANCHE).flatMap(S => [...S]).filter(id => !luoghi.some(b => b.id === id));
+  const luoghi = cat.destinazioni.flatMap(D => Object.values(D.blocks)), tutti = new Set((await leggi('indice.json')).destinations.flatMap(d => JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', d, 'blocchi.json'), 'utf8')).blocks.map(b => b.id))),   // il catalogo intero, non il sommario: lì mancano i luoghi che stanno solo in un percorso ritirato
+    persi = Object.values(A.ANCHE).flatMap(S => [...S]).filter(id => !tutti.has(id));
   prova('ogni luogo scritto a mano per un desiderio (ANCHE) è nel catalogo', !persi.length, persi);
   // Solo da guardare: il nome fa pensare a un desiderio, ma né la categoria né ANCHE lo dicono
   const FORSE = { animali: /\b(?:balene|delfini|elefanti|leopardi|pinguini|foche|otarie|tartarughe|coccodrilli|fenicotteri|safari)\b/i, barca: /\bin (?:barca|battello|feluca|zattera|canoa)\b/i, terme: /\b(?:terme|bagni di|acque calde|sauna)\b/i, musei: /\bmuseo\b/i, acqua: /\b(?:lago|laghi|cascat[ae])\b/i, monti: /\b(?:vulcano|ghiacciaio|monte)\b/i, antico: /\b(?:tempio|castello|rovine|fortezza)\b/i };
@@ -78,6 +79,12 @@ else (async () => {
   for (const k of K) console.log(`      ${A.VOGLIE[k]}: il primo viaggio ce l'ha ${per(primo, k)} delle volte, con il desiderio ${per(primoDopo, k)}; almeno uno dei proposti ${per(prima, k)}, con il desiderio ${per(dopo, k)}`);
   // Limite 85%. Il 29 dicembre 2026, con il Cile, le camminate erano scese a 84,7% e il limite, con il sì di Daniele, a 84%; con il Nepal sono all'88% e il limite è tornato a 85%
   prova('un desiderio che un viaggio adatto può dare di solito si vede fra i proposti', K.every(k => dopo[k] >= prima[k] && dopo[k] / pool[k] > .85 && primoDopo[k] >= primo[k]), [pool, dopo]);
+  // La prima proposta senza il desiderio va bene solo se quelle che ce l'hanno costano di più, hanno un altro clima o vanno bene molto meno. Vale anche con le risposte ancora aperte, come dopo una frase
+  const strane = []; let guardate = 0; for (const k of K) for (const aperte of [false, true]) for (const mese of [2, 5, 9]) for (const budget of [0, 1, 2]) for (const clima of [0, 2]) {
+    const P = A.proponi(cat, { mese, giorni: 9, budget, clima, selvaggio: 3, fatica: 3, voglie: [k], ...(aperte && { libere: { selvaggio: [], fatica: [] } }) }), p = P[0]; if (!p) continue; guardate++; const oltre = o => o.dBudget == null ? 1 : Math.max(0, o.dBudget);
+    if (!A.voglia(p, k).ha) for (const o of P) if (A.voglia(o, k).ha && oltre(o) <= oltre(p) && Math.abs(o.dClima || 0) <= Math.abs(p.dClima || 0) && o.punti > p.punti - 18) strane.push([k, mese, budget, clima, aperte, p.id, o.id]);
+  }
+  prova(`la prima proposta ha quello che si è chiesto, se un'altra altrettanto adatta ce l'ha: ${guardate} prove`, !strane.length, [strane.length, strane.slice(0, 3)]);
   console.log(`      la scelta più lenta: ${Math.round(Math.max(...X.map(x => x.ms)))} ms su questo computer`);
   console.log(`${ok} prove su ${ok + ko} superate`); process.exit(ko ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

@@ -104,10 +104,11 @@
       "book_ahead": false,
       "operator": "Eskelinen",
       "text": "Il bus dell'aeroporto segue gli orari dei voli e in circa mezz'ora arriva a Saariselkä. Si paga all'autista, senza prenotare. Al ritorno passa dagli alberghi quasi due ore prima del volo.",
-      "warning": "L'orario cambia ogni mese: quello di dicembre 2026 non vale per gennaio, quindi si controlla prima. Il 25 dicembre manca la corsa del mattino presto. Se il volo è cancellato il bus non parte. Dall'aeroporto può partire prima dell'ora scritta, appena tutti sono a bordo.",
+      "warning": "L'orario cambia ogni mese: quello di gennaio 2027 non vale per febbraio, quindi si controlla prima. Il 25 dicembre manca la corsa del mattino presto. Se il volo è cancellato il bus non parte. Dall'aeroporto può partire prima dell'ora scritta, appena tutti sono a bordo.",
       "sources": [
         "https://www.eskelisen.fi/en/airport-and-railway-station-transfers/",
-        "https://www.eskelisen.fi/wp-content/uploads/2026/11/lentokenttaaikataulu-joulukuu-2026.pdf"
+        "https://www.eskelisen.fi/wp-content/uploads/2026/11/lentokenttaaikataulu-joulukuu-2026.pdf",
+        "https://www.eskelisen.fi/wp-content/uploads/2026/12/lentokenttaaikataulu-tammikuu-2027.pdf"
       ],
       "checked_at": "2026-12-24"
     },

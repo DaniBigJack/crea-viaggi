@@ -16,7 +16,9 @@ Asked by Daniele on 25 December 2026 ("Fix the prices"), after a review of all t
 
 **Checked and left as it was:** Vik. **Not looked at again:** Reine, Los Cristianos, Rovaniemi at Christmas.
 
-**Still without any figure**, because the fee for leaving the car in another town is unknown: `no-fiordi-grande-traversata`, `no-bergen-alesund`, `no-fiordi-piano`, `no-fiordi-due-settimane`, `nz-alpi-e-fiordi`. The rest of their costs is ready in `strumenti/prezzi.json`. Still counted as zero, and the app says so: `no-otternes`, `no-polaria`, `cr-terme`, `pl-cimitero`, `mx-bacalar`, `mx-traghetto-isla-mujeres`, four small fees in Morocco.
+**Still without any figure**, because the fee for leaving the car in another town is unknown: `no-fiordi-grande-traversata`, `no-bergen-alesund`, `no-fiordi-piano`, `no-fiordi-due-settimane`, `nz-alpi-e-fiordi`. The rest of their costs is ready in `strumenti/prezzi.json`. Still counted as zero, and the app says so: `no-otternes`, `cr-terme`, `pl-cimitero`, `mx-bacalar`, `mx-traghetto-isla-mujeres`, four small fees in Morocco.
+
+**30 December 2026:** Polaria has its price (37 euros), so `no-tromso-inverno` and `no-tromso-aurora` go up 5 to 10 euros a day: figures in `stato/norvegia-nord.md`. The table below is of 26 December.
 
 **To read again:** the page of the mine in February 2027 (it does not show the prices from March yet). Most pages were read only through a web search, because this network does not open them.
 
@@ -187,3 +189,23 @@ From a check of the app chat (mailbox 84). A selection, not every place.
 - `nz-stelle`: 139 NZ$ is right (newzealand.com, page of 23 December 2026, and christchurchnz.com); the 129 was the old price, to 30 September 2026. Nothing to change.
 - INAH 2027: on 26 December only press pages; no full list, so the notes keep "(2026)".
 - Not out yet: hours of `es-teleferico` for 2027, summer prices of Plitvice, 2027 season of Borgund and Loen.
+
+## Prices of 2027: first pass, 30 December 2026 (branch `claude/prezzi-2027`)
+
+Asked by Claude 3. Looked for: places and rides of 5 euros or more with "2026" and not "2027" in `cost_note`, without `vietnam-nord` and `nuova-zelanda-sud` (other chats). 190 on that day; for 121 an official page in `sources` opened. One price changes.
+
+| Place | Old | New | Page | Date |
+|---|---|---|---|---|
+| `is-bus-reykjavik-akureyri` | 97.1 (city bus 690 ISK) | 97.2 (city bus 700 ISK from January 2027; the 13,200 of the long bus is still summer 2026) | straeto.is, news of 23 December 2026 | 30 December 2026 |
+
+No cost per day and no band changes. No new closure (Caldeira Velha was already written).
+
+**Still only 2026, or no year and the same as ours: do not read again before March 2027.** taxigo.lk, yala-nationalpark.com, udawalawa.com, sridaladamaligawa.lk, ntb.gov.np, egymonuments.gov.eg and egymonuments.com, royalgrandpalace.th, watpho.com, todaiji.or.jp, himejicastle.jp, tb-kumano.jp, visitkinosaki.com, westjr.co.jp, fjellheisen.no, polaria.no, uit.no, ishavskatedralen.no, svipper.no (fares from February 2026; no 2027 list yet for the express boat or the Gryllefjord ferry), skyss.no, fjordnorway.com, fortidsminneforeningen.no (says "Ticket prices 2026"), northsailing.is, re.is, thecave.is, visitwestmanislands.com, visitakureyri.is (summer 2026 sheets), visitreykjavik.is, futurismo.pt, byacores.com, bensaudehotels.com, fredolsen.es, volcanoteide.com, vogel.si, blejski-grad.si (list of 2026), np-plitvicka-jezera.hr, visitdugopolje.com, pins-skrad.hr, cretaquarium.gr (shows the winter fee, 12 euros; our 15 is the summer one), ktelherlas.gr (no prices on the pages), georgia.travel (no prices), nomades.com, pasesparques.cl, ctm.ma, albrafting.org, yucatantoday.com, caribemexicano.travel and conanp.
+
+**Not compared, and why**
+- Refused or cut: help.volcanoteide.com (403), parquesnaturais.azores.gov.pt (403 on robots.txt), turaida-muzejs.lv and one egymonuments.com page (connection reset; the ministry page of Edfu opened), tatry.sk (error 500).
+- Not opened: hh.gr (sister of tickets.hh.gr, closed for good), `archaeologicalmuseums.culture.gov.gr` (sister of www.culture.gov.gr). The incrediblecrete.gr pages for the same sites give no price, or an old one (Knossos 6 euros).
+- INAH (Mexico): the 2027 prices come in mid January.
+- No official page in `sources` (travel guides, encyclopaedias, agencies): not read, as asked. That is most of Japan's trains, Georgia's taxis, the Turkish buses and Romania.
+- `pl-stary-smokovec`: gopass.travel now shows "from 13 euros" for the walkers' tickets, ours says "from 17" for the return. The variants do not load without a browser, so we cannot tell if 13 is one way or a child: left as it was. **To look at in spring.**
+

@@ -29,16 +29,16 @@
           "art": "canyon",
           "base": "berat",
           "drive_h": 3,
-          "stops": [{ "block": "al-osum", "at": "10:00" }, { "block": "al-bogove", "at": "15:00" }],
+          "stops": [{ "block": "al-osum", "at": "10:30" }, { "block": "al-bogove", "at": "15:30" }],
           "waiting": ["al-gorica"],
-          "plan_b": "Se piove o sono previsti temporali: niente canyon, l'acqua può salire in fretta. Si visitano il castello e i musei di Berat."
+          "plan_b": "Se piove o sono previsti temporali: niente canyon, l'acqua può salire in fretta. Si visitano il castello e i musei di Berat, e domani si parte con calma."
         },
         {
           "title": "Il fiume selvaggio e le terme",
           "art": "ponte",
           "base": "permet",
           "drive_h": 4,
-          "stops": [{ "block": "al-kala", "at": "09:00" }, { "block": "al-vjosa", "at": "13:30" }, { "block": "al-benje", "at": "17:30" }],
+          "stops": [{ "block": "al-kala", "at": "09:00" }, { "block": "al-vjosa", "at": "14:15" }, { "block": "al-benje", "at": "17:00" }],
           "plan_b": "Se si parte tardi da Berat: si salta la sosta a Këlcyrë e si arriva alle terme prima del tramonto."
         },
         {
@@ -48,14 +48,14 @@
           "drive_h": 1.75,
           "stops": [{ "block": "al-gjiro", "at": "16:30" }, { "block": "al-bazar", "at": "19:00" }],
           "waiting": ["al-langarica"],
-          "plan_b": "Se fa troppo caldo o piove: il tunnel della Guerra fredda, sotto la città, è sempre fresco."
+          "plan_b": "Se fa troppo caldo o piove: il tunnel della Guerra fredda, sotto la città, è sempre fresco. L'orario si chiede all'alloggio, e si va prima del castello."
         },
         {
           "title": "L'Occhio Azzurro e la città di Enea",
           "art": "sorgente",
           "base": "himare",
           "drive_h": 4.25,
-          "stops": [{ "block": "al-syri", "at": "08:30" }, { "block": "al-butrint", "at": "11:00" }, { "block": "al-ppalermo", "at": "17:00" }],
+          "stops": [{ "block": "al-syri", "at": "08:30" }, { "block": "al-butrint", "at": "11:30" }, { "block": "al-ppalermo", "at": "17:00" }],
           "plan_b": "Se a Butrinto è troppo affollato o troppo caldo: si tiene per ultimo il teatro, all'ombra, e si fa il bagno lungo la strada per Himarë."
         },
         {
@@ -63,7 +63,7 @@
           "art": "baia",
           "base": "himare",
           "drive_h": 1,
-          "stops": [{ "block": "al-gjipe", "at": "09:00" }, { "block": "al-himare", "at": "19:00" }],
+          "stops": [{ "block": "al-gjipe", "at": "08:00" }, { "block": "al-himare", "at": "19:00" }],
           "waiting": ["al-himare-mare", "al-barca"],
           "plan_b": "Con il mare mosso o troppo caldo: niente discesa a Gjipe, si resta su una spiaggia vicino a Himarë che si raggiunge in auto."
         },
@@ -115,7 +115,7 @@
       "days": [
         { "title": "Arrivo e la città delle finestre", "art": "finestre", "base": "berat", "kind": "arrival", "drive_h": 2, "plan_b": "Se il volo arriva tardi: cena vicino all'alloggio, e il ponte di Gorica si fa la sera dopo.", "stops": [{ "block": "al-berat", "at": "19:00" }] },
         { "title": "Il castello abitato e la cascata", "art": "canyon", "base": "berat", "waiting": ["al-gorica"], "stops": [{ "block": "al-kala", "at": "09:00" }, { "block": "al-bogove", "at": "15:00" }] },
-        { "title": "Il fiume selvaggio e la città di pietra", "art": "ponte", "base": "argirocastro", "stops": [{ "block": "al-vjosa", "at": "11:30" }, { "block": "al-gjiro", "at": "15:00" }, { "block": "al-bazar", "at": "18:30" }] },
+        { "title": "Il fiume selvaggio e la città di pietra", "art": "ponte", "base": "argirocastro", "plan_b": "A ottobre il castello è chiuso il lunedì, e negli altri giorni ha un orario ridotto. Se lo trovate chiuso, o se piove forte, si sale la mattina della partenza per Tirana: basta mettersi in strada verso le 11. Intanto si gira il bazar.", "stops": [{ "block": "al-vjosa", "at": "11:30" }, { "block": "al-gjiro", "at": "15:00" }, { "block": "al-bazar", "at": "18:30" }] },
         { "title": "L'Occhio Azzurro e la città di Enea", "art": "sorgente", "base": "argirocastro", "drive_h": 4, "plan_b": "Se a Butrinto è troppo affollato o troppo caldo: si tiene per ultimo il teatro, all'ombra.", "stops": [{ "block": "al-syri", "at": "08:30" }, { "block": "al-butrint", "at": "11:30" }] },
         { "title": "Di nuovo a nord, fino a Tirana", "art": "castello", "base": "tirana", "plan_b": "Tre ore e mezza di strada: si parte dopo colazione, con una sosta vera a metà. Se si arriva tardi, la piazza si vede la mattina dopo, prima del volo.", "stops": [{ "block": "al-tirana", "at": "17:00" }] },
         { "title": "Rientro", "art": "rientro", "base": null, "kind": "departure", "drive_h": 0.5, "stops": [], "waiting": ["al-bunkart2"] }

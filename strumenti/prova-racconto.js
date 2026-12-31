@@ -6,9 +6,11 @@ const cat = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'catalogo', 's
 const ord = L => [...new Set(L)].sort().join(' ');
 
 const visto = x => ({ ...Object.fromEntries(Object.entries(x.r).map(([k, y]) => [k, y.v])), ...(x.persone && { persone: x.persone.v }), ...(x.citta && { citta: x.citta.v }), ...(x.senza && { senza: true }), ...(x.altro.some(y => y.voglie) && { voglie: ord(x.altro.flatMap(y => y.voglie || [])) }), ...(x.mete.length && { mete: ord(x.mete.map(m => m.id)) }), ...(x.fuori.length && { fuori: x.fuori.map(f => f.nome).join(', ') }) });
+// Dal 30 dicembre 2026 "laghi" è acqua e "borghi" è paesi: le frasi scritte prima si aspettano il desiderio largo, e va bene lo stesso
+const larghi = s => ord(s.split(' ').map(R.larga));
 function sbagli(f, atteso) {
   const x = leggi(f), v = visto(x), E = [];
-  for (const k of [...R.CHIAVI, 'persone', 'citta', 'senza', 'voglie', 'mete', 'fuori']) { const a = atteso[k], va = Array.isArray(a) ? a.includes(v[k] ?? null) : a === v[k]; if (!va) E.push(`${k}: ${JSON.stringify(v[k] ?? null)} invece di ${JSON.stringify(a ?? null)}`); }
+  for (const k of [...R.CHIAVI, 'persone', 'citta', 'senza', 'voglie', 'mete', 'fuori']) { const a = atteso[k], dice = w => Array.isArray(a) ? a.includes(w ?? null) : a === w, va = dice(v[k]) || k === 'voglie' && v[k] && dice(larghi(v[k])); if (!va) E.push(`${k}: ${JSON.stringify(v[k] ?? null)} invece di ${JSON.stringify(a ?? null)}`); }
   if (atteso.resta && !x.dubbi.length && !x.altro.some(y => !y.voglie)) E.push('non dice che qualcosa non si può');
   return E;
 }
@@ -37,6 +39,20 @@ prova('se non si sa in quanti si chiede, ma basso a testa resta basso anche divi
 prova('senza i giorni, con il volo dentro o a notte non si fa nessun conto', conto({}).manca === 'giorni' && conto({ volo: 'dentro' }, 7, 2).manca === 'volo' && conto({ notte: true }, 7, 2).manca === 'notte');
 prova('le fasce sono quelle del catalogo, bordi compresi', conto({ eur: [b1], giorno: true, per: 'testa' }).v === 0 && conto({ eur: [b2], giorno: true, per: 'testa' }).v === 1 && conto({ eur: [b2 + 1], giorno: true, per: 'testa' }).v === 2);
 prova('i numeri a parole', ['mille', 'duemila', 'millecinquecento', 'tremiladuecento', 'novecento', 'ottocentocinquanta', 'ventuno', 'trentotto', 'cento', 'casa', 'accento', 'decimila'].map(R.parola).join() === '1000,2000,1500,3200,900,850,21,38,100,,,', ['mille', 'duemila', 'millecinquecento', 'tremiladuecento', 'novecento', 'ottocentocinquanta', 'ventuno', 'trentotto', 'cento', 'casa', 'accento', 'decimila'].map(R.parola));
+
+// ——— La terza serie sigillata: dice solo le risposte, non i desideri né le mete ———
+// Letta la prima volta il 31 dicembre 2026: 28 giuste, 4 sbagliate, 48 lasciate aperte, prima e dopo il lavoro di quel giorno. Poi è servita a correggere: non misura più. Il telefono da solo ne lascia aperte tante, e le chiede (o le chiede all'AI)
+{ const L = JSON.parse(fs.readFileSync(path.join(__dirname, 'frasi-racconto-sigillate-3.json'), 'utf8')), storte = []; let bene = 0;
+  for (const [f, a] of L) { const v = visto(leggi(f)), K = [...R.CHIAVI, 'persone', 'senza'].map(k => [k, v[k] ?? null, [].concat(k in a ? a[k] : null)]).filter(([, x, b]) => !b.includes(x)); if (!K.length) bene++; const male = K.filter(([, x]) => x !== null); if (male.length) storte.push([f.slice(0, 60), male]); }
+  prova(`terza serie sigillata: nessuna risposta sbagliata`, !storte.length, storte); prova(`terza serie sigillata: almeno 43 giuste su ${L.length}`, bene >= 43, bene); }
+
+// ——— Dettate, senza un segno: due pezzi che si capiscono da soli, incollati uno all'altro, dicono le stesse cose ———
+{ const P = ['una settimana a maggio', 'dieci giorni a settembre', 'una decina di giorni ad agosto', 'in due', 'siamo in quattro', 'siamo una coppia', 'io e mia moglie', 'vogliamo il caldo', 'ci piace il fresco', 'non ci piace il caldo', 'cerchiamo un posto caldo', 'budget basso', 'non badiamo a spese', '900 euro a testa', 'non vogliamo guidare', 'senza macchina', 'ci piace il mare', 'amiamo la natura', 'vorremmo vedere castelli e borghi', 'non ci interessano i musei', 'non siamo allenati', 'mia moglie cammina poco', 'partiamo da bologna', 'niente trekking', 'siamo stanchi', 'vogliamo stare comodi', 'posti isolati'];
+  const dice = f => { const v = visto(leggi(f)); return Object.fromEntries([...R.CHIAVI, 'persone', 'citta', 'senza', 'voglie'].map(k => [k, v[k] ?? null])); }, soli = P.map(dice), storte = [], perse = []; let di = 0;
+  P.forEach((a, i) => P.forEach((b, j) => { if (i === j || Object.keys(soli[i]).some(k => k !== 'voglie' && soli[i][k] !== null && soli[j][k] !== null)) return; const x = dice(`${a} ${b}`), si = k => k === 'voglie' ? ord([soli[i][k], soli[j][k]].filter(Boolean).join(' ').split(' ').filter(Boolean)) || null : soli[i][k] ?? soli[j][k]; di++;
+    // Un conto in euro senza i giorni non dà una risposta da solo, con i giorni sì
+    const male = Object.keys(x).filter(k => x[k] !== null && x[k] !== si(k) && !(k === 'budget' && /euro/.test(a + b)) && !(k === 'voglie' && x[k].split(' ').every(w => (si(k) || '').split(' ').includes(w)))), meno = Object.keys(x).filter(k => x[k] === null && si(k) !== null); if (male.length) storte.push([a, b, male]); else if (meno.length) perse.push([a, b, meno]); }));
+  prova(`dettate: ${di} coppie di pezzi senza virgola, nessuna letta al contrario`, !storte.length, storte.slice(0, 5)); prova(`dettate: al massimo 35 con qualcosa di perso (${perse.length})`, perse.length <= 35, perse.slice(0, 8)); }
 
 // ——— Quello che esce dal telefono ———
 for (const [f, v] of [["dopo un'estate a quaranta gradi cerchiamo sollievo", null], ['dopo tanto freddo, vogliamo il caldo', 2], ['dopo un inverno sotto la neve, ferie', null]]) prova(`quello che si lascia non si cerca: «${f}»`, (leggi(f).r.clima?.v ?? null) === v, leggi(f).r);

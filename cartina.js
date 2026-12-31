@@ -105,8 +105,8 @@ function svg(sel, mode, width, forma) {
 }
 return { svg };
 }
-// La mappa di copertina su una tela larga w pixel, per il PDF e per l'immagine ricordo: un'immagine fatta dall'svg non avrebbe i nostri caratteri. Senza il colore del mare lo sfondo resta trasparente. sfuma: in quanti pixel la terra si spegne ai bordi, della tela o del disegno; il percorso e i nomi restano interi
-Cartina.tela = (svg, w, { mare, terra, costa, vicini, via, segno, giro, nomi, alone, sfuma }) => {
+// La mappa di copertina su una tela larga w pixel, per il PDF e per l'immagine ricordo: un'immagine fatta dall'svg non avrebbe i nostri caratteri. Senza il colore del mare lo sfondo resta trasparente. sfuma: in quanti pixel la terra si spegne ai bordi, della tela o del disegno; il percorso e i nomi restano interi. piena: il percorso è una linea continua, senza frecce, con il bordo di questo colore
+Cartina.tela = (svg, w, { mare, terra, costa, vicini, via, segno, giro, nomi, alone, sfuma, piena }) => {
   const s = new DOMParser().parseFromString(svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '), 'image/svg+xml').documentElement;
   const [vx, vy, vw, vh] = s.getAttribute('viewBox').split(' ').map(Number), c = document.createElement('canvas'), x = c.getContext('2d'), k = w / vw, px = n => n / k * w / 800;
   c.width = w; c.height = Math.round(vh * k); x.scale(k, k); x.translate(-vx, -vy); x.lineJoin = 'round';
@@ -115,15 +115,17 @@ Cartina.tela = (svg, w, { mare, terra, costa, vicini, via, segno, giro, nomi, al
   const spegni = () => {
     x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'destination-out';
     const T = s.dataset.terra.split(' ').map(Number), [a, b, d, e] = [Math.max(0, (T[0] - vx) * k), Math.max(0, (T[1] - vy) * k), Math.min(w, (T[2] - vx) * k), Math.min(c.height, (T[3] - vy) * k)];
-    for (const [x0, y0, x1, y1] of [[a, 0, a + sfuma, 0], [d, 0, d - sfuma, 0], [0, b, 0, b + sfuma], [0, e, 0, e - sfuma]]) { const g = x.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, w, c.height); }
+    // Solo dove la terra continua oltre il disegno: dove finisce col mare il bordo è la costa, e resta netta
+    const N = [...s.querySelectorAll('path')].flatMap(q => q.getAttribute('d').match(/-?\d+(\.\d+)?/g).map(Number)), tocca = (asse, f) => N.some((z, i) => i % 2 === asse && f(z));
+    for (const [x0, y0, x1, y1] of [tocca(0, z => z < 2) && [a, 0, a + sfuma, 0], tocca(0, z => z > T[2] - 2) && [d, 0, d - sfuma, 0], tocca(1, z => z < 2) && [0, b, 0, b + sfuma], tocca(1, z => z > T[3] - 2) && [0, e, 0, e - sfuma]].filter(Boolean)) { const g = x.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, w, c.height); }
     x.restore(); sfuma = 0;
   };
   for (const e of s.children) {
     if (e.matches('.spulse')) continue;
     if (sfuma && e.tagName === 'polyline') spegni();
     if (e.tagName === 'path') { const p = new Path2D(e.getAttribute('d')), v = e.matches('.vicini'); x.fillStyle = v ? vicini : terra; x.fill(p); x.strokeStyle = v ? vicini : costa; x.lineWidth = px(2); x.stroke(p); }
-    else if (e.tagName === 'polyline') { x.strokeStyle = via; x.lineWidth = px(4); x.setLineDash([px(12), px(9)]); x.stroke(punti(e)); x.setLineDash([]); }
-    else if (e.tagName === 'polygon') { const p = punti(e); p.closePath(); x.fillStyle = via; x.fill(p); }
+    else if (e.tagName === 'polyline') { const p = punti(e); if (piena) { x.lineCap = 'round'; x.strokeStyle = piena; x.lineWidth = px(9); x.stroke(p); } x.strokeStyle = via; x.lineWidth = px(piena ? 5.5 : 4); if (!piena) x.setLineDash([px(12), px(9)]); x.stroke(p); x.setLineDash([]); x.lineCap = 'butt'; }
+    else if (e.tagName === 'polygon' && !piena) { const p = punti(e); p.closePath(); x.fillStyle = via; x.fill(p); }
     else if (e.tagName === 'circle') { x.beginPath(); x.arc(n(e, 'cx'), n(e, 'cy'), n(e, 'r'), 0, 7); x.fillStyle = segno; x.fill(); x.strokeStyle = e.getAttribute('stroke') === '#e4682b' ? via : giro; x.lineWidth = px(3.5); x.stroke(); }
     else if (e.tagName === 'text') {
       x.font = `800 ${n(e, 'font-size')}px Montserrat, sans-serif`; x.textAlign = { start: 'left', end: 'right', middle: 'center' }[e.getAttribute('text-anchor')];
@@ -133,6 +135,18 @@ Cartina.tela = (svg, w, { mare, terra, costa, vicini, via, segno, giro, nomi, al
     }
   }
   return c;
+};
+// La strada di un viaggio in piccolo: i posti dove si dorme uniti nell'ordine, nella loro posizione vera, senza la terra sotto. È il segno con cui un viaggio si riconosce, uguale ovunque: sulle proposte, nelle mete, nel viaggio.
+// L: [{ ll, n }], n le notti. Il cerchio vuoto è il primo letto, un punto è più grande se ci si resta di più. Dentro un <svg> si colora con currentColor (i punti) e --via (la strada)
+// fatta: in viaggio, a quale letto si è arrivati. Fin lì la strada è una linea piena, poi resta tratteggiata
+Cartina.strada = function (L, w = 96, h = 72, fatta = -1) {
+  if (!L.length) return '';
+  const k = Math.cos(L.reduce((s, p) => s + p.ll[0], 0) / L.length * Math.PI / 180), P = L.map(p => [p.ll[1] * k, -p.ll[0]]), X = P.map(p => p[0]), Y = P.map(p => p[1]);
+  const x0 = Math.min(...X), y0 = Math.min(...Y), dx = Math.max(...X) - x0, dy = Math.max(...Y) - y0, m = 11, s = Math.min((w - 2 * m) / (dx || 1e-9), (h - 2 * m) / (dy || 1e-9));
+  const q = P.map(([x, y]) => dx || dy ? [(w - dx * s) / 2 + (x - x0) * s, (h - dy * s) / 2 + (y - y0) * s].map(n => Math.round(n * 10) / 10) : [w / 2, h / 2]);
+  // Due volte nello stesso posto: un punto solo, con tutte le sue notti
+  const punti = [...q.reduce((M, p, i) => { const c = p.join(); M.set(c, { p, n: (M.get(c)?.n || 0) + L[i].n, primo: M.get(c)?.primo || !i, qui: M.get(c)?.qui || i === fatta, poi: (M.get(c)?.poi ?? true) && i > fatta }); return M; }, new Map()).values()];
+  return `<svg class="strada" viewBox="0 0 ${w} ${h}" aria-hidden="true">${q.length > 1 ? `<path d="M${q.map(p => p.join(' ')).join('L')}"/>` : ''}${fatta > 0 ? `<path class="fatta" pathLength="1" d="M${q.slice(0, fatta + 1).map(p => p.join(' ')).join('L')}"/>` : ''}${punti.map(({ p, n, primo, qui, poi }) => `<circle${qui ? ' class="qui"' : fatta >= 0 && poi ? ' class="poi"' : primo ? ' class="inizio"' : ''} cx="${p[0]}" cy="${p[1]}" r="${Math.min(3 + n * .55, 7).toFixed(1)}"/>`).join('')}</svg>`;
 };
 if (typeof module === 'object') module.exports = { riquadro, Cartina }; else root.Cartina = Cartina;
 })(this);

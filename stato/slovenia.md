@@ -108,3 +108,22 @@ A 14 day route is not made: Slovenia alone does not fill it well by bus.
 **Closed to this network or refused, not got around:** potniski.sz.si (403), vogel.si, promet.bohinj.si, tdbohinj.si, blejski-grad.si, loski-muzej.si, park-skocjanske-jame.si, portoroz.si, kpss.si, dujpp.si, gov.si, meteo.arso.gov.si, nuk.uni-lj.si, triesteairport.it, thumb.wikimedia.org. vintgar.si, nomago.si and some pages of bohinj.si showed a robot check after the first pages: left alone. The search form of ap-ljubljana.si refuses programs; its public pages for each line open.
 
 **28 December 2026, also closed to the network:** arriva.si, ap-ljubljana.si, postojnska-jama.eu, goopti.com, flixbus, rome2rio.com, www.flickr.com, thumb.wikimedia.org. **Wikimedia:** 429 after two scripts of ours ran at the same time; later `upload.wikimedia.org` answered 429 "does not comply with our robot policy" (it wants a contact in the program's name, which we do not give). Left alone.
+
+## Facts that said "da verificare", 30 December 2026 (facts chat)
+
+- Trieste airport-Ljubljana bus hours: triesteairport.it/en/autobus/ and Nomago's page show no timetable (search tool only). Unchanged.
+
+## Read again as a traveller, 30 December 2026 (re-reading chat A)
+
+All 3 routes and the 2 variants, on every start date of 2027.
+
+**Corrected**
+- **Vogel cable car: closed since 21 September 2026, works late, no reopening date** (promet.bohinj.si, updated 29 December, and vogel.si, both read today). Said in the warning of `si-vogel` and in "Buono a sapersi" from April to October. The days hold: the alternative is Vogar on foot. **Read vogel.si again in February and April 2027**; when it runs, write the old sentence again.
+- Market of Ljubljana: closed on public holidays, but the app did not know which. Now `closed_dates`; when possible it moves the visit. Easter Monday is only that of 2027: add 2028.
+- Postojna on weekdays: the Arriva bus at 10:30 arrives too late for the visit at 12 (half an hour before, 20 minutes on foot). The `plan_b` says 8:30, and that at weekends Arriva comes back only at 19:15.
+- First days of April: the boat of Bohinj may not run yet (4 April in 2026; the page says "back in April 2027"): by bus. Snow may still lie at Vogar and, in May, above the Vogel: ask. These two are caution, no page gives dates.
+- The day of Vintgar has a ticket with day and hour: the swap for the weather now says it.
+
+**Looked at, right:** hours of the bus to Piran (14:10 is the weekend one, on weekdays people wait: the safe choice), castles in winter, last boats, dark in January.
+
+**Only a proposal:** Postojna at 13:00 instead of 12:00 would fit both the 10:30 bus of weekdays and the 9:30 of weekends, if that visit exists in all months.

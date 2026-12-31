@@ -94,6 +94,7 @@ The steps are in `LAVORO.md`. For this app:
 - **See it:** any static server in the folder (`python3 -m http.server 8766`, or `strumenti/server.ps1`), then `http://localhost:8766/`. The example is `?t=albania-sud`. A trip without the database: `?v=islanda.is-ring-road.2027-07-03.7-11-2-0-3-5` (destination, route, date, answers).
 - **Tests:** `node strumenti/prove.js` runs them all, and prints only what fails. While working, only the ones of the table above: `node strumenti/prove.js abbina pagine`. One alone, with every line: `node strumenti/prova-abbina.js`. `prova-pagine.js alloggio` opens only the pages with that word in the title, `prova-voli.js '^is-'` and `prova-componi.js '^is-'` only those routes: for working, not for publishing. `pagine`, `google`, `trasloco` and `privacy` need Playwright. `trasloco` sees only files that git knows: `git add` a new one first. `regole` is not in `prove.js`: only when the database rules change (chapter 9).
 - `MOTORE=webkit node strumenti/prova-pagine.js` runs the same pages in Safari's engine: worth it after a change of look or of the way files load (`APP-COME-FUNZIONA.md`, chapter 14).
+- In a cloud chat Playwright cannot download its WebKit. There `strumenti/giro-webkit.js` walks through the app in Safari's engine with WebKitGTK (half a minute; the first lines of the file say how).
 - `prova-componi` and `prova-voli` have a speed check. It counts the processor's time, so it holds with all tests at once: a failure is real.
 - Look at what you changed at 390 x 844, 320 and 1440 px, light and dark.
 
@@ -111,7 +112,7 @@ The steps are in `LAVORO.md`. For this app:
 
 ## Not tried
 
-A real iPhone (list above, 4). `?daniele` on a phone, and its sign-in with the real Google after the security rule of 24 December 2026. The build in Windows PowerShell 5.1 after the cost per day. The real Firebase Hosting. What Google shows from the search links, from a cloud chat.
+A real iPhone (list above, 4). The poster of a trip (31 December 2026) on real paper, and saved or sent from a real phone. The shorter form with a trip really created on the published site. `?daniele` on a phone, and its sign-in with the real Google after the security rule of 24 December 2026. The build in Windows PowerShell 5.1 after the cost per day. The real Firebase Hosting. What Google shows from the search links, from a cloud chat.
 
 ## Requests to the catalogue chat
 
@@ -144,8 +145,8 @@ Phone screen, processor 4 times slower, network 1.6 Mbps and 150 ms, 15 destinat
 
 The full history, with the measurements, is in `stato/app-storia.md`: search it, do not read it all. Before each publication add the new entry at the top **there**, and here change only the lines that are no longer true. Here: one line each, the last five at most.
 
+- 31 December 2026: a new look on every page, with the road of the trip drawn from its real places; the rules are in `stato/design.md`. A shorter form (only the day is needed), a poster to send or print, a link that says how many people.
+- 31 December 2026: text at 200%, keyboard, words for screen readers; the photos of the first page can be stopped. Speed did not change: 81 to 90 in Lighthouse on a phone, because all the scripts load before anything is drawn.
+- 31 December 2026: «Chiedi al viaggio» when the day goes wrong: the plan B only if it is about that, «Siamo in ritardo» for who is tired or missed a train. On sentences never seen before there was no gain: more rules written by us teach little now, real sentences are needed.
+- 30 December 2026: a round of polish on every page: the days higher up in Programma, "Scegli la data" always in reach, a search in «Tutte le mete», rows of buttons that follow the page in Scopri and Info, sections in the header on a computer.
 - 30 December 2026: five trips instead of three, nearly always in five different places; eight more tastes (animals, spas, boat trips…); «I tuoi viaggi» closes and each trip can be taken away; «Che cosa cambieresti?» under the trips; the button «Pianifica».
-- 30 December 2026: «Che cosa cambieresti?», one line with the proposals: a sentence changes the trips at once, and a place can be left out. Of 80 hard sentences never seen before, 52 read right, 6 with a wrong change; the same day 9 more kinds of wrong change were removed, and an AI (Gemma, on Cloudflare) reads what the phone does not understand and proposes a button: 49 of 60 unseen hard sentences right, 4 wrong suggestions of 32. Also «Confronta i 3 viaggi».
-- 30 December 2026: «Abbiamo tempo», the opposite of «Siamo in ritardo»: up to three places near people that are not in their trip, and until when they can stay.
-- 30 December 2026: «Com'è andata?» and «Qualcosa è cambiato?»: what travellers found, in a WhatsApp message to Daniele that they read and send themselves.
-- 30 December 2026: «Chiedi al viaggio», one box where people ask a created trip in their own words, without AI and without a network. 75 of 140 hard questions right; slang is its limit.

@@ -108,7 +108,7 @@
     {
       "id": "is-selvaggia",
       "name": "Islanda selvaggia",
-      "text": "Dalla grotta di Víðgelmir ai Fiordi Occidentali, su fino al Mývatn e ad Askja, e giù per le piste degli Highlands fino a Landmannalaugar. Per chi sa guidare un 4x4, solo con le piste aperte.",
+      "text": "Dalla grotta di Víðgelmir ai Fiordi Occidentali, su fino al Mývatn e ad Askja, e giù per le piste degli Highlands fino a Landmannalaugar. Per chi sa guidare un 4x4, solo con le piste aperte: di solito chiudono da metà settembre, quindi conviene partire entro i primi giorni di settembre.",
       "photo": "askja",
       "months": [7, 8, 9],
       "difficulty": 4,
@@ -134,7 +134,7 @@
           "drive_h": 3.5,
           "over_limit": "Con il traghetto Baldur le ore di guida sono circa 3 e mezza, più la traversata. Se il traghetto è pieno o sospeso, il giro in auto arriva a circa 6 ore e mezza.",
           "waiting": ["is-baldur", "is-hellulaug"],
-          "plan_b": "Se il traghetto è pieno o sospeso: si gira in auto attorno alla baia (circa 4 ore) e Látrabjarg si sposta alla mattina dopo.",
+          "plan_b": "A luglio e agosto il Baldur parte alle 9 o alle 11. A settembre (orario 2026) alle 9 parte solo martedì e giovedì; lunedì e mercoledì alle 15, venerdì e domenica alle 13, il sabato mai: si guarda ferja.is. Se è tardi, pieno o sospeso, si salta Súgandisey e si parte presto in auto attorno alla baia, circa 4 ore. Se si arriva tardi si rinuncia a Látrabjarg: domani si guida già quasi 6 ore.",
           "stops": [{ "block": "is-sugandisey", "at": "08:00" }, { "block": "is-latrabjarg", "at": "15:30" }]
         },
         {
@@ -587,7 +587,7 @@
     {
       "id": "is-nord-senza-auto",
       "name": "Balene, cascate e pulcinelle, senza auto",
-      "text": "Tredici giorni con gli autobus di linea e un traghetto, senza guidare mai. Prima la capitale e il Cerchio d'Oro, poi il nord: Akureyri, le balene e la cascata degli dei. Alla fine due notti alle Vestmann, tra le pulcinelle di mare. Per il nord ci sono due viaggi di circa sei ore e mezza. Meglio non atterrare di domenica o di martedì: un tratto cadrebbe di sabato, senza autobus.",
+      "text": "Tredici giorni con gli autobus di linea e un traghetto, senza guidare mai. Prima la capitale e il Cerchio d'Oro, poi il nord: Akureyri, le balene e la cascata degli dei. Alla fine due notti alle Vestmann, tra le pulcinelle di mare. Per il nord ci sono due viaggi di circa sei ore e mezza. Meglio non atterrare di domenica, di martedì, l'11 o il 13 giugno: un tratto resterebbe senza autobus.",
       "photo": "godafoss",
       "months": [6, 7, 8],
       "difficulty": 1,
@@ -645,7 +645,7 @@
           "kind": "transfer",
           "waiting": ["is-akureyri-orto", "is-akureyri-vecchia", "is-akureyri-chiesa"],
           "swappable": [],
-          "plan_b": "La mattina è libera: l'orto botanico, poi la città vecchia. Con la pioggia si va nei piccoli musei di Aðalstræti, aperti ogni giorno dalle 11 alle 17: 2.800 corone la tessera (2026). Chi perde l'autobus delle 16:32 prende quello delle 19:52. Se oggi l'autobus non c'è, si dorme ancora ad Akureyri e le balene si vedono dopodomani mattina.",
+          "plan_b": "La mattina è libera: l'orto botanico, poi la città vecchia. Con la pioggia si va nei piccoli musei di Aðalstræti, aperti ogni giorno dalle 11 alle 17: 2.800 corone la tessera (2026). Chi perde l'autobus del pomeriggio prende quello della sera. Se oggi l'autobus non c'è, si dorme ancora ad Akureyri e le balene si vedono dopodomani mattina.",
           "stops": [{"link": "is-bus-akureyri-husavik"}]
         },
         {

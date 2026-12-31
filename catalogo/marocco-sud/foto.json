@@ -232,6 +232,54 @@
       "url": "https://unsplash.com/photos/t5RBCFS0cO0",
       "w": 1024,
       "h": 1000
+    },
+    "badi": {
+      "author": "Alexey Komarov",
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Palais_El_Badii_-_panoramio.jpg",
+      "w": 800,
+      "h": 535
+    },
+    "dar-si-said": {
+      "author": "Elgaard",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:DarSiSaidHall.jpg",
+      "w": 800,
+      "h": 533
+    },
+    "koubba": {
+      "author": "Michal Osmenda",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Marrakesh,_Almoravid_Koubba_(5365352820)_(2).jpg",
+      "w": 800,
+      "h": 599
+    },
+    "souk-marrakech": {
+      "author": "wonker",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://www.flickr.com/photos/94056408@N00/1799022885/",
+      "w": 1024,
+      "h": 576
+    },
+    "mellah": {
+      "author": "Jean & Nathalie",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://www.flickr.com/photos/60374292@N00/1409247852/",
+      "w": 1024,
+      "h": 768
+    },
+    "essaouira-porto": {
+      "author": "Mike Prince",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Essaouira_Port_(4989408533).jpg",
+      "w": 800,
+      "h": 533
     }
   }
 }

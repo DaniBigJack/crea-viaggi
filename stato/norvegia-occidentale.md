@@ -107,3 +107,18 @@ Good to know:
 ## Rain plans, 30 December 2026
 
 7 days (and 2 days in variants) have the rain added to their `plan_b`: what was written before stays. That the boats of the Nærøyfjord have indoor lounges with large windows: norwaysbest.com, fjord cruise Nærøyfjord, read on 30 December 2026; the same page says the company may change boat for weather. The railway museum of Flåm was already named in the catalogue; its hours were not read.
+
+## Facts that said "da verificare", 30 December 2026 (facts chat)
+
+- Briksdalsbreen parking and troll car: briksdalsbre.no robots.txt answers 429: stopped. Unchanged.
+
+## Read again as a traveller, 30 December 2026
+
+The ten routes and their variants, day by day, on every start date of 2027. Order of days, nights, titles and ids are the same.
+
+**Corrected**
+- **Preikestolen, with and without a car:** the rain plan moved the climb to the afternoon and the text said "after 16:00" for the whole summer. The walk takes 5 hours and at the end of September the sun sets before 19:30. Now warnings and `plan_b` have the latest start of preikestolen365.com (30 December 2026): 16:30 in May and August, 17:30 in June and July, 14:30 in September, 13:00 in October. By bus: also 5 hours before the last ride back.
+- `no-nigardsbreen`: the boat runs "from late May/June to September", without exact dates (jostedal.com, 30 December 2026): at both ends of the season ask first.
+- Stegastein "towards evening": before dark, because `no-fiordi-piano` goes on until the end of October.
+
+**Looked at, nothing to change:** trains, boats and changes at Myrdal, Geiranger boat, mountain roads in June (each has its `plan_b`), Borgund, 1, 6 and 17 May.

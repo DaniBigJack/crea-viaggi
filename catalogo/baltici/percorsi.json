@@ -234,7 +234,7 @@
       },
       {
        "block": "ee-kadriorg-palazzo",
-       "at": "11:15"
+       "at": "11:45"
       },
       {
        "block": "ee-porto-idrovolanti",
@@ -249,7 +249,7 @@
      "waiting": [
       "ee-telliskivi"
      ],
-     "plan_b": "Se piove si aspetta nella farmacia vecchia o in un caffè della piazza: i belvedere sono a cinque minuti, e basta uno spiraglio di sole. Il pomeriggio è libero, per riposare prima del volo.",
+     "plan_b": "Se piove si aspetta nella farmacia vecchia, chiusa la domenica, o in un caffè della piazza: i belvedere sono a cinque minuti, e basta uno spiraglio di sole. Il pomeriggio è libero, per riposare prima del volo.",
      "stops": [
       {
        "block": "ee-piazza-municipio",
@@ -346,7 +346,7 @@
      "title": "In treno a Trakai, il castello sull'acqua",
      "art": "trakai",
      "base": "vilnius",
-     "plan_b": "In aprile e in ottobre il lunedì il castello è chiuso: si scambia questo giorno con un altro. Con la pioggia le sale sono al coperto. Se si perde il treno, dall'autostazione parte un autobus ogni 10-20 minuti.",
+     "plan_b": "In ottobre il lunedì il castello è chiuso: si scambia questo giorno con un altro. Con la pioggia le sale sono al coperto. Se si perde il treno, dall'autostazione parte un autobus ogni 10-20 minuti.",
      "stops": [
       {
        "link": "lt-treno-trakai",
@@ -455,7 +455,7 @@
       },
       {
        "block": "ee-kadriorg-palazzo",
-       "at": "11:15"
+       "at": "11:45"
       }
      ]
     },
@@ -466,7 +466,7 @@
      "waiting": [
       "ee-telliskivi"
      ],
-     "plan_b": "Se piove si aspetta nella farmacia vecchia o in un caffè della piazza: i belvedere sono a cinque minuti, e basta uno spiraglio di sole. Il pomeriggio è libero, per riposare prima del volo.",
+     "plan_b": "Se piove si aspetta nella farmacia vecchia, chiusa la domenica, o in un caffè della piazza: i belvedere sono a cinque minuti, e basta uno spiraglio di sole. Il pomeriggio è libero, per riposare prima del volo.",
      "stops": [
       {
        "block": "ee-piazza-municipio",
@@ -793,7 +793,7 @@
       },
       {
        "block": "ee-porta-viru",
-       "at": "15:00"
+       "at": "14:30"
       }
      ]
     },
@@ -835,7 +835,7 @@
      "title": "Tallinn dall'alto, con calma",
      "art": "tallinn",
      "base": "tallinn",
-     "plan_b": "Se piove o nevica si aspetta nella farmacia vecchia o in un caffè della piazza: i belvedere sono a cinque minuti, e basta uno spiraglio. Con il ghiaccio si sale piano, per la strada e non per le scale.",
+     "plan_b": "Se piove o nevica si aspetta nella farmacia vecchia, chiusa la domenica, o in un caffè della piazza: i belvedere sono a cinque minuti, e basta uno spiraglio. Con il ghiaccio si sale piano, per la strada e non per le scale.",
      "stops": [
       {
        "block": "ee-piazza-municipio",
@@ -988,7 +988,7 @@
       },
       {
        "block": "ee-porta-viru",
-       "at": "15:00"
+       "at": "14:30"
       }
      ]
     },
@@ -999,7 +999,7 @@
      "waiting": [
       "ee-telliskivi"
      ],
-     "plan_b": "Se piove o nevica si aspetta nella farmacia vecchia o in un caffè della piazza: i belvedere sono a cinque minuti, e basta uno spiraglio. Il pomeriggio è libero, per riposare prima del volo.",
+     "plan_b": "Se piove o nevica si aspetta nella farmacia vecchia, chiusa la domenica, o in un caffè della piazza: i belvedere sono a cinque minuti, e basta uno spiraglio. Il pomeriggio è libero, per riposare prima del volo.",
      "stops": [
       {
        "block": "ee-piazza-municipio",

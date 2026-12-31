@@ -33,11 +33,13 @@
       "optional": false,
       "weather": false,
       "text": "Una visita leggera, adatta a cominciare o a finire il viaggio: il giardino botanico lungo il fiume Avon e, dall'altra parte della strada, i 22 edifici neogotici dell'Arts Centre, riaperti a poco a poco dopo i terremoti del 2010 e 2011. Ci si arriva a piedi o con il tram storico.",
+      "warning": "Il 25 dicembre e il venerdì santo l'Arts Centre è chiuso, e il 25 aprile apre alle 13: in quei giorni si va nel giardino.",
       "photo": "christchurch",
       "art": "rientro",
       "chapter": "christchurch",
       "level": "researched",
       "sources": [
+        "https://www.artscentre.org.nz/visit/general-information/",
         "https://tohuwhenua.nz/regions/waitaha-canterbury/te-matatiki-toi-ora-the-arts-centre",
         "https://ccc.govt.nz/parks-and-gardens/christchurch-botanic-gardens/visit",
         "https://www.artscentre.org.nz/visit/getting-here"
@@ -348,7 +350,7 @@
         "up_m": null,
         "hours": 1.5
       },
-      "warning": "Con le nuvole basse le montagne non si vedono: il giro nella foresta resta bello lo stesso.",
+      "warning": "Con le nuvole basse le montagne non si vedono: il giro nella foresta resta bello lo stesso. A marzo il sole sorge dopo le 7:15: si parte da Franz Josef ancora col buio, piano.",
       "text": "Il lago dove si specchiano le due cime più alte del Paese, Aoraki e il monte Tasman. L'acqua è scura per le foglie della foresta, e per questo riflette così bene. Serve una mattina senza vento: all'alba è il momento migliore.",
       "photo": "matheson",
       "art": "laghi",
@@ -646,7 +648,7 @@
         "up_m": null,
         "hours": 0.2
       },
-      "warning": "Il parco calcola due ore e mezza da Te Anau a Milford senza soste, più fino a 20 minuti di semaforo alla galleria. Niente benzina né negozi lungo la strada. Prima di partire si controlla che sia aperta.",
+      "warning": "Il parco calcola due ore e mezza da Te Anau a Milford senza soste, più fino a 20 minuti di semaforo alla galleria. Niente benzina né negozi lungo la strada. Prima di partire si controlla che sia aperta, anche per il ritorno: di sera può chiudere per lavori (a dicembre 2026 dalle 20 alle 5).",
       "text": "La strada per Milford è già metà del viaggio: valli scavate dai ghiacciai, laghetti che riflettono le montagne, cascate dopo ogni pioggia e la galleria Homer, 1,2 chilometri in discesa nella roccia. Ai Mirror Lakes si cammina dieci minuti su una passerella.",
       "photo": "milford-road",
       "art": "fiordo",
@@ -687,7 +689,7 @@
       "cost_note": "Crociera di circa due ore: da 199 NZ$ per adulto. Partenze ogni giorno alle 10:30, 13:00 e 15:25. Il parcheggio si paga a parte: 3,50 NZ$ ogni mezz'ora, massimo 35 al giorno per auto.",
       "optional": false,
       "weather": false,
-      "warning": "Si arriva un'ora prima: dal parcheggio al molo ci sono 20 minuti a piedi. Da dicembre a febbraio si prenota da quattro a sei settimane prima. Repellente per gli insetti.",
+      "warning": "Si arriva un'ora prima: dal parcheggio al molo ci sono 20 minuti a piedi. Con la barca delle 15:25 si è di nuovo a Te Anau verso le 20:30: da metà marzo ad aprile si prende quella delle 13:00, per non guidare al buio. Da dicembre a febbraio si prenota da quattro a sei settimane prima. Repellente per gli insetti.",
       "book_days_before": 42,
       "text": "Pareti di roccia che escono dall'acqua per più di un chilometro e mezzo, la punta di Mitre Peak, cascate che bagnano il ponte e otarie al sole sugli scogli. La barca arriva fino al mar di Tasman. Con la pioggia è ancora più bello: ne nascono decine di nuove, alcune alte quasi mille metri.",
       "photo": "milford-sound",
@@ -735,17 +737,25 @@
       "optional": false,
       "weather": false,
       "guide": true,
-      "warning": "Si prenota. Dalla città ci vogliono 50 minuti di strada stretta lungo l'acqua. Il vento è forte anche d'estate.",
+      "warning": "Si prenota, e ci si presenta 15 minuti prima. Dalla città ci vogliono 50 minuti o un'ora di strada stretta lungo l'acqua. Il vento è forte anche d'estate. A settembre i piccoli volano via e i nidi nuovi si fanno a fine ottobre: soprattutto in ottobre può capitare di non vedere nessun albatro. In quel caso regalano un'altra visita entro un anno.",
       "text": "In fondo alla penisola di Otago nidifica l'albatro reale del nord, un gigante del mare. È l'unica colonia al mondo su una terraferma abitata: più di cento uccelli. Con la guida si sale all'osservatorio e si guardano i nidi da dietro un vetro, senza disturbare.",
       "photo": "albatros",
       "art": "albatro",
       "chapter": "albatros",
       "level": "researched",
       "sources": [
+        "https://albatross.org.nz/contact/",
         "https://albatross.org.nz/albatross-classic/",
         "https://en.wikipedia.org/wiki/Taiaroa_Head"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-31",
+      "open": [
+        "11:00",
+        "15:00"
+      ],
+      "closed_dates": [
+        "12-25"
+      ]
     },
     {
       "id": "nz-moeraki",
@@ -1200,6 +1210,240 @@
         "https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/otukaikino-wildlife-management-reserve/"
       ],
       "checked_at": "2026-12-25"
+    },
+    {
+      "id": "nz-steampunk",
+      "destination": "nuova-zelanda-sud",
+      "base": "oamaru",
+      "name": "Steampunk HQ, le macchine impossibili",
+      "category": "museo",
+      "ll": [
+        -45.1005,
+        170.9708
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.25,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 7.5,
+      "cost_note": "15 NZ$ per adulto, 5 fino a 15 anni.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "10:00",
+        "14:30"
+      ],
+      "closed_dates": [
+        "12-25"
+      ],
+      "car_free": true,
+      "text": "Un silo per il grano del 1883, in pietra di Oamaru, pieno di macchine inventate, sculture, film e suoni: il futuro come lo sognavano ai tempi del vapore. Si tocca, si gira, si curiosa. Davanti c'è una locomotiva che sembra uscita da un sogno strano. È proprio all'ingresso del quartiere vittoriano, e d'inverno dentro fa freddo: meglio un maglione.",
+      "photo": "steampunk",
+      "art": "vapore",
+      "level": "researched",
+      "sources": [
+        "https://www.steampunkoamaru.co.nz/"
+      ],
+      "checked_at": "2026-12-30"
+    },
+    {
+      "id": "nz-dunedin-stazione",
+      "destination": "nuova-zelanda-sud",
+      "base": "dunedin",
+      "name": "La stazione di Dunedin",
+      "category": "storia",
+      "ll": [
+        -45.8753,
+        170.5089
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 0,
+      "cost_note": "Le parti pubbliche della stazione sono gratuite.",
+      "optional": false,
+      "weather": false,
+      "open": "light",
+      "car_free": true,
+      "text": "Sembra un castello di pan di zenzero: pietra scura, bordi di pietra bianca di Oamaru e una torre. L'architetto, George Troup, lo chiamavano davvero «George di pan di zenzero». È stata aperta nel 1906. Dentro, il pavimento a mosaico ha una locomotiva, e ci sono piastrelle e vetrate colorate. I treni di linea non ci sono più, ma da qui partono quelli turistici.",
+      "warning": "Gli orari dell'atrio cambiano e il sito non li scrive: se è chiuso, la stazione si guarda da fuori.",
+      "photo": "dunedin-stazione",
+      "art": "rientro",
+      "level": "researched",
+      "sources": [
+        "https://dunedinrailwaystation.co.nz/dunedin-railway-station/visit-the-station/visitor-information/",
+        "https://dunedinrailwaystation.co.nz/dunedin-railway-station/visit-the-station/opening-hours/",
+        "https://dunedinrailwaystation.co.nz/dunedin-railway-station/about-the-station/architecture/",
+        "https://railheritage.org.nz/buildings/dunedin-station/"
+      ],
+      "checked_at": "2026-12-30"
+    },
+    {
+      "id": "nz-crociera-albatri",
+      "destination": "nuova-zelanda-sud",
+      "base": "dunedin",
+      "name": "In barca tra gli albatri, dalla città",
+      "category": "animali",
+      "ll": [
+        -45.8783,
+        170.5135
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 4,
+      "difficulty": 1,
+      "wild": 3,
+      "cost_eur": 60.5,
+      "cost_note": "City to Sea: 120 NZ$ per adulto, 50 da 5 a 14 anni.",
+      "optional": false,
+      "weather": true,
+      "book_ahead": true,
+      "car_free": true,
+      "text": "Si parte dal porto di Dunedin e si arriva dove la baia diventa oceano, sotto la scogliera di Taiaroa Head. Qui gli albatri planano sull'acqua senza battere le ali, e sulle rocce dormono le otarie. D'inverno si va e si torna in barca; da ottobre a marzo si va in pulmino lungo la penisola e si torna in barca.",
+      "warning": "Da aprile a settembre dalle 13 alle 17, da ottobre a marzo dalle 16 alle 19:30. Ci si presenta 15 minuti prima al 20 di Fryatt Street. In mare fa freddo e c'è vento in ogni stagione: giacca, berretto e, per chi soffre il mare, una pastiglia. Gli animali sono liberi: nessuno può prometterli.",
+      "photo": "crociera-albatri",
+      "art": "albatro",
+      "level": "researched",
+      "sources": [
+        "https://www.wildlife.co.nz/city-to-sea",
+        "https://www.wildlife.co.nz/cancellation-policy"
+      ],
+      "checked_at": "2026-12-30"
+    },
+    {
+      "id": "nz-museo-otago",
+      "destination": "nuova-zelanda-sud",
+      "base": "dunedin",
+      "name": "Tūhura, il museo di Otago",
+      "category": "museo",
+      "ll": [
+        -45.8656,
+        170.5108
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 2,
+      "difficulty": 1,
+      "wild": 1,
+      "cost_eur": 10,
+      "cost_note": "Gallerie: 20 NZ$ per chi viene dall'estero e ha almeno 18 anni; gratis per i più giovani. Planetario e foresta tropicale si pagano a parte.",
+      "optional": false,
+      "weather": false,
+      "open": [
+        "10:00",
+        "15:00"
+      ],
+      "closed_dates": [
+        "12-25"
+      ],
+      "car_free": true,
+      "text": "Una balena lunga 18 metri, o meglio il suo scheletro. Gli oggetti dei popoli del Pacifico: vestiti da cerimonia, sculture, strumenti per trovare la rotta in mare. E una soffitta vittoriana piena di animali strani, rimasta com'era. Una visita tranquilla e al chiuso, che va bene anche con il vento e la pioggia.",
+      "photo": "museo-otago",
+      "art": "balena",
+      "level": "researched",
+      "sources": [
+        "https://tuhura.nz/visit/opening-hours",
+        "https://tuhura.nz/visit/galleries",
+        "https://tuhura.nz/visit/tickets/international-pricing"
+      ],
+      "checked_at": "2026-12-30"
+    },
+    {
+      "id": "nz-new-brighton",
+      "destination": "nuova-zelanda-sud",
+      "base": "christchurch",
+      "name": "Il molo di New Brighton",
+      "category": "costa",
+      "ll": [
+        -43.5066,
+        172.7318
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "duration_h": 1.5,
+      "difficulty": 1,
+      "wild": 2,
+      "cost_eur": 0,
+      "cost_note": "Il molo è gratuito; l'autobus costa 3 NZ$ a testa, 3,20 dal 15 febbraio 2027.",
+      "optional": true,
+      "alternative": "Se siete stanchi restate in centro: c'è il tram storico, e si passeggia lungo il fiume Avon.",
+      "weather": false,
+      "open": "light",
+      "car_free": true,
+      "text": "Un molo lungo 300 metri che entra nell'oceano, sopra le onde. Quando l'aria è pulita si vede la costa fino alla penisola di Kaikōura. Sotto c'è la spiaggia, buona per una passeggiata lenta. Ci porta l'autobus 5 dal centro, in circa mezz'ora, ogni 10 o 15 minuti.",
+      "warning": "Dal molo non ci si tuffa. Con vento forte si resta sulla spiaggia o si rimanda.",
+      "photo": "new-brighton",
+      "art": "falesie",
+      "level": "researched",
+      "sources": [
+        "https://ccc.govt.nz/parks-and-gardens/explore-parks/coast-and-plains/new-brighton-north-and-south/new-brighton-pier",
+        "https://www.metroinfo.co.nz/timetables/5-rolleston-newbrighton/",
+        "https://www.metroinfo.co.nz/payments-and-fares/fares/"
+      ],
+      "checked_at": "2026-12-30"
     }
   ]
 }

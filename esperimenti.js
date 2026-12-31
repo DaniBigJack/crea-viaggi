@@ -1037,6 +1037,8 @@
     const C = chapters(), b = lsG(BM, 0), here = b > 0 && b <= C.length;
     return `<button type="button" class="esp-bookcard" data-esp-book><span class="ic"><svg viewBox="-20 -20 40 40" width="38" height="38" aria-hidden="true"><path d="${signD(stile(), TID)}" fill="none" stroke="#efcd80" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="min-width:0;flex:1"><span class="tt">${carve(COVER[0], { size: 17, w: 200, color: 'gold', hi: '#1c0e06', sw: 1.4 })}</span><small>${here ? `Sei al capitolo ${ROMAN(b)}: ${esc(C[b - 1].n)}` : `${C.length} capitoli · leggende e curiosità dei luoghi`}</small></span><span class="go">${here ? 'Continua' : 'Apri'}</span></button>`;
   };
+  // Il pulsante nel foglio di un luogo (luogoSheet in app.js)
+  window.Saga = k => `<button type="button" class="esp-saga-btn" data-esp-saga="${esc(k)}">📖 ${SAGHE ? 'Leggi la saga' : 'Leggi la storia'}</button>`;
   function injectAll() {
     if (!SC.length) return;
     const o = document.getElementById('v-programma');
@@ -1047,11 +1049,7 @@
       const n = o.querySelector('[data-esp-book]'); if (n) n.dataset.sig = String(lsG(BM, 0));
     }
     const sc = document.getElementById('v-scopri');
-    if (sc && sc.querySelector('.schead') && !sc.querySelector('[data-esp-book]')) sc.querySelector('.schead').insertAdjacentHTML('afterend', bookCard());
-    if (sc) sc.querySelectorAll('article.sc').forEach(a => {
-      const row = a.querySelector('.row'), k = a.id.replace(/^sc-/, '');
-      if (row && !row.querySelector('[data-esp-saga]')) row.insertAdjacentHTML('afterbegin', `<button type="button" class="esp-saga-btn" data-esp-saga="${esc(k)}">📖 ${SAGHE ? 'Leggi la saga' : 'Leggi la storia'}</button>`);
-    });
+    const posto = sc && sc.querySelector('[data-libro]'); if (posto && !posto.children.length) posto.innerHTML = bookCard();
     const inf = document.getElementById('v-info'), tema = inf && inf.querySelector('.seg.tema:not(.esp-sf)');
     if (tema && !inf.querySelector('.esp-sf')) {
       const v = lsG('sfondo2', 'semplice'), after = tema.nextElementSibling && tema.nextElementSibling.tagName === 'P' ? tema.nextElementSibling : tema;
@@ -1061,7 +1059,7 @@
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-esp-book],[data-esp-saga],[data-esp-bg]'); if (!b) return;
     if (b.dataset.espBg) { lsS('sfondo2', b.dataset.espBg); applyBg(); b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); return; }
-    openBook(b.dataset.espSaga || null, b);
+    openBook(b.dataset.espSaga || null, b.isConnected ? b : document.querySelector(`#sc-${b.dataset.espSaga} button`));   // dal foglio di un luogo, che si è appena chiuso, si torna alla sua foto
   });
   const mo = new MutationObserver(() => { mo.disconnect(); try { injectAll(); } finally { watch(); } });
   const watch = () => ['v-programma', 'v-scopri', 'v-info'].forEach(id => { const e2 = document.getElementById(id); e2 && mo.observe(e2, { childList: true }); });

@@ -132,6 +132,14 @@
     "car": {"eur": 38, "sources": ["https://marhire.com/en/article/car-rental-morocco-cost", "https://marrakechtaxi.netlify.app/blog/morocco-travel-budget-guide-2026", "https://www.lonelyplanet.com/articles/morocco-on-a-budget", "https://simbye.com/blogs/blog/how-much-does-trip-to-morocco-cost-2026-budget-breakdown", "https://www.machupicchu.org/sahara-desert-morocco-complete-guide-2026-merzouga-erg-chebbi-experience.htm"], "checked_at": "2026-12-24"},
     "car_big": {"eur": 51, "sources": ["https://marhire.com/en/article/car-rental-morocco-cost", "https://www.machupicchu.org/sahara-desert-morocco-complete-guide-2026-merzouga-erg-chebbi-experience.htm"], "checked_at": "2026-12-24"},
     "fuel": {"eur": 1.29, "sources": ["https://fnh.ma/articles/carburants-au-maroc-le-gasoil-baisse-de-1-dh-et-l-essence-de-50-centimes-ce-1er-decembre"], "checked_at": "2026-12-24"},
+    "local": {
+      "eur": 2,
+      "sources": [
+        "https://en.wikivoyage.org/wiki/Marrakech",
+        "https://en.wikivoyage.org/wiki/Essaouira"
+      ],
+      "checked_at": "2026-12-30"
+    },
     "food": {"eur": 26, "sources": ["https://marrakechtaxi.netlify.app/blog/morocco-travel-budget-guide-2026", "https://enterprise.atlys.com/blog/is-morocco-cheap-to-travel", "https://simbye.com/blogs/blog/how-much-does-trip-to-morocco-cost-2026-budget-breakdown", "https://etravelsim.com/fr/blogs/updates/morocco-travel-budget-10-day-trip-cost-in-2026"], "checked_at": "2026-12-24"},
     "bed": {"eur": 60, "sources": ["https://enterprise.atlys.com/blog/is-morocco-cheap-to-travel", "https://www.roughguides.com/morocco/accommodation/", "https://simbye.com/blogs/blog/how-much-does-trip-to-morocco-cost-2026-budget-breakdown", "https://www.machupicchu.org/sahara-desert-morocco-complete-guide-2026-merzouga-erg-chebbi-experience.htm"], "checked_at": "2026-12-24"}
   },
@@ -393,8 +401,8 @@
   },
   "periods": [
     { "name": "Ramadan", "from": "2027-02-08", "to": "2027-03-09",
-      "text": "Le date esatte dipendono dalla luna. Di giorno molti ristoranti sono chiusi, meno quelli per i turisti, e i luoghi da visitare possono avere orari più corti: si controlla prima. Per rispetto non si mangia, beve o fuma in pubblico prima del tramonto.",
-      "sources": ["https://en.wikivoyage.org/wiki/Ramadan", "https://en.wikivoyage.org/wiki/Morocco", "https://www.gov.uk/foreign-travel-advice/morocco/safety-and-security"], "checked_at": "2026-12-25" },
+      "text": "Le date esatte dipendono dalla luna. Di giorno molti ristoranti sono chiusi, meno quelli per i turisti, e i luoghi da visitare hanno orari più corti. A Marrakech la Bahia chiude alle 15; per le Tombe saadiane una guida dà dalle 10 alle 16. Si va tra le 10 e le 13:30, e si controlla prima. Per rispetto non si mangia, beve o fuma in pubblico prima del tramonto.",
+      "sources": ["https://en.wikivoyage.org/wiki/Ramadan", "https://en.wikivoyage.org/wiki/Morocco", "https://www.gov.uk/foreign-travel-advice/morocco/safety-and-security", "https://www.visitbahiapalace.com/en/opening-hours", "https://generationvoyage.fr/attraction/tombeaux-saadiens-marrakech/"], "checked_at": "2026-12-31" },
     { "name": "Festa di fine Ramadan", "avoid": true, "before": "Domani può chiudere quasi tutto: si compra da mangiare oggi e si chiede in albergo che cosa resta aperto.", "from": "2027-03-10", "to": "2027-03-11",
       "text": "È l'Eid al-Fitr, e può cadere un giorno prima o dopo: dipende dalla luna. Chiude quasi tutto, in qualche posto anche per diversi giorni, e bus e treni sono pienissimi perché tutti tornano a casa. Meglio non cambiare città in questi giorni.",
       "sources": ["https://en.wikipedia.org/wiki/2027_in_Morocco", "https://en.wikipedia.org/wiki/Eid_al-Fitr", "https://en.wikivoyage.org/wiki/Morocco"], "checked_at": "2026-12-25" },

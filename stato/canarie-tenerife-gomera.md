@@ -293,3 +293,36 @@ Places indoors, each read on its own page on 30 December 2026:
 | MACEW, Puerto de la Cruz | Monday-Friday 10-14, closed 21 December 2026 - 11 January 2027 (iehcan.com). Price not read |
 
 Not read: the museums of La Gomera (museos.lagomera.es refuses programs, 403); the archaeological museum of Puerto de la Cruz (only third-party pages, which disagree: not named); nothing indoors found for Los Cristianos, Valle Gran Rey or El Médano.
+
+## Facts that said "da verificare", 30 December 2026 (facts chat)
+
+- Looked for, nothing on an official page: pools of Puerto de la Cruz (webtenerife and puertodelacruz.es give no price; lagomartianez.es says it is not official), Torre del Conde and Abrante hours and prices (hellocanaryislands.com, lagomera.travel give none). Whales and Punta del Hidalgo pools: not tried again. Texts unchanged.
+
+## Read again as a traveller, 31 December 2026 (re-reading chat I)
+
+18 routes, every different day once, then each route on start dates through 2027 (every date around New Year, one in six in the rest) with the code of the app. No day, night, title or id moved.
+
+**Corrected, most important first**
+- **25 December, 1 and 6 January:** TITSA starts at about 8:10 (its news page, 31 December 2026), and on 24 December it ends at about 20:00 (press). The app sent people to the 6:00 bus for a 9:00 flight. Now in the period "Feste di Natale", in both airport rides, and in the two rides that need the 8:10 from Puerto (Masca, Las Portelas). The first ride of each line is only in a PDF under `/images/`, closed by robots.txt: not read.
+- **Bus strike called in all Spain from 15 January 2027**, no end date (UGT page; hosteltur). No source says if TITSA is in it. New period until 28 February 2027.
+- **343 Puerto - Los Cristianos:** the day said 10:15, but on Saturdays, Sundays and holidays it leaves at 9:20 and the next is at 13:40. Three routes now have 09:20, and the text says 10:15 for weekdays.
+- **Holidays in the week:** 2 February and Maundy Thursday / Good Friday are new periods; one line of `good_to_know` lists the holidays of 2027 (BOC 133/2026; Assumption is moved to 16 August, 30 May is a Sunday).
+- **Advice that could not be followed:** "swap with tomorrow" on the Taganana day, when tomorrow is a move or a booked shuttle (4 routes); the same on the Teide day of `es-bus-creste` and `es-bus-mare-e-vulcano`.
+- **Shuttle 673:** three routes said 8:15 or 9:15, it leaves at 8:25 and 9:25. A newspaper (Diario de Avisos, end of December) says to book 48 hours before: written as such.
+- **No way to get there was written** for Rambla de Castro, San Juan de la Rambla and the Botanical Garden: bus 363 and the walk are now in their texts.
+- `plan_b` on ten days that had none: sea pools of Punta del Hidalgo with waves (four routes), palms of Castro when the path is closed (six).
+- The market of Santa Cruz can be closed on holidays; at the Parador people wait for hours: jacket, water, food.
+
+**Looked at, no change:** daylight (no walk ends after sunset on any date tried), last buses back in December and January, Masca gorge days, cable car, ferry days and the last night in Tenerife, arrival evenings. No La Gomera route is by bus.
+
+**To take out or read again**
+- The strike period: read the news about 10 January 2027, then correct it or take it out. If TITSA joins, the 11 bus trips need a clearer notice.
+- `at` 09:20 of the 343: if the format ever has hours for weekdays and holidays, write both.
+- Christmas bus hours of 2027-28: December 2027.
+
+**Only proposals**
+- `es-bus-natura` day 6 and `es-bus-verde` day 3: 45 minutes of visit and more than three hours of waiting at 2,100 m. The shuttle 341 and the cable car (`optional`, as in `es-bus-isola`) would fill them.
+- Routes by car on the Anaga day: the programme still shows the drive to Cruz del Carmen; the shuttle from La Laguna should be a ride. The car park of Las Quinteras costs 0.60 euros an hour and has queues on busy days (Diario de Avisos).
+- Hours of the ferry on 25 December and 1 January: not found on an official page.
+
+**Checks:** `build.ps1` refuses nothing; `prove.js` 40 of 40 on 52ee78c, on top of main eee7bd8 (`modello`, `modello-ritocchi`, `regole` not run). A first run failed in `prova-modifiche.js` because a new `plan_b` named another day, which people can take out: reworded, no test changed. Seven bus trips opened at 390 x 844: no page error, nothing wider than the screen.

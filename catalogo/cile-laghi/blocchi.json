@@ -225,8 +225,8 @@
       "text": "Sta sulla riva, coperto di listelli di legno dall'arancio al bruno: l'idea viene dalle case di Chiloé. Dentro c'è una sala per più di mille persone, e dal 2017 Frutillar è città creativa della musica dell'Unesco. Da fuori si guarda sempre; dentro si entra per uno spettacolo o con la visita guidata, circa un'ora al coperto.",
       "open": "light",
       "car_free": true,
-      "cost_note": "Da fuori è gratis. Il prezzo della visita guidata non l'abbiamo trovato.",
-      "warning": "Visita guidata per 20 persone al massimo: orari da verificare alla biglietteria, che vende anche i biglietti.",
+      "cost_note": "Da fuori è gratis. La visita guidata costa 10.000 pesos, circa 9 euro (sito del teatro, 2026).",
+      "warning": "Visite guidate di circa 45 minuti, 20 persone al massimo. Da aprile a dicembre: lunedì-venerdì alle 12, sabato e domenica alle 12 e alle 15. Da gennaio a marzo: ogni giorno alle 12, 15 e 17. In certi giorni sono sospese: si guarda sul sito. Biglietti online o in teatro fino a 15 minuti prima.",
       "art": "clfrutillar",
       "photo": "frutillar-teatro",
       "chapter": "frutillar-teatro",
@@ -234,9 +234,10 @@
       "sources": [
         "https://es.wikipedia.org/wiki/Teatro_del_Lago",
         "https://en.wikipedia.org/wiki/Frutillar",
-        "https://loslagos.travel/2023/08/16/7-cosas-que-puedes-hacer-en-un-dia-de-lluvia-en-la-cuenca-del-lago-llanquihue/"
+        "https://loslagos.travel/2023/08/16/7-cosas-que-puedes-hacer-en-un-dia-de-lluvia-en-la-cuenca-del-lago-llanquihue/",
+        "https://teatrodellago.cl/visitanos/"
       ],
-      "checked_at": "2026-12-29"
+      "checked_at": "2026-12-30"
     },
     {
       "id": "cl-llanquihue",
@@ -323,7 +324,7 @@
       "guide": true,
       "book_days_before": 1,
       "cost_note": "28.000 pesos la gita e circa 8.200 il biglietto del parco (dicembre 2026). A parte il pranzo, la seggiovia (23.000) e la barca piccola (11.000).",
-      "warning": "Parte solo con almeno 4 persone e se il tempo lo permette: d'inverno si chiede conferma il giorno prima. Il biglietto del parco si compra online al più tardi il giorno prima, su pasesparques.cl.",
+      "warning": "Parte solo con almeno 4 persone e se il tempo lo permette: d'inverno si chiede conferma il giorno prima. Il biglietto del parco si compra online al più tardi il giorno prima, su pasesparques.cl: vale solo per la data scelta e non si rimborsa, quindi prima si aspetta la conferma della gita.",
       "art": "clcascata",
       "photo": "petrohue",
       "chapter": "gita-vulcano",

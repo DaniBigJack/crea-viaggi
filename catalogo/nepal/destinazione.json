@@ -362,6 +362,31 @@
     "https://www.thelongestwayhome.com/travel-guides/nepal/bhaktapur/bhaktapur-city.html"
    ],
    "checked_at": "2026-12-29"
+  },
+  {
+   "name": "Dashain, la festa più grande",
+   "from": "2027-10-06",
+   "to": "2027-10-12",
+   "before": "Domani cominciano i giorni più pieni di Dashain: oggi si prelevano i contanti e si confermano bus, guida e alberghi.",
+   "text": "Dashain va dal 30 settembre al 14 ottobre 2027, e il giorno più importante è il 10: sono date previste, quelle ufficiali si controllano prima di prenotare. Tutti tornano a casa: i bus si riempiono e le strade sono in coda, prima e dopo il 10. Molti negozi, uffici e ristoranti chiudono, e anche i musei possono chiudere. Bus, guide e letti si prenotano molto prima. In alcuni templi c'è il sacrificio di animali.",
+   "sources": [
+    "https://www.hopnepal.com/blog/dashain-festival",
+    "https://www.drikpanchang.com/nepali/dashain/dashain-calendar.html?year=2027",
+    "https://kathmandupost.com/national/2026/10/14/dashain-travel-rush-builds-with-traffic-jams-on-some-routes"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "name": "Tihar, la festa delle luci",
+   "from": "2027-10-27",
+   "to": "2027-10-31",
+   "before": "Domani comincia Tihar: oggi si prelevano i contanti e si chiede se guida, museo e bus ci sono.",
+   "text": "Cinque giorni di lampade a olio alle finestre: la sera più bella è quella di Laxmi Puja, il 29 ottobre 2027. Sono date previste: quelle ufficiali si controllano prima di prenotare. Uffici e molti negozi chiudono, i musei possono chiudere e i bus sono pieni. A Patan e a Bhaktapur si festeggia anche il Capodanno newari.",
+   "sources": [
+    "https://www.drikpanchang.com/nepali/tihar/tihar-calendar.html?year=2027",
+    "https://www.thelongestwayhome.com/travel-guides/nepal/list-of-festivals-in-nepal.html"
+   ],
+   "checked_at": "2026-12-31"
   }
  ],
  "good_to_know": [
@@ -542,10 +567,21 @@
   },
   {
    "months": [
-    10,
+    1,
+    2,
+    3,
+    4,
     11
    ],
-   "text": "Tra la fine di settembre e novembre cadono le due feste più grandi, Dashain e Tihar: le date cambiano ogni anno. Per qualche giorno molti negozi, uffici e ristoranti chiudono, i bus sono pieni e tutti tornano a casa. Tihar, con le lampade alle finestre, è bella da vedere. Le date dell'anno si controllano prima di prenotare."
+   "text": "Nel 2027 in Nepal si vota per i comuni e per le province. A dicembre 2026 le date non c'erano ancora: per i comuni la legge dice entro il 19 marzo, la commissione elettorale propone la metà di maggio; le province votano verso novembre. Per il voto del 5 marzo 2026 auto e bus sono rimasti fermi in tutto il Paese dal 4 marzo alla sera del 5, ma non i voli. La data si controlla prima di prenotare."
+  },
+  {
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "text": "La mattina d'inverno la nebbia può chiudere l'aeroporto di Kathmandu per ore, come il 29 gennaio 2026. Per tornare a casa si sceglie una coincidenza larga, e prima di andare in aeroporto si chiede alla compagnia."
   },
   {
    "months": [

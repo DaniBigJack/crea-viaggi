@@ -74,3 +74,20 @@ Euros per person per day, without the flight, exact numbers before the rounding 
 
 `gr-fortezza` stays empty: read again, the guides still disagree and the page of incrediblecrete.gr has no hours.
 - **30 December 2026, hours chat:** `gr-fortezza` still empty: rethymno.gr opens, but we found no page with the hours of the fortress.
+
+## Facts that said "da verificare", 30 December 2026 (facts chat)
+
+- Bus fare to Archanes: ktelherlas.gr has only a ticket form. Unchanged.
+
+## Read again as a traveller, 30 December 2026
+
+The six routes, day by day, on every start date of 2027. Order of days, nights, titles and ids are the same.
+
+**Corrected**
+- `gr-archanes`: 2 hours, not 2.5. On Sunday the last bus back was at 18:00 (2026) and our visit ended at 18:15.
+- `gr-sud-e-nord`, day 3: the `plan_b` said to wait for a bus back from Kritsa, but the table of September and October 2026 had none. Now the same taxi is agreed for the way back.
+- `gr-elounda`: look at the hour of the bus back before getting on (three rides a day at weekends).
+
+**Looked at, nothing to change:** Orthodox Easter, 1 May, 28 October, the Tuesday of Koules, the Wednesday of the museum. The new airport of Kastelli is announced for the end of 2028 (search of 30 December 2026): the texts on the airport of Heraklion hold for 2027.
+
+**Only a proposal, for the app:** when a closing day moves Koules between Knossos and the museum (11:40), the app counts the minutes by car, but people go by city bus.
