@@ -2,6 +2,13 @@
 // I numeri stanno in catalogo/regole.json ("matching"), le regole sono spiegate in catalogo/FORMATO.md.
 (function (root) {
   const Costi = typeof module === 'object' ? require('./costi.js') : root.Costi;
+  // Tre pezzi di italiano e di calendario che servono già alla prima pagina, quando componi.js e voli.js non sono ancora arrivati (crea.js)
+  const piu = (s, n) => new Date(Date.parse(s + 'T00:00Z') + n * 864e5).toISOString().slice(0, 10);
+  // Preparare un formato di data costa più che usarlo: ognuno si prepara una volta sola
+  const formati = {}, data = (s, o = { day: 'numeric', month: 'long' }) => isNaN(Date.parse(s + 'T00:00Z')) ? 'Invalid Date' : (formati[JSON.stringify(o)] ||= new Intl.DateTimeFormat('it-IT', { ...o, timeZone: 'UTC' })).format(new Date(s + 'T00:00Z'));
+  // "il 12 giugno", ma "l'8 giugno" e "dall'11 giugno"
+  const con = (prep, s, o) => { const t = data(s, o).replace(/^1 /, '1° '); return /^(8|11)\b/.test(t) ? { il: 'l\'', al: 'all\'', dal: 'dall\'' }[prep] + t : prep + ' ' + t; };
+  const elenco = L => L.length > 1 ? L.slice(0, -1).join(', ') + ' e ' + L[L.length - 1] : L.join('');   // i nomi possono avere una virgola dentro
   const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
   // "a giugno", ma "ad agosto" e "ad aprile"
   const aMese = m => (MESI[m - 1][0] === 'a' ? 'ad ' : 'a ') + MESI[m - 1];
@@ -378,6 +385,6 @@
       places: Object.fromEntries(luoghi.map(p => [p.id, p.name])), ll: Object.fromEntries(luoghi.map(p => [p.id, p.ll])) };
   }
 
-  const api = { MESI, aMese, prepA, clima, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, visitato, conosciuti, variante, giorniAuto, VOGLIE, GENERI, NESSUNO, ANCHE, voglie, voglia, senzaVoglia, valuta, riga, adatta, flessibile, uno, libere, chiudi, lascia, proponi, risposte, esce, quasi, cambi, carica, completa, nomePassaggio, conRitorno, tieni, figure };
+  const api = { piu, data, con, elenco, MESI, aMese, prepA, clima, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, visitato, conosciuti, variante, giorniAuto, VOGLIE, GENERI, NESSUNO, ANCHE, voglie, voglia, senzaVoglia, valuta, riga, adatta, flessibile, uno, libere, chiudi, lascia, proponi, risposte, esce, quasi, cambi, carica, completa, nomePassaggio, conRitorno, tieni, figure };
   if (typeof module === 'object') module.exports = api; else root.Abbina = api;
 })(this);

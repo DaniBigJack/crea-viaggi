@@ -106,7 +106,7 @@ The steps are in `LAVORO.md`. For this app:
 - **The code of a trip is the trip:** never in a log, a calendar, an address sent to others. No `og:url`, no `canonical`.
 - **Never** set a custom domain in GitHub Pages, rename, hide or delete this repository: phones would stay on an old copy for ever.
 - Photos through `Foto.url()` or `imgURL()`; white words on them in `.vtx`, `.ptx`, `.sctx` or `.scritta`.
-- A new file that every page needs: the first list of `loader.js` and the `preload` lines of `index.html`.
+- A new file that a page needs: one of the lists of `avvio.js`, and `CORE` in `strumenti/sw-modello.js`.
 - `config.js`, `partner.js` and the texts are public. No numbers of clients, no keys, **never Daniele's home address**.
 - Never change the repository `DaniBigJack/Viaggi`: it is another app, on the same address.
 
@@ -146,7 +146,8 @@ Phone screen, processor 4 times slower, network 1.6 Mbps and 150 ms, 15 destinat
 The full history, with the measurements, is in `stato/app-storia.md`: search it, do not read it all. Before each publication add the new entry at the top **there**, and here change only the lines that are no longer true. Here: one line each, the last five at most.
 
 - 31 December 2026: a new look on every page, with the road of the trip drawn from its real places; the rules are in `stato/design.md`. A shorter form (only the day is needed), a poster to send or print, a link that says how many people.
-- 31 December 2026: text at 200%, keyboard, words for screen readers; the photos of the first page can be stopped. Speed did not change: 81 to 90 in Lighthouse on a phone, because all the scripts load before anything is drawn.
+- 31 December 2026: **each page asks first for what it needs** (`avvio.js`): title of the first page after 0.6 s, first question 1.9 (was 2.8). In a trip the book comes after the days: a trip after 2.9 (was 3.6), a friend's link 3.1 (was 5.1).
+- 31 December 2026: text at 200%, keyboard, words for screen readers; the photos of the first page can be stopped.
 - 31 December 2026: «Chiedi al viaggio» when the day goes wrong: the plan B only if it is about that, «Siamo in ritardo» for who is tired or missed a train. On sentences never seen before there was no gain: more rules written by us teach little now, real sentences are needed.
 - 30 December 2026: a round of polish on every page: the days higher up in Programma, "Scegli la data" always in reach, a search in «Tutte le mete», rows of buttons that follow the page in Scopri and Info, sections in the header on a computer.
 - 30 December 2026: five trips instead of three, nearly always in five different places; eight more tastes (animals, spas, boat trips…); «I tuoi viaggi» closes and each trip can be taken away; «Che cosa cambieresti?» under the trips; the button «Pianifica».

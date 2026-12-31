@@ -1,12 +1,14 @@
 // «Raccontaci il viaggio», la pagina: il riquadro dove si scrive (nella prima domanda) e #racconto, dove si controlla quello che si è capito prima di cercare i viaggi. A leggere la frase è racconto.js; a scegliere i viaggi resta abbina.js, con le risposte confermate qui.
 // La frase e quello che se ne capisce stanno solo in memoria: chiusa la pagina spariscono. Si salvano le risposte, e solo quando si tocca «Vedi i viaggi». Si accende e si spegne in config.js (RACCONTA).
 (function () {
-  const L = window.Racconto, A = window.Abbina, esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // racconto.js, che legge la frase, arriva dopo la prima pagina (loader.js, Resto): qui si prende quando c'è. LUNGO è lo stesso di là
+  const LUNGO = 700; let L, daLeggere = '';
+  const A = window.Abbina, esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const maiu = s => s[0].toUpperCase() + s.slice(1), cita = s => `«${esc(s)}»`, citate = P => [...new Set(P.map(s => s.replace(/^(?:e|ed|ma|però|poi)\s+(?=\S+\s)|\s+(?:e|ed|o|ma)$/gi, '')))].map(cita).join(', '), euro = n => n.toLocaleString('it-IT') + ' €';
   // s: { frase, prime: le domande che mancavano aprendo la pagina: stanno in cima e lì restano anche dopo la risposta, x: quello che si è capito, tocchi: le risposte scelte a mano, voglie: i desideri accesi adesso, aperto: la domanda che si sta cambiando, ai: '', 'aspetta', 'no' o 'rete' }. p: quello che presta crea.js { cat, Q, mostra, fine(risposte, chi), meta(id, mese), pieno(): ha già le sei risposte, adesso(): come si dicono }
   let s = null, p = null, el = null;
 
-  const box = solo => !window.RACCONTA ? '' : `<form class="racconta${solo || s?.frase ? ' aperto' : ''}"><label for="rc-t">Racconta il viaggio con parole tue</label><textarea id="rc-t" rows="2" maxlength="${L.LUNGO}" autocomplete="off" enterkeyhint="go"${window.PAROLE_AI ? ' aria-describedby="rc-n"' : ''} placeholder="Una settimana a maggio in due, mare e paesini, senza guidare tanto">${esc(s?.frase || '')}</textarea><p class="small mute" role="status" data-restano hidden></p>
+  const box = solo => !window.RACCONTA ? '' : `<form class="racconta${solo || s?.frase ? ' aperto' : ''}"><label for="rc-t">Racconta il viaggio con parole tue</label><textarea id="rc-t" rows="2" maxlength="${LUNGO}" autocomplete="off" enterkeyhint="go"${window.PAROLE_AI ? ' aria-describedby="rc-n"' : ''} placeholder="Una settimana a maggio in due, mare e paesini, senza guidare tanto">${esc(s?.frase || '')}</textarea><p class="small mute" role="status" data-restano hidden></p>
     <div class="poi"><button class="btn wide" type="submit">Pianifica</button>${window.PAROLE_AI ? '<p class="small mute" id="rc-n">Quello che l\'app non capisce da sola lo legge un\'intelligenza artificiale: non scrivere nomi o cose private.</p>' : ''}</div></form>${solo ? '' : '<p class="oppure" id="oppure">Oppure rispondi alle sei domande</p>'}`;
 
   // ——— le risposte, come stanno adesso ———
@@ -120,7 +122,7 @@
     p.mostra(`<p class="su"><a class="btn ghost" href="#proposte">Torna alle proposte</a></p><h2>Racconta un altro viaggio</h2><p class="mute">Prima controlli che cosa abbiamo capito. ${RESTANO}</p>${box(true)}<p class="small mute rc-ora"><b>Adesso cerchi:</b> ${esc(p.adesso())}.</p>`);
   }
   function apri(ponte) {
-    p = ponte; const da = window.RACCONTA && p.pieno() ? '#racconta' : '#1'; if (!window.RACCONTA || !s) return location.replace(da);
+    p = ponte; L = window.Racconto; if (daLeggere) { leggi(daLeggere); daLeggere = ''; } const da = window.RACCONTA && p.pieno() ? '#racconta' : '#1'; if (!window.RACCONTA || !s) return location.replace(da);
     p.mostra(`<p class="su"><a class="btn ghost" href="${da}">Cambia la frase</a></p><h2>Controlla se abbiamo capito</h2><p class="mute rcf">«${esc(s.frase)}»</p><div class="racconto"><p class="nota stato" role="status" hidden></p><div class="corpo"></div></div>`);
     // Si guarda che cosa manca aprendo la pagina, non a ogni tocco: una risposta appena data non scappa più in basso. Se per il conto dei soldi serve sapere in quanti, si chiede qui
     s.prime = mancano(); if (s.prime.includes('budget') && servonoPersone()) s.prime.push('persone');
@@ -133,8 +135,8 @@
   // Dove il campo non cresce da solo con il testo (Safari), si allunga qui
   if (!CSS.supports('field-sizing', 'content')) document.addEventListener('input', e => { if (e.target.id === 'rc-t') { e.target.style.height = 'auto'; e.target.style.height = e.target.scrollHeight + 2 + 'px'; } });
   // Vicino alla fine si dice quanto posto resta: una frase tagliata senza dirlo si legge sbagliata
-  document.addEventListener('input', e => { if (e.target.id !== 'rc-t') return; const n = L.LUNGO - e.target.value.length, c = e.target.form.querySelector('[data-restano]'); if (!c) return; c.hidden = n > 80; c.textContent = n > 80 ? '' : n > 0 ? `Puoi scrivere ancora ${n === 1 ? 'un carattere' : n + ' caratteri'}.` : 'La frase è al massimo: togli qualche parola per aggiungerne altre.'; });
-  document.addEventListener('submit', e => { if (!e.target.classList.contains('racconta')) return; e.preventDefault(); const t = e.target.querySelector('textarea'), v = t.value.replace(/\s+/g, ' ').trim(); if (!v) return t.focus(); if (s?.frase !== v) leggi(v); location.hash = 'racconto'; });
+  document.addEventListener('input', e => { if (e.target.id !== 'rc-t') return; const n = LUNGO - e.target.value.length, c = e.target.form.querySelector('[data-restano]'); if (!c) return; c.hidden = n > 80; c.textContent = n > 80 ? '' : n > 0 ? `Puoi scrivere ancora ${n === 1 ? 'un carattere' : n + ' caratteri'}.` : 'La frase è al massimo: togli qualche parola per aggiungerne altre.'; });
+  document.addEventListener('submit', e => { if (!e.target.classList.contains('racconta')) return; e.preventDefault(); const t = e.target.querySelector('textarea'), v = t.value.replace(/\s+/g, ' ').trim(); if (!v) return t.focus(); if (s?.frase !== v) daLeggere = v; location.hash = 'racconto'; });
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-rc]'); if (!b || !s) return; const k = b.dataset.rc, v = b.dataset.val;
     if (k === 'meta') p.meta(v, risposta('mese')?.v || 0);

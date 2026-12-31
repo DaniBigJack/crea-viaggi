@@ -89,6 +89,9 @@ $rows = foreach ($id in (Read-Cat 'indice.json').destinations) {
 }
 $sum = "{`n`"format`":$($rules.format),`n`"regole`":" + (ConvertTo-Json (Get-Part $rules @('limits', 'matching', 'flights', 'official_domains')) -Depth 6 -Compress) + ",`n`"destinazioni`":[`n" + (@($rows) -join ",`n") + "`n]}`n"
 [IO.File]::WriteAllText("$root/catalogo/sommario.json", $sum, $utf8)
+# --- catalogo/breve.json: what the page of one trip needs of the summary, 1 KB instead of 55: the rules, the destinations there are, and which ones have drawings ---
+$draw = [ordered]@{}; foreach ($id in (Read-Cat 'indice.json').destinations) { $draw[$id] = Test-Path -LiteralPath "$root/catalogo/$id/disegni.js" }
+[IO.File]::WriteAllText("$root/catalogo/breve.json", "{`n`"regole`":" + (ConvertTo-Json (Get-Part $rules @('limits', 'matching', 'flights', 'official_domains')) -Depth 6 -Compress) + ",`n`"disegni`":" + (ConvertTo-Json $draw -Compress) + "`n}`n", $utf8)
 
 # --- foto/: the light copies of the photos, made by foto-leggere.py. A copy of a photo that has changed or is gone is deleted: the app then shows the photo of the catalogue ---
 $made = ConvertFrom-Json ([IO.File]::ReadAllText("$root/foto/fonti.json", $utf8)); $todo = 0

@@ -90,7 +90,7 @@ const server = http.createServer((q, r) => {
   // Prima di lasciare una pagina si aspetta che abbia finito di scaricare: il motore di Safari segna un errore per ogni file interrotto
   const quieta = async p => { if (SAFARI) await p.waitForLoadState('networkidle'); };
   // Una pagina va bene se compare quello che deve esserci (aspetta), senza errori e senza uscire dai bordi
-  const pagina = (nome, indirizzo, aspetta, { memoria, poi, apre, ...altro } = {}) => async () => {
+  const pagina = (nome, indirizzo, aspetta, { memoria, poi, apre, atteso, ...altro } = {}) => async () => {
     if (process.argv[2] && !nome.includes(process.argv[2])) return;
     const visto = {}, { p, errori, chiudi } = await apri(indirizzo, { memoria, ...altro });
     try {
@@ -100,7 +100,7 @@ const server = http.createServer((q, r) => {
       await p.waitForTimeout(250);
       if (await largo(p)) visto.largo = true;
     } catch (e) { visto.manca = e.message.split('\n')[0]; visto.testo = (await p.locator('body').innerText().catch(() => '')).slice(0, 160); }
-    if (errori.length) visto.errori = errori;
+    const veri = errori.filter(e => !atteso?.test(e)); if (veri.length) visto.errori = veri;   // atteso: l'errore che la prova provoca apposta
     prova(nome, !Object.keys(visto).length, visto);
     await chiudi();
   };
@@ -1101,6 +1101,34 @@ const server = http.createServer((q, r) => {
       const t = await chiedi('siamo stanchi'); if (!/Rifate il programma di oggi/.test(t) || /non lo dice/.test(t)) visto.stanchi = t; if (await b.evaluate(e => { const s = getComputedStyle(e); return s.color === s.backgroundColor; })) visto.colore = 'scritta dello stesso colore del fondo'; await b.click(); await p.locator('.sheet h3, .sheet h2').filter({ hasText: 'Siamo in ritardo' }).waitFor({ timeout: 5000 }); await p.keyboard.press('Escape'); await p.locator('.sheet').waitFor({ state: 'detached' });
       const n = await chiedi('dove dormiamo stanotte?'); if (await b.count() || !/Barðaströnd/.test(n)) visto.notte = n;
       await p.clock.setFixedTime(new Date('2027-06-01T10:00:00Z')); await p.reload(); await p.locator('#acc .acc').first().waitFor(); await chiedi('siamo stanchi'); if (await b.count()) visto.prima = 'il pulsante c\'è anche prima di partire';
+    } }),
+    // L'app arriva in due parti (avvio.js). Il titolo si vede prima ancora della prima, e quando arriva la domanda non si sposta
+    pagina('Due parti: il titolo si vede subito e non si sposta', '?privacy', 'main h2', { async poi(p, visto) {
+      let apri; const via = new Promise(f => { apri = f; }); await p.context().route('**/crea.js', async r => { await via; await r.continue(); }); await p.goto(U, { waitUntil: 'commit' }); const h = p.locator('#crea h2'); await h.waitFor(); await p.waitForTimeout(300);
+      if (await h.innerText() !== 'Che viaggio vuoi fare?' || await p.locator('.quale').count()) visto.prima = await p.locator('main').innerText(); const era = await h.boundingBox(); apri(); await p.locator('.quale').waitFor(); const ora = await h.boundingBox(); if (Math.abs(era.y - ora.y) > 1) visto.salta = [era.y, ora.y];
+    } }),
+    pagina('Due parti: se la prima non arriva si dice, e il titolo da solo non resta lì', '?privacy', 'main h2', { atteso: /^Error: crea\.js/, async poi(p, visto) {
+      await p.context().route('**/crea.js', r => r.abort()); await p.goto(U); await p.getByText('Non riesco ad aprire la pagina').waitFor(); if (await p.locator('#crea').isVisible() || !await p.locator('button', { hasText: 'Riprova' }).isVisible()) visto.resta = await p.locator('main').innerText();
+    } }),
+    // Chi scrive o tocca prima che sia arrivata la seconda: si aspetta sulla pagina dov'è, lo si dice, e poi si va dove voleva
+    pagina('Due parti: chi tocca prima della seconda la aspetta, e la frase non si perde', '?privacy', 'main h2', { async poi(p, visto) {
+      let apri; const via = new Promise(f => { apri = f; }); await p.context().route('**/ritocchi.js', async r => { await via; await r.continue(); }); await p.goto(U, { waitUntil: 'commit' }); await p.locator('.quale').waitFor();
+      await p.locator('[data-v="5"]').click(); await p.locator('.quale', { hasText: 'Domanda 2' }).waitFor(); await p.evaluate(() => { location.hash = '1'; }); await p.locator('.quale', { hasText: 'Domanda 1' }).waitFor();   // le domande vanno avanti anche senza
+      await p.locator('#rc-t').fill('Una settimana a maggio in due, mare e paesini'); await p.locator('.racconta button').click(); await p.locator('.toast', { hasText: 'Un momento, sto caricando' }).waitFor(); if (!await p.locator('.quale').isVisible()) visto.via = 'la pagina è sparita prima del tempo';
+      apri(); await p.locator('h2', { hasText: 'Controlla se abbiamo capito' }).waitFor(); if (!/Una settimana a maggio in due, mare e paesini/.test(await p.locator('.rcf').innerText())) visto.frase = await p.locator('.rcf').innerText(); if (await p.locator('.toast').count()) visto.avviso = 'resta';
+    } }),
+    pagina('Due parti: se la seconda non arriva le domande e le mete restano, e aprendo un viaggio si dice', '?privacy', 'main h2', { atteso: /^Error: voli\.js/, async poi(p, visto) {
+      await p.context().route('**/voli.js', r => r.abort()); await p.goto(U + '#mete'); await p.locator('#mete-l a').first().click(); const carta = p.locator('#crea a[href^="#scheda-"]:visible').first(); await carta.waitFor(); await p.waitForTimeout(400);
+      if (await p.getByText('Non riesco').count()) visto.presto = 'lo dice prima che serva'; await carta.click(); await p.getByText('Non riesco ad aprire la pagina').waitFor(); if (!await p.locator('[data-riprova]').isVisible()) visto.riprova = 'manca';
+    } }),
+    // Il libro arriva dopo i giorni: il suo posto c'è già. Se non arriva il viaggio si apre lo stesso, e il posto si chiude
+    pagina('Due parti: in un viaggio il libro arriva dopo e i giorni non si spostano', '?privacy', 'main h2', { async poi(p, visto) {
+      const V = '?v=islanda.is-ring-road.2027-07-03.7-11-2-0-3-5#programma', y = () => p.evaluate(() => document.getElementById('acc').getBoundingClientRect().top + scrollY); let apri; const via = new Promise(f => { apri = f; }); await p.context().route('**/esperimenti.js', async r => { await via; await r.continue(); });
+      await p.goto(U + V, { waitUntil: 'commit' }); await p.locator('#acc .acc').first().waitFor(); await p.waitForTimeout(500); if (await p.locator('[data-esp-book]').count()) visto.presto = 'il libro c\'è già'; const era = await y(); apri(); await p.locator('#v-programma [data-esp-book]').waitFor(); await p.waitForTimeout(400); if (Math.abs(await y() - era) > 2) visto.salta = [era, await y()];
+    } }),
+    pagina('Due parti: senza il libro il viaggio si apre lo stesso', '?privacy', 'main h2', { async poi(p, visto) {
+      await p.context().route('**/esperimenti.js', r => r.abort()); await p.goto(U + '?v=islanda.is-ring-road.2027-07-03.7-11-2-0-3-5#programma'); await p.locator('#acc .acc').first().waitFor(); await p.waitForFunction(() => document.documentElement.classList.contains('senzalibro')); if (await p.locator('.postolibro').isVisible()) visto.buco = true;
+      await p.locator('nav.tabs a[href="#scopri"]').click(); await p.locator('.album').waitFor(); await p.locator('.album button').first().click(); await p.locator('.luogo').waitFor(); if (await p.locator('[data-esp-saga]').count()) visto.saga = 'un pulsante che non apre niente';
     } }),
     // Un viaggio ritirato (percorsi.json, "retired") non è più nell'elenco: chi apre il link di un amico, o la sua scheda, lo legge in cima a tutte le mete, una volta sola
     ...['#apri-is-ritirato.9-10-1-2-3-2.p2', '#scheda-is-ritirato'].map(h => pagina('Un link a un viaggio che non c\'è più lo dice: ' + h.slice(0, 8), h, '#mete-l a', { async poi(p, visto) {

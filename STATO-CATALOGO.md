@@ -31,7 +31,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | Transilvania | `transilvania` | 25 | 10 | 4 (4) |
 | Costa turca, la Licia | `turchia-licia` | 26 | 2 | 2 (2) |
 | Vilnius, Riga e Tallinn | `baltici` | 25 | 12 | 5 (5) |
-| Vietnam del Nord | `vietnam-nord` | 16 | 15 | 2 (2) |
+| Vietnam del Nord | `vietnam-nord` | 27 | 4 | 3 (3) |
 | Laghi del Cile e Chiloé | `cile-laghi` | 17 | 5 | 2 (2) |
 | Nepal | `nepal` | 23 | 2 | 2 (2) |
 
@@ -64,6 +64,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 
 ## Websites and our programs
 
+- **Photos that a program cannot download (Daniele, 31 December 2026: always do it this way):** do not send a list of links and do not try other roads. Make the one-button page with `strumenti/pagina-foto.py`, try it with stand-in pictures, send it with SendUserFile: Daniele opens it, presses the button and attaches the zip in the chat. Read author and licence first, look at every picture after.
 - Read `robots.txt` first. Honest, generic program name: no name of the owner or of the project. Stop at 403, 429 or a block page, for the sister sites too. Never get around a refusal.
 - **Closed for good:** `archive-api.open-meteo.com`, Openverse, flickr.com pages with a script, `api.inaturalist.org`, tourismthailand.org, tatnews.org, dnp.go.th, metro.bemplc.co.th, tickets.hh.gr, www.culture.gov.gr, straeto.is `/api/`, airportdirect.is.
 - **Wikimedia, Wikivoyage, Wikipedia:** 429 on many days. One request for up to 50 file names, then pictures one at a time, and wait what `Retry-After` says. Stop at the second refusal.
@@ -90,7 +91,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | Kumano buses, before the season | March 2027 |
 | Vilnius, Riga and Tallinn: summer times of all the trains (works between Tapa and Tartu), Riga-Sigulda trains and Turaida bus, beds in July and August: `stato/baltici.md` | March and May 2027 |
 | Chile, the lakes and Chiloé: fares and hours of the local buses and of Puerto Varas-Ancud (looked for again on 30 December: not published), winter hours of the churches (source of 2023), train to Llanquihue, days of the flights from Mocopulli; five places without a photo: `stato/cile-laghi.md` | March 2027 |
-| Northern Vietnam: two trips online. The mountain trip is ready on `claude/vietnam-altopiano` and waits for 8 photos from Daniele. To read again: boat, car and van prices: `stato/vietnam-nord.md` | photos now, prices September 2027 |
+| Northern Vietnam: works and landslides on the QL4C road, border permit, prices of car, van and boat; not yet read again as a traveller (the mountain trip was written on 30 December): `stato/vietnam-nord.md` | before every season; prices September 2027 |
 | New Zealand by bus: InterCity hours and fares (booking pages closed to programs), Tekapo Bus season, five photo licences on Commons: `stato/nuova-zelanda-sud.md` | April and July 2027 |
 | Georgia: Svaneti (no source for the temperatures), minibus law, Vardzia, bus hours from Batumi: `stato/georgia.md` | Spring 2027 |
 | Sri Lanka: tickets, trains and parks on the official pages (the sites do not open from here), beds, train Nanu Oya to Ella: `stato/sri-lanka.md` | January 2027 |
