@@ -244,10 +244,23 @@ function ingressi(o) {
 const lista = (L, c) => L.length ? `<ul class="${c}">${L.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
 const testata = (o, tag) => `<img src="${foto(o, o.route.photo)}" alt="" loading="lazy"><div class="ptx"><span class="hand">${esc(o.D.dest.name)}</span><${tag}>${esc(o.route.name)}</${tag}></div>`;
 
-// primo: il viaggio con più punti degli altri, quando ce n'è più d'uno
-const scheda = (o, primo, noti) => `<article class="prop"><a class="pfoto" href="#viaggio-${esc(o.id)}">${testata(o, 'h3')}${primo ? '<span class="primo">Il più adatto a te</span>' : ''}</a>${cuore(S.codice({ id: o.id, r: { ...sue(o), mese: o.mese } }), o.route.name)}
-  <div class="sotto"><p class="credit">${credito(o, o.route.photo)}</p>${fatti(o)}${totale(o)}${mezzo(o)}${lista([...desideri(o, true), ...perche(o)], 'si')}${lista([...desideri(o, false).map(x => x + '.'), ...avvisi(o)], 'attenti')}${noti ? conosciuti(o) : ''}
-  <a class="btn wide" href="#viaggio-${esc(o.id)}">Vedi i giorni</a></div></article>`;
+// Dove si dorme, in ordine: [{ ll, n, nome }]. Il viaggio intero ha i giorni, il sommario i letti già contati (build.ps1)
+const letti = (route, D) => (route.beds || route.days.reduce((L, d) => { if (d.base) L.at(-1)?.[0] === d.base ? L.at(-1)[1]++ : L.push([d.base, 1]); return L; }, [])).map(([b, n]) => { const x = D.sleep?.[b] || [D.bases[b].name, ...D.bases[b].ll]; return { nome: x[0], ll: [x[1], x[2]], n }; });
+// La strada del viaggio e quante volte si disfa la valigia: con la foto è quello che distingue un viaggio dall'altro
+function strada(o) {
+  const L = letti(o.route, o.D), N = [...new Set(L.map(x => x.nome))], g = o.route.days.length; if (!L.length) return '';
+  return `<div class="via">${Cartina.strada(L)}<p><b>${g} giorni, ${N.length === 1 ? 'sempre lo stesso letto' : `${N.length} posti dove dormire`}</b><small>${esc(N.length > 5 ? `${N.slice(0, 4).join(', ')} e altri ${N.length - 4}` : window.Voli.elenco(N))}</small></p></div>`;
+}
+// Le quattro cose che si guardano per scegliere, sempre nello stesso posto
+function quattro(o) {
+  const n = A.giorniAuto(o.route), s = (d, b, t) => `<li><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg><span><b>${b}</b><small>${t}</small></span></li>`, manca = fuoriConto(o);
+  return `<ul class="quattro">${s('<path d="M4 7.5h14.5c.8 0 1.5.7 1.5 1.5v9c0 .8-.7 1.5-1.5 1.5h-13C4.7 19.5 4 18.8 4 18zM4 7.5c0-1.4.9-2.1 2-2.3L16.5 4v3.5M16 13.5h.1"/>', o.costo ? `~${euro(o.costo.persona)} a testa` : 'Costo da calcolare', o.costo ? esc(`senza ${window.Voli.elenco(['il volo', ...manca])}`) : 'manca qualche prezzo')}${s(n ? AUTO : AUTOBUS, n ? o.route.vehicle === '4x4' ? 'Serve un 4x4' : 'Serve l\'auto' : 'Senza auto', n ? o.route.vehicle !== 'car' && o.route.vehicle !== '4x4' ? `per ${n === 1 ? 'un giorno' : n + ' giorni'}` : 'a noleggio' : o.route.vehicle === 'guided' ? 'con guida o autista' : 'non serve guidare')}${o.tmax == null ? '' : s('<path d="M10 13.5V5.5a2 2 0 0 1 4 0v8a4 4 0 1 1-4 0zM12 9v8"/>', gradi(o.tmax) + ' di giorno', esc(A.aMese(o.mese)))}${s('<path d="m3.5 18.5 5.5-9 3.5 5.5 2.5-4 5.5 7.5z"/>', `Fatica ${o.fatica} su 5`, ['quasi niente', 'passeggiate', 'si cammina', 'impegnativo', 'molto duro'][o.fatica - 1])}</ul>`;
+}
+
+// primo: il viaggio con più punti degli altri, quando ce n'è più d'uno. Sulla scheda resta quello in cui i viaggi sono diversi: che il clima e il budget vanno bene lo dice già il titolo della pagina
+const scheda = (o, primo, noti) => `<article class="prop corta"><a class="pfoto" href="#viaggio-${esc(o.id)}">${testata(o, 'h3')}${primo ? '<span class="primo">Il più adatto a te</span>' : ''}</a>${cuore(S.codice({ id: o.id, r: { ...sue(o), mese: o.mese } }), o.route.name)}
+  <div class="sotto">${strada(o)}${quattro(o)}${lista([...desideri(o, true), ...(o.mesi ? perche(o).slice(0, 1) : [])], 'si')}${lista([...desideri(o, false).map(x => x + '.'), ...avvisi(o)], 'attenti')}${noti ? conosciuti(o) : ''}
+  <a class="btn sec wide" href="#viaggio-${esc(o.id)}">Vedi i giorni</a><p class="credit">${credito(o, o.route.photo)}</p></div></article>`;
 
 const riassunto = () => `<div class="chips wrap risposte" role="group" aria-label="Le tue risposte: tocca per cambiarle">${Q.map((q, i) => aperta(q) ? '' : `<button type="button" data-vai="${i + 1}">${esc(q.s(r[q.k]))}</button>`).join('')}</div>`;
 // Le risposte ancora aperte: si danno quando si vuole, dalla loro domanda, e le proposte si rifanno
