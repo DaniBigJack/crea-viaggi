@@ -6,8 +6,8 @@
   // s: { frase, prime: le domande che mancavano aprendo la pagina: stanno in cima e lì restano anche dopo la risposta, x: quello che si è capito, tocchi: le risposte scelte a mano, voglie: i desideri accesi adesso, aperto: la domanda che si sta cambiando, ai: '', 'aspetta', 'no' o 'rete' }. p: quello che presta crea.js { cat, Q, mostra, fine(risposte, chi), meta(id, mese), pieno(): ha già le sei risposte, adesso(): come si dicono }
   let s = null, p = null, el = null;
 
-  const box = solo => !window.RACCONTA ? '' : `<form class="racconta${solo || s?.frase ? ' aperto' : ''}"><label for="rc-t">Racconta il viaggio con parole tue</label><textarea id="rc-t" rows="2" maxlength="${L.LUNGO}" autocomplete="off" enterkeyhint="go" placeholder="Una settimana a maggio in due, mare e paesini, senza guidare tanto">${esc(s?.frase || '')}</textarea><p class="small mute" role="status" data-restano hidden></p>
-    <div class="poi"><button class="btn wide" type="submit">Pianifica</button></div></form>${solo ? '' : '<p class="oppure" id="oppure">Oppure rispondi alle sei domande</p>'}`;
+  const box = solo => !window.RACCONTA ? '' : `<form class="racconta${solo || s?.frase ? ' aperto' : ''}"><label for="rc-t">Racconta il viaggio con parole tue</label><textarea id="rc-t" rows="2" maxlength="${L.LUNGO}" autocomplete="off" enterkeyhint="go"${window.PAROLE_AI ? ' aria-describedby="rc-n"' : ''} placeholder="Una settimana a maggio in due, mare e paesini, senza guidare tanto">${esc(s?.frase || '')}</textarea><p class="small mute" role="status" data-restano hidden></p>
+    <div class="poi"><button class="btn wide" type="submit">Pianifica</button>${window.PAROLE_AI ? '<p class="small mute" id="rc-n">Quello che l\'app non capisce da sola lo legge un\'intelligenza artificiale: non scrivere nomi o cose private.</p>' : ''}</div></form>${solo ? '' : '<p class="oppure" id="oppure">Oppure rispondi alle sei domande</p>'}`;
 
   // ——— le risposte, come stanno adesso ———
   const NOMI = { mese: 'Quando', giorni: 'Quanti giorni', budget: 'Budget', clima: 'Clima', selvaggio: 'Selvaggio o comodo', fatica: 'Fatica', persone: 'In quanti', citta: 'Da dove', senza: 'Auto' };
