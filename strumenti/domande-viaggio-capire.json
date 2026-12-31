@@ -1,0 +1,1291 @@
+{
+ "leggimi": "Domande scritte il 31 dicembre 2026 da chi aveva letto il codice, come le fa chi è già in viaggio: non misurano, servono a non tornare indietro. Le chiavi sono quelle di domande-viaggio-2.json.",
+ "viaggi": [
+  {
+   "codice": "norvegia-occidentale.no-bergen-alesund.2027-07-03.7-10-1-0-3-3",
+   "domande": [
+    {
+     "giorno": 3,
+     "domanda": "piove a dirotto che facciamo",
+     "deve": [
+      "dalle sale del battello"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 9,
+     "domanda": "sta piovendo e il sentiero sarà scivoloso, c'è un'alternativa?",
+     "deve": [
+      "Romsdalsgondolen"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 9,
+     "domanda": "piove, saliamo lo stesso a rampestreken?",
+     "deve": [
+      "scivoloso dopo la pioggia"
+     ],
+     "anche": [
+      "Romsdalsgondolen"
+     ],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 9,
+     "domanda": "mia moglie non se la sente di salire a piedi, come fa?",
+     "deve": [
+      "Romsdalsgondolen"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 6,
+     "domanda": "c'è vento la funivia va?",
+     "deve": [
+      "Se il vento ferma la funivia"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 6,
+     "domanda": "la cima è tutta nelle nuvole",
+     "deve": [
+      "si anticipa Lovatnet"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 8,
+     "domanda": "trollstigen è chiusa e adesso?",
+     "deve": [
+      "passando da Vestnes"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 8,
+     "domanda": "hanno chiuso la strada dei troll che si fa",
+     "deve": [
+      "passando da Vestnes"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 4,
+     "domanda": "la strada della neve è aperta?",
+     "deve": [
+      "ha aperto tra il 7 maggio e il 3 giugno"
+     ],
+     "anche": [
+      "può chiudere anche dopo"
+     ],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 4,
+     "domanda": "la strada è chiusa, da dove passiamo",
+     "deve": [
+      "galleria di Lærdal"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 3,
+     "domanda": "abbiamo perso il trenino di flam",
+     "deve": [
+      "Il treno si può spostare a un altro orario"
+     ],
+     "anche": [
+      "partono da Flåm tra le 8:20 e le 17:10"
+     ],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 3,
+     "domanda": "il battello è pieno!!",
+     "deve": [
+      "si inverte il giro"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 7,
+     "domanda": "a che ora c'è il battello dopo le 13.30",
+     "deve": [
+      "15:45"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 7,
+     "domanda": "ultimo battello a geiranger?",
+     "deve": [
+      "18:00"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 7,
+     "domanda": "bambini pagano sul battello di geiranger?",
+     "deve": [
+      "Metà prezzo per i bambini"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 8,
+     "domanda": "il traghetto si paga a bordo o prima? quanto viene con la macchina",
+     "deve": [
+      "81 NOK"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 4,
+     "domanda": "traghetto quanto dura",
+     "deve": [
+      "Circa 15 minuti"
+     ],
+     "anche": [
+      "Circa 36 min in tutto"
+     ],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 4,
+     "domanda": "devo prenotare il traghetto?",
+     "deve": [
+      "Non si prenota"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 5,
+     "domanda": "si può camminare sul ghiacciaio",
+     "deve": [
+      "solo con una guida"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 5,
+     "domanda": "numero di telefono per sapere se la barca va",
+     "deve": [
+      "+47 57 68 32 50"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 8,
+     "domanda": "numero per sapere se la strada è aperta",
+     "deve": [
+      "175"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 1,
+     "domanda": "c'è la funicolare a bergen quanto costa",
+     "deve": [
+      "230 NOK"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 1,
+     "domanda": "siamo stanchi morti dopo il volo cosa possiamo saltare",
+     "deve": [
+      "si resta a passeggiare al porto"
+     ],
+     "anche": [
+      "Si sale a piedi"
+     ],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 1,
+     "domanda": "dove lascio la macchina a bergen",
+     "deve": [
+      "Bygarasjen"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "ma dietro la cascata ci si bagna?",
+     "deve": [
+      "senza bagnarsi"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "quanto manca a flam da qui",
+     "deve": [
+      "218 km"
+     ],
+     "anche": [
+      "3h45"
+     ],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 4,
+     "domanda": "quante ore di macchina oggi, anzi no domani",
+     "deve": [
+      "4h30"
+     ],
+     "anche": [],
+     "mai": [
+      "2h15"
+     ],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 3,
+     "domanda": "non oggi ma domani quanto si guida",
+     "deve": [
+      "2h15"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 5,
+     "domanda": "dove si mangia vicino al ghiacciaio",
+     "deve": [
+      "ristorante con la vista sul ghiaccio"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 6,
+     "domanda": "in cima c'è da mangiare?",
+     "deve": [
+      "un ristorante"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 10,
+     "domanda": "c'è un bar lassù in cima al belvedere",
+     "deve": [
+      "c'è un caffè"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 10,
+     "domanda": "quanti scalini sono",
+     "deve": [
+      "418 gradini"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 10,
+     "domanda": "si può salire in macchina senza fare i gradini",
+     "deve": [
+      "Si arriva anche in auto o in taxi"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 4,
+     "domanda": "quanto possiamo restare al belvedere",
+     "deve": [
+      "al massimo 30 minuti"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 1,
+     "domanda": "posso bere una birra e poi guidare",
+     "deve": [
+      "0,2 g/l"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 4,
+     "domanda": "ho investito una renna",
+     "deve": [
+      "175"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 1,
+     "domanda": "l'acqua del rubinetto è buona o devo comprarla",
+     "deve": [
+      "L'acqua del rubinetto è buona ovunque"
+     ],
+     "anche": [
+      "acqua del rubinetto si beve ovunque"
+     ],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "accettano contanti? ho solo corone",
+     "deve": [
+      "alcuni posti non prendono contanti"
+     ],
+     "anche": [
+      "i contanti non servono"
+     ],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "si lascia la mancia al ristorante o no",
+     "deve": [
+      "La mancia è libera"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 3,
+     "domanda": "nn mi prende il telefono, pago il roaming qui?",
+     "deve": [
+      "il telefono qui costa come a casa"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 1,
+     "domanda": "che spine ci sono, va bene la mia",
+     "deve": [
+      "230 volt"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": null,
+     "domanda": "mi serve il passaporto o basta la carta d'identità",
+     "deve": [
+      "Passaporto oppure carta d'identità"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": null,
+     "domanda": "ma fa buio la notte a luglio?",
+     "deve": [
+      "non fa mai buio del tutto"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": null,
+     "domanda": "fa freddo a luglio? cosa mi porto",
+     "deve": [
+      "fa freddo anche a luglio"
+     ],
+     "anche": [
+      "Pile e strati caldi"
+     ],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 4,
+     "domanda": "dentro la chiesa si può entrare quanto si paga",
+     "deve": [
+      "150 NOK"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 4,
+     "domanda": "mio figlio ha 8 anni quanto paga alla chiesa dei draghi",
+     "deve": [
+      "100 bambini"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 6,
+     "domanda": "mio figlio di 10 anni paga la funivia?",
+     "deve": [
+      "360 bambini"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 5,
+     "domanda": "quanto si cammina per vedere il ghiacciaio",
+     "deve": [
+      "3 km"
+     ],
+     "anche": [
+      "chilometro e mezzo"
+     ],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 6,
+     "domanda": "è lunga la passeggiata fino al ghiacciaio? mia madre ha 75 anni",
+     "deve": [
+      "6 km"
+     ],
+     "anche": [
+      "Tre chilometri"
+     ],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 6,
+     "domanda": "c'è un modo per non fare tutta la strada a piedi fino al ghiacciaio",
+     "deve": [
+      "troll car"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 7,
+     "domanda": "dove si fa la foto famosa del fiordo",
+     "deve": [
+      "La foto più famosa del Geirangerfjord"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 5,
+     "domanda": "dormiamo sempre nello stesso posto domani o cambiamo albergo",
+     "deve": [
+      "Loen"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 7,
+     "domanda": "che paese è questo quanti abitanti ha",
+     "deve": [
+      "200 abitanti"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 3,
+     "domanda": "a che ora dobbiamo essere al treno",
+     "deve": [
+      "09:35"
+     ],
+     "anche": [
+      "9:35"
+     ],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 3,
+     "domanda": "dopo il treno cosa c'è",
+     "deve": [
+      "Nærøyfjord in battello"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 3,
+     "domanda": "come torniamo indietro da gudvangen",
+     "deve": [
+      "bus navetta"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 8,
+     "domanda": "cosa vediamo prima del traghetto",
+     "deve": [
+      "Ørnesvingen"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "c'è una lavanderia a flam",
+     "deve": [],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": true
+    },
+    {
+     "giorno": 4,
+     "domanda": "quanto costa la benzina qui",
+     "deve": [],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": true
+    },
+    {
+     "giorno": 6,
+     "domanda": "che voto ha il ristorante in cima",
+     "deve": [],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": true
+    },
+    {
+     "giorno": 1,
+     "domanda": "il museo della lebbra apre di domenica",
+     "deve": [],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": true
+    }
+   ]
+  },
+  {
+   "codice": "thailandia.th-treni-lenti.2027-01-10.1-13-0-2-2-3",
+   "domande": [
+    {
+     "giorno": 1,
+     "domanda": "arriviamo all'una di notte come ci andiamo in città",
+     "deve": [
+      "taxi ufficiale"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 1,
+     "domanda": "dove prendo il treno per il centro e dove devo cambiare",
+     "deve": [
+      "Si cambia a Makkasan"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 1,
+     "domanda": "il tassista vuole 800 baht fisso è giusto?",
+     "deve": [
+      "con il tassametro"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "al grande palazzo un tizio dice che è chiuso, è vero?",
+     "deve": [
+      "si va lo stesso a guardare alla porta"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "grande palazzo chiuso per cerimonia che facciamo",
+     "deve": [
+      "si scambia con un altro giorno"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "diluvia, dove ci ripariamo",
+     "deve": [
+      "al coperto nel Wat Pho"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "posso entrare in pantaloncini",
+     "deve": [
+      "Niente pantaloncini"
+     ],
+     "anche": [
+      "Spalle e ginocchia coperte"
+     ],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "ho le spalle scoperte mi fanno entrare o no",
+     "deve": [
+      "Spalle e ginocchia coperte"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "fino a che ora vendono i biglietti del palazzo",
+     "deve": [
+      "alle 15:30"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "quanto costa un massaggio",
+     "deve": [
+      "da 340 baht"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "a che ora chiude il wat pho che siamo in ritardo",
+     "deve": [
+      "19:30"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 3,
+     "domanda": "abbiamo perso il treno delle 10:15",
+     "deve": [
+      "11:15"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 3,
+     "domanda": "il treno è in ritardo",
+     "deve": [
+      "I treni lenti possono fare tardi"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 3,
+     "domanda": "dove compro il biglietto del treno per ayutthaya, online o in stazione",
+     "deve": [
+      "il biglietto si compra in stazione"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 3,
+     "domanda": "dalla stazione come passo il fiume",
+     "deve": [
+      "tuk-tuk"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 4,
+     "domanda": "fa troppo caldo cosa facciamo a mezzogiorno",
+     "deve": [
+      "si torna in albergo"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 4,
+     "domanda": "piove con i tuoni",
+     "deve": [
+      "Chao Sam Phraya"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 4,
+     "domanda": "si possono noleggiare le bici?",
+     "deve": [
+      "In bicicletta le distanze sono brevi"
+     ],
+     "anche": [
+      "in bicicletta"
+     ],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 4,
+     "domanda": "il tempio sul fiume lo possiamo spostare a domani?",
+     "deve": [
+      "può passare a domattina"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 5,
+     "domanda": "qual è l'ultimo treno buono per tornare a bangkok",
+     "deve": [
+      "12:52"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 5,
+     "domanda": "che si fa nel pomeriggio",
+     "deve": [
+      "Il pomeriggio è libero"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 6,
+     "domanda": "non ci siamo svegliati e il treno è andato",
+     "deve": [
+      "13:55"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 6,
+     "domanda": "da che stazione parte il treno di domattina, anzi di oggi",
+     "deve": [
+      "Thonburi"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 6,
+     "domanda": "i treni passano ancora sul ponte? è pericoloso attraversarlo a piedi",
+     "deve": [
+      "quando suonano ci si fa da parte"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 7,
+     "domanda": "se perdiamo il treno del ritorno",
+     "deve": [
+      "15:30"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 7,
+     "domanda": "dove si pranza a nam tok",
+     "deve": [
+      "si mangia qualcosa vicino alla stazione"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 8,
+     "domanda": "abbiamo perso l'ultimo treno siamo bloccati qui?",
+     "deve": [
+      "si dorme ancora qui"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 9,
+     "domanda": "non vogliamo alzarci alle 5, c'è un treno dopo",
+     "deve": [
+      "9:20"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 9,
+     "domanda": "quanto costa il taxi fino alla stazione nuova",
+     "deve": [
+      "130 baht"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 10,
+     "domanda": "mare mosso si può fare il bagno",
+     "deve": [
+      "si guardano le bandiere"
+     ],
+     "anche": [
+      "bandiera"
+     ],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 10,
+     "domanda": "c'è la bandiera rossa",
+     "deve": [
+      "con quella rossa non si entra in acqua"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 10,
+     "domanda": "dove si mangia il pesce stasera",
+     "deve": [
+      "mercato di notte"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 12,
+     "domanda": "le scale del wat arun sono ripide? soffro di vertigini",
+     "deve": [
+      "molto ripide"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 12,
+     "domanda": "dove si cena",
+     "deve": [
+      "un piatto alla volta"
+     ],
+     "anche": [
+      "si cena così"
+     ],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 13,
+     "domanda": "dove lasciamo le valigie fino al volo",
+     "deve": [
+      "si lasciano le valigie in albergo"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 13,
+     "domanda": "a che ora dobbiamo partire per l'aeroporto",
+     "deve": [
+      "11:30"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 1,
+     "domanda": "che ora è a casa adesso",
+     "deve": [
+      "18"
+     ],
+     "anche": [
+      "6 ore più avanti"
+     ],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "posso bere l'acqua del rubinetto o solo quella in bottiglia",
+     "deve": [
+      "acqua in bottiglia"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "mi hanno rubato il portafoglio",
+     "deve": [
+      "1155"
+     ],
+     "anche": [
+      "Ambasciata"
+     ],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 8,
+     "domanda": "numero della polizia turistica",
+     "deve": [
+      "1155"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "posso svapare in hotel",
+     "deve": [
+      "Le sigarette elettroniche sono vietate"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "mio marito vuole affittare uno scooter io ho paura",
+     "deve": [
+      "la patente B italiana non basta"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "ci propongono di salire sugli elefanti",
+     "deve": [
+      "Scegliamo di non proporre passeggiate sugli elefanti"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "in taxi si lascia la mancia",
+     "deve": [
+      "in taxi si arrotonda"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "quanto mi costa prelevare",
+     "deve": [
+      "220-250 baht"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "il bancomat mi chiede 220 baht di commissione è normale",
+     "deve": [
+      "220-250 baht"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "non mi funziona internet dove compro una sim",
+     "deve": [
+      "SIM del posto si compra già in aeroporto"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "mi ha punto una zanzara devo preoccuparmi",
+     "deve": [
+      "dengue"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "c'è smog oggi? ho l'asma",
+     "deve": [
+      "guarda la qualità dell'aria"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 3,
+     "domanda": "mi devo togliere le scarpe",
+     "deve": [
+      "senza scarpe"
+     ],
+     "anche": [
+      "si entra scalzi"
+     ],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "quanto sono 500 baht",
+     "deve": [
+      "€"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": null,
+     "domanda": "devo stampare qualcosa per l'ingresso, un modulo?",
+     "deve": [
+      "TDAC"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": null,
+     "domanda": "posso portare le mie medicine",
+     "deve": [
+      "una ricetta in inglese"
+     ],
+     "anche": [
+      "con la ricetta in inglese"
+     ],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": null,
+     "domanda": "quanti mesi deve valere ancora il passaporto",
+     "deve": [
+      "almeno sei mesi"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": null,
+     "domanda": "il treno per hua hin quando lo posso comprare",
+     "deve": [
+      "30 giorni prima"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 4,
+     "domanda": "c'è un biglietto unico per tutti i templi",
+     "deve": [
+      "biglietto unico"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 4,
+     "domanda": "quanto spendiamo di templi oggi",
+     "deve": [
+      "80 baht"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 12,
+     "domanda": "come attraverso il fiume",
+     "deve": [
+      "molo Tha Tien"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 6,
+     "domanda": "quanti sono morti a costruirlo",
+     "deve": [
+      "più di centomila"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 9,
+     "domanda": "c'è l'aria condizionata sul treno?",
+     "deve": [
+      "l'aria condizionata"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "c'è un corso di cucina thai",
+     "deve": [],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": true
+    },
+    {
+     "giorno": 10,
+     "domanda": "si può fare surf",
+     "deve": [],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": true
+    },
+    {
+     "giorno": 2,
+     "domanda": "dove trovo un dentista",
+     "deve": [],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": true
+    },
+    {
+     "giorno": 4,
+     "domanda": "a che ora apre la piscina dell'hotel",
+     "deve": [],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": true
+    }
+   ]
+  }
+ ]
+}
