@@ -137,11 +137,11 @@
   const NESSUNO = new Set('treno funivia giardino tradizione cinema passeggiate'.split(' '));
   // Un luogo ha una categoria sola: Phaselis è «storia», ma ha anche le rovine. Qui i luoghi che vanno bene per un desiderio anche se la categoria non lo dice, letti uno a uno nei testi del catalogo
   const ANCHE = Object.fromEntries(Object.entries({
-    monti: 'al-llogara is-kirkjufell is-landmannalaugar no-loen-skylift no-trollveggen no-trollstigen no-aurlandsfjellet no-funivia-tromso es-alto-garajonay tr-babadag az-montagna cl-gita-vulcano np-nagarkot',
-    acqua: 'is-cerchio-oro-bus no-brekkefossen fi-lago-inari pl-stary-smokovec gr-agios-nikolaos vn-hoan-kiem az-sete-cidades az-lagoa-fogo az-furnas-lago az-caldeiroes az-altopiano lk-ravana lk-kandy-lago tr-duden cl-gita-vulcano',
-    animali: 'no-balene-andenes cr-balene cr-carara cr-tartarughe cr-canali cr-corcovado cr-san-gerardo mx-celestun mx-rio-lagartos ma-souss-massa',
-    barca: 'hr-zrmanja is-husavik cr-balene cr-canali nz-milford-sound nz-balene nz-queenstown es-balene az-balene mx-bacalar mx-celestun mx-rio-lagartos pl-zattere-dunajec tr-kekova eg-feluca cl-battello-peulla np-stupa-pace',
-    paesi: 'nz-arrowtown tr-kas',
+    monti: 'al-llogara is-kirkjufell is-landmannalaugar no-loen-skylift no-trollveggen no-trollstigen no-aurlandsfjellet no-funivia-tromso es-alto-garajonay tr-babadag az-montagna cl-gita-vulcano np-nagarkot is-stokksnes is-kerlingarfjoll is-hvalnes no-floyen no-aksla no-naeroyfjord no-geirangerfjord no-austnesfjorden no-ersfjord no-haukland no-hamnoy no-aa no-husoy no-stegastein no-stegastein-bus no-svolvaer no-flamsbana ma-ameln ma-dades ma-todra si-lago-bohinj si-castello-bled az-sete-cidades az-lagoa-fogo az-criacao-velha az-madalena az-altopiano nz-matheson nz-milford-road es-masca es-masca-guagua th-doi-suthep vn-hang-mua cl-battello-peulla jp-garan pl-zattere-dunajec pl-szczawnica',
+    acqua: 'is-cerchio-oro-bus no-brekkefossen fi-lago-inari pl-stary-smokovec gr-agios-nikolaos vn-hoan-kiem az-sete-cidades az-lagoa-fogo az-furnas-lago az-caldeiroes az-altopiano lk-ravana lk-kandy-lago tr-duden cl-gita-vulcano is-askja nz-milford-road nz-tasman np-stupa-pace',
+    animali: 'no-balene-andenes cr-balene cr-carara cr-tartarughe cr-canali cr-corcovado cr-san-gerardo mx-celestun mx-rio-lagartos ma-souss-massa mx-gita-celestun nz-crociera-albatri',
+    barca: 'hr-zrmanja is-husavik cr-balene cr-canali nz-milford-sound nz-balene nz-queenstown es-balene az-balene mx-bacalar mx-celestun mx-rio-lagartos mx-gita-celestun nz-crociera-albatri pl-zattere-dunajec tr-kekova eg-feluca cl-battello-peulla np-stupa-pace',
+    paesi: 'nz-arrowtown tr-kas hr-rastoke es-santa-cruz ma-imlil th-mercato-chiang-mai eg-corniche-luxor eg-suk-assuan lk-moschea-rossa',
     antico: 'al-butrint ma-tombe-saadiane ma-taroudant cr-guayabo cr-orosi tr-porta-adriano tr-phaselis tr-olympos tr-tombe-fethiye tr-xanthos gr-koules gr-gortina gr-fortezza eg-elefantina lk-galle-mura vn-hoa-lu np-patan np-durbar-bhaktapur np-kali mx-campeche fi-suomenlinna',
     musei: 'fi-siida cr-museo-oro cl-frutillar-museo np-patan'
   }).map(([k, s]) => [k, new Set(s.split(' '))]));
@@ -237,7 +237,17 @@
     for (const x of L.reduce((C, k) => C.flatMap(c => GRADI.map(v => ({ ...c, [k]: v }))), [{}])) {
       const peso = L.reduce((s, k) => s * pesa(k, x[k]), 1); for (const o of proponi(cat, { ...q, ...x }, dal)) conta.set(o.id, { o, n: (conta.get(o.id)?.n || 0) + peso });
     }
-    return [...conta.values()].sort((a, b) => b.n - a.n || b.o.punti - a.o.punti).slice(0, cat.regole.matching.options_max).map(({ o }) => uno(o.route, o.D, r, cat.regole.matching, dal)).filter(Boolean);
+    const P = [...conta.values()].sort((a, b) => b.n - a.n || b.o.punti - a.o.punti).slice(0, cat.regole.matching.options_max).map(({ o }) => uno(o.route, o.D, r, cat.regole.matching, dal)).filter(Boolean);
+    const V = voglie(r), W = cat.regole.matching.points.wish; return V.length ? inOrdine(P.map(o => ({ ...o, voto: o.punti + W * quantoPiace(o, V) })), V) : P;
+  }
+
+  // Con i desideri le stesse proposte si mettono in fila: chi chiede il mare vede per primo un viaggio con il mare, anche di un giorno più corto. Budget e clima no: quelli li ha scelti lui, e chi li rispetta meno del primo resta dietro.
+  // Prima, una volta su quattro la prima proposta non aveva il desiderio e un'altra della stessa pagina sì (quasi una su due con risposte ancora aperte)
+  function inOrdine(P, V) {
+    if (P.length < 2) return P;
+    const oltre = o => o.dBudget == null ? 1 : Math.max(0, o.dBudget), caldo = o => Math.abs(o.dClima || 0), dietro = o => oltre(o) > oltre(P[0]) || caldo(o) > caldo(P[0]);
+    const vale = new Map(P.map(o => [o, (o.voto ?? o.punti) + 10 * V.filter(k => voglia(o, k).ha).length / V.length]));
+    return [...P].sort((a, b) => dietro(a) - dietro(b) || vale.get(b) - vale.get(a));
   }
 
   // Quanti punti (su 100) perde un viaggio nello stesso posto di uno già proposto, e quanti in più se i luoghi sono tutti gli stessi.
@@ -259,7 +269,7 @@
       const p = posti[0], o = tutti.filter(x => !scelti.includes(x) && nonPeggio(x, p)).reduce((a, b) => vale(b) + voto.get(b) > vale(a) + voto.get(a) ? b : a, p);
       scelti.push(o); posti.splice(Math.max(0, posti.indexOf(o)), 1);
     }
-    return scelti.map(o => ({ ...o, voto: o.punti + voto.get(o) }));
+    return inOrdine(scelti.map(o => ({ ...o, voto: o.punti + voto.get(o) })), V);
   }
   // Il catalogo senza quello che si è lasciato fuori (r.via: destinazioni o viaggi). Serve solo a scegliere le proposte: un viaggio lasciato fuori si apre lo stesso, dalle mete o da un link. Come r.voglie resta sul telefono
   let ultimo = {};

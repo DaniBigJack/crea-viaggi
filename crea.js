@@ -6,7 +6,7 @@
 const A = window.Abbina, C = window.Componi, V = window.Viaggi, B = window.Database, S = window.Salvati, box = document.getElementById('crea'), K = 'crea-viaggi:risposte', K_CHI = 'crea-viaggi:chi';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const maiu = s => s[0].toUpperCase() + s.slice(1);
-const euro = n => n.toLocaleString('it-IT', { maximumFractionDigits: 0 }) + ' €';
+const euro = n => n.toLocaleString('it-IT', { useGrouping: 'always', maximumFractionDigits: 0 }) + ' €';
 const gradi = n => String(Math.round(n)).replace('-', '−') + '\u00a0°C';
 const ore = h => { const m = Math.round(h * 60), o = Math.floor(m / 60), r = m % 60; return [o && o + ' h', r && r + ' min'].filter(Boolean).join(' '); };
 

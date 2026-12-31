@@ -6,9 +6,11 @@ const cat = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'catalogo', 's
 const ord = L => [...new Set(L)].sort().join(' ');
 
 const visto = x => ({ ...Object.fromEntries(Object.entries(x.r).map(([k, y]) => [k, y.v])), ...(x.persone && { persone: x.persone.v }), ...(x.citta && { citta: x.citta.v }), ...(x.senza && { senza: true }), ...(x.altro.some(y => y.voglie) && { voglie: ord(x.altro.flatMap(y => y.voglie || [])) }), ...(x.mete.length && { mete: ord(x.mete.map(m => m.id)) }), ...(x.fuori.length && { fuori: x.fuori.map(f => f.nome).join(', ') }) });
+// Dal 30 dicembre 2026 "laghi" è acqua e "borghi" è paesi: le frasi scritte prima si aspettano il desiderio largo, e va bene lo stesso
+const larghi = s => ord(s.split(' ').map(R.larga));
 function sbagli(f, atteso) {
   const x = leggi(f), v = visto(x), E = [];
-  for (const k of [...R.CHIAVI, 'persone', 'citta', 'senza', 'voglie', 'mete', 'fuori']) { const a = atteso[k], va = Array.isArray(a) ? a.includes(v[k] ?? null) : a === v[k]; if (!va) E.push(`${k}: ${JSON.stringify(v[k] ?? null)} invece di ${JSON.stringify(a ?? null)}`); }
+  for (const k of [...R.CHIAVI, 'persone', 'citta', 'senza', 'voglie', 'mete', 'fuori']) { const a = atteso[k], dice = w => Array.isArray(a) ? a.includes(w ?? null) : a === w, va = dice(v[k]) || k === 'voglie' && v[k] && dice(larghi(v[k])); if (!va) E.push(`${k}: ${JSON.stringify(v[k] ?? null)} invece di ${JSON.stringify(a ?? null)}`); }
   if (atteso.resta && !x.dubbi.length && !x.altro.some(y => !y.voglie)) E.push('non dice che qualcosa non si può');
   return E;
 }

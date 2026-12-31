@@ -524,7 +524,7 @@ const server = http.createServer((q, r) => {
         await p.keyboard.type(ESEMPIO); await p.keyboard.press('Enter'); await p.locator('.racconto .rcs').waitFor(); if (!p.url().endsWith('#racconto')) visto.indirizzo = p.url();
         await controlla(p, visto, { mese: 'Maggio', giorni: '7 giorni', persone: '2 persone', budget: '', clima: '', selvaggio: '', fatica: '' });
         const b = await riga(p, 'budget').innerText(); if (!/129 €/.test(b) || !/64 €/.test(b) || await riga(p, 'budget').locator('.forse').count() !== 2) visto.budget = b;
-        const t = await tutto(p); if (!/Mare, città e storia, guidare poco\s+Da «mare e paesini», «senza guidare tanto»/.test(t)) visto.voglie = t.slice(-400);
+        const t = await tutto(p); if (!/Mare, paesini e mercati, guidare poco\s+Da «mare e paesini», «senza guidare tanto»/.test(t)) visto.voglie = t.slice(-400);
         if (await salvate(p, K) || await salvate(p, K2)) visto.salvatoPrima = true;
         // Il bottone porta alla prima che manca; il conto dei soldi si rifà quando cambiano i giorni o le persone
         const fine = p.locator('[data-rc=fine]'); await fine.click(); if (await p.evaluate(() => document.activeElement.closest('[data-riga]')?.dataset.riga) !== 'budget' || !p.url().endsWith('#racconto')) visto.manca = 'non porta al budget';
@@ -533,7 +533,7 @@ const server = http.createServer((q, r) => {
         for (const [k, v] of [['budget', 1], ['clima', 1]]) await tocca(p, k, v); for (const k of ['selvaggio', 'fatica']) { await riga(p, k).locator('[data-rc=apri]').click(); await tocca(p, k, 2); }
         if (await p.evaluate(() => document.activeElement.dataset.val) !== 'fatica') visto.fuoco = 'dopo una scelta il tasto non resta lì'; if (await fine.innerText() !== 'Vedi i viaggi') visto.bottone = await fine.innerText();
         await fine.click(); await p.locator('.risposte').waitFor(); const r = await salvate(p, K), chi = await salvate(p, K2);
-        if (JSON.stringify(r) !== '{"mese":5,"giorni":7,"budget":1,"clima":1,"selvaggio":2,"fatica":2,"voglie":["mare","citta","guida"]}' || JSON.stringify(chi) !== '{"persone":3}') visto.salvate = [r, chi];
+        if (JSON.stringify(r) !== '{"mese":5,"giorni":7,"budget":1,"clima":1,"selvaggio":2,"fatica":2,"voglie":["mare","paesi","guida"]}' || JSON.stringify(chi) !== '{"persone":3}') visto.salvate = [r, chi];
         if (/maggio in due|paesini/.test(JSON.stringify(await p.evaluate(() => ({ ...localStorage, ...sessionStorage }))))) visto.frase = 'la frase resta sul telefono';
         await p.goBack(); await p.locator('.racconto .rcs').waitFor(); await controlla(p, visto, { fatica: 'Passeggiate facili' });
         await p.reload(); await p.locator('#rc-t').waitFor(); if (await p.locator('.racconto').count() || await p.locator('#rc-t').inputValue()) visto.ricarica = true; } }),
