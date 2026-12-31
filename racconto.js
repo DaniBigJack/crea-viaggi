@@ -135,7 +135,7 @@ Botswana
 Senegal
 Capo Verde`.split('\n').map(r => r.split('|'));
   // Zone larghe: nessuna domanda le chiede, e il catalogo si sfoglia da «Tutte le mete»
-  const ZONE = /\b(?:nord|sud|est|centro) ?(?:europa|america|est asiatico)|\b(?:europa|asia|africa|america|oceania)(?: (?:del (?:nord|sud)|centrale|orientale))?\b|\b(?:scandinavia|caraibi|mediterraneo|balcani|paesi (?:nordici|baltici)|medio oriente|estremo oriente|tropici)\b/g;
+  const ZONE = /\b(?:nord|sud|est|centro)[ -]?(?:europa|america|est asiatico)|\b(?:europa|asia|africa|america|oceania)(?: (?:del (?:nord|sud)|dell'est|centrale|orientale))?\b|\b(?:scandinavia|caraibi|mediterraneo|balcani|paesi (?:nordici|baltici)|medio oriente|estremo oriente|tropici)\b/g;
   // Sono anche parole comuni, o nomi di persona: contano solo con la maiuscola
   const MAIUSCOLE = new Set('porto riga mosca colonia lione rodi elba zara petra pico faial nelson hella reine nara vik flam loen odda mertola usa'.split(' '));
   const GENERICHE = new Set('costa isola valle nord sud est ovest centro nuova monti lago laghi terra mare grande'.split(' '));
@@ -229,10 +229,25 @@ Capo Verde`.split('\n').map(r => r.split('|'));
   // "Un collega mi racconta delle sue notti in tenda", "mi fanno ridere quelli che…": è il viaggio di un altro, all'AI non si chiede
   const RACCONTANO = /\b(?:mi|ci) (?:ha |hanno )?(?:raccont)(?:a|ano|ato|ava|avano)\b|\b(?:mi|ci) (?:fa|fanno) (?:ridere|sorridere|pena) (?:quell|chi\b|la gente)/;
   const CHI = re(`^(?:e |con )?(?:(?:(?:il |la |i |le )?(?:mi[ao]|miei|mie|nostr[oaie]) )?(?:${PERSONE_VICINE})|lui|lei|loro)$`, '');
+  // Le zone del mondo che si possono chiedere, con i Paesi del catalogo. Un Paese nuovo va messo qui: se manca lo dice prova-racconto.js. L'America da sola no: di solito sono gli Stati Uniti, che non ci sono
+  const NEL_MONDO = Object.fromEntries(Object.entries({
+    'Europa': 'Albania Croazia Islanda Norvegia Spagna Finlandia Polonia Grecia Romania Portogallo Slovenia Lituania Lettonia Estonia Georgia',
+    'Nord Europa': 'Islanda Norvegia Finlandia Lituania Lettonia Estonia', 'Sud Europa': 'Albania Croazia Spagna Grecia Portogallo Slovenia', 'Est Europa': 'Polonia Romania Albania Croazia Slovenia Lituania Lettonia Estonia Georgia', 'Centro Europa': 'Polonia Slovenia',
+    'Scandinavia': 'Norvegia Finlandia', 'Paesi nordici': 'Islanda Norvegia Finlandia', 'Paesi baltici': 'Lituania Lettonia Estonia', 'Balcani': 'Albania Croazia Slovenia Romania Grecia', 'Mediterraneo': 'Albania Croazia Grecia Turchia Slovenia',
+    'Asia': 'Nepal Sri_Lanka Thailandia Vietnam Giappone Georgia Turchia Kirghizistan', 'Sud Est Asiatico': 'Thailandia Vietnam', 'Est Asia': 'Giappone Vietnam Thailandia', 'Estremo oriente': 'Giappone Vietnam Thailandia', 'Medio oriente': 'Egitto Turchia',
+    'Africa': 'Marocco Egitto', 'Nord Africa': 'Marocco Egitto', 'Centro America': 'Costa_Rica Messico', 'Sud America': 'Cile', 'Caraibi': 'Messico Costa_Rica', 'Tropici': 'Costa_Rica Messico Thailandia Vietnam Sri_Lanka', 'Oceania': 'Nuova_Zelanda'
+  }).map(([k, s]) => [k, s.split(' ').map(x => x.replace('_', ' '))]));
+  const inPaesi = D => String(D.dest.country).split(/, | ed? /);
+  // Quale zona è: «europa del nord», «nord europa», «nordeuropa» sono la stessa. { nome, ids } con le destinazioni che ci stanno; null se non è una zona che si può chiedere
+  function zona(detto, cat) {
+    const t = piano(detto).trim(), base = t.match(/europa|america|asiatico|asia|africa|oceania/)?.[0], verso = [[/nord/, 'Nord'], [/sud/, 'Sud'], [/centr/, 'Centro'], [/\best\b|orientale/, 'Est']].find(([q]) => q.test(t))?.[1];
+    const nome = !base ? Object.keys(NEL_MONDO).find(k => k.toLowerCase() === t) : base === 'asiatico' ? /sud/.test(t) ? 'Sud Est Asiatico' : 'Est Asia' : (verso ? verso + ' ' : '') + base[0].toUpperCase() + base.slice(1);
+    return !nome || nome === 'America' || !cat?.destinazioni ? null : { nome: nome.replace('Sud Est Asiatico', 'Sud-est asiatico').replace('Est Asia', 'Asia orientale'), ids: cat.destinazioni.filter(D => inPaesi(D).some(p => NEL_MONDO[nome]?.includes(p))).map(D => D.id) };
+  }
   // Un desiderio largo si restringe se le parole lo dicono: "laghi" è acqua, "borghi" è paesi. Quello largo resta solo se è detto anche lui ("natura e laghi")
   const STRETTI = {
     natura: [/\b(?:natur\w*|paesagg\w*|panoram\w*|canyon|(?:parc)(?:o|hi)|bosc\w*|forest\w*|fiord\w*|aria aperta|all'aperto|verde)\b/, { monti: /\b(?:montagn\w*|vulcan\w*|ghiacciai\w*)\b/, acqua: /\b(?:(?:lag)(?:o|hi)|cascat\w*)\b/ }],
-    citta: [/\b(?:citta|cittadin\w*|storia|storic\w*|cultur\w*|chies[ae]|monument\w*|arte|architettur\w*|archeologi\w*|palazz[oi])\b/, { paesi: /\b(?:(?:borg)(?:o|hi)|paesin[oi]|villagg\w*|mercat\w*)\b/, antico: /\b(?:castell[oi]|tempi[oi]?|rovine|fortezz[ae])\b/, musei: /\bmuse[oi]\b/ }]
+    citta: [/\b(?:citta|cittadin\w*|storia|storic\w*|cultur\w*|chies[ae]|monument\w*|arte|architettur\w*|archeologi\w*|palazz[oi])\b/, { paesi: /\b(?:(?:borg)(?:o|hi)|paesin[oi]|villagg\w*|mercat\w*)\b/, antico: /\b(?:castell[oi]|templ[oi]|tempi[oi]?|rovine|fortezz[ae])\b/, musei: /\bmuse[oi]\b/ }]
   };
   const precisa = (V, testo) => { const t = piano(testo); return V.flatMap(k => { const [largo, S] = STRETTI[k] || [], L = S ? Object.keys(S).filter(y => S[y].test(t)) : []; return !L.length ? [k] : largo.test(t) ? [k, ...L] : L; }); };
   const larga = k => Object.keys(STRETTI).find(w => k in STRETTI[w][1]) || k;
@@ -412,7 +427,11 @@ Capo Verde`.split('\n').map(r => r.split('|'));
     const precisi = posti.filter(p => p.y.che === 'meta' && !p.y.largo).flatMap(p => p.y.ids);
     for (const { y, per } of posti) if (y.che === 'meta') { const ids = y.largo && y.ids.some(i => precisi.includes(i)) ? [] : y.ids; for (const id of ids) if (!x.mete.some(m => m.id === id)) x.mete.push({ id, per, largo: !!y.largo }); }
       else x.fuori.push({ nome: y.nome, per, paese: y.paese, ids: cat.destinazioni.filter(D => paesi(D).some(p => piano(p) === piano(y.paese))).map(D => D.id) });
-    trova(ZONE, (m, a, z) => { x.altro.push({ per: scritto(a, z), che: 'zona' }); });
+    // «In Asia» cerca solo lì; «niente Asia» la lascia fuori. Due zone valgono tutte e due. Quello che non si può chiedere si ripete e basta
+    trova(ZONE, (m, a, z) => {
+      const per = scritto(a, z), dove = zona(m[0], cat), no = nega(a) || (/\b(?:viv|abit|lavor|trasferit|nat|cresciut)\w+ (?:in|nel|nei|ai) $/.test(t.slice(0, a)) ? 'casa' : giudizio('zona', a, z).replace('altro', ''));   // «in treno», dopo, non toglie la zona if (no === true || no === 'no') { x.altro.push(dove?.ids.length ? { per, che: 'tranne', ids: dove.ids } : { per, che: 'zona' }); return; }
+      if (!no && dove?.ids.length) x.dove = x.dove ? { v: { nome: x.dove.v.nome + ' e ' + dove.nome, ids: [...new Set([...x.dove.v.ids, ...dove.ids])] }, per: x.dove.per + ', ' + per } : { v: dove, per }; else x.altro.push({ per, che: 'zona' });
+    });
 
     // ——— soldi ———
     const CIFRA = "(\\d{1,3}(?:[.' ]\\d{3})+|\\d+(?:,\\d+)?|[a-z]*(?:cento|mila|mille)[a-z]*|(?:venti|trenta|quaranta|cinquanta|sessanta|settanta|ottanta|novanta)[a-z]*)(k| mila)?", EURO = '(?:€|euro|eur|euri)', CODA = '(?:\\s*(?:al giorno|a giornata|giornalieri|al di|a testa|a persona|per persona|pro capite|ciascuno|l\'uno|a cranio|ognuno|cadauno|a coppia|per coppia|in tutto|in totale|totali|complessiv\\w+|per tutti|a notte))*';
@@ -566,6 +585,8 @@ Capo Verde`.split('\n').map(r => r.split('|'));
     // L'aurora si cerca solo dove il catalogo ce l'ha: si dice la meta, e fa freddo
     trova(/\b(?:(?:l'|un'|un |le |la )?(?:aurora boreale|aurore boreali|aurora|luci del nord|northern lights))\b/g, (m, a, z) => { const D = nega(a) || giudizio('voglie', a, z) ? [] : cat?.destinazioni?.filter(D => Object.values(D.blocks).some(b => b.category === 'aurora')) || []; if (!D.length) return false; dice('clima', 0, a, z); for (const { id } of D) if (!x.mete.some(m => m.id === id)) x.mete.push({ id, per: scritto(a, z), largo: true }); });
     for (const [k, q] of [['barca', /\b(?:(?:una |un |delle |qualche |fare (?:una |un )?)?(?:gita|gite|giro|giri|escursione|escursioni|uscita|uscite) in (?:barca|battello|kayak|canoa)|crocier[ae] (?:sul (?:fiume|nilo|lago)|nei fiordi))\b/g], ['terme', /\b(?:(?:alle|le|delle|qualche|anche) )?(?:terme|bagni termali|acque termali|sorgenti calde|onsen)\b/g], ['animali', /\b(?:(?:vedere|osservare|incontrare|cercare) (?:(?:le|i|gli|degli|delle|dei|tanti|qualche) )?(?:animali|balene|delfini|elefanti|pinguini|leopardi)|(?:un )?safari|animali selvatici|balene|delfini|elefanti|pinguini)\b/g]]) trova(q, (m, a, z) => { if (nega(a) || giudizio('voglie', a, z)) return false; x.altro.push({ per: scritto(a, z), che: 'voglia', voglie: [k] }); });
+    // «Animali» da solo, in un elenco o amati: non quelli di casa («con i nostri animali», «accettano animali»)
+    trova(/(?:^|[,;.:] ?| e |\b(?:per|molti|tanti|qualche|natura|mare|spiaggia) )(?:gli )?animali(?= ?(?:$|[,;.!?]| e | o ))|\b(?:am[aoi]|amano|amiamo|ador\w+|piaccion\w*(?: tanto| molto)?|appassionat\w+ d\w+|amant\w+ d\w+) (?:gli )?animali\b/g, (m, a, z) => { const i = a + m[0].search(/(?:gli )?animali/); if (nega(i) || giudizio('voglie', i, z)) return false; x.altro.push({ per: scritto(i, z), che: 'voglia', voglie: ['animali'] }); });
     const GITE = '(?:trek\\w*|escursion\\w*|sentier\\w*|scarpinat\\w+|cammin[oi]|gite)', DURI = '(?:dur[oaie]|tost[oaie]|impegnativ\\w+|faticos\\w+|difficil\\w+|pesant\\w+|hard|sever[oaie])', gita = (a, z) => { if (!nega(a) && !giudizio('voglie', a, z)) x.altro.push({ per: scritto(a, z), che: 'voglia', voglie: ['cammini'] }); };
     trova(`\\b${GITE}(?: (?:molto|piuttosto|abbastanza|davvero|un po'?|solo|e|belli|belle|bei))* ${DURI}\\b`, (m, a, z) => { dice('fatica', [4, 5], a, z, { meglio: 4 }); gita(a, z); });
     trova(`\\b${GITE}(?: (?:molto|piuttosto|abbastanza|davvero|solo|belli|belle|bei))* ${FACILE}|\\b${FACILE} (?:trek\\w*|escursion\\w*|sentier\\w*)`, (m, a, z) => { dice('fatica', [2, 3], a, z, { meglio: 2 }); gita(a, z); });
@@ -647,6 +668,6 @@ Capo Verde`.split('\n').map(r => r.split('|'));
     return y;
   }
 
-  const api = { precisa, larga, capisci, conto, aggiungi, nascondi: (s, cat) => nascondi(s, nomi(cat)), luoghi: nomi, parola, CHIAVI, LUNGO };
+  const api = { precisa, zona, NEL_MONDO, inPaesi, larga, capisci, conto, aggiungi, nascondi: (s, cat) => nascondi(s, nomi(cat)), luoghi: nomi, parola, CHIAVI, LUNGO };
   if (typeof module === 'object') module.exports = api; else root.Racconto = api;
 })(this);

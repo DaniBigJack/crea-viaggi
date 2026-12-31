@@ -136,8 +136,8 @@
       const y = R.capisci(resto, { cat, oggi, citta }), gia = k => x.cambi.some(c => c.k === k);
       for (const [k, e] of Object.entries(y.r)) if (!gia(k)) x.cambi.push({ k, a: e.v, per: e.per, da: piano(vero).indexOf(piano(e.per)) });
       for (const [k, e] of Object.entries(y.aperte)) if (!gia(k) && e.tra.length && e.tra.length < 5 && !e.tra.includes(r[k])) { const lato = [...new Set(e.tra.map(n => Math.sign(n - r[k])))]; if (k !== 'mese' && lato.length === 1) x.cambi.push({ k, a: e.tra.reduce((p, n) => Math.abs(n - r[k]) < Math.abs(p - r[k]) ? n : p), per: e.detto.join(', ') }); else x.forse.push({ k, tra: e.tra, per: e.detto.join(', ') }); }
-      if (y.persone) x.persone = y.persone; if (y.citta) x.citta = y.citta; if (y.senza && !x.senza) x.senza = { v: true, per: y.senza.per };
-      for (const e of y.altro) if (e.voglie) x.voglie.push(...e.voglie.map(k => ({ k, per: e.per }))); else x.altro.push(e);
+      if (y.dove) x.dove = y.dove; if (y.persone) x.persone = y.persone; if (y.citta) x.citta = y.citta; if (y.senza && !x.senza) x.senza = { v: true, per: y.senza.per };
+      for (const e of y.altro) if (e.voglie) x.voglie.push(...e.voglie.map(k => ({ k, per: e.per }))); else if (e.che === 'tranne' && e.ids.length) x.via.push(...e.ids.map(id => ({ id, per: e.per }))); else x.altro.push(e);
       const mostrati = new Set(viste.map(o => o.D.id)); x.mete = y.mete.filter(m => !mostrati.has(m.id) && !x.via.some(v => v.id === m.id)); x.fuori = y.fuori; x.dubbi = y.dubbi.map(pulito).filter(Boolean);
     }
     // «Più economico, anzi no, lasciamo così»: quello che viene prima di «anzi no» non vale più. «Più lungo, anzi più corto»: vale l'ultimo
@@ -175,7 +175,7 @@
   // Dopo una frase capita restano spesso solo code ("raga", "purtroppo"): si chiede solo se il pezzo dice qualcosa, perché le domande gratis del giorno sono di tutti. Partono i pezzi di frase dove c'è qualcosa di non capito (interi, da una virgola all'altra: "dopo mezz'ora" da solo non dice niente), senza i dati personali che si riconoscono, e quali cambi sono ancora aperti
   const CODICI = ['budget', 'clima', 'selvaggio', 'fatica', 'giorni'], GUSTI = ['mare', 'natura', 'citta', 'cammini', 'guida'], DICE = s => piano(s).split(/[^a-z]+/).filter(w => w.length > 2 && !VUOTE.has(w)).length;
   function chiedere(x, { cat, r, frase: vera = '' }) {
-    if (x.domanda || !x.dubbi.length) return null; const capito = !!(x.cambi.length || x.voglie.length || x.voglieNo.length || x.via.length || x.altri || x.senza || x.forse.length || x.mete.length || x.altro.length || x.persone || x.citta);
+    if (x.domanda || !x.dubbi.length) return null; const capito = !!(x.cambi.length || x.voglie.length || x.voglieNo.length || x.via.length || x.altri || x.senza || x.forse.length || x.mete.length || x.altro.length || x.persone || x.citta || x.dove);
     const L = capito ? x.dubbi.filter(d => DICE(d) > 2) : x.dubbi; if (!L.length || !capito && DICE(L.join(' ')) < 2) return null;
     const detti = new Set([...x.cambi, ...x.gia, ...x.forse, ...x.voglie, ...x.voglieNo].flatMap(y => [y.k, R.larga(y.k)])), mancano = [...CODICI.filter(k => !detti.has(k)), ...GUSTI.filter(k => !detti.has(k) && !(r.voglie || []).some(y => R.larga(y) === k)), ...(x.senza || r.senza ? [] : ['senza']), ...(x.altri || x.via.length ? [] : ['altri'])], P_ = [...new Set(L.flatMap(d => d.split(', ')).filter(d => DICE(d)))], righe = String(vera).split(/[.;:!?,\n]+|\s(?:ma|per\u00f2|pero)\s/i).map(c => c.trim()).filter(c => P_.some(d => c.includes(d))), frase = R.nascondi((righe.length ? righe : L).join(', '), cat).slice(0, 200);
     return DICE(frase) ? { frase, mancano } : null;

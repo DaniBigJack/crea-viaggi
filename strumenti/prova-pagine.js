@@ -1121,6 +1121,14 @@ const server = http.createServer((q, r) => {
       await p.context().route('**/voli.js', r => r.abort()); await p.goto(U + '#mete'); await p.locator('#mete-l a').first().click(); const carta = p.locator('#crea a[href^="#scheda-"]:visible').first(); await carta.waitFor(); await p.waitForTimeout(400);
       if (await p.getByText('Non riesco').count()) visto.presto = 'lo dice prima che serva'; await carta.click(); await p.getByText('Non riesco ad aprire la pagina').waitFor(); if (!await p.locator('[data-riprova]').isVisible()) visto.riprova = 'manca';
     } }),
+    // Quello che la frase dice resta nelle proposte: la zona, in quanti si è, il posto nominato
+    pagina('La frase nelle proposte: la zona, i prezzi per quanti si è, il posto nominato', '', '.quale', { async poi(p, visto) {
+      const scrivi = async t => { await p.evaluate(() => localStorage.clear()); await p.goto(U); await p.locator('#rc-t').fill(t); await p.locator('.racconta button').click(); await p.locator('.rcf').waitFor(); for (let i = 0; i < 6 && /racconto/.test(p.url()); i++) { await p.locator('[data-rc=fine]').click(); await p.waitForTimeout(300); if (!/racconto/.test(p.url())) break; await p.locator('.rc.manca [data-rc]').first().click(); } await p.locator('.proposte').first().waitFor(); };
+      await scrivi('Templi in Asia a gennaio, 12 giorni, siamo in quattro, 100 euro al giorno a testa, al caldo'); const mete = await p.locator('.prop .hand').allInnerTexts(); if (!mete.length || mete.some(m => !/Nepal|Thai|Viet|Sri|Giap|Georg|turca/.test(m))) visto.zona = mete;
+      if (!/in quattro/.test(await p.locator('.prop').first().innerText())) visto.quanti = await p.locator('.prop').first().innerText();
+      await p.locator('.risposte [data-ovunque]').click(); if (await p.evaluate(() => 'dove' in JSON.parse(localStorage.getItem('crea-viaggi:risposte')))) visto.ovunque = 'cerca ancora solo in Asia'; await p.locator('[data-prima]').click(); if (!await p.locator('.risposte [data-ovunque]').count()) visto.torna = 'non torna in Asia';
+      await scrivi('Vorrei vedere l\'aurora boreale a febbraio, una settimana, in due, 100 euro al giorno a testa'); const a = p.locator('.rcm a[href="#mete-norvegia-nord"]'); if (!await a.count() && !(await p.locator('.prop .hand').allInnerTexts()).some(m => /Norvegia del nord/.test(m))) visto.aurora = 'dimenticata';
+    } }),
     // Il libro arriva dopo i giorni: il suo posto c'è già. Se non arriva il viaggio si apre lo stesso, e il posto si chiude
     pagina('Due parti: in un viaggio il libro arriva dopo e i giorni non si spostano', '?privacy', 'main h2', { async poi(p, visto) {
       const V = '?v=islanda.is-ring-road.2027-07-03.7-11-2-0-3-5#programma', y = () => p.evaluate(() => document.getElementById('acc').getBoundingClientRect().top + scrollY); let apri; const via = new Promise(f => { apri = f; }); await p.context().route('**/esperimenti.js', async r => { await via; await r.continue(); });

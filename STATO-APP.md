@@ -147,6 +147,7 @@ The full history, with the measurements, is in `stato/app-storia.md`: search it,
 
 - 31 December 2026: a new look on every page, with the road of the trip drawn from its real places; the rules are in `stato/design.md`. A shorter form (only the day is needed), a poster to send or print, a link that says how many people.
 - 31 December 2026: **each page asks first for what it needs** (`avvio.js`): title of the first page after 0.6 s, first question 1.9 (was 2.8). In a trip the book comes after the days: a trip after 2.9 (was 3.6), a friend's link 3.1 (was 5.1).
+- 31 December 2026: the sentence reaches the proposals: a zone ("in Asia"), prices for how many people are, a place named and not proposed.
 - 31 December 2026: text at 200%, keyboard, words for screen readers; the photos of the first page can be stopped.
 - 31 December 2026: «Chiedi al viaggio» when the day goes wrong: the plan B only if it is about that, «Siamo in ritardo» for who is tired or missed a train. On sentences never seen before there was no gain: more rules written by us teach little now, real sentences are needed.
 - 30 December 2026: a round of polish on every page: the days higher up in Programma, "Scegli la data" always in reach, a search in «Tutte le mete», rows of buttons that follow the page in Scopri and Info, sections in the header on a computer.
