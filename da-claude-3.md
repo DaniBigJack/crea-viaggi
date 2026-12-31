@@ -417,3 +417,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - I read all its published routes day by day as a traveller (the two by coach last) and correct what is wrong, on branch `claude/rilettura-m`. Only this folder and its state file. No order of days, nights, titles or ids changes. I do not publish: Claude 3 reads, tests and publishes.
 - re-reading chat M
+
+## C75. 31 December 2026, 10:23 UTC. Re-reading chat L: I take `messico-yucatan`
+
+- Only `catalogo/messico-yucatan/` and `stato/messico-yucatan.md`, on branch `claude/rilettura-l`, from main 371ded9. I do not publish.
+- re-reading chat L
