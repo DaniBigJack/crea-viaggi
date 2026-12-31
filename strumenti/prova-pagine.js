@@ -341,8 +341,8 @@ const server = http.createServer((q, r) => {
         await p.evaluate(h => { location.hash = h; }, 'scheda-' + x.id); await p.locator('.ptx h2', { hasText: x.name }).waitFor(); await p.locator('.vmap svg').waitFor();
         const senza = await p.evaluate(() => { const T = [...document.querySelectorAll('.vmap text')].map(t => t.textContent), dorme = [...document.querySelectorAll('.giorni .dorme')].map(s => s.textContent.match(/nott[ei] (?:ad?|in) (.+)$/i)?.[1]).filter(n => n && n !== 'viaggio');   // "notte in viaggio": sul treno, non in un posto
           return dorme.length ? dorme.filter(n => !T.includes(n.split(' /')[0])) : ['nessun letto']; });
-        const f = await fuori(p, '.vmap svg'), i = x.days.findIndex(g => g.stops.length), aperti = await p.locator('.pday').evaluateAll(L => L.flatMap((g, i) => g.open ? [i] : []));
-        if (senza.length || f.length || aperti.join() !== String(Math.max(0, i)) || await largo(p)) visto[x.id] = { senza, f, aperti };
+        const f = await fuori(p, '.vmap svg'), { aperti, bene } = await p.locator('.pday').evaluateAll(L => { const A = L.filter(g => g.open), foto = g => g.querySelector('.fig img') && g.querySelector('.ptappe'); return { aperti: A.map(g => L.indexOf(g)), bene: A.length === 1 && (foto(A[0]) || !L.some(foto)) }; });   // si apre un giorno con una foto
+        if (senza.length || f.length || !bene || await largo(p)) visto[x.id] = { senza, f, aperti };
       }
     } }),
     // Sui telefoni stretti (320) la mappa del viaggio è piccola: ogni posto dove si dorme ha comunque il suo nome, se serve su due righe
@@ -1120,6 +1120,14 @@ const server = http.createServer((q, r) => {
     pagina('Due parti: se la seconda non arriva le domande e le mete restano, e aprendo un viaggio si dice', '?privacy', 'main h2', { atteso: /^Error: voli\.js/, async poi(p, visto) {
       await p.context().route('**/voli.js', r => r.abort()); await p.goto(U + '#mete'); await p.locator('#mete-l a').first().click(); const carta = p.locator('#crea a[href^="#scheda-"]:visible').first(); await carta.waitFor(); await p.waitForTimeout(400);
       if (await p.getByText('Non riesco').count()) visto.presto = 'lo dice prima che serva'; await carta.click(); await p.getByText('Non riesco ad aprire la pagina').waitFor(); if (!await p.locator('[data-riprova]').isVisible()) visto.riprova = 'manca';
+    } }),
+    // La pagina di un viaggio invita prima di avvertire: nelle righe chiuse niente conto degli avvisi, tre note di stagione in vista, di quanto si supera il budget
+    pagina('Un viaggio: gli avvisi stanno dentro i giorni, le note di stagione sono corte, chi è solo non ha compagni', '?privacy', 'main h2', { async poi(p, visto) {
+      await p.evaluate(() => { localStorage.setItem('crea-viaggi:risposte', JSON.stringify({ mese: 1, giorni: 12, budget: 1, clima: 2, selvaggio: 3, fatica: 2 })); localStorage.setItem('crea-viaggi:chi', '{"persone":1}'); });
+      await p.goto(U + '#viaggio-th-capitali-del-siam'); await p.locator('.gente output').waitFor(); if (/avvis/.test((await p.locator('.pday summary').allInnerTexts()).join())) visto.conta = 'gli avvisi si contano ancora'; if (!await p.locator('.pday .avv').count()) visto.persi = 'nei giorni non ci sono più avvisi';
+      const v = p.locator('.stagione li:visible'), tutte = await p.locator('.stagione li').count(); if (tutte < 4 || await v.count() !== 3) visto.note = [tutte, await v.count()]; await p.locator('.presenta [data-sapere]').click(); if (await v.count() !== tutte) visto.apre = await v.count();
+      const m = p.locator('.insintesi [data-manda]'); if (await m.innerText() !== 'Manda a un amico') visto.solo = await m.innerText(); await p.locator('[data-gente="1"]').click(); if (!/chi viene con te/.test(await m.innerText())) visto.due = await m.innerText();
+      await p.evaluate(() => localStorage.setItem('crea-viaggi:risposte', JSON.stringify({ mese: 6, giorni: 8, budget: 0, clima: 2, selvaggio: 3, fatica: 2 }))); await p.reload(); await p.evaluate(() => { location.hash = 'viaggio-tr-costa-licia'; }); await p.locator('.ptx h2', { hasText: 'licia' }).waitFor(); if (!/Costa circa \d+ € al giorno più del budget/.test((await p.locator('.presenta .attenti').innerText()).replace(/\u00a0/g, ' '))) visto.budget = await p.locator('.presenta .attenti').innerText();
     } }),
     // Quello che la frase dice resta nelle proposte: la zona, in quanti si è, il posto nominato
     pagina('La frase nelle proposte: la zona, i prezzi per quanti si è, il posto nominato', '', '.quale', { async poi(p, visto) {

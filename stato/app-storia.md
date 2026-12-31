@@ -2,6 +2,11 @@
 
 Every change with its measurements, newest first. **Do not read it at the start of a chat.** Search it when you need the reason for something: `grep -n -i 'word' stato/app-storia.md | cut -c1-300`. What is true today: `STATO-APP.md` and `APP-COME-FUNZIONA.md`.
 
+- 31 December 2026, night: **the page of a trip invites before it warns.** Five invented people followed from the days to the created trip (pretend database), then all 149 trips counted.
+  - 72% of the days said "un avviso", "5 avvisi" in the closed row: gone, the warnings are inside the day as before, with only the word in red. One line above the days says what is inside.
+  - 74 trips opened on a day without a photo, often a bus from the airport. Now the first day with a photo and one or two places. 0 without a photo.
+  - 36 trips had more than three season notes (up to 13, 1,966 px) before the form: three are open, the others under «Altre 6 cose da sapere» (highest now 644 px). The line at the top opens them all.
+  - "Costa più del budget" says how much. Alone: «Manda a un amico».
 - 31 December 2026, night: **what the sentence says reaches the proposals.** Ten ordinary sentences followed to the first cards. Wrong before, right now:
   - "Una settimana al mare a giugno, paesini": first a trip without sea, because the one with four days of sea cost 85 euro with a limit of 80. In 4,320 combinations the first trip had none of the wishes while another on the page did 635 times, now 459; the same trips on every page, only the order changes.
   - "L'aurora boreale": offered only while checking the sentence, then Riga and Krakow. Now a box above the cards.
