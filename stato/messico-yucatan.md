@@ -100,3 +100,30 @@ Gain on 29,700 answers without a car, with the New Zealand trips already in: few
 - Mid January 2027: INAH prices of Uxmal, Kabah and Palacio Cantón.
 - Before each winter, and whenever a new table comes out: train hours, the clock they use, fares for foreigners, hours at Christmas and New Year.
 - October 2027: tour prices and minimum number of people, airport taxi, ferry, airport bus, IE-TRAM hours (the trip needs 8:55 from La Plancha and 15:00 from Teya), car to Izamal (800 pesos each way).
+
+## Read again as a traveller, 31 December 2026 (chat L)
+
+The 5 routes, day by day, on every start date the app offers (823), with margins, closing days, sunrise and sunset. No order, night, title or id moved. No drive ends in the dark: the tightest are Calakmul (40 minutes before sunset), Muyil to Puerto Morelos (37) and Celestún with the museum after it (12, already in Mérida).
+
+**Corrected**
+- **Flights.** After the US strikes in Cuba (28 December) EASA advises European airlines to keep out of Cuban airspace until 4 January; 68 late flights at Cancún on 30 December (noticaribe.com.mx, air-journal.fr, gov.uk). New period until 15 January 2027. **Read the news about 5 January, then correct it or take it out.**
+- **Children.** Since 14 November 2026 hotels and agencies must check the family tie of under 18s (viaggiaresicuri.it of 29 December 2026; gov.uk says a room can be refused): new line in `good_to_know`.
+- **Visitax**: only online, before leaving, 20.99 dollars, children too (viaggiaresicuri.it). We said that the hotel often collects it.
+- **Safety**: the Foreign Ministry advises to keep outings from the hotel to a minimum in the peninsula. It was not said.
+- **Mayapán is shut** since 2024 (land dispute, no date), while the INAH page still shows hours. No route uses it. `closed_dates` for all 2027, in four pieces because the validator takes at most 92 days, and a warning. **To take out when it opens, or to write again for 2028.**
+- Latest sensible start: Calakmul 10:30, it was 13:00 (4 hours of visit and 2 h 40 of road, sunset 17:21); Chichén Itzá 13:00, it was 14:00 (INAH clears the site from 16:30, and another INAH page, seen only in search results, says last entry at 15); Uxmal 13:00 (INAH now says it closes at 16:00). The `plan_b` that said "entro le 14" for Chichén Itzá now says 13.
+- Prices: INAH 2027 from its own pages (updated 30 December): 215, 165 and 150 pesos. Palacio Cantón 215 for foreigners, not 65. Cenote Zací 150, not 60. Homún: 250 to 450 on different pages, 450 counted, it was 200. Tulum does not go up in 2027 (decree of 28 December) and is free under 18, but one newspaper writes 215 for the ruins. Muyil and Sayil: the INAH pages still show 145; Muyil is 150 in the press; the draft of Labná is in the same class.
+- `plan_b`: day 6 of `mx-giro-dei-maya` sent people to the cenotes of Homún, which are the programme of the next day; on Wednesdays day 13 sent them early to Cenote Azul, which opens at about 10 (two guides, read in search results only). New `plan_b` for Ek Balam and Izamal, and for the two days in Homún (thunder, wet steps, when to leave).
+- New periods: pilgrims running and cycling on the roads, 1 to 12 December every year; Carnival of Mérida, 3 to 10 February 2027 (only who sleeps there); equinox at Chichén Itzá, 20 and 21 March 2027 (only who sleeps in Valladolid).
+- `good_to_know`: ruins can all close with very heavy rain or a hurricane (INAH did it in July 2024 and June 2026).
+- Las Coloradas: past the gate only with the authorised local guides.
+
+**Looked at, nothing to change**: Wednesdays without boats at Bacalar (the app says it; on 20 of 138 dates of the long route the boat falls on that day and the `plan_b` holds), Mondays at Palacio Cantón (the app swaps the days), the hour of difference in all the days that cross the line, the first evening and the last night, the sargassum, the train trip. On the train trip the Uxmal tour comes back at about 17:30, up to 25 minutes after sunset in November, with the agency's driver.
+
+**Not found**: hours of the ruins and of Palacio Cantón on 25 December and 1 January; state tickets of Yucatán for 2027 (592 and 481 are of 2026); INAH price of Chichén Itzá and Uxmal for 2027 (their pages still show 105); fee of the Calakmul reserve for 2027; Carnival of Campeche.
+
+**Only proposals**
+- `mx-celestun-spiaggia` and `mx-las-coloradas` have a photo now and are still in `waiting`. The beach would fit on day 6 of `mx-giro-dei-maya` (back in Mérida about 15:45). Las Coloradas on day 4 of `mx-valladolid-e-cenote` needs its driving time and the access rule read first.
+- The same flight period is worth a thought for the other destinations of the Caribbean and Central America.
+
+**Closed for us, new**: `eluniversal.com.mx` (robots.txt refuses), `diariocambio22.mx` (403), `lugares.inah.gob.mx` (does not open).
