@@ -251,15 +251,22 @@ const server = http.createServer((q, r) => {
     pagina('Dalle mete a un viaggio', '#mete', '.posti .prop', { memoria: { [K]: RISPOSTE }, async poi(p, visto) {
       const quanti = await p.locator('.posti .prop').count(); if (quanti !== POSTI.length) visto.posti = quanti;
       const D = POSTI[0], x = D.routes[0], m = x.months.at(-1);
-      await p.locator(`[data-quando="${m}"]`).click(); await p.locator(`.posti a[href="#mete-${D.id}"]`).click();
-      await p.locator(`a.pfoto[href="#scheda-${x.id}"]`).waitFor(); if (await p.locator('.prop').count() !== D.routes.length) visto.viaggi = 'non tutti'; if (await largo(p)) visto.largo = 'meta';
-      await p.locator(`a.btn[href="#scheda-${x.id}"]`).click(); await p.locator('[data-parti]').waitFor();
+      // Ogni foto ha il suo autore e la sua licenza in fondo, con i link, anche quando il mese cambia foto; e una ricerca lascia solo quelle che si vedono
+      const foto = async nome => { const G = await p.evaluate(async () => { const c = await (await fetch('catalogo/sommario.json')).json(); return [...document.querySelectorAll('.tessera:not([hidden])')].filter(a => { const D = c.destinazioni.find(D => D.id === a.dataset.meta), f = D.photos[a.querySelector('img').getAttribute('src').match(/([^/]+?)(-p)?\.\w+$/)[1]], s = document.querySelector(`.dellefoto [data-foto="${D.id}"]`), l = s?.closest('p').querySelector('a'); return !s || s.hidden || !s.textContent.startsWith(D.dest.name) || s.querySelector('a').getAttribute('href') !== f.url || s.querySelector('a').textContent !== f.author || l.getAttribute('href') !== f.licence_url || l.textContent !== f.licence; }).map(a => a.dataset.meta); }); if (G.length) visto[nome] = G; };
+      await foto('autori'); await p.locator('#cm-q').selectOption(String(m)); await foto('autori col mese');
+      const buone = POSTI.filter(y => y.routes.some(z => z.months.includes(m))).length; if (await p.locator('.tessera').count() !== buone || !/altri mesi/.test(await p.locator('#mete-n').innerText()) && buone < POSTI.length) visto.delMese = await p.locator('#mete-n').innerText();
+      await p.locator('#cm-t').fill(D.dest.name); if (await p.locator('.tessera:visible').count() !== await p.locator('.dellefoto [data-foto]:visible').count() || !await p.locator('.tessera:visible').count()) visto.cerca = 'autori e foto diversi';
+      await p.locator('#cm-t').fill(''); await p.locator(`.posti a[href="#mete-${D.id}"]`).click();
+      await p.locator(`.via-di a[href="#scheda-${x.id}"]`).waitFor(); if (await p.locator('.via-di .strada').count() !== D.routes.length) visto.strade = 'non tutte'; if (await p.locator('#cm-q').inputValue() !== String(m)) visto.meseDetto = await p.locator('#cm-q').inputValue();
+      // Il mese si cambia anche qui, e il confronto apre gli stessi viaggi
+      await p.locator('#cm-q').selectOption('0'); if (await p.locator('.confronto thead a[href^="#scheda-"]').count() !== D.routes.length) visto.confronto = await p.locator('.confronto thead a').count(); if (await largo(p)) visto.largo = 'confronto'; await p.locator('#cm-q').selectOption(String(m)); if (await p.locator('.prop').count() !== D.routes.length) visto.viaggi = 'non tutti'; if (await largo(p)) visto.largo = 'meta';
+      await p.locator(`.via-di a[href="#scheda-${x.id}"]`).click(); await p.locator('[data-parti]').waitFor();
       if (await p.locator('.ptx h2').innerText() !== x.name) visto.titolo = await p.locator('.ptx h2').innerText();
       if (Number((await p.locator('#parti').inputValue()).slice(5, 7)) !== m) visto.mese = await p.locator('#parti').inputValue();
       await p.locator('.indietro').click(); await p.locator('.su').waitFor();
       const dopo = await p.evaluate(k => localStorage.getItem(k), K); if (dopo !== JSON.stringify(RISPOSTE)) visto.risposte = dopo;
     } }),
-    pagina('Dalle mete, su un telefono nuovo', '#scheda-is-ring-road', '[data-parti]', { async poi(p, visto) { await p.goto(U + '#mete-non-esiste'); await p.locator('.posti').waitFor(); if (await p.evaluate(k => localStorage.getItem(k), K)) visto.risposte = 'scritte'; } }),
+    pagina('Dalle mete, su un telefono nuovo', '#scheda-is-ring-road', '[data-parti]', { async poi(p, visto) { await p.goto(U + '#mete-non-esiste'); await p.locator('.posti').first().waitFor(); if (await p.evaluate(k => localStorage.getItem(k), K)) visto.risposte = 'scritte'; } }),
     // Il PDF e il calendario di un viaggio per destinazione, e di uno a settembre (i nomi dei giorni più lunghi): le scritte del PDF si segnano mentre si scrive,
     // e niente esce dal foglio, si tocca o ha parole rotte. Nel calendario: un evento per giorno con la sua data, righe di 75 byte al massimo
     pagina('PDF e calendario di un viaggio per destinazione', '?v=' + VIAGGI[0].id + '#programma', '[data-act="pdf"]', { async poi(p, visto) {
@@ -671,8 +678,8 @@ const server = http.createServer((q, r) => {
       await p.locator('nav.tabs a[href="#info"]').click(); await p.waitForTimeout(80); if (await p.evaluate(() => scrollY)) visto.cima = 'non torna in cima';
     } })),
     // Il totale sulla proposta è quello dell'anteprima, e i due punti che parlano di ingressi dicono lo stesso
-    pagina('I prezzi: la proposta e l\'anteprima', '#mete-islanda', '.prop .facts', { memoria: { 'crea-viaggi:chi': { persone: 2 } }, async poi(p, visto) {
-      const s = p.locator('.prop', { has: p.locator('a[href="#scheda-is-ring-road"]') }), t = (await s.innerText()).match(/In tutto ~([\d.]+) € a testa\s+Una stima viaggiando in due, senza il volo/)?.[1]; await s.locator('.btn').click(); await p.locator('[data-parti] dl.costo').waitFor(); const x = await p.locator('main').innerText(), d = x.match(/In tutto circa ([\d.]+) € a testa/)?.[1];
+    pagina('I prezzi: la proposta e l\'anteprima', '#mete-islanda', '.via-di .fatti4', { memoria: { 'crea-viaggi:chi': { persone: 2 } }, async poi(p, visto) {
+      const s = p.locator('.prop', { has: p.locator('a[href="#scheda-is-ring-road"]') }), t = (await s.innerText()).match(/~([\d.]+) € a testa\s+in due, senza il volo/)?.[1]; await s.locator('h3 a').click(); await p.locator('[data-parti] dl.costo').waitFor(); const x = await p.locator('main').innerText(), d = x.match(/In tutto circa ([\d.]+) € a testa/)?.[1];
       const [, a, b] = x.match(/con prezzo noto: circa (\d+) € a persona in tutto, (\d+) € se fate anche le facoltative/) || [], f = x.match(/facoltative sono già nel conto, circa (\d+) €/)?.[1]; if (!t || t !== d || !f || Math.abs(b - a - f) > 1) visto.prezzi = { t, d, a, b, f };
     } }),
     // I consigli di Daniele: solo nei posti dove è stato. Qui i testi sono finti: quelli veri li scrive solo Daniele
