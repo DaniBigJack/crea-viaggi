@@ -508,7 +508,7 @@
        "back": true
       }
      ],
-     "plan_b": "È il giorno di scorta del viaggio: se il lago ha preso un giorno in più, il volo si salva solo con una partenza da Kochkor all'alba. Per questo si sceglie un volo di pomeriggio o di sera."
+     "plan_b": "Se la montagna ha preso un giorno in più, il volo si perde: qui non c'è un giorno di scorta. Si sceglie un biglietto che si può cambiare, o si aggiunge una notte a Bishkek alla fine. Con un volo la sera resta la mattina per la piazza Ala-Too."
     }
    ]
   },
@@ -735,7 +735,7 @@
        "at": "09:00"
       }
      ],
-     "plan_b": "Se nessun taxi si riempie si paga il posto vuoto, o si prende il minibus delle 8. Con le frane si aspetta un giorno: è meglio un volo spostato che una strada di notte."
+     "plan_b": "Se nessun taxi si riempie si paga anche il posto vuoto, o si chiede un'auto intera all'ufficio CBT. Con le frane si aspetta un giorno: è meglio un volo spostato che una strada di notte."
     },
     {
      "title": "Il volo",
