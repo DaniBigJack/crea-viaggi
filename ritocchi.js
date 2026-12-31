@@ -37,6 +37,7 @@
     // clima
     ['\\bpiu (?:al )?cald[oaie]\\b|\\bpiu (?:al )?caldo\\b|\\bmeno fredd[oaie]\\b|\\b(?:soffr\\w+|(?:non|nn) (?:sopport|regg|toller)\\w+) (?:molto |tanto )?(?:il|al|di) freddo\\b|\\bfreddolos[oaie]\\b|\\bin (?:canottiera|maniche corte|costume|infradito)\\b|\\bpiu sole\\b|\\bpiu mite\\b(?=.*fredd)', D('clima', 1)], [`\\b${TROPPO} fredd[oaie]\\b|\\bfa (?:troppo|un po') freddo\\b|\\bfredd[oaie] tropp[oaie]\\b`, D('clima', 1)],
     ['\\b(?:stare |star |andare |(?:posto|posti|zone|zona|luoghi|luogo|aria|clima|temperature) (?:[a-z]+ ){0,3})(?:al |piu )?(?:fresc|frizzant)\\w+|\\bpiu (?:al )?(?:fresc|fredd)\\w+|\\bmeno cald[oaie]\\b|\\b(?:soffr\\w+|(?:non|nn) (?:sopport|regg|toller)\\w+) (?:molto |tanto )?(?:il|al|di) caldo\\b', D('clima', -1)], [`\\b${TROPPO} cald[oaie]\\b|\\bfa (?:troppo|un po') caldo\\b|\\bcald[oaie] tropp[oaie]\\b`, D('clima', -1)],
+    ['\\b(?:ho|abbiamo|(?:mi|ci) viene) (?:gia )?freddo\\b', D('clima', 1)], ['\\b(?:ho|abbiamo|(?:mi|ci) viene) (?:gia )?caldo\\b', D('clima', -1)],
     [`\\b(?:per via|per colpa|a causa|causa|colpa) (?:del|dell'|di|della|dei) (?:troppo |gran )?fredd\\w+`, D('clima', 1)], [`\\b(?:per via|per colpa|a causa|causa|colpa) (?:del|dell'|di|della|dei) (?:troppo |gran )?(?:cald\\w+|afa)`, D('clima', -1)], [`\\b(?:per via|per colpa|a causa|causa|colpa) (?:del|di|dei) (?:prezz[oi]|costi)`, D('budget', -1)],
     // quanto selvaggio
     [`\\bpiu ${POSTI_SELVAGGI}|\\bpiu (?:avventura|autentic\\w+|particolar[ei])\\b|\\bmeno (?:turistic\\w+|turisti|gente|affollat\\w+|folla|battut\\w+|conosciut\\w+|famos\\w+|noti|comod[oaie]|scontat\\w+)\\b|\\b${TROPPO} (?:turistic\\w+|affollat\\w+|turisti|gente|folla|scontat\\w+|comod[oaie])|\\bfuori (?:da(?:lle|i|l)? )?(?:rotte|sentieri|giri|giro)(?: \\w+){0,2}|\\bmeno di massa\\b`, D('selvaggio', 1)],
@@ -94,6 +95,8 @@
     for (const q of NON_CHIEDE) for (const m of t0.matchAll(q)) copri(m.index, m.index + m[0].length);
     for (const m of t0.matchAll(SENZA_NO)) { const k = Object.keys(COSE).find(k => new RegExp(`^(?:${COSE[k]})$`).test(m[1])); if (k) { x.voglie.push({ k, per: detto(m.index, m.index + m[0].length) }); copri(m.index, m.index + m[0].length); } }
     for (const m of t0.matchAll(/\bmeno (?:male)(?: che[^.,;!?]*)?|\bpiu o meno\b|\bne piu ne meno\b/g)) copri(m.index, m.index + m[0].length);
+    for (const m of t0.matchAll(/\b(?:me|ce) ne basta\w*(?: un[oa]?)?\b/g)) copri(m.index, m.index + m[0].length);
+    for (const m of t0.matchAll(new RegExp(`\\b(?:a|ad|in) (?:${MESI}) (?:cost\\w+|fa|piove|c'e|e|ci sono)\\b(?! tropp)[^.,:;!?]*\\?`, 'g'))) { x.domanda = true; copri(m.index, m.index + m[0].length); }
     for (const m of t0.matchAll(DOMANDA)) { x.domanda = true; copri(m.index, m.index + m[0].length); }
 
     // ——— i posti da lasciare fuori ———

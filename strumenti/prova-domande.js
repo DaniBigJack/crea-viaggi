@@ -1,8 +1,9 @@
 // «Chiedi al viaggio» (domande.js): ogni riga che si legge esiste nel viaggio, il posto nominato è quello giusto, e quello che il viaggio non sa si dice. Uso: node strumenti/prova-domande.js [tutti|gruppi]
+// node strumenti/prova-domande.js tutti 1/3 guarda un terzo delle destinazioni: le tre parti si possono fare insieme
 // Le domande di prova le ha scritte chi non conosceva il codice (domande-viaggio*.json). Il gruppo «sigillate» non si apre mentre si lavora: qui non si legge. Per il voto finale: node strumenti/prova-domande.js sigillate
 const fs = require('fs'), path = require('path'), A = require('../abbina.js'), C = require('../componi.js'), V = require('../viaggi.js'), Q = require('../domande.js');
 const leggi = async f => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'catalogo', f), 'utf8')), qui = f => path.join(__dirname, f), modo = process.argv[2] || '', liscio = s => String(s).replace(/\s+/g, ' ').replace(/’/g, "'");
-let ok = 0, n = 0, cat; const prova = (nome, bene, visto) => { n++; bene ? ok++ : console.log('NO    ' + nome + '  -> ' + JSON.stringify(visto)?.slice(0, 900)); }, gia = {};
+const [quale, di] = (process.argv[3] || '1/1').split('/').map(Number); let ok = 0, n = 0, cat; const prova = (nome, bene, visto) => { n++; bene ? ok++ : console.log('NO    ' + nome + '  -> ' + JSON.stringify(visto)?.slice(0, 900)); }, gia = {};
 async function viaggio(codice) {
   const v = V.leggi(codice), d = v.dest, P = gia[d] ??= Promise.all([A.completa(leggi, d), ...['extra', 'libro', 'tempi'].map(f => leggi(`${d}/${f}.json`))]), [D, extra, libro, tempi] = await P;
   return C.componi(codice, V.pulito(v), { D, extra, libro, tempi, regole: cat.regole });
@@ -39,13 +40,13 @@ async function voto(file) {
     // Una domanda lunghissima non ferma il telefono
     const t0 = Date.now(); Q.chiedi(IS, 'dove si parcheggia '.repeat(60), {}); prova('Una domanda lunghissima', Date.now() - t0 < 1500, Date.now() - t0);
     // ——— le domande scritte da chi non conosceva il codice: non si torna indietro ———
-    for (const [f, minimo, tetto] of [['domande-viaggio.json', .92, .04], ['domande-viaggio-2.json', .56, .06]]) { if (!fs.existsSync(qui(f))) continue; const R = await voto(f); console.log(`      ${f}: ${R.giuste} giuste, ${R.forse} «forse è questo», ${R.sicure} sbagliate ma sicure, su ${R.di}`); prova(f + ': giuste', R.giuste >= R.di * minimo, R.no); prova(f + ': la riga giusta si vede', R.giuste + R.forse >= R.di * .77, R.no.filter(x => /^zitta|^sicura/.test(x))); prova(f + ': sbagliate ma sicure', R.sicure <= R.di * tetto, R.no.filter(x => /^sicura/.test(x))); }
+    for (const [f, minimo, tetto] of [['domande-viaggio.json', .92, .04], ['domande-viaggio-2.json', .65, .05], ['domande-viaggio-capire.json', .97, .01]]) { if (!fs.existsSync(qui(f))) continue; const R = await voto(f); console.log(`      ${f}: ${R.giuste} giuste, ${R.forse} «forse è questo», ${R.sicure} sbagliate ma sicure, su ${R.di}`); prova(f + ': giuste', R.giuste >= R.di * minimo, R.no); prova(f + ': la riga giusta si vede', R.giuste + R.forse >= R.di * .77, R.no.filter(x => /^zitta|^sicura/.test(x))); prova(f + ': sbagliate ma sicure', R.sicure <= R.di * tetto, R.no.filter(x => /^sicura/.test(x))); }
   }
 
   if (modo !== 'gruppi') {
     // ——— ogni posto e ogni notte di ogni viaggio ———
     const NIENTE = ['chi ha vinto la partita ieri', "c'è una palestra aperta la notte", 'a che ora apre la posta', 'quanto costa un tatuaggio', 'posso noleggiare un monopattino', "c'è un cinema", 'dove trovo un parrucchiere', 'come si chiama la figlia del re']; let falsi = 0, chiesti = 0, posti = 0; const altri = [], inventate = new Set(), notti = [];
-    for (const d of cat.destinazioni) for (const x of JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'catalogo', d.id, 'percorsi.json'), 'utf8')).routes.filter(x => !x.retired)) {
+    for (const [k, d] of cat.destinazioni.entries()) if (k % di === quale - 1) for (const x of JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'catalogo', d.id, 'percorsi.json'), 'utf8')).routes.filter(x => !x.retired)) {
       const m = x.months[0], T = await viaggio(`${d.id}.${x.id}.2027-${String(m).padStart(2, '0')}-10.${m}-${x.days.length}-2-1-3-3`).catch(() => null); if (!T) continue; const tutto = JSON.stringify(T).replace(/\\"/g, '"'), ctx = { giorno: 0, tappa: 0 };
       for (const f of NIENTE) { chiesti++; if (Q.chiedi(T, f, ctx).sa) falsi++; }
       T.days.forEach((g, i) => {
