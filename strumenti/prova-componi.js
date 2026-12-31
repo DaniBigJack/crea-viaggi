@@ -503,7 +503,7 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
 
   // Un aggiornamento si installa solo se arrivano tutti i file che le pagine caricano in fila: senza uno solo, il viaggio non si apre più
   const core = testo('strumenti/sw-modello.js').match(/const CORE = \[(.*?)\];/)[1], soloDaniele = ['daniele.js', 'privacy.js', 'trasloco.js'];   // trasloco.js serve una volta sola, a chi arriva dal vecchio indirizzo: se manca, l'app si apre lo stesso
-  const caricati = [...new Set([...testo('loader.js').matchAll(/'([a-z-]+\.js)'/g)].map(m => m[1]))].filter(f => !soloDaniele.includes(f) && fs.existsSync(path.join(radice, f)));
+  const caricati = [...new Set([...(testo('avvio.js') + testo('loader.js')).matchAll(/'([a-z-]+\.js)'/g)].map(m => m[1]))].filter(f => !soloDaniele.includes(f) && fs.existsSync(path.join(radice, f)));
   prova('i file che le pagine caricano sono tutti indispensabili nel service worker', caricati.length > 10 && caricati.every(f => core.includes(`'./${f}'`)), caricati.filter(f => !core.includes(`'./${f}'`)));
 
   // Il link in un messaggio: l'immagine c'è, pesa poco (WhatsApp ne vuole una leggera) e niente toglie il codice dal link

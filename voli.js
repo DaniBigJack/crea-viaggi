@@ -2,7 +2,7 @@
 // Le regole sono in catalogo/FORMATO.md ("Flights"), i numeri in catalogo/regole.json ("flights"): margini prudenti nostri, non fatti su un aeroporto.
 // I minuti si contano dalla mezzanotte del giorno, nell'ora del posto: 26:30 è l'una e mezza della notte dopo.
 (function (root) {
-  const { prepA, aMese, MESI, nomePassaggio, tieni } = typeof module === 'object' ? require('./abbina.js') : root.Abbina;
+  const { prepA, aMese, MESI, nomePassaggio, tieni, elenco } = typeof module === 'object' ? require('./abbina.js') : root.Abbina;
   const Scambi = () => typeof module === 'object' ? require('./scambi.js') : root.Scambi;   // si carica dopo questo file: si prende solo quando serve
   const minuti_ = {}, min = s => minuti_[s] ??= Number(s.slice(0, s.indexOf(':'))) * 60 + Number(s.slice(s.indexOf(':') + 1));   // le stesse ore si leggono migliaia di volte
   const ora = m => { const x = ((Math.round(m) % 1440) + 1440) % 1440; return String(Math.floor(x / 60)).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0'); };
@@ -83,11 +83,11 @@
   const TARDI = 22 * 60, PRESTO = 8 * 60;   // in camera dopo le 22, o in aeroporto prima delle 8: si dorme nella zona accanto all'aeroporto, non nella base più vicina
 
   // Ore di differenza da UTC a mezzogiorno di quel giorno. utc_h vince sul telefono, che può avere fusi vecchi
-  const scarti = {};
+  const scarti = {}, orologi = {}, N = 'numeric';
   function scartoUTC(dest, giorno) {
     if (dest.utc_h != null) return dest.utc_h;
-    const t = new Date(giorno + 'T12:00Z');
-    return scarti[dest.timezone + giorno] ??= (Date.parse(t.toLocaleString('sv-SE', { timeZone: dest.timezone }).replace(' ', 'T') + 'Z') - t) / 36e5;
+    const t = new Date(giorno + 'T12:00Z'); if (isNaN(t)) return NaN;   // una data sbagliata non deve fermare tutto: format() darebbe errore
+    return scarti[dest.timezone + giorno] ??= (Date.parse((orologi[dest.timezone] ||= new Intl.DateTimeFormat('sv-SE', { timeZone: dest.timezone, year: N, month: N, day: N, hour: N, minute: N, second: N })).format(t).replace(' ', 'T') + 'Z') - t) / 36e5;
   }
   // Un Paese può avere due fusi (Messico): timezone su una base, solo dove è diverso da quello della destinazione. Una tappa ha il fuso della sua base, un aeroporto o un molo quello della base più vicina, se non hanno il loro.
   // undefined = quello della destinazione
@@ -611,7 +611,6 @@
   const motivo = (O, k) => k === 'auto' && O.senzaAuto ? 'non sappiamo come arrivarci senza auto' : MOTIVI[k];
   const CORSA = { train: 'Il treno', bus: 'L\'autobus', transfer: 'Il transfer' };
   const notturna = m => m >= 1440 ? ' di notte' : '';
-  const elenco = L => L.length > 1 ? L.slice(0, -1).join(', ') + ' e ' + L[L.length - 1] : L.join('');   // i nomi possono avere una virgola dentro
   const durata = m => { const h = Math.floor(m / 60), r = m % 60; return [h && (h === 1 ? '1 ora' : h + ' ore'), r && r + ' minuti'].filter(Boolean).join(' e '); };
   const alle = m => { const s = ora(m); return /^01:/.test(s) ? 'all\'' + s : 'alle ' + s; }, le = m => { const s = ora(m); return /^01:/.test(s) ? 'l\'' + s : 'le ' + s; };
   const giorno = s => new Date(s + 'T00:00Z').toLocaleDateString('it-IT', { day: 'numeric', month: 'long', timeZone: 'UTC' }).replace(/^1 /, '1° ');

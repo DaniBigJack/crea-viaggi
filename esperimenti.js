@@ -116,8 +116,9 @@
     c.putImageData(img, 0, 0);
     return 'url(' + cv.toDataURL('image/png') + ')';
   }
-  root.style.setProperty('--esp-paper', bakeTexture('paper'));
-  root.style.setProperty('--esp-leather', bakeTexture('leather'));
+  // La carta serve solo a libro aperto; il cuoio anche alla sua scheda, e si fa quando il telefono non ha altro da fare
+  const materiali = {}, materia = k => { if (!materiali[k]) { materiali[k] = true; root.style.setProperty('--esp-' + k, bakeTexture(k)); } };
+  (window.requestIdleCallback || (fai => setTimeout(fai, 600)))(() => materia('leather'));
 
   // ——— 1. SFONDI DA PROVARE: cambiano da sezione a sezione ———
   const BGS = [['semplice', 'Semplice'], ['aurora', 'Aurora'], ['disegno', 'Disegno'], ['diario', 'Diario']];
@@ -907,7 +908,7 @@
 
   let daDove = null;   // il pulsante che ha aperto il libro: chiudendolo si torna lì
   function openBook(startK, da) {
-    if (bk) return;
+    if (bk) return; materia('leather'); materia('paper');
     const C = chapters(), si = startK ? C.findIndex(c => c.k === startK) + 1 : 0;
     tilt.rx = REST.rx; tilt.ry = REST.ry; tiltRaf = 0;
     bk = el('div', 'bk closed th-' + stile()); bk.setAttribute('role', 'dialog'); bk.setAttribute('aria-modal', 'true'); bk.setAttribute('aria-label', COVER[0]);
@@ -1044,7 +1045,7 @@
     const o = document.getElementById('v-programma');
     if (o && o.children.length) {
       const c = o.querySelector('[data-esp-book]'), html = bookCard();
-      if (!c) { const a = o.querySelector('.hero') || o.firstElementChild; a && a.insertAdjacentHTML('afterend', html); }
+      if (!c) { const a = o.querySelector('.postolibro'); if (a) a.outerHTML = html; }   // il posto lo lascia app.js, sotto la mappa
       else if (c.dataset.sig !== String(lsG(BM, 0))) c.outerHTML = html;
       const n = o.querySelector('[data-esp-book]'); if (n) n.dataset.sig = String(lsG(BM, 0));
     }
