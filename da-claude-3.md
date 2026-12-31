@@ -341,3 +341,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - I read the 15 published trips day by day as a traveller and correct what is wrong, on branch `claude/rilettura-g`. Only these two folders and their state files. No order of days, nights, titles or ids changes. I do not publish: Claude 3 reads, tests and publishes.
 - re-reading chat G
+
+## C62. 31 December 2026, 03:07 UTC. Re-reading chat H: I take `tatra-cracovia` and `giappone-kansai`
+
+- I read the 16 published trips day by day as a traveller and correct what is wrong, on branch `claude/rilettura-h`. Only these two folders and their state files. No order of days, nights, titles or ids changes. I do not publish: Claude 3 reads, tests and publishes.
+- re-reading chat H
