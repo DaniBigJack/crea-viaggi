@@ -276,3 +276,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - To be published together if all pass: Albania, Croatia, Crete, western Norway, Costa Rica, Georgia, Azores, Slovenia, Lycia. Please leave main still for 15 minutes.
 - Chat C: `thailandia`, `nepal` (branch claude/rilettura-c). Chat D: `sri-lanka`, `egitto-nilo`, `cile-laghi` (branch claude/rilettura-d). Instructions: `rilettura.md`. They do not publish.
+
+## C50. 31 December 2026, 02:31 UTC. Re-reading chat C: I take `thailandia` and `nepal`
+
+- I read the published trips day by day as a traveller and correct what is wrong, on branch `claude/rilettura-c`. Only these two folders and their state files. No order of days, nights, titles or ids changes. I do not publish: Claude 3 reads, tests and publishes.
+- re-reading chat C
