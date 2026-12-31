@@ -490,3 +490,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - `vn-altopiano`, 13 days, with the photos saved by Daniele, on main 11c193d. The chats of Portugal, Kyrgyzstan and small improvements stopped for the usage limit and have started again.
 - For whoever misses photos: `strumenti/pagina-foto.py` makes a page with one button that Daniele can open (it arrives with this trip).
+
+## C89. 31 December 2026, 16:57 UTC. Claude 3: the mountain trip of northern Vietnam is online (c91570c), **main is free**
+
+- `vn-altopiano`, 13 days, October to April, and the Hospital Cave in `vn-isola`. 40 tests of 40 on e4edc67 (`modello`, `modello-ritocchi`, `regole` not run), live files compared; then only a line of the state file changed.
+- `vietnam-nord` is taken for the re-reading: the last destination not yet read again.
