@@ -135,6 +135,7 @@ const server = http.createServer((q, r) => {
     return t;
   };
   const spia = p => { const L = []; p.context().on('request', q => { if (NOMI.test(new URL(q.url()).hostname)) L.push(q.url()); }); return L; };
+  const eco = async p => { const scritto = {}; await p.context().route('https://firestore.googleapis.com/**', r => { const q = r.request(), testa = { status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' } }; if (q.method() === 'GET') return r.fulfill({ ...testa, body: JSON.stringify(scritto) }); for (const w of q.postDataJSON()?.writes || []) if (/\/viaggi\//.test(w.update?.name)) Object.assign(scritto, w.update, { fields: { ...scritto.fields, ...w.update.fields } }); return r.fulfill({ ...testa, body: '{}' }); }); return scritto; };
   const lavori = [
     // Booking.com è pronto e spento (BOOKING.md): non si vede, non si chiede e la privacy non ne parla. Lo stesso se qualcuno accende la riga senza il numero
     ...[['com\'è online', undefined], ['acceso ma senza numero', { attivo: true, numero: '' }]].map(([come, booking]) => pagina('Booking.com spento, ' + come, '?v=' + VIAGGI[0].id, '#v-programma .acc', { booking, async poi(p, visto) {
@@ -159,7 +160,8 @@ const server = http.createServer((q, r) => {
       await p.locator('[data-act="pdf"]').first().click(); await p.locator('#pdf-b a[download]').waitFor(); const L = await p.evaluate(() => link); if (!L.some(x => /google\.com\/travel/.test(x)) || L.some(x => NOMI.test(x))) visto.pdf = L.filter(x => NOMI.test(x)).concat(L.length);
     } }),
     // La ricerca dei voli si trova: nel modulo c'è il suo posto prima ancora di scegliere la città, e nel viaggio sta nel primo e nell'ultimo giorno finché manca l'ora
-    ...(o => o ? [pagina('Cerca i voli, prima di creare il viaggio', '#scheda-' + o.route.id, '#cercavoli', { memoria: { [K]: RISPOSTE }, async poi(p, visto) {
+    ...(o => o ? [pagina('Cerca i voli, prima di creare il viaggio', '#scheda-' + o.route.id, '[data-parti]', { memoria: { [K]: RISPOSTE }, async poi(p, visto) {
+      if (await p.locator('#citta').isVisible()) visto.voli = 'aperti senza averli chiesti'; await p.locator('[data-parti] .voli summary').click();   // i voli sono una cosa in più: stanno chiusi, a un tocco
       const C = p.locator('#cercavoli'), testo = async () => (await C.innerText()).replace(/\s+/g, ' ');
       if (await p.locator('#citta').inputValue() || !/^Scegliete la città/.test(await testo())) visto.prima = await testo();
       await p.locator('#citta').selectOption('altra'); if (!/una città dell'elenco/.test(await testo()) || await C.locator('a').count()) visto.altra = await testo();
@@ -398,10 +400,10 @@ const server = http.createServer((q, r) => {
         await p.locator('.grande .cuore').scrollIntoViewIfNeeded(); await p.goto(U + '#da-parte'); await p.locator('.voce').first().waitFor(); if (!(await p.locator('.voce').first().innerText()).includes(`${N} giorni`)) visto.cuoreDopo = await p.locator('.voce').first().innerText();
         // Con le regole di prima nella console il database rifiuta i giorni cambiati: si dice come uscirne, e non solo di guardare la data
         await p.goto(U + '#apri-' + S.codice({ id: x.id, r, m: q.ricetta })); await t('era').waitFor(); await p.evaluate(() => { window.verocrea = Database.crea; Database.crea = async () => { throw Object.assign(new Error('prova'), { stato: 'PERMISSION_DENIED' }); }; window.veroerrore = console.error; console.error = () => {}; });
-        await p.locator('#citta').selectOption('altra'); await p.locator('[data-parti] [type=submit]').click(); await p.locator('[data-parti]', { hasText: 'Rimetti com' }).waitFor(); await p.evaluate(() => { Database.crea = window.verocrea; console.error = window.veroerrore; });
+        await p.locator('[data-parti] [type=submit]').click(); await p.locator('[data-parti]', { hasText: 'Rimetti com' }).waitFor(); await p.evaluate(() => { Database.crea = window.verocrea; console.error = window.veroerrore; });
         // Il viaggio che si crea porta con sé la ricetta, e si apre con quei giorni
         const mandati = [], sulPosto = { status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' } }; await p.context().route('https://firestore.googleapis.com/**', x => { mandati.push(x.request().postData() || ''); return x.fulfill({ ...sulPosto, body: x.request().method() === 'GET' ? JSON.stringify({ ...DOC, fields: campi(v) }) : '{}' }); });
-        await p.goto(U + '#apri-' + S.codice({ id: x.id, r, m: q.ricetta })); await t('era').waitFor(); await p.locator('#citta').selectOption('altra'); await p.locator('[data-parti] [type=submit]').click(); await p.locator('#v-programma .acc').first().waitFor();
+        await p.goto(U + '#apri-' + S.codice({ id: x.id, r, m: q.ricetta })); await t('era').waitFor(); await p.locator('[data-parti] [type=submit]').click(); await p.locator('#v-programma .acc').first().waitFor();
         if (!mandati.some(b => b.includes(q.ricetta)) || await p.evaluate(() => window.TRIP.days.length) !== N + 1) visto.creato = mandati.join().slice(0, 300);
       } }),
       pagina('Cambia qualcosa, scritto a parole: accende i desideri, dice che cosa non ha capito, e non esce niente', '#apri-' + codice, '.cambia', { apre: '[data-cambia]', config: ACCESO, async poi(p, visto) {
@@ -692,7 +694,7 @@ const server = http.createServer((q, r) => {
     } })),
     // Il totale sulla proposta è quello dell'anteprima, e i due punti che parlano di ingressi dicono lo stesso
     pagina('I prezzi: la proposta e l\'anteprima', '#mete-islanda', '.via-di .fatti4', { memoria: { 'crea-viaggi:chi': { persone: 2 } }, async poi(p, visto) {
-      const s = p.locator('.prop', { has: p.locator('a[href="#scheda-is-ring-road"]') }), t = (await s.innerText()).match(/~([\d.]+) € a testa\s+in due, senza il volo/)?.[1]; await s.locator('h3 a').click(); await p.locator('[data-parti] dl.costo').waitFor(); const x = await p.locator('main').innerText(), d = x.match(/In tutto circa ([\d.]+) € a testa/)?.[1];
+      const s = p.locator('.prop', { has: p.locator('a[href="#scheda-is-ring-road"]') }), t = (await s.innerText()).match(/~([\d.]+) € a testa\s+in due, senza il volo/)?.[1]; await s.locator('h3 a').click(); await p.locator('#conto summary').click(); await p.locator('[data-parti] dl.costo').waitFor(); const x = await p.locator('main').innerText(), d = x.match(/In tutto circa ([\d.]+) € a testa/)?.[1];
       const [, a, b] = x.match(/con prezzo noto: circa (\d+) € a persona in tutto, (\d+) € se fate anche le facoltative/) || [], f = x.match(/facoltative sono già nel conto, circa (\d+) €/)?.[1]; if (!t || t !== d || !f || Math.abs(b - a - f) > 1) visto.prezzi = { t, d, a, b, f };
     } }),
     // In quanti si è: accanto al prezzo in alto e nel modulo in fondo c'è lo stesso numero con lo stesso conto, da qualunque parte si tocchi, e resta la volta dopo
@@ -778,6 +780,22 @@ const server = http.createServer((q, r) => {
       await stato('cima', true); if (await p.locator('#crea .btn:not(.sec, .ghost):visible').count() !== 2) visto.arancioni = 'in alto un altro pulsante arancione'; await vai(() => scrollTo(0, document.querySelector('.giorni').getBoundingClientRect().top + scrollY)); await stato('giorni', true);
       await vai(() => scrollTo(0, 1e6)); await stato('fondo', false); await vai(() => scrollTo(0, document.querySelector('.giorni').getBoundingClientRect().top + scrollY)); await stato('risalendo', true); if (await largo(p)) visto.largo = true;
       await c.locator('button').click(); await stato('modulo', false); if (await p.evaluate(() => document.activeElement.closest('[data-parti]') === null)) visto.fuoco = true;
+    } }),
+    // eco: il database finto risponde con quello che la pagina gli ha appena scritto, invece che con un viaggio pronto
+    // Per creare il viaggio basta il giorno: due tocchi, il pulsante già sullo schermo. Poi si dice che cosa si ha in mano: un link da mandare, e il proprio da tenere
+    pagina('Creare il viaggio con due tocchi, e che cosa farne', '#scheda-is-ring-road', '[data-parti]', { memoria: { [K]: RISPOSTE }, async poi(p, visto) {
+      const scritto = await eco(p); await p.locator('.barra button').click(); await p.waitForTimeout(200); const c = p.locator('[data-parti] [type=submit]'), b = await c.boundingBox(); if (b.y < 60 || b.y + b.height > 844) visto.pulsante = b;
+      const g = await p.locator('#parti').inputValue(), dice = await p.locator('#durata').innerText(); if (!new RegExp(`^Da [a-zì]+ ${+g.slice(8)}\\D.*, \\d+ giorni\\.$`).test(dice)) visto.durata = [g, dice];
+      if (!/È una stima\. In tutto circa .*senza il volo/.test(await p.locator('#conto').innerText())) visto.conto = await p.locator('#conto').innerText();
+      await c.click(); await p.waitForURL(/\?v=/); await p.locator('#salvalink').waitFor(); if (!scritto.fields?.start || scritto.fields.citta) visto.citta = scritto.fields || 'niente';
+      const id = new URL(p.url()).searchParams.get('v'), S = p.locator('#salvalink'), manda = S.locator('[data-act="condividi"]'), m = await manda.boundingBox(); if (m.y + m.height > 844 - 66) visto.manda = m; await muto(p);
+      if (await p.locator('#v-programma .btn:not(.sec, .ghost):visible').count() !== 1) visto.arancioni = 'più di uno';
+      await manda.click(); await manda.waitFor({ state: 'detached' }); if (await p.evaluate(() => document.activeElement.dataset.act) !== 'link-mio') visto.fuoco = true;
+      await S.locator('[data-act="link-mio"]').click(); await S.waitFor({ state: 'detached' }); const L = await p.evaluate(() => copiati); if (L.length !== 2 || !L[0].endsWith('?v=' + id) || !new RegExp(`\\?v=${id}#creatore=.{20,}$`).test(L[1])) visto.link = L;
+      await p.locator('nav.tabs a[href="#info"]').click(); await parte(p, 'Il link'); for (const a of ['condividi', 'link-mio']) if (!await p.locator(`#v-info [data-act="${a}"]`).isVisible()) visto[a] = 'in Info non si ritrova';
+    } }),
+    pagina('Creato da chi parte da solo: non c\'è a chi mandarlo', '#scheda-is-ring-road', '[data-parti]', { memoria: { [K]: RISPOSTE, 'crea-viaggi:chi': { persone: 1 } }, async poi(p, visto) {
+      await eco(p);       await p.locator('[data-parti] [type=submit]').click(); await p.locator('#salvalink').waitFor(); if (await p.locator('#salvalink [data-act="condividi"]').count() || !await p.locator('#salvalink [data-act="link-mio"]').count()) visto.riquadro = await p.locator('#salvalink').innerText();
     } }),
     // Tutte le mete: si cerca un posto, un suo luogo o il Paese, dall'inizio delle parole e senza badare agli accenti
     pagina('Cercare fra le mete', '#mete', '.posti .prop', { async poi(p, visto) {

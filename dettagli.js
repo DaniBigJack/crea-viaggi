@@ -1,4 +1,4 @@
-// Gli ultimi dettagli di un viaggio: il giorno di arrivo, in quanti, da quale città e gli orari dei voli.
+// Gli ultimi dettagli di un viaggio: il giorno di arrivo, in quanti e, se si vuole, da quale città e gli orari dei voli.
 // È lo stesso modulo per chi crea il viaggio (crea.js) e per chi l'ha creato e lo cambia (app.js).
 (function () {
 const A = window.Abbina, C = window.Componi, O = window.Voli, V = window.Viaggi;
@@ -8,8 +8,10 @@ const con = (prep, s) => C.con(prep, s, { day: 'numeric', month: 'long', year: '
 const oggi = () => new Date().toLocaleDateString('sv-SE');   // aaaa-mm-gg, nell'ora del telefono
 // La data proposta: il primo sabato tra almeno due settimane, se c'è
 const sabato = date => { const L = date.filter(g => new Date(g + 'T00:00Z').getUTCDay() === 6); return L.find(g => g >= C.piu(oggi(), 14)) || L[0] || date[0]; };
-// "dal 1° giugno 2027 al 30 giugno 2027". Nel mese di oggi i periodi sono due: quest'anno e il prossimo
-const periodi = date => [...new Set(date.map(g => g.slice(0, 4)))].map(a => date.filter(g => g.startsWith(a))).map(L => L.length === 1 ? con('il', L[0]) : `${con('dal', L[0])} ${con('al', L.at(-1))}`).join(', oppure ');
+// "dal 1° al 30 giugno 2027". Nel mese di oggi i periodi sono due: quest'anno e il prossimo
+const periodi = date => [...new Set(date.map(g => g.slice(0, 4)))].map(a => date.filter(g => g.startsWith(a))).map(L => L.length === 1 ? con('il', L[0]) : `${L[0].slice(0, 7) === L.at(-1).slice(0, 7) ? C.con('dal', L[0], { day: 'numeric' }).replace(/ 1$/, ' 1°') : con('dal', L[0])} ${con('al', L.at(-1))}`).join(', oppure ');
+// "sabato 3 luglio": il giorno della settimana è quello che si controlla per primo
+const giornata = s => new Date(s + 'T00:00Z').toLocaleDateString('it-IT', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' }).replace(/ 1 /, ' 1° ');
 // I giorni in cui si può arrivare, da domani. Per le mete lontane si parte dall'Italia uno o due giorni prima
 function date(route, D, r, regole) {
   const prima = C.anticipo(D.dest, oggi());
@@ -23,15 +25,18 @@ const proposto = p => { const L = p.date.filter(g => !brutto(feste(p, g))); retu
 //    ora (se il viaggio c'è già: start e voli), conto(n) = il costo per n persone, salva() = chi è cambiato, altroMese = che cosa fare per un altro mese
 function campi(p) {
   const porto = c => p.D.dest.airports.find(x => x.code === c).name, arrivo = porto(p.route.airport), rientro = porto(p.route.airport_out || p.route.airport), prima = C.anticipo(p.D.dest, oggi());
-  return `<p class="small mute">Per questo viaggio si può arrivare ${esc(periodi(p.date))}. Il giorno 1 è quello di arrivo${prima ? `: dall'Italia si parte ${prima.length > 1 ? 'uno o due giorni' : prima[0] === 1 ? 'un giorno' : prima[0] + ' giorni'} prima` : ''}.</p>
-    <label for="parti">Giorno di arrivo ${A.prepA(arrivo)} ${esc(arrivo)}</label><input id="parti" type="date" required value="${p.ora ? p.ora.voli?.arrivo?.slice(0, 10) || p.ora.start : proposto(p)}" min="${p.date[0]}" max="${C.piu(p.date.at(-1), 1)}">${prima ? '<p class="small" id="prima" aria-live="polite"></p>' : ''}
+  // Per creare il viaggio basta il giorno. I voli (la città, la ricerca, gli orari) stanno chiusi: si possono fare anche dopo, dal viaggio
+  return `<label for="parti">Giorno di arrivo ${A.prepA(arrivo)} ${esc(arrivo)}</label><p class="small mute" id="finestra">Si può arrivare ${esc(periodi(p.date))}.${prima ? ` Dall'Italia si parte ${prima.length > 1 ? 'uno o due giorni' : prima[0] === 1 ? 'un giorno' : prima[0] + ' giorni'} prima.` : ''}</p>
+    <input id="parti" type="date" required aria-describedby="finestra" value="${p.ora ? p.ora.voli?.arrivo?.slice(0, 10) || p.ora.start : proposto(p)}" min="${p.date[0]}" max="${C.piu(p.date.at(-1), 1)}">
+    <p class="small" id="durata" aria-live="polite"></p>${prima ? '<p class="small" id="prima" aria-live="polite"></p>' : ''}
     <div id="periodo" aria-live="polite"></div><div id="chiusi" aria-live="polite"></div>
-    <label id="lquanti">In quanti siete?</label><div class="conta" role="group" aria-labelledby="lquanti"><button type="button" data-conta="-1" aria-label="Una persona in meno">−</button><output id="quanti" aria-live="polite"></output><button type="button" data-conta="1" aria-label="Una persona in più">+</button></div>
-    <label for="citta">Da quale città?</label><select id="citta" required><option value="">Scegli</option>${[...Object.entries(A.CITTA), ['altra', 'Un\'altra, o non lo so ancora']].map(([k, n]) => `<option value="${k}"${k === p.chi.citta ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>
-    ${p.regole.flights ? '<div id="cercavoli" aria-live="polite"></div>' : ''}
+    <div class="quantisiete"><span id="lquanti">In quanti siete?</span><div class="conta" role="group" aria-labelledby="lquanti"><button type="button" data-conta="-1" aria-label="Una persona in meno">−</button><output id="quanti" aria-live="polite"></output><button type="button" data-conta="1" aria-label="Una persona in più">+</button></div></div>
     <div id="conto" aria-live="polite"></div>
-    ${p.regole.flights ? `<p class="small" id="consiglio"></p><details class="road voli"${p.ora ? ' open' : ''}><summary>Avete già i voli?</summary><div class="in">
-      <p class="small mute">Scrivete gli orari del biglietto: il primo e l'ultimo giorno si adattano. Valgono le ore del posto.</p>
+    ${p.regole.flights ? `<details class="road voli"${p.ora ? ' open' : ''}><summary><span><b>I voli</b><small>${p.ora ? 'La città, la ricerca e gli orari' : 'Si possono cercare e scrivere anche dopo'}</small></span></summary><div class="in">
+      <label for="citta">Da quale città partite?</label><select id="citta"><option value="">Scegli</option>${[...Object.entries(A.CITTA), ['altra', 'Un\'altra, o non lo so ancora']].map(([k, n]) => `<option value="${k}"${k === p.chi.citta ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>
+      <div id="cercavoli" aria-live="polite"></div>
+      <p class="small" id="consiglio"></p>
+      <p class="small mute">Avete già i biglietti? Scrivete gli orari: il primo e l'ultimo giorno si adattano. Valgono le ore del posto.</p>
       <label for="atterra">Atterraggio ${A.prepA(arrivo)} ${esc(arrivo)}, ore</label><input id="atterra" type="time">
       <label id="ldecolla">Decollo da ${esc(rientro)}, giorno e ore</label><div class="due" role="group" aria-labelledby="ldecolla"><input id="riparti" type="date" aria-label="Giorno del decollo"><input id="decolla" type="time" aria-label="Ora del decollo"></div>
       <div id="esito" aria-live="polite"></div></div></details>` : ''}
@@ -66,6 +71,8 @@ function attiva(form, p) {
   function voli() {
     cerca();
     const e = q('esito'), g = primoGiorno(), bene = p.date.includes(g);
+    // Il viaggio intero in parole, dal primo all'ultimo giorno: un campo con la data non dice né che giorno è né quando si torna
+    const fine = campo('riparti') || (bene ? ultimoGiorno() : ''); q('durata').textContent = bene && fine > g ? `Da ${giornata(g)} a ${giornata(fine)}, ${Math.round((Date.parse(fine) - Date.parse(g)) / 864e5) + 1} giorni.` : '';
     if (q('prima')) q('prima').textContent = bene ? `Dall'Italia parti ${C.partenza(p.D.dest, campo('parti'))}.` : '';
     periodo(bene && g);
     const v = e && bene && orari(); esito = v ? O.adatta(perVoli(g), v) : null;
@@ -104,9 +111,9 @@ function attiva(form, p) {
   const tra = ms => { clearTimeout(attesa); attesa = setTimeout(() => { if (form.isConnected) consiglia(); }, ms); };
   function conta(piu = 0) {
     const [a, b] = V.PERSONE, n = chi.persone = Math.min(b, Math.max(a, (chi.persone || 2) + piu));
-    q('quanti').textContent = n === 1 ? '1 persona' : n + ' persone';
+    q('quanti').innerHTML = `${n}<span class="sr"> ${n === 1 ? 'persona' : 'persone'}</span>`;
     for (const x of form.querySelectorAll('[data-conta]')) x.disabled = n === (x.dataset.conta < 0 ? a : b);
-    if (p.conto) q('conto').innerHTML = p.conto(n);
+    if (p.conto) { const aperto = q('conto').querySelector('details')?.open; q('conto').innerHTML = p.conto(n); if (aperto) q('conto').querySelector('details')?.setAttribute('open', ''); }
     p.salva?.(); cerca();
   }
   form.addEventListener('input', e => {
@@ -117,7 +124,6 @@ function attiva(form, p) {
   });
   form.addEventListener('change', e => { if (e.target.id === 'citta') { chi.citta = e.target.value; p.salva?.(); cerca(); } });
   form.addEventListener('click', e => {
-    if (e.target.closest('#cercavoli a')) form.querySelector('.voli').open = true;   // al ritorno dalla ricerca si scrivono gli orari
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.conta) conta(Number(b.dataset.conta));
     else if (b.dataset.arrivo) { metti('parti', b.dataset.arrivo); if (!toccato) rientra(); voli(); tra(300); q('parti').focus({ preventScroll: true }); }
@@ -128,6 +134,7 @@ function attiva(form, p) {
   function problema() {
     const g = primoGiorno(), m = Number(g.slice(5, 7));
     if (!p.date.includes(g)) return !g ? 'Scegli un giorno.' : g <= oggi() ? 'Scegli un giorno futuro.' : m !== p.r.mese ? p.altroMese : C.problema(p.route, p.D, p.r, g, p.regole.matching) || `Si può arrivare ${periodi(p.date)}.`;
+    if (esito && !esito.ok) form.querySelector('.voli').open = true;   // il motivo è scritto lì
     return esito && !esito.ok ? 'Con questi voli il viaggio non funziona: cambiate gli orari, o cancellateli per ora.' : '';
   }
 
