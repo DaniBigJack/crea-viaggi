@@ -32,13 +32,10 @@ What only this app has is the road of the trip: real, day by day. So a trip is r
 7. Colours only from the variables in `app.css`, light and dark. Text at least 4,5 to 1. Things to touch at least 44 px. It works at 320 px wide, with larger text, and on Safari of iOS 15.
 8. Nothing disappears: what leaves the top of a page is one touch away. Warnings about safety are never closed.
 9. Words: simple Italian, short, no advertising. Every number from the catalogue.
+10. **Ask only what is needed for the next step.** The rest waits, closed, with a word that says it can wait (the flights in «Quando partite?»).
+11. The same thing is not written twice on one screen: an open day does not repeat its row, a label equal at every stop is not a label.
+12. One `app.css` for all the pages: before giving a name to a class, search it. Two chats took the same name three times in one day.
 
-## Who does what now
+## Where it is applied
 
-| Part | Where |
-|---|---|
-| Results, first page, `Cartina.strada`, joining and publishing | the app lead chat, `claude/exciting-dijkstra-sf0zc9` |
-| A trip before choosing it (`viaggio()` in `crea.js`, `.anteprima`) | `claude/design-viaggio` |
-| All the destinations and one destination (`mete()`, `meta()` in `crea.js`, `.posti`) | `claude/design-mete` |
-| Inside a trip: Scopri and Info (`app.js`) | `claude/design-dentro` |
-| Test with fresh eyes, no code | `claude/design-prova` |
+Every page, by 31 December 2026: first page, results, a trip before choosing it, destinations, the form, Programma, Mappa, Scopri, Giochi, Info, the poster. The measurements, before and after, are in `stato/app-storia.md`. The work ended in the branches `design-*` and `ux-partenza`, all joined.

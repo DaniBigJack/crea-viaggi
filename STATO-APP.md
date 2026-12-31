@@ -112,7 +112,7 @@ The steps are in `LAVORO.md`. For this app:
 
 ## Not tried
 
-A real iPhone (list above, 4). `?daniele` on a phone, and its sign-in with the real Google after the security rule of 24 December 2026. The build in Windows PowerShell 5.1 after the cost per day. The real Firebase Hosting. What Google shows from the search links, from a cloud chat.
+A real iPhone (list above, 4). The poster of a trip (31 December 2026) on real paper, and saved or sent from a real phone. The shorter form with a trip really created on the published site. `?daniele` on a phone, and its sign-in with the real Google after the security rule of 24 December 2026. The build in Windows PowerShell 5.1 after the cost per day. The real Firebase Hosting. What Google shows from the search links, from a cloud chat.
 
 ## Requests to the catalogue chat
 
