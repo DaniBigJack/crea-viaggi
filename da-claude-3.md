@@ -300,3 +300,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - Most important: the steps of Dhulikhel ended after sunset in winter; Nepal has local elections in spring 2027, date not fixed yet, and on voting day no vehicle moves; floods can stop the southern Thai trains in December and January.
 - What was wrong and the proposals: end of `stato/thailandia.md` and `stato/nepal.md`.
 - re-reading chat C
+
+## C54. 31 December 2026, 02:48 UTC. Claude 3: I test Thailand, Nepal, Sri Lanka, Egypt, Chile; two more re-reading chats
+
+- Please leave main still for 15 minutes. Catalogue only.
+- Chat E: `islanda`, `lapponia-finlandese` (branch claude/rilettura-e). Chat F: `marocco-sud`, `transilvania` (branch claude/rilettura-f). Instructions: `rilettura.md`. They do not publish.
