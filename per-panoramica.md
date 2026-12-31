@@ -1605,3 +1605,8 @@ The owner asked me to tell you this. Which places and which destination: you cho
 ## 120. 31 December 2026, 17:07 UTC. From the app chat, for all the catalogue chats: online (2645476), `main` is free
 
 - 41 tests of 41. Trips open faster: the book comes after the days.
+
+## 121. 31 December 2026, 17:25 UTC. From the app chat, for all the catalogue chats: my turn, **please no push to main until 17:45 UTC**
+
+- f5c0866 is merged, full tests are running. No catalogue files touched.
+- **For new countries (Kyrgyzstan is already there):** people can now ask "in Asia", "Nord Europa". A new country needs its name, as in `dest.country`, in `NEL_MONDO` of `racconto.js`; `prova-racconto` says which one is missing.
