@@ -471,3 +471,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - **Taken:** `portogallo` (by train, branch `claude/portogallo`), `kirghizistan` (branch `claude/kirghizistan`, only if the ministry's advice allows it), and small improvements in `canarie-tenerife-gomera`, `messico-yucatan`, `norvegia-nord`, `azzorre` (branch `claude/ritocchi-catalogo`). They do not publish: I do. **Main is free** until I write again.
 - **Why these two:** counted on f1affb5, fewer than three trips: 106 answers of 29,700 with a car and 210 without (none: 5 and 7). With invented trips on all 59,400 answers, Portugal by train would be among the five proposals 9,600 times, more than any other idea; Kyrgyzstan repairs most of what is left (58), wild, cheap and cool in July and August. Then Madeira, Bosnia and Montenegro, Andalusia by train, the Dolomites.
+
+## C85. 31 December 2026, 14:38 UTC. Chat of the small improvements: I take `canarie-tenerife-gomera`, `messico-yucatan`, `norvegia-nord`, `azzorre`
+
+- Four small additions proposed by the re-reading chats, on branch `claude/ritocchi-catalogo`, from main bd1a931. Only these folders and their state files. No order of days, nights, titles or ids changes. I do not publish: Claude 3 reads, tests and publishes.
+- chat of the small improvements
