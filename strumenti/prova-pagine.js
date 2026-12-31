@@ -218,6 +218,9 @@ const server = http.createServer((q, r) => {
       const sue = await p.locator('.prop [data-cuore]').first().getAttribute('data-cuore'); if (/chi ti ha mandato/.test(await p.locator('main').innerText())) visto.mie = 'le mie risposte dette di un altro';
       const q = await p.context().newPage(); await q.addInitScript(k => { if (!sessionStorage.x) { localStorage.removeItem(k); sessionStorage.x = 1; } }, K); await q.goto(p.url().split('#')[0] + '#apri-' + sue); await q.locator('.dayx, [data-parti]').first().waitFor(); await q.locator('.indietro').click(); await q.locator('.prop').first().waitFor();
       if (!/chi ti ha mandato il link/.test(await q.locator('main').innerText())) visto.sue = (await q.locator('main').innerText()).slice(0, 300); await q.close(); } }),
+    // Due pagine con lo stesso nome di classe si rompono a vicenda, e nessun testo manca: si guarda che le parti grandi siano larghe quanto lo schermo
+    ...[['#proposte', '.prop .fatti4'], ['#scheda-is-ring-road', '.insintesi .fatti4, .racconto'], ['#mete-islanda', '.prop .fatti4, .confronto'], ['', '.testa h2, .foglio form']].map(([dove, che]) => pagina('Niente è schiacciato: ' + (dove || 'la prima pagina'), dove, che.split(', ')[0], { memoria: dove ? { [K]: RISPOSTE } : {}, async poi(p, visto) {
+      const L = await p.locator(che).evaluateAll(L => L.filter(e => e.offsetParent).map(e => [e.className || e.tagName, Math.round(e.getBoundingClientRect().width / innerWidth * 100)])); const stretti = L.filter(([, w]) => w < 70); if (!L.length || stretti.length) visto.stretti = stretti; } })),
     pagina('Proposte quando niente va bene', '#proposte', '#crea h2', { memoria: { [K]: { mese: 1, giorni: 14, budget: 0, clima: 2, selvaggio: 5, fatica: 1 } } }),
     // Il cuore: dalle proposte e dalle mete all'elenco, il viaggio con il suo mese, le risposte di chi guarda che non cambiano
     pagina('Messi da parte: dal cuore all\'elenco', '#proposte', '.prop .cuore', { memoria: { [K]: RISPOSTE }, async poi(p, visto) {
@@ -302,7 +305,7 @@ const server = http.createServer((q, r) => {
       await mese(1); const g = await buio(); if (!/A gennaio a Tromsø c'è poco sole/.test(g[0])) visto.gennaio = g;
       // Sotto i giorni, sempre aperte; in alto una riga lo dice e ci porta
       if (!await p.locator('.stagione li').first().isVisible() || await p.locator('details .stagione').count()) visto.stagione = 'manca';
-      await p.locator('.intro [data-sapere]').click(); if (!await p.evaluate(() => document.activeElement.closest('.stagione'))) visto.sapere = 'la riga in alto non ci porta';
+      await p.locator('.presenta [data-sapere]').click(); if (!await p.evaluate(() => document.activeElement.closest('.stagione'))) visto.sapere = 'la riga in alto non ci porta';
       await p.evaluate(() => { location.hash = 'scheda-is-ring-road'; }); await p.locator('.ptx h2', { hasText: 'Ring' }).waitFor(); await mese(6);
       if ((await buio()).length || await p.locator('.stagione, [data-sapere]').count()) visto.giugno = 'avvisi fuori stagione';
     } }),
@@ -681,6 +684,20 @@ const server = http.createServer((q, r) => {
     pagina('I prezzi: la proposta e l\'anteprima', '#mete-islanda', '.via-di .fatti4', { memoria: { 'crea-viaggi:chi': { persone: 2 } }, async poi(p, visto) {
       const s = p.locator('.prop', { has: p.locator('a[href="#scheda-is-ring-road"]') }), t = (await s.innerText()).match(/~([\d.]+) € a testa\s+in due, senza il volo/)?.[1]; await s.locator('h3 a').click(); await p.locator('[data-parti] dl.costo').waitFor(); const x = await p.locator('main').innerText(), d = x.match(/In tutto circa ([\d.]+) € a testa/)?.[1];
       const [, a, b] = x.match(/con prezzo noto: circa (\d+) € a persona in tutto, (\d+) € se fate anche le facoltative/) || [], f = x.match(/facoltative sono già nel conto, circa (\d+) €/)?.[1]; if (!t || t !== d || !f || Math.abs(b - a - f) > 1) visto.prezzi = { t, d, a, b, f };
+    } }),
+    // In quanti si è: accanto al prezzo in alto e nel modulo in fondo c'è lo stesso numero con lo stesso conto, da qualunque parte si tocchi, e resta la volta dopo
+    pagina('In quanti siete: in alto e nel modulo sempre lo stesso conto', '#scheda-is-ring-road', '.gente', { async poi(p, visto) {
+      const uguali = async (dove, n) => { const [alto, testa, sotto, modulo] = await p.evaluate(() => [document.querySelector('.gente').innerText, document.querySelector('.fatti4 li').innerText, document.querySelector('#quanti').textContent, document.querySelector('#conto').innerText]), t = modulo.match(/In tutto circa ([\d.]+) €(?: a testa, ([\d.]+) €)?/) || [];
+        if (parseInt(sotto) !== n || !alto.includes(n === 1 ? 'Una persona sola' : `Per ${n}: circa ${t[2]} €`) || !testa.includes(`~${t[1]} €`) || (await p.evaluate(() => JSON.parse(localStorage.getItem('crea-viaggi:chi')).persone)) !== n) (visto.diversi ||= []).push([dove, alto, testa, sotto, modulo.slice(0, 120)]); };
+      await uguali('aperta', 2); const piu = p.locator('[data-gente="1"]'), meno = p.locator('[data-gente="-1"]'); await piu.click(); await piu.click(); await uguali('in alto', 4); if (!await piu.evaluate(b => b === document.activeElement) || await p.evaluate(() => scrollY)) visto.fuoco = 'perso, o la pagina è saltata';
+      await p.locator('[data-parti] [data-conta="1"]').click(); await uguali('nel modulo', 5); await p.reload(); await p.locator('.gente').waitFor(); await uguali('riaperta', 5);
+      for (let i = 0; i < 4; i++) await meno.click(); await uguali('da soli', 1); if (await meno.isEnabled()) visto.zero = 'si può scendere sotto uno';
+      if (await p.evaluate(() => document.querySelector('[data-manda]').getBoundingClientRect().top > document.querySelector('.racconto').getBoundingClientRect().top)) visto.manda = 'si trova solo dopo la descrizione';
+    } }),
+    // Chi apre il link di un altro non legge «le tue» risposte, che non ha mai dato; chi ha risposto da sé sì
+    pagina('Il link di un amico: di chi sono le risposte', '#apri-is-ring-road.6-11-1-0-3-3', '.presenta .nota', { async poi(p, visto) {
+      const t = await p.locator('.grande, .presenta').allInnerTexts().then(L => L.join('\n')); if (!/Le proposte di chi ti ha scritto/.test(t) || /Tutte le proposte|hai (chiesto|scelto)|il tuo budget/.test(t)) visto.amico = t;
+      await p.evaluate(([k, r]) => localStorage.setItem(k, JSON.stringify(r)), [K, RISPOSTE]); await p.goto(U + '?privacy'); await p.goto(U + '#viaggio-hr-laghi-canyon'); await p.locator('.presenta').waitFor(); if (await p.locator('.presenta .nota').count() || await p.locator('.indietro').innerText() !== 'Tutte le proposte') visto.mie = await p.locator('.grande').innerText();
     } }),
     // I consigli di Daniele: solo nei posti dove è stato. Qui i testi sono finti: quelli veri li scrive solo Daniele
     pagina('Il consiglio di Daniele', '?privacy', 'main h2', { async poi(p, visto) {

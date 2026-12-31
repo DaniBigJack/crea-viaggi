@@ -223,7 +223,7 @@ function mezzo({ route }) {
   return `<p class="mezzo"><svg viewBox="0 0 24 24" aria-hidden="true">${n ? AUTO : AUTOBUS}</svg>${t}</p>`;
 }
 // Il totale sotto al costo al giorno. Il conto è per quanti dice regole.json: quanti si è davvero si chiede nell'anteprima, e lì il totale si rifà
-const IN = n => 'viaggiando in ' + (['', 'uno', 'due', 'tre', 'quattro'][n] || n);
+const IN = n => n === 1 ? 'viaggiando da soli' : 'viaggiando in ' + (['', 'uno', 'due', 'tre', 'quattro'][n] || n);
 // Quello che nel costo non c'è perché manca il prezzo, in due parole accanto al numero: "2 trasferimenti", "una visita". Per esteso, con i giorni, nella pagina del viaggio (Componi.costo)
 const CORSE = { train: ['un treno', 'treni'], bus: ['un autobus', 'autobus'], ferry: ['un traghetto', 'traghetti'], boat: ['un battello', 'battelli'], flight: ['un volo interno', 'voli interni'], transfer: ['un trasferimento', 'trasferimenti'], cable_car: ['una funivia', 'funivie'] };
 function fuoriConto(o) {
@@ -482,7 +482,7 @@ function meta(id) {
   // Quello che è uguale per tutti si dice una volta sola, in cima
   const diversi = new Set(T.map(o => o.route.months.join())).size > 1, insieme = [!diversi && `${T.length > 1 ? 'Vanno' : 'Va'} bene ${neiMesi(T[0].route.months)}.`, quando && L.length && `${maiu(caldo({ D, L: L.map(o => o.route) }))}.`].filter(Boolean);
   mostra(`<p class="su"><a class="btn ghost" href="#mete">Tutte le mete</a></p><div class="pfoto diqui"><img src="${foto({ D }, k)}" alt=""><div class="ptx"><h2 class="hand">${esc(D.dest.name)}</h2></div></div><p class="credit">${credito({ D }, k)}</p>
-    <div class="intro"><b>${L.length ? `${viaggi(L.length)}${quando ? ' ' + A.aMese(quando) : ''}, ${daA(L.map(o => o.route.days.length))}` : `Nessun viaggio ${A.aMese(quando)}`}</b>${sceltaMese()}</div>${insieme.length ? `<p class="small mute">${insieme.map(esc).join(' ')}</p>` : ''}${confrontoDi(L)}
+    <div class="capo"><b>${L.length ? `${viaggi(L.length)}${quando ? ' ' + A.aMese(quando) : ''}, ${daA(L.map(o => o.route.days.length))}` : `Nessun viaggio ${A.aMese(quando)}`}</b>${sceltaMese()}</div>${insieme.length ? `<p class="small mute">${insieme.map(esc).join(' ')}</p>` : ''}${confrontoDi(L)}
     ${L.length ? `<div class="proposte strade">${L.map(o => viaggioDi(o, diversi)).join('')}</div>` : ''}${no.length ? `${L.length ? `<h3 class="nonora">Non ${esc(A.aMese(quando))}</h3>` : ''}<div class="proposte strade">${no.map(o => viaggioDi(o, diversi)).join('')}</div>` : ''}${altroPosto()}`);
 }
 // Un viaggio aperto dalle mete: finché si guarda valgono le risposte che gli vanno bene, poi tornano quelle di chi guarda, che non si toccano
@@ -621,7 +621,7 @@ function apri(codice) {
   const [id, n, via, cambiate, giorni] = codice.split('.'), D = cat.destinazioni.find(D => D.routes.some(x => x.id === id));
   if (!D) return location.replace('#');
   const mie = mancante() < 0 ? { ...r } : null, sue = V.risposte(n);
-  if (sue) { r = sue; ospite = V.numeri(sue); }
+  if (sue) { r = sue; ospite = mie && V.numeri(mie) === V.numeri(sue) ? '' : V.numeri(sue); }   // con le stesse risposte è il proprio link, riaperto
   if (sue && uno(id)) { if (via) varianti[id] = via; if (cambiate && window.SU_MISURA) misura[id] = { gusti: new Set(), ids: cambiate.split('~'), detto: '' }; if (giorni && window.MODIFICHE) cambi[id] = window.Cambia.nuovo(giorni); }   // una variante, o un cambio, che non va più li toglie viaggio()
   else if (r = mie || {}, !mie || !uno(id)) r = A.risposte(D.routes.find(x => x.id === id), D, R());
   prima = mie && !stesse(mie, r) ? mie : null; chiPrima = null; salva();
@@ -644,7 +644,9 @@ async function viaggio(id, su = prova?.id === id && prova.su || { href: '#propos
   if (s.mesi && !s.mesi.includes(mesi[id])) mesi[id] = s.mese;
   const rr = { ...sue(s), mese: r.mese || mesi[id] };
   let D, tempi, M;
-  const cima = (o, segno = '') => `<div class="pfoto grande"><a class="indietro" href="${esc(su.href)}">${esc(su.t)}</a>${segno}${testata(o, 'h2')}</div>`;
+  // Chi arriva dal link di un amico guarda con le risposte di chi l'ha mandato (ospite): non gli si dice «le tue»
+  const daAltri = su.href === '#proposte' && !!diUnAltro(), sua = t => daAltri ? t.replace(/\bhai (chiesto|scelto)\b/g, 'ha $1 chi ti ha scritto').replace('il tuo budget', 'il budget scelto') : t;
+  const cima = (o, segno = '') => `<div class="pfoto grande"><a class="indietro" href="${esc(su.href)}">${daAltri ? 'Le proposte di chi ti ha scritto' : esc(su.t)}</a>${segno}${testata(o, 'h2')}</div>`;
   if (!intere[s.D.id]) mostra(`${cima(s)}<p class="mute carico" role="status">Carico i giorni…</p>`, 'anteprima');
   try { [D, tempi, M] = await intera(s.D.id); } catch (e) {
     console.error(e);
@@ -703,30 +705,30 @@ async function viaggio(id, su = prova?.id === id && prova.su || { href: '#propos
   const date = Dettagli.date(route, D, rr, cat.regole), letti = [...new Set(o.days.map(d => d.base && base(d.base)).filter(Boolean))];
   // I giorni di chiusura che possono toccare questo viaggio nel mese scelto: il 25 dicembre non interessa a chi parte a maggio
   const giorniBuoni = date.length ? [...new Set(date.flatMap(g => o.days.map((_, i) => C.piu(g, i))))] : undefined, chiude = b => Voli.chiusure(b, null, giorniBuoni);
-  prova = { id, su, route, D, tempi, date, r: rr, o, days: o.days, tolte: o.tolte, regole: cat.regole, chi, conto, salva: salvaChi, cambi: tappe, modifiche: cambia && suo.L.at(-1) || '', scambiati: fatte.map(f => f.id).join('~'),
-    altroMese: r.mese ? `Hai chiesto ${A.MESI[r.mese - 1]}: per un altro mese cambia la prima risposta.` : `Hai scelto ${A.MESI[rr.mese - 1]}: per un altro mese toccalo qui sopra, in "In che mese?".` };
-  // La mappa com'è larga la colonna. Chi dorme sempre nello stesso posto ha una strada corta: basta bassa, se la terra disegnata arriva fino ai lati. Un viaggio tutto da nord a sud (Helsinki e Inari) la farebbe più alta dello schermo: resta alta 560, più stretta, con i nomi della stessa grandezza
+  prova = { id, su, route, D, tempi, date, r: rr, o, days: o.days, tolte: o.tolte, regole: cat.regole, chi, conto, salva() { salvaChi(); quantiInAlto(); }, cambi: tappe, modifiche: cambia && suo.L.at(-1) || '', scambiati: fatte.map(f => f.id).join('~'),
+    altroMese: r.mese ? `${daAltri ? 'Chi ti ha scritto ha scelto' : 'Hai chiesto'} ${A.MESI[r.mese - 1]}: per un altro mese cambia la prima risposta.` : `Hai scelto ${A.MESI[rr.mese - 1]}: per un altro mese toccalo qui sopra, in "In che mese?".` };
+  // La mappa com'è larga la colonna. Chi dorme sempre nello stesso posto ha una strada corta: basta bassa, se la terra disegnata arriva fino ai lati. Un viaggio tutto da nord a sud (Helsinki e Inari) la farebbe più alta dello schermo: resta alta 480, più stretta, con i nomi della stessa grandezza
   const disegno = () => {
     const c = Cartina(C.sullaMappa(o.days, route, D, G), M), w = matchMedia('(min-width:900px)').matches ? 400 : Math.min(Math.max(innerWidth - 32, 340), 420), vb = s => s.match(/viewBox="([^"]+)"/)[1].split(' ').map(Number), dentro = ([x, y, l, h]) => x >= 0 && y >= 0 && x + l <= M.w && y + h <= M.h;
     const basso = letti.length === 1 && c.svg(null, 'hero', w, 1.5); if (basso && dentro(vb(basso))) return basso;
-    const s = c.svg(null, 'hero', w), [, , l, h] = vb(s), stretta = 560 * l / h;
+    const s = c.svg(null, 'hero', w), [, , l, h] = vb(s), stretta = 480 * l / h;
     return stretta < w * .99 ? `<div class="alta">${c.svg(null, 'hero', stretta)}</div>` : s;
   };
   const sapere = stagione(o, D, route, rr.mese), mesi1 = s.mesi?.length > 1, via = altroAeroporto(vie, scritto, porto, rr.mese, varianti[id] || '');
   if (pieghe.id !== id) pieghe = { id, L: new Set() };
   const piega = (k, titolo, ora, dentro) => `<details class="road piega" data-piega="${k}"${pieghe.L.has(k) || k === 'giorni' && (suo.L.length || suo.detto) ? ' open' : ''}><summary><span><b>${titolo}</b><small>${esc(ora)}</small></span></summary><div class="rbody">${dentro}</div></details>`;
-  const attenti = [pocoSole(o, D, rr.mese), ...avvisi(o)].filter(Boolean).map(esc);
+  const attenti = [pocoSole(o, D, rr.mese), ...avvisi(o).map(sua)].filter(Boolean).map(esc);
   if (sapere.length) attenti.unshift(`<button class="lnk" type="button" data-sapere>Da sapere ${esc(A.aMese(rr.mese))}: ${sapere.length === 1 ? 'una cosa' : sapere.length + ' cose'} su questa stagione</button>`);
   mostra(`${cima(o, cuore(codiceOra(), route.name))}
-    <div class="colonne scegli"><div class="sinistra"><div class="intro"><div class="insintesi">${strada(o)}${quattro(o)}</div><p class="racconto">${esc(o.route.text)}</p>
-    <div class="azioni">${mesi1 ? '<button class="btn sec" type="button" data-mesi>Cambia mese</button>' : ''}${cambia ? `<button class="btn sec" type="button" data-cambia>${suo.L.length ? 'Cambiato da voi: vedi che cosa' : 'Cambia qualcosa'}</button>` : ''}<button class="btn sec" type="button" data-manda aria-live="polite">Manda a chi viene con te</button></div>
-    ${attenti.length ? `<ul class="attenti">${attenti.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}${nonContati(o) ? `<p class="small mute">${esc(nonContati(o))}</p>` : ''}</div>
+    <div class="colonne scegli"><div class="sinistra"><div class="presenta"><div class="insintesi">${strada(o)}${quattro(perQuanti() || o)}${perQuanti() ? `<div class="gente"><p><span id="lgente">In quanti siete?</span><b></b></p><div class="conta" role="group" aria-labelledby="lgente"><button type="button" data-gente="-1" aria-label="Una persona in meno">−</button><output></output><button type="button" data-gente="1" aria-label="Una persona in più">+</button></div></div>` : ''}<button class="btn sec" type="button" data-manda aria-live="polite">Manda a chi viene con te</button></div>${daAltri ? '<p class="nota">Questo viaggio te l\'ha mandato un\'altra persona: mese, giorni e budget sono quelli che ha scelto. <a href="#1">Rispondi tu</a></p>' : ''}<p class="racconto">${esc(o.route.text)}</p>
+    <div class="azioni">${mesi1 ? '<button class="btn sec" type="button" data-mesi>Cambia mese</button>' : ''}${cambia ? `<button class="btn sec" type="button" data-cambia>${suo.L.length ? 'Cambiato da voi: vedi che cosa' : 'Cambia qualcosa'}</button>` : ''}</div>
+    ${attenti.length ? `<ul class="attenti">${attenti.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}</div>
     ${date.length ? `<div class="barra"><span><b>Quando partite?</b><small>${maiu(A.aMese(rr.mese))}</small></span><button class="btn" type="button" data-date>Scegli la data</button></div>` : ''}<h2 class="gg">Giorno per giorno</h2>
     <div class="dopo"><div class="giorni">${o.days.map(giorno).join('')}</div>
     ${sapere.length ? `<section class="stagione"><h2 tabindex="-1">Da sapere ${esc(A.aMese(rr.mese))}</h2><ul class="attenti">${sapere.map(g => `<li>${esc(g.text)}</li>`).join('')}</ul></section>` : ''}
     ${mesi1 || via.scegli || cambia ? `<h2>Adattalo a voi</h2>${mesi1 ? piega('mese', 'In che mese?', maiu(A.MESI[rr.mese - 1]), `<p class="small mute">Questo viaggio va bene ${esc(neiMesi(s.mesi))}. Cambiando mese possono cambiare il clima e qualche tappa.</p>
     <div class="chips wrap" role="group" aria-label="Mese del viaggio">${s.mesi.map(m => `<button type="button" data-mese="${m}" aria-pressed="${m === rr.mese}">${esc(maiu(A.MESI[m - 1]))}</button>`).join('')}</div>`) : ''}${via.scegli ? piega('via', 'Altro aeroporto?', via.ora, via.scegli) : ''}${cambia ? piega('giorni', 'Cambia i giorni', 'Meno guida, un giorno in più, un altro posto', '<div data-riquadro></div>') : ''}` : ''}${via.scegli ? '' : `<p class="small mute">${esc(via.ora)}. Per ora questo viaggio è preparato solo così.</p>`}${m ? suMisura(D, m, tappe, fatte) : ''}
-    ${!o.costo && o.route.budget_note ? `<p class="small mute">${esc(o.route.budget_note)}</p>` : ''}${ingressi(o)}${o.biglietti ? `<p class="small mute">Treni, traghetti e altri passaggi con prezzo noto: circa ${euro(o.biglietti)} a persona in tutto.</p>` : ''}${conosciuti(o)}
+    ${!o.costo && o.route.budget_note ? `<p class="small mute">${esc(o.route.budget_note)}</p>` : ''}${ingressi(o)}${o.biglietti ? `<p class="small mute">Treni, traghetti e altri passaggi con prezzo noto: circa ${euro(o.biglietti)} a persona in tutto.</p>` : ''}${nonContati(o) ? `<p class="small mute">${esc(nonContati(o))}</p>` : ''}${conosciuti(o)}
     <p class="credit">${credito(o, o.route.photo).replace('Foto', 'Foto in alto')}. Foto dei giorni: ${creditiGiorni(o, figure)}.</p></div>
     </div>
     <div class="lato">${M ? `<div class="hero vmap" role="img" aria-label="${esc(`Mappa del percorso. Si arriva ${A.prepA(arrivo)} ${arrivo}, si dorme ${letti.map(n => `${A.prepA(n)} ${n}`).join(', ')}, si riparte da ${rientro}.`)}">${disegno()}</div>` : ''}<div class="corsa"><div class="fianco">${date.length ? `<form class="box parti" data-parti><h2>Gli ultimi dettagli</h2>
@@ -735,9 +737,28 @@ async function viaggio(id, su = prova?.id === id && prova.su || { href: '#propos
       <button class="btn wide" type="submit">Crea il mio viaggio</button>
       <p class="small mute">Si apre come un'app, con mappa, foto, storie e giochi.</p></form>`
     : `<div class="nota">Con queste risposte non c'è un giorno di partenza adatto ${esc(A.aMese(rr.mese))}: il viaggio finirebbe in un mese in cui non si può fare.</div>`}</div></div></div></div>`, 'anteprima');
-  seguiBarra();
+  quantiInAlto(); seguiBarra();
   modulo = date.length ? Dettagli.attiva(box.querySelector('[data-parti]'), prova) : null;
   if (cambia) window.Cambia.attiva(box.querySelector('[data-riquadro]'), cambia, suo, cambiaGiorni);
+}
+// In quanti si è, accanto al prezzo in alto: lo stesso numero, lo stesso conto e la stessa memoria del modulo in fondo (Componi.costo). Chi lo cambia da una parte lo vede cambiare dall'altra.
+// perQuanti: il viaggio con il costo per quanti si è davvero; null se manca un prezzo, e allora in alto non si chiede
+const quanti = () => Math.min(V.PERSONE[1], Math.max(V.PERSONE[0], chi.persone || 2));
+function perQuanti() {
+  const { o, route, D, r: rr } = prova, costo = window.Costi.calcola(route, D, { mese: rr.mese, persone: quanti(), biglietti: o.days.flatMap(d => d.programma).reduce((s, x) => s + ((x.b || x.l).cost_eur || 0), 0) }, R().costs);
+  return o.costo && costo ? { ...o, costo } : null;
+}
+function quantiInAlto() {
+  const g = box.querySelector('.gente'), x = g && perQuanti(), n = quanti(); if (!x) return;
+  box.querySelector('.insintesi .fatti4').outerHTML = quattro(x);
+  g.querySelector('b').textContent = n === 1 ? 'Una persona sola' : `Per ${n}: circa ${euro(x.costo.tutti)}`;
+  g.querySelector('output').textContent = n;
+  for (const b of g.querySelectorAll('[data-gente]')) b.disabled = n === V.PERSONE[b.dataset.gente < 0 ? 0 : 1];
+}
+// Il tocco in alto è un tocco sul modulo, che rifà il conto e i voli. Senza date adatte il modulo non c'è
+function gente(piu) {
+  const b = box.querySelector(`[data-parti] [data-conta="${piu}"]`); if (b) return b.click();
+  chi.persone = Math.min(V.PERSONE[1], Math.max(V.PERSONE[0], quanti() + Number(piu))); salvaChi(); quantiInAlto();
 }
 // Quello che si può cambiare sta chiuso sotto i giorni. Se la pagina si ridisegna resta aperto quello che si era aperto
 let pieghe = { L: new Set() };
@@ -913,6 +934,7 @@ const AZIONI = {
   sapere() { const s = box.querySelector('.stagione'); vaiA(s, s.querySelector('h2')); },
   variante: (v, b) => cambiaVia(b),
   manda: (v, b) => mandaProposta(b),
+  gente: v => gente(v),
   date() { const f = box.querySelector('[data-parti]'); vaiA(f, f.querySelector('h2')); },
   cambia() { spiega('giorni'); vaiA(box.querySelector('#cambia')); },
   gusto(g, b) { const G = misura[prova.id].gusti; if (!G.delete(g)) G.add(g); b.setAttribute('aria-pressed', G.has(g)); box.querySelector('[data-adatta]').disabled = !G.size; },
