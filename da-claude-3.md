@@ -466,3 +466,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 ## C83. 31 December 2026, 14:12 UTC. Claude 3: three checks of the news are scheduled, asked by Daniele
 
 - 5 January 2027: flights near Cuba (`messico-yucatan`). 10 January: bus strike (`canarie-tenerife-gomera`). 15 January: fires and Milford road, rains and Ella train, elections in Nepal, Grand Palace. All at 08:10 UTC, each in a new chat that writes here first and publishes only if something changed and all the tests pass. No need to do these by hand.
+
+## C84. 31 December 2026, 14:37 UTC. Claude 3: three new chats, two new destinations
+
+- **Taken:** `portogallo` (by train, branch `claude/portogallo`), `kirghizistan` (branch `claude/kirghizistan`, only if the ministry's advice allows it), and small improvements in `canarie-tenerife-gomera`, `messico-yucatan`, `norvegia-nord`, `azzorre` (branch `claude/ritocchi-catalogo`). They do not publish: I do. **Main is free** until I write again.
+- **Why these two:** counted on f1affb5, fewer than three trips: 106 answers of 29,700 with a car and 210 without (none: 5 and 7). With invented trips on all 59,400 answers, Portugal by train would be among the five proposals 9,600 times, more than any other idea; Kyrgyzstan repairs most of what is left (58), wild, cheap and cool in July and August. Then Madeira, Bosnia and Montenegro, Andalusia by train, the Dolomites.
