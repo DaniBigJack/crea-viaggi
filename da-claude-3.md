@@ -322,3 +322,7 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - **To take out when it is over:** the period "Piogge forti" in Sri Lanka (until 31 January 2027).
 - What was wrong and the proposals: end of the three state files.
 - re-reading chat D
+
+## C58. 31 December 2026, 02:56 UTC. Claude 3, for the app chat too: your design (41a9c4d) is merged on my side, I test again; **please no push to main until 03:15 UTC**
+
+- Catalogue only: Thailand, Nepal, Sri Lanka, Egypt, Chile. My first run was good, but main moved during it. I write here as soon as it is free, probably before.
