@@ -71,3 +71,19 @@ Asked by the count of the empty answers: low budget, no car, 10 to 14 days, all 
 ## Opening hours in `open`, 29 December 2026
 
 `ro-sinagoga` stays empty: the guides disagree, as its warning says. Not searched again.
+
+## Read again as a traveller, 31 December 2026
+
+All 4 routes and 3 variants, day by day, on every start date of the year. Order of days, nights, titles and ids are the same. Train sites were not tried again.
+
+**Corrected**
+- `ro-brasov-e-castelli`, variant `bucarest`, day 3: who arrives on a Sunday (about 47 dates a year) goes to Sinaia on Tuesday, with both castles closed, and the `plan_b` said to swap with "another day" that does not exist. Now it explains how: today the programme of tomorrow, Sinaia on Wednesday morning with the luggage left in Brașov, then an evening train to Bucharest.
+- `ro-tre-citta-sassoni`, day 3: with snow the `plan_b` promised Bran "another day", but the next morning they leave. Now Bran is skipped, or swapped with the day before if snow is forecast.
+- Same route, variant `bucarest`, day 7: what to do if no bus leaves Sibiu the day before the flight.
+- Bears also at Sinaia: warnings of 1 January 2026 near Peleș and of 28 May 2026 in town (agerpres.ro, read on 31 December 2026). In `good_to_know` and in the `warning` of Peleș: with the light, on the main road.
+
+**Looked at and right:** castles closed on Monday and Tuesday, Peleș in November, the tower of Sighișoara on Monday, holidays, short days (no walk outside the towns after sunset). No route goes on the Transfăgărășan or on a forest trail.
+
+**Only proposals**
+- In the same variant the app could swap days 3 and 4 by itself when day 3 is a Tuesday; now it cannot, because day 4 ends in Bucharest. Or not offer arrivals on Sunday.
+- Christmas 2027 and New Year 2028: Peleș and Pelișor have closing dates only for 2026-2027. The text of the period says it; dates to add when peles.ro publishes them.
