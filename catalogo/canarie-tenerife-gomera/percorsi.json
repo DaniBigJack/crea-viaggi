@@ -2152,11 +2152,13 @@
           "title": "Tra i giganti di roccia del Teide",
           "art": "teide",
           "base": "puerto-de-la-cruz",
-          "plan_b": "Con neve, vento forte, strada chiusa o alto rischio di incendio non si sale: si resta a Puerto de la Cruz, vicino al mare, e si scambia con un altro giorno.",
+          "plan_b": "Con neve, vento forte, strada chiusa o alto rischio di incendio non si sale: si resta a Puerto de la Cruz, vicino al mare, e si scambia con un altro giorno. La teleferica si annulla gratis fino alle 18 del giorno prima. Se è chiusa, o non la si prende, si resta ai Roques fino all'autobus delle 16:00.",
           "stops": [
             { "link": "es-bus-puerto-parador", "at": "09:30" },
-            { "block": "es-roques-ruleta", "at": "11:30" },
-            { "link": "es-bus-puerto-parador", "at": "16:00", "back": true }
+            { "block": "es-roques-ruleta", "at": "11:15" },
+            { "link": "es-bus-parador-funivia", "at": "12:15" },
+            { "block": "es-teleferico", "at": "12:35" },
+            { "link": "es-bus-puerto-funivia", "at": "16:05", "back": true }
           ]
         },
         {
@@ -2259,7 +2261,7 @@
           "title": "Tra i giganti di roccia del Teide",
           "art": "teide",
           "base": "puerto-de-la-cruz",
-          "plan_b": "Con neve, vento forte, strada chiusa o alto rischio di incendio non si sale: si resta a Puerto de la Cruz, tra il vecchio porto e il Giardino botanico.",
+          "plan_b": "Con neve, vento forte, strada chiusa o alto rischio di incendio non si sale: si resta a Puerto de la Cruz, tra il vecchio porto e il Giardino botanico. Con il bel tempo, chi vuole salire compra online la teleferica per le 13: alle 12:15 la navetta 341 parte dal Parador, e l'autobus del ritorno passa dalla teleferica alle 16:05.",
           "stops": [
             { "link": "es-bus-puerto-parador", "at": "09:30" },
             { "block": "es-roques-ruleta", "at": "11:30" },

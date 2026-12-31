@@ -382,9 +382,13 @@
             {
               "block": "az-balene",
               "at": "09:00"
+            },
+            {
+              "block": "az-porto-pim",
+              "at": "15:00"
             }
           ],
-          "plan_b": "Con il mare mosso l'uscita si annulla: si va a piedi a Porto Pim e al museo nella vecchia fabbrica delle balene, che il sabato e la domenica di solito è chiuso. Domani c'è il volo e non si può rimandare: appena arrivati a Horta si guardano le previsioni, e se il mare è più calmo il giorno di Capelinhos si scambiano i due giorni."
+          "plan_b": "Con il mare mosso l'uscita si annulla: la mattina si va a piedi al museo nella vecchia fabbrica delle balene, che il sabato e la domenica di solito è chiuso. Domani c'è il volo e non si può rimandare: appena arrivati a Horta si guardano le previsioni, e se il mare è più calmo il giorno di Capelinhos si scambiano i due giorni. A marzo e a novembre non si contano le uscite in barca: valgono il museo e Porto Pim."
         },
         {
           "title": "Un ultimo sguardo al Pico e volo",
@@ -521,7 +525,7 @@
       "name": "Dai laghi alla cima del Pico",
       "text": "Due settimane, da est a ovest: i crateri di São Miguel, tre notti tra le acque calde di Furnas, poi Pico, con un giorno per la montagna più alta del Portogallo, e Faial, con le balene al largo. Chi non sale in cima ha comunque una giornata bella, più in basso.",
       "photo": "montagna",
-      "months": [4, 5, 6, 7, 8, 9, 10],
+      "months": [5, 6, 7, 8, 9],
       "difficulty": 3,
       "wild": 4,
       "vehicle": "car",
