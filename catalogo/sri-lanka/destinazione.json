@@ -504,6 +504,16 @@
    "checked_at": "2026-12-28"
   },
   {
+   "name": "Piogge forti",
+   "from": "2026-12-31",
+   "to": "2027-01-31",
+   "text": "Il governo britannico avverte (letto il 31 dicembre 2026) che le piogge di questi mesi hanno aumentato il rischio di allagamenti e frane in tutta l'isola, e che strade e trasporti possono fermarsi. Ogni sera si guarda meteo.gov.lk e si chiede all'albergo o al 1912 com'è la strada di domani.",
+   "sources": [
+    "https://www.gov.uk/foreign-travel-advice/sri-lanka"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
    "name": "Festa dell'indipendenza",
    "from": "02-04",
    "to": "02-04",
@@ -526,6 +536,20 @@
     "https://en.wikipedia.org/wiki/Poya"
    ],
    "checked_at": "2026-12-28"
+  },
+  {
+   "name": "Processione del tempio Gangaramaya",
+   "from": "2027-02-19",
+   "to": "2027-02-20",
+   "text": "Nel 2025 e nel 2026 la grande processione di Colombo, la Navam Perahera, è passata la sera prima e la sera della luna piena di febbraio. Le date del 2027 non le abbiamo trovate scritte: si chiede in albergo. Nel 2026 la polizia chiedeva di evitare le strade intorno al tempio dalle 18:30.",
+   "bases": [
+    "colombo"
+   ],
+   "sources": [
+    "https://newsfirst.lk/2026/01/31/special-traffic-plan-in-place-for-navam-maha-perahera-at-gangaramaya-temple",
+    "https://english.newsfirst.lk/2025/02/11/special-traffic-plan-for-gangaramaya-perahera"
+   ],
+   "checked_at": "2026-12-31"
   },
   {
    "name": "Poya, la luna piena di febbraio",
@@ -599,7 +623,23 @@
    "from": "2027-06-18",
    "to": "2027-06-18",
    "before": "Domani è Poya: niente alcolici in vendita, e molti negozi e uffici restano chiusi.",
-   "text": "Si festeggia l'arrivo del buddhismo, proprio a Mihintale. Ad Anuradhapura arrivano folle enormi di pellegrini: camere piene, strade bloccate, scale lentissime. Bello da vedere, difficile da visitare.",
+   "text": "Si festeggia l'arrivo del buddhismo sull'isola, che la tradizione mette a Mihintale. Non si vendono alcolici, molti negozi chiudono e i templi sono pieni.",
+   "sources": [
+    "https://ouratravel.com/sri-lanka-public-holidays/",
+    "https://blog.reservations.lk/sri-lanka-public-holidays-long-weekends-2027/",
+    "https://en.wikipedia.org/wiki/Poya"
+   ],
+   "checked_at": "2026-12-28"
+  },
+  {
+   "name": "Folla di Poson ad Anuradhapura e Mihintale",
+   "from": "2027-06-18",
+   "to": "2027-06-18",
+   "avoid": true,
+   "text": "Per Poson arrivano qui folle enormi di pellegrini: camere piene, strade bloccate, scale lentissime. Bello da vedere, difficile da visitare.",
+   "bases": [
+    "anuradhapura"
+   ],
    "sources": [
     "https://ouratravel.com/sri-lanka-public-holidays/",
     "https://blog.reservations.lk/sri-lanka-public-holidays-long-weekends-2027/",
@@ -711,6 +751,73 @@
     12
    ],
    "text": "Il carburante è razionato: ogni veicolo ha una quota a settimana, con regole speciali annunciate per agenzie di viaggio e alberghi (governo britannico, letto il 28 dicembre 2026). Può cambiare: quando si prenota un autista si chiede se ha carburante per tutto il viaggio."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Se il volo per Colombo fa scalo nel Golfo: per la crisi in Medio Oriente sono possibili spazi aerei chiusi e voli in ritardo o cancellati, avverte il governo britannico (letto il 31 dicembre 2026). Si guarda il sito della compagnia prima di comprare il biglietto e di nuovo prima di partire."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    11,
+    12
+   ],
+   "blocks": [
+    "lk-sigiriya",
+    "lk-polonnaruwa",
+    "lk-dambulla",
+    "lk-nilaveli"
+   ],
+   "text": "Le piogge cambiano lato: da novembre ad aprile cadono di più a nord e a est (Farnesina). Al sud è la stagione buona, ma nella pianura di Sigiriya, soprattutto a gennaio, può piovere anche a lungo: per la salita si sceglie la mattina più asciutta."
+  },
+  {
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "text": "Le piogge cambiano lato: da maggio a settembre cadono a sud-ovest (Farnesina). A Negombo può piovere forte mentre a Trincomalee c'è il sole."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "blocks": [
+    "lk-yala",
+    "lk-udawalawe",
+    "lk-minneriya",
+    "lk-wilpattu"
+   ],
+   "text": "Nei parchi i permessi al giorno sono contati: si vedono e si prenotano su dwc.lankagate.gov.lk, il sito dell'ufficio della fauna (letto il 31 dicembre 2026). Quando si prenota la jeep si chiede se il biglietto è compreso o se va comprato prima."
   },
   {
    "months": [

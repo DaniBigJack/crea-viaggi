@@ -355,7 +355,7 @@
          "at": "17:30"
         }
        ],
-       "plan_b": "Chi non vuole salire resta sulla riva est, tra il lungofiume e i caffè. Il pomeriggio è libero."
+       "plan_b": "Chi non vuole salire resta sulla riva est, tra il lungofiume e i caffè. Il pomeriggio è libero. Nel Ramadan al tramonto tutti cenano e la strada si svuota: ci si va più tardi, dopo cena."
       },
       {
        "title": "Il volo da Assuan",
@@ -434,7 +434,7 @@
       },
       {
        "block": "eg-medinet-habu",
-       "at": "08:00"
+       "at": "08:20"
       },
       {
        "block": "eg-valle-re",
@@ -545,7 +545,7 @@
      "title": "La Nubia e il mercato della sera",
      "art": "egnubia",
      "base": "assuan",
-     "plan_b": "Il museo è al coperto, e va bene anche nelle ore calde. Chi è stanco lascia il mercato per un'altra sera: è vicino alla stazione, sempre lì.",
+     "plan_b": "Il museo è al coperto, e va bene anche nelle ore calde. Chi è stanco lascia il mercato per un'altra sera: è vicino alla stazione, sempre lì. Nel Ramadan al tramonto tutti cenano e la strada si svuota: ci si va più tardi, dopo cena.",
      "stops": [
       {
        "block": "eg-museo-nubiano",
