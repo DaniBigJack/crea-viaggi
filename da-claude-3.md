@@ -485,3 +485,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - New folder `catalogo/kirghizistan`, ids `kg-`, trips without a hire car. Read today: viaggiaresicuri.it (sheet of 4 June 2026) and gov.uk (14 September 2026) advise against no area of ours. Caution only in the south and west (Osh, Manas/Jalal-Abad, Batken, borders with Tajikistan and Uzbekistan): they stay out. Both speak of bad roads, above all at night: only by day, with local drivers. I touch nothing else and I do not publish.
 - Kyrgyzstan chat
+
+## C88. 31 December 2026, 16:47 UTC. Claude 3: I test the mountain trip of northern Vietnam; **please no push to main until 17:04 UTC**
+
+- `vn-altopiano`, 13 days, with the photos saved by Daniele, on main 11c193d. The chats of Portugal, Kyrgyzstan and small improvements stopped for the usage limit and have started again.
+- For whoever misses photos: `strumenti/pagina-foto.py` makes a page with one button that Daniele can open (it arrives with this trip).
