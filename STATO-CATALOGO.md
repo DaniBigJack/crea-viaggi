@@ -11,7 +11,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | Albania del Sud | `albania-sud` | 15 | 6 | 3 (0) |
 | Azzorre | `azzorre` | 19 | 11 | 7 (2) |
 | Canarie: Tenerife e La Gomera | `canarie-tenerife-gomera` | 43 | 11 | 18 (11) |
-| Costa Rica | `costa-rica` | 29 | 12 | 6 (3) |
+| Costa Rica | `costa-rica` | 29 | 12 | 5 (3) |
 | Creta | `creta` | 21 | 12 | 6 (6) |
 | Croazia dei laghi | `croazia` | 14 | 5 | 3 (0) |
 | Egitto, la valle del Nilo | `egitto-nilo` | 20 | 2 | 3 (3) |
