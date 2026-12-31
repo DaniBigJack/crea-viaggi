@@ -401,8 +401,8 @@
   },
   "periods": [
     { "name": "Ramadan", "from": "2027-02-08", "to": "2027-03-09",
-      "text": "Le date esatte dipendono dalla luna. Di giorno molti ristoranti sono chiusi, meno quelli per i turisti, e i luoghi da visitare possono avere orari più corti: si controlla prima. Per rispetto non si mangia, beve o fuma in pubblico prima del tramonto.",
-      "sources": ["https://en.wikivoyage.org/wiki/Ramadan", "https://en.wikivoyage.org/wiki/Morocco", "https://www.gov.uk/foreign-travel-advice/morocco/safety-and-security"], "checked_at": "2026-12-25" },
+      "text": "Le date esatte dipendono dalla luna. Di giorno molti ristoranti sono chiusi, meno quelli per i turisti, e i luoghi da visitare hanno orari più corti. A Marrakech la Bahia chiude alle 15; per le Tombe saadiane una guida dà dalle 10 alle 16. Si va tra le 10 e le 13:30, e si controlla prima. Per rispetto non si mangia, beve o fuma in pubblico prima del tramonto.",
+      "sources": ["https://en.wikivoyage.org/wiki/Ramadan", "https://en.wikivoyage.org/wiki/Morocco", "https://www.gov.uk/foreign-travel-advice/morocco/safety-and-security", "https://www.visitbahiapalace.com/en/opening-hours", "https://generationvoyage.fr/attraction/tombeaux-saadiens-marrakech/"], "checked_at": "2026-12-31" },
     { "name": "Festa di fine Ramadan", "avoid": true, "before": "Domani può chiudere quasi tutto: si compra da mangiare oggi e si chiede in albergo che cosa resta aperto.", "from": "2027-03-10", "to": "2027-03-11",
       "text": "È l'Eid al-Fitr, e può cadere un giorno prima o dopo: dipende dalla luna. Chiude quasi tutto, in qualche posto anche per diversi giorni, e bus e treni sono pienissimi perché tutti tornano a casa. Meglio non cambiare città in questi giorni.",
       "sources": ["https://en.wikipedia.org/wiki/2027_in_Morocco", "https://en.wikipedia.org/wiki/Eid_al-Fitr", "https://en.wikivoyage.org/wiki/Morocco"], "checked_at": "2026-12-25" },

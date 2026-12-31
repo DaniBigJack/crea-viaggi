@@ -99,7 +99,7 @@
           "stops": [
             {
               "block": "ma-essaouira-spiaggia",
-              "at": "16:00"
+              "at": "15:30"
             }
           ]
         },
@@ -184,7 +184,7 @@
             },
             {
               "block": "ma-ait-benhaddou",
-              "at": "15:30"
+              "at": "15:00"
             }
           ]
         },
@@ -271,7 +271,7 @@
           "art": "atlante",
           "base": "marrakech",
           "drive_h": 4.5,
-          "plan_b": "Se il passo rallenta il viaggio, il palazzo si visita la mattina dopo, prima del volo. Se è chiuso per neve, si aspetta a Ouarzazate.",
+          "plan_b": "Se il passo rallenta il viaggio, il palazzo si visita la mattina dopo, prima del volo. La sera prima si chiede in albergo se il passo è aperto, perché domani c'è il volo. Se è chiuso per neve, spesso riapre in giornata o il giorno dopo: si aspetta a Ouarzazate e si sale solo con la luce. Se resta chiuso, l'altra strada passa da Taroudant e dall'autostrada: circa otto ore, da cominciare all'alba.",
           "stops": [
             {
               "block": "ma-bahia",
@@ -330,7 +330,7 @@
             },
             {
               "block": "ma-ait-benhaddou",
-              "at": "15:30"
+              "at": "15:00"
             }
           ]
         },
@@ -440,7 +440,7 @@
           "title": "Villaggi rosa e un'oasi nascosta",
           "art": "oasi",
           "base": "tafraoute",
-          "plan_b": "Se fa caldo o piove si accorcia il giro a piedi e si tiene solo la strada fino all'oasi.",
+          "plan_b": "Se fa caldo si accorcia il giro a piedi e si tiene solo la strada fino all'oasi. Se piove o ci sono temporali non si va ad Aït Mansour, che è una gola: si resta tra i villaggi vicini e il mercato di Tafraoute.",
           "stops": [
             {
               "block": "ma-ameln",
@@ -461,11 +461,11 @@
           "stops": [
             {
               "block": "ma-tiznit",
-              "at": "11:30"
+              "at": "11:00"
             },
             {
               "block": "ma-legzira",
-              "at": "16:00"
+              "at": "15:00"
             }
           ]
         },
@@ -500,7 +500,7 @@
           "title": "Bastioni, barche blu e ritorno a Marrakech",
           "art": "oceano",
           "base": "marrakech",
-          "plan_b": "Se si vuole più mare, si resta a Essaouira fino a sera e la piazza si vede solo di notte.",
+          "plan_b": "Se si vuole più mare si resta a Essaouira, ma si parte entro le 14: sono quasi tre ore di strada, e fuori dalle città non si guida con il buio. La piazza si vede la sera.",
           "stops": [
             {
               "block": "ma-essaouira-medina",
@@ -559,7 +559,7 @@
         { "title": "Arrivo a Marrakech", "art": "medina", "base": "marrakech", "kind": "arrival", "stops": [] },
         { "title": "Palazzi, maioliche e la grande piazza", "art": "zellige", "base": "marrakech", "stops": [{ "block": "ma-ben-youssef", "at": "09:00" }, { "block": "ma-bahia", "at": "11:00" }, { "block": "ma-jemaa-el-fna", "at": "17:30" }] },
         { "title": "Il giardino blu, poi si sale", "art": "atlante", "base": "imlil", "plan_b": "Se in montagna c'è brutto tempo si parte il giorno dopo e si resta tra i souk di Marrakech.", "stops": [{ "block": "ma-majorelle", "at": "08:00" }, { "block": "ma-tombe-saadiane", "at": "10:30" }] },
-        { "title": "A piedi tra i noci", "art": "atlante", "base": "imlil", "plan_b": "Con neve o temporali si resta in paese, con un tè e la vista sulle cime: la guida dice quando si può uscire.", "stops": [{ "block": "ma-imlil", "at": "09:00" }] },
+        { "title": "A piedi tra i noci", "art": "atlante", "base": "imlil", "plan_b": "Con neve o temporali si resta in paese, con un tè e la vista sulle cime: la guida dice quando si può uscire. Se per la notte è prevista neve si scende a Marrakech già nel pomeriggio, con la luce: domani c'è il volo.", "stops": [{ "block": "ma-imlil", "at": "09:00" }] },
         { "title": "Giù dalla montagna e volo", "art": "medina", "base": null, "kind": "departure", "stops": [] }
       ]
     },
