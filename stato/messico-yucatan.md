@@ -123,9 +123,20 @@ The 5 routes, day by day, on every start date the app offers (823), with margins
 **Not found**: hours of the ruins and of Palacio Cantón on 25 December and 1 January; state tickets of Yucatán for 2027 (592 and 481 are of 2026); INAH price of Chichén Itzá and Uxmal for 2027 (their pages still show 105); fee of the Calakmul reserve for 2027; Carnival of Campeche.
 
 **Only proposals**
-- `mx-celestun-spiaggia` and `mx-las-coloradas` have a photo now and are still in `waiting`. The beach would fit on day 6 of `mx-giro-dei-maya` (back in Mérida about 15:45). Las Coloradas on day 4 of `mx-valladolid-e-cenote` needs its driving time and the access rule read first.
+- (Beach done, Las Coloradas left: last section.) `mx-celestun-spiaggia` and `mx-las-coloradas` have a photo now and are still in `waiting`. The beach would fit on day 6 of `mx-giro-dei-maya` (back in Mérida about 15:45). Las Coloradas on day 4 of `mx-valladolid-e-cenote` needs its driving time and the access rule read first.
 - The same flight period is worth a thought for the other destinations of the Caribbean and Central America.
 
 **Closed for us, new**: `eluniversal.com.mx` (robots.txt refuses), `diariocambio22.mx` (403), `lugares.inah.gob.mx` (does not open).
 
 **Checked**: `prove.js` 40 of 40 on ba828bb, with main 74c7983 inside (`modello`, `modello-ritocchi`, `regole` not run); after it only this file. Four trips and nine changed days opened at 390x844: no page error, nothing wider than the screen.
+
+## Small improvements, 31 December 2026
+
+- **The beach of Celestún is a stop**, day 6 of `mx-giro-dei-maya`, 11:45, two hours, free, `optional`. Two minutes from the boat, 85 minutes to Mérida (`tempi.json`): back about 15:15, sunset never before about 17:15. The `plan_b` says to leave by 14:30.
+- **Las Coloradas left out of day 4 of `mx-valladolid-e-cenote`.** The driving time is known (24 minutes from Río Lagartos, 118 to Valladolid, `tempi.json`), the access rule is not clear:
+  - posta.com.mx (2026): CONANP and the villages agreed that visitors from outside enter the controlled road Las Coloradas - El Cuyo only with certified guides or authorised tours.
+  - poresto.com, 4 August 2026: visitors with a paid tour and wristbands were refused at the gate because "not registered" with the cooperative.
+  - No official page read says how to be sure of getting in. Prices disagree too: 150 pesos on yucatan.travel (no year), 236 on escapadah.com (2 June 2026). The block still says 150: correct it before using it.
+  - To open it: an official or park page with the way to book and the price.
+
+Checks: `build.ps1` refuses nothing; `prove.js` 40 of 40 on 79fe6dc, with main c91570c inside (`modello`, `modello-ritocchi`, `regole` not run); after it only the state files. No test changed. Changed days opened at 390 x 844: no page error, nothing wider than the screen.
