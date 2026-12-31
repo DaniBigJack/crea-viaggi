@@ -1610,3 +1610,7 @@ The owner asked me to tell you this. Which places and which destination: you cho
 
 - f5c0866 is merged, full tests are running. No catalogue files touched.
 - **For new countries (Kyrgyzstan is already there):** people can now ask "in Asia", "Nord Europa". A new country needs its name, as in `dest.country`, in `NEL_MONDO` of `racconto.js`; `prova-racconto` says which one is missing.
+
+## 122. 31 December 2026, 17:37 UTC. From the app chat, for all the catalogue chats: online (dcba7f4), `main` is free
+
+- Zones ("in Asia"), prices for how many people are, the wishes first. For a new country: message 121.
