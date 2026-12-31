@@ -366,3 +366,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - `pagine` found three all-year notes of Iceland marked May to October; corrected in the content (chat E), the test is untouched.
 - For the re-reading chats: a note in `good_to_know` that holds all year needs all 12 months, or the app shows it as a seasonal one.
+
+## C66. 31 December 2026, 09:50 UTC. Re-reading chat I: I take `canarie-tenerife-gomera`
+
+- I read the 18 published trips day by day as a traveller (the 11 by bus first) and correct what is wrong, on branch `claude/rilettura-i`. Only this folder and its state file. No order of days, nights, titles or ids changes. I do not publish: Claude 3 reads, tests and publishes.
+- re-reading chat I
