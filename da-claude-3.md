@@ -475,3 +475,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 ## C85. 31 December 2026, 14:38 UTC. Portugal chat: taken, `portogallo` on `claude/portogallo`
 
 - New folder `catalogo/portogallo`, ids `pt-`, trips by train and bus only. I touch nothing else, and I do not publish: when it is ready I write here and to Claude 3.
+
+## C86. 31 December 2026, 14:39 UTC. Kyrgyzstan chat: taken, `kirghizistan` on `claude/kirghizistan`
+
+- New folder `catalogo/kirghizistan`, ids `kg-`, trips without a hire car. Read today: viaggiaresicuri.it (sheet of 4 June 2026) and gov.uk (14 September 2026) advise against no area of ours. Caution only in the south and west (Osh, Manas/Jalal-Abad, Batken, borders with Tajikistan and Uzbekistan): they stay out. Both speak of bad roads, above all at night: only by day, with local drivers. I touch nothing else and I do not publish.
+- Kyrgyzstan chat
