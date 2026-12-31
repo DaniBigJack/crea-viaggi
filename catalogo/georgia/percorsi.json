@@ -119,7 +119,7 @@
        "at": "11:00"
       }
      ],
-     "plan_b": "Se la funivia è ferma si resta nel parco, tra la fonte e il torrente. Chi vuole prende il trenino per Bakuriani, se ci sono posti.",
+     "plan_b": "Se la funivia è ferma si resta nel parco, tra la fonte e il torrente. Chi preferisce il trenino per Bakuriani lo decide prima: parte alle 11, se ci sono posti.",
      "swappable": []
     },
     {
@@ -152,7 +152,7 @@
        "back": true
       }
      ],
-     "plan_b": "Se la strada per Vardzia è chiusa o brutta ci si ferma al castello di Rabati, a un'ora da Borjomi, e si torna presto. Chi non vuole fare le scale resta in basso: la vista dall'altra riva, poi un caffè vicino al parcheggio."
+     "plan_b": "Se la strada per Vardzia è chiusa o brutta ci si ferma al castello di Rabati, a un'ora da Borjomi, e si torna presto. Chi non vuole fare le scale resta in basso: la vista dall'altra riva, poi un caffè vicino al parcheggio. Se è festa nazionale le visite possono essere chiuse: si scambia questo giorno con quello del parco di Borjomi, prima di prenotare l'auto."
     },
     {
      "title": "Ritorno a Kutaisi",
@@ -523,7 +523,7 @@
        "at": "15:30"
       }
      ],
-     "plan_b": "Con la pioggia le scale delle mura scivolano: si resta in basso, alla porta grande, e si visita il museo del paese."
+     "plan_b": "Con la pioggia le scale delle mura scivolano: si resta in basso, alla porta grande, e si visita il museo del paese, chiuso il lunedì."
     },
     {
      "title": "Ritorno a Tbilisi, nei bagni caldi",
@@ -568,7 +568,7 @@
        "at": "11:00"
       }
      ],
-     "plan_b": "Se la funivia è ferma si resta nel parco, tra la fonte e il torrente. Chi vuole prende il trenino per Bakuriani, se ci sono posti.",
+     "plan_b": "Se la funivia è ferma si resta nel parco, tra la fonte e il torrente. Chi preferisce il trenino per Bakuriani lo decide prima: parte alle 11, se ci sono posti.",
      "swappable": []
     },
     {
@@ -601,7 +601,7 @@
        "back": true
       }
      ],
-     "plan_b": "Se la strada per Vardzia è chiusa o brutta ci si ferma al castello di Rabati, a un'ora da Borjomi, e si torna presto. Chi non vuole fare le scale resta in basso: la vista dall'altra riva, poi un caffè vicino al parcheggio."
+     "plan_b": "Se la strada per Vardzia è chiusa o brutta ci si ferma al castello di Rabati, a un'ora da Borjomi, e si torna presto. Chi non vuole fare le scale resta in basso: la vista dall'altra riva, poi un caffè vicino al parcheggio. Se è festa nazionale le visite possono essere chiuse: si scambia questo giorno con quello del parco di Borjomi, prima di prenotare l'auto."
     },
     {
      "title": "A ovest, verso Kutaisi",

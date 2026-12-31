@@ -437,7 +437,8 @@
       ],
       "text": "Il sole tramonta tra le 17:05 e le 18:05, secondo il mese, e il buio arriva in fretta. Si guida solo di giorno: ogni tappa deve finire entro le 17. I tempi delle mappe sono ottimisti, perché ci sono camion, curve e ponti a una corsia."
     },
-    { "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "text": "I parchi nazionali hanno orari corti e alcuni un giorno di chiusura." },
+    { "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "text": "I parchi nazionali hanno orari corti e alcuni un giorno di chiusura. All'ingresso si paga solo con la carta, niente contanti." },
+    { "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "blocks": ["cr-irazu", "cr-los-quetzales", "cr-carara"], "text": "Per Irazú, Los Quetzales e Carara il biglietto si compra prima, su serviciosenlinea.sinac.go.cr. Il sito a volte non funziona, e vicino ai parchi il telefono prende poco: meglio farlo qualche giorno prima." },
     { "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "blocks": ["cr-manuel-antonio"], "text": "Per entrare a Manuel Antonio serve il biglietto online, comprato prima di arrivare." },
     { "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "blocks": ["cr-rio-celeste"], "text": "Per entrare a Río Celeste serve il biglietto online, comprato prima di arrivare." },
     { "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "blocks": ["cr-corcovado"], "text": "Il Corcovado si prenota almeno un mese prima, con la guida." },
@@ -540,7 +541,7 @@
     "documents": "Serve il passaporto, valido ancora almeno 90 giorni dall'arrivo, in buono stato, e un biglietto di ritorno. Non ci sono voli diretti dall'Italia. Con uno scalo negli Stati Uniti serve l'ESTA, anche solo per il transito: si chiede online almeno 72 ore prima. Chi è stato a Cuba dal 12 gennaio 2021 ha bisogno di un visto. Con uno scalo in Canada serve l'eTA, anche solo per il transito.",
     "visa": "Non serve per turismo fino a 180 giorni: decide il timbro all'arrivo.",
     "health": "Nessuna vaccinazione obbligatoria arrivando dall'Italia. Quella contro la febbre gialla è chiesta a chi arriva da paesi a rischio. Ci sono dengue, chikungunya e Zika, e qualche caso di malaria verso Limón: ci si protegge dalle zanzare. La Farnesina consiglia acqua in bottiglia. Attenzione ai superalcolici di origine incerta. Serve un'assicurazione con spese mediche e rimpatrio.",
-    "safety": "I furti nelle auto parcheggiate sono frequenti: non si lascia niente, nemmeno per poco. Se una gomma si buca di colpo e qualcuno si offre di aiutare, si va avanti piano fino a un posto con gente. In mare le correnti sono forti e i bagnini pochi; alle foci dei fiumi ci sono coccodrilli. Si cammina con guide autorizzate e non si beve da bicchieri offerti da sconosciuti. Conchiglie e animali non si portano via.",
+    "safety": "Rapine e aggressioni ai turisti, anche sessuali, sono in forte aumento (Farnesina): dopo il tramonto niente mezzi pubblici né posti isolati, e prudenza tra Limón e Manzanillo. Niente bevande da sconosciuti. In auto non si lascia niente; se si buca una gomma e qualcuno offre aiuto, avanti piano fino a un posto con gente. Correnti forti, pochi bagnini, coccodrilli alle foci. Si cammina con guide autorizzate. Conchiglie e animali restano lì.",
     "sources": [
       "https://www.viaggiaresicuri.it/find-country/country/CRI",
       "https://www.gov.uk/foreign-travel-advice/costa-rica/entry-requirements",
