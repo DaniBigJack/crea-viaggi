@@ -155,6 +155,14 @@ All 10 published routes, day by day, printed with the app's own code on every st
 **Not read:** opening hours of the Kabelvåg aquarium (robots.txt) and of the Trondenes centre (403).
 
 **Only proposals**
-- `no-lofoten-piano`: a last night in Harstad would be better for morning flights. It needs a new variant; today only the `plan_b` says it.
+- (Done: last section.) `no-lofoten-piano`: a last night in Harstad would be better for morning flights. It needs a new variant; today only the `plan_b` says it.
 - Read again in spring 2027: line 200 and boat hours after 20 June 2027, Gryllefjord-Andenes 2027 hours and fares.
 - Airport bus of Harstad on a Saturday: hours follow the flights, never read.
+
+## Small improvements, 31 December 2026
+
+- **New variant `harstad` of `no-lofoten-piano`**, days 5 to 7, same airport and number of days: Reine 9:30 and Å 12:00, night in Svolvær; Vågan church, Kabelvåg, Austnesfjorden, night in Harstad; day 7 only the 45 minutes to the airport. The published route is not touched.
+- Why three days and not two: Reine to Harstad is 299 minutes without stops and without the works. Now the longest day is about 3 hours. The price is one night less in Reine, and the `text` says it.
+- Day 5 must leave Å by 14:30: with the tunnel works Svolvær is reached about 18:15 at the worst, and on 30 September the sun sets at about 18:20.
+- **For the app chat, no hurry:** it is the first variant with the same airport as the route. In "Altro aeroporto?" both buttons have the same bold title ("Arrivo e rientro: Harstad/Narvik (Evenes)"); only the small text tells them apart (seen at 390 x 844).
+- `no-lofoten-dieci` could have the same variant: not done, only its `plan_b` says it.

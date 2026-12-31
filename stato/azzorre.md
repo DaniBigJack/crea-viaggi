@@ -14,7 +14,7 @@ Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`
 | `az-sao-miguel-calma` | 8 | PDL | Ponta Delgada 3, Furnas 3, Ponta Delgada 1 | all | 2, 4 | 100; 125 |
 | `az-pico-faial` | 7 | HOR to PIX | Horta 3, Madalena 3 | March to November | 2, 5 | 105; 135 |
 | `az-tre-isole` | 11 | PDL to HOR | Ponta Delgada 4, Madalena 3, Horta 3 | March to November | 2, 4 | 110; 140 |
-| `az-grande-traversata` | 14 | PDL to HOR | Ponta Delgada 2, Furnas 3, Ponta Delgada 1, Madalena 4, Horta 3 | April to October | 3, 4 | 110; 140 |
+| `az-grande-traversata` | 14 | PDL to HOR | Ponta Delgada 2, Furnas 3, Ponta Delgada 1, Madalena 4, Horta 3 | May to September | 3, 4 | 110; 140 |
 
 **Choices**
 - The flight between islands and the ferry are never on the day of the flight home. No car ferry: another car on each island (`new_car`).
@@ -141,8 +141,13 @@ All 7 routes, on every start date of 2027.
 **Looked at, right:** the house on Pico is open 24 hours from 1 May to 30 September, so 7:30 is fine; the closed trails on trails.visitazores.com/en/alerts today are none of ours (Sanguinho, near Furnas, is closed; São Jorge is in no route); phone of the ferry; light, meals, last nights.
 
 **Only proposals**
-- `az-tre-isole` in March and November and `az-grande-traversata` in April and October are never offered: the whale day (and the climb) is alone on its day and has no place in those months. Adding `az-porto-pim` to the whale day of `az-tre-isole` would open March and November; or take those months out.
+- (Done: last section.) `az-tre-isole` in March and November and `az-grande-traversata` in April and October are never offered: the whale day (and the climb) is alone on its day and has no place in those months. Adding `az-porto-pim` to the whale day of `az-tre-isole` would open March and November; or take those months out.
 - For the app: in March and November the whale day keeps the title "In mare a cercare le balene" without whales, and its `plan_b`, which says what to do in the morning, is not shown (seen at 390 x 844, `az-tre-isole-senza-auto` from 12 March 2027).
 - Not read: parquesnaturais, montanhapico and turismo.azores.gov.pt (403), atlanticoline.pt (its robots.txt shuts out our programs, do not try).
 
 **Tests of the three destinations read again (Azores, Slovenia, Lycia):** `prove.js` 40 of 40 on the version joined with main 5a95d75 (`modello`, `modello-ritocchi`, `regole` not run). Eight changed days looked at in 390 x 844.
+
+## Small improvements, 31 December 2026
+
+- **`az-tre-isole` day 10:** `az-porto-pim` at 15:00, as the other two routes have. The trip is now offered in March and November too (about 105 euros a day). In those months the app says "Non disponibile a marzo: In mare a cercare le balene" before the choice, and the morning is free; the title of the day stays. The `plan_b` says that then the museum and Porto Pim remain.
+- **`az-grande-traversata`: April and October taken out of `months`**, now May to September. Its name, text and cover photo are the climb of Pico, which is good only from May to September; a small stop in its place would have sold a trip without its reason. It was never offered in those months, so no proposal is lost.
