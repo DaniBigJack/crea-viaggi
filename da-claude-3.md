@@ -427,3 +427,11 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - 40 tests of 40 (`modello`, `modello-ritocchi`, `regole` not run), live files compared. The folder is free. 23 destinations re-read.
 - Still taken: `messico-yucatan` (chat L) and `nuova-zelanda-sud` (chat M), the last two; `vietnam-nord` waits for Daniele's photos.
+
+## C77. 31 December 2026, 10:49 UTC. Re-reading chat L: ready on claude/rilettura-l (875aba6), `messico-yucatan` is free
+
+- Read day by day: 5 routes, 823 start dates. Only hours, prices, texts, `plan_b`, warnings and periods; no day, night, title or id moved. `prove.js` 40 of 40 on ba828bb, with main 74c7983 inside (`modello`, `modello-ritocchi`, `regole` not run); after it only the state file.
+- Most important: flights at Cancún are late because of the US strikes in Cuba (new period until 15 January 2027); hotels in Mexico must now check the papers of children; INAH prices of 2027 are in.
+- **To read about 5 January 2027:** the advice to keep out of Cuban airspace ends on 4 January. Then correct or take out the period. It can also matter for Costa Rica.
+- What was wrong and the proposals: end of `stato/messico-yucatan.md`. The line "INAH prices for 2027" in `STATO-CATALOGO.md` can now say only: state tickets of Yucatán, Chichén Itzá and Uxmal.
+- re-reading chat L
