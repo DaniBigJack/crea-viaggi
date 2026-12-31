@@ -46,7 +46,7 @@
    "weather": false,
    "cost_eur": 10.8,
    "cost_note": "Fino a 1.000 som il posto sul pullman grande nel 2026; altri lo trovano a 750.",
-   "text": "Il pullman grande GoBus parte dal centro verso le 10 e arriva verso le 17, sempre con la luce: si compra con l'app, qualche giorno prima. Si passa lungo tutta la riva nord del lago Issyk-Kul: per vedere l'acqua, ci si siede a destra. In mancanza c'è il taxi diviso con altri, 1.200-1.500 som a testa.",
+   "text": "Il pullman grande GoBus da Bishkek parte verso le 10 e arriva verso le 17, sempre con la luce. L'ora del ritorno da Karakol si legge nell'app, dove si compra il posto qualche giorno prima. Si passa lungo tutta la riva nord del lago Issyk-Kul: per vedere l'acqua ci si siede a destra all'andata, a sinistra al ritorno. In mancanza c'è il taxi diviso con altri, 1.200-1.500 som a testa.",
    "book_ahead": true,
    "warning": "Mai di notte: le strade sono buie e gli incidenti tanti. I minibus dalla stazione nuova costano meno, ma il governo britannico consiglia di evitarli. Ora e fermata si ricontrollano il giorno prima, anche per il ritorno.",
    "sources": [
@@ -151,7 +151,7 @@
    "weather": true,
    "cost_eur": 28,
    "cost_note": "5.200 som il fuoristrada con l'autista, divisi per due. Non è chiaro se il prezzo vale per una tratta o due: contiamo il più caro, una tratta. In quattro costa la metà.",
-   "text": "Non ci sono bus. Il fuoristrada si prenota all'ufficio del turismo di comunità di Kochkor (CBT, +996 776 467565), insieme alle notti nella yurta. Si sale a zig zag fino al passo Kalmak-Ashuu, 3.447 metri: lassù ci si ferma cinque minuti per le foto, poi si scende verso il lago.",
+   "text": "Non ci sono bus. Il fuoristrada si prenota all'ufficio del turismo di comunità di Kochkor (CBT, +996 776 467565), insieme alle notti nella yurta. La strada bianca passa a zig zag dal passo Kalmak-Ashuu, a 3.447 metri: lassù ci si ferma cinque minuti per le foto.",
    "book_ahead": true,
    "closed_dates": [
     "06-01/06-14",

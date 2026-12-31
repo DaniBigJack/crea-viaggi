@@ -18,6 +18,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | Georgia | `georgia` | 20 | 7 | 3 (3) |
 | Giappone, Kyoto e Kansai | `giappone-kansai` | 32 | 11 | 4 (4) |
 | Islanda | `islanda` | 57 | 37 | 8 (3) |
+| Kirghizistan | `kirghizistan` | 18 | 4 | 4 (4) |
 | Lapponia finlandese | `lapponia-finlandese` | 12 | 19 | 4 (4) |
 | Marocco del sud | `marocco-sud` | 35 | 9 | 7 (2) |
 | Messico: Yucatán | `messico-yucatan` | 34 | 14 | 5 (1) |
@@ -82,6 +83,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 
 | What | When |
 |---|---|
+| Kirghizistan: coach hours, park tickets, 4x4 price, road to Song-Kul, both advice pages | May 2027 |
 | **News in the app that expires.** Mexico: flights near Cuba (EASA bulletin until 4 January) | 5 January 2027 |
 | Tenerife: bus strike called from 15 January, is TITSA in it? | 10 January 2027 |
 | Nepal: date of the local elections. Sri Lanka: Ella train, "Piogge forti" (ends 31 January). New Zealand: fires near Christchurch (ends 31 January), night works on the Milford road | mid January 2027 |

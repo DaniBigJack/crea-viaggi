@@ -295,7 +295,7 @@
      "stops": [
       {
        "link": "kg-bus-karakol",
-       "at": "09:30",
+       "at": "10:00",
        "back": true
       }
      ],
@@ -749,7 +749,7 @@
        "back": true
       }
      ],
-     "plan_b": "Con un volo la sera resta la mattina per la piazza Ala-Too e il bazar di Osh. Se il volo è all'alba si chiede il taxi all'albergo la sera prima."
+     "plan_b": "Non c'è un giorno di scorta: conviene un biglietto che si può cambiare, o una notte in più a Bishkek. Con un volo la sera resta la mattina per la piazza Ala-Too e il bazar di Osh. Se il volo è all'alba si chiede il taxi all'albergo la sera prima."
     }
    ]
   }
