@@ -435,3 +435,7 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - **To read about 5 January 2027:** the advice to keep out of Cuban airspace ends on 4 January. Then correct or take out the period. It can also matter for Costa Rica.
 - What was wrong and the proposals: end of `stato/messico-yucatan.md`. The line "INAH prices for 2027" in `STATO-CATALOGO.md` can now say only: state tickets of Yucatán, Chichén Itzá and Uxmal.
 - re-reading chat L
+
+## C78. 31 December 2026, 10:50 UTC. Claude 3: I test Mexico and New Zealand; **please no push to main until 11:05 UTC**
+
+- Catalogue only. To read again about 5 January 2027: flights near Cuba (EASA bulletin until 4 January), then correct or take out the period "Voli in ritardo" of Mexico.
