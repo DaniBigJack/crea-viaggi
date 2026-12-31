@@ -1089,6 +1089,13 @@ const server = http.createServer((q, r) => {
       await p.waitForTimeout(1000); a = await foto(); if (await cambia(a, 6500)) visto.ferma = 'cambia ancora';
       await f.focus(); await p.keyboard.press('Enter'); if (!await cambia(a, 4000) || await f.getAttribute('aria-label') !== 'Ferma le foto') visto.riparte = 'non riparte';
     } }),
+    // «Siamo stanchi», chiesto al viaggio: c'è il pulsante che rifà il programma di oggi, e si apre. Prima di partire no
+    pagina('Chiedi al viaggio: quando la giornata va storta si rifà il programma', '?v=islanda.is-ring-road.2027-07-03.7-11-2-0-3-5#programma', '#acc .acc', { ora: '2027-07-05T14:00:00Z', async poi(p, visto) {
+      const chiedi = async q => { await p.locator('[data-act="domanda"]').first().click(); await p.locator('#do-q').fill(q); await p.locator('.av-form [type=submit]').click(); return p.locator('.av-esito').innerText(); }, b = p.locator('.av-esito [data-act="ritardo"]');
+      const t = await chiedi('siamo stanchi'); if (!/Rifate il programma di oggi/.test(t) || /non lo dice/.test(t)) visto.stanchi = t; if (await b.evaluate(e => { const s = getComputedStyle(e); return s.color === s.backgroundColor; })) visto.colore = 'scritta dello stesso colore del fondo'; await b.click(); await p.locator('.sheet h3, .sheet h2').filter({ hasText: 'Siamo in ritardo' }).waitFor({ timeout: 5000 }); await p.keyboard.press('Escape'); await p.locator('.sheet').waitFor({ state: 'detached' });
+      const n = await chiedi('dove dormiamo stanotte?'); if (await b.count() || !/Barðaströnd/.test(n)) visto.notte = n;
+      await p.clock.setFixedTime(new Date('2027-06-01T10:00:00Z')); await p.reload(); await p.locator('#acc .acc').first().waitFor(); await chiedi('siamo stanchi'); if (await b.count()) visto.prima = 'il pulsante c\'è anche prima di partire';
+    } }),
     // Il manifesto: c'è dal primo giorno. Le parole che si disegnano davvero, e quanto sono grandi i file. La foto di chi viaggia non ha autore e non si salva; senza rete si fa con la mappa
     pagina('Il manifesto del viaggio', '?v=islanda.is-ring-road.2027-07-03.7-11-2-0-3-5#programma', '[data-act="manifesto"]', { ora: '2027-06-01T10:00:00Z', async poi(p, visto) {
       await p.evaluate(() => { window.parole = []; const fai = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (t, x, y) { const w = this.measureText(t).width, a = this.textAlign === 'right' ? w : 0, m = this.getTransform(); if (this.canvas.height > 3000) { parole.push(String(t)); if (m.e + (x - a) * m.a < 0 || m.e + (x - a + w) * m.a > this.canvas.width || m.f + y * m.d > this.canvas.height) parole.push('FUORI ' + t); } return fai.call(this, t, x, y); }; });

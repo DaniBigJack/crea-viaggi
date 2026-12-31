@@ -399,6 +399,10 @@
     return fatto(false, L.length ? L.slice(0, 1).map(tutto) : temi.length || primo && copre(R, paroleDi([primo.base])) >= .5 ? buoni.slice(0, 2).map(x => x.base) : P ? P.R : [], temi[0]?.detto, propria && L[0].x.s.n);
   }
   const spia = (T, testo, ctx = {}) => { const I = indice(T), Q = leggi(T, I, testo, ctx); return { temi: Q.temi.map(t => t.k), trovate: Q.trovate, manca: Q.manca, L: luoghi(T, I, Q, ctx).map(r => [r.x.s.n, r.p, r.propria]) }; };
-  const api = { chiedi, spia };
+  // La giornata di oggi va storta, o avanza del tempo: più di una riga serve il pulsante che rifà il programma. Se parla di un altro giorno, del volo, di un «se», no
+  const RITARDO = [/\b(siamo|sono|arriviamo|arrivo) (gia |un po |molto |tanto |troppo |davvero )*(in ritardo|indietro|stanch|sfinit|distrutt|cott[ie])/, /\bsvegliat\w tardi/, /\b(pers[oa]|perdiamo) (il |lo |la |l )?(tren|bus|pullman|autobus|traghett|battell|cors|aliscaf|coincidenz|metro|tram)/, /\b(cosa|quale|quali|tapp[ae]|qualcosa) (oggi )?(si puo |posso |possiamo |potremmo |dobbiamo |conviene |ci conviene )?(saltare|saltiamo|togliere|togliamo|tagliare|tagliamo|lasciar perdere)\b/, /\bnon (ce la facciamo|facciamo in tempo|facciamo piu in tempo|ci sta tutto|riusciamo a fare tutto)\b/];
+  const TEMPO = [/\b(abbiamo|ci avanza|ci resta|avanza) (un po di |del |ancora |un ora |due ore |mezz ora )*(tempo |ore )?(liber[oai]|in piu|d avanzo)\b/, /\b(ci avanza|avanza) (un po di |del )?tempo\b/, /\bsiamo (gia |un po |molto )*in anticipo\b/, /\bfinito (prima|presto|in anticipo)\b/];
+  const fare = testo => { const q = piatto(testo); return /\b(domani|dopodomani|ieri|vol[oi]|aereo|se|quando)\b/.test(q) ? '' : RITARDO.some(r => r.test(q)) ? 'ritardo' : TEMPO.some(r => r.test(q)) ? 'tempo' : ''; };
+  const api = { chiedi, spia, fare };
   if (typeof module === 'object') module.exports = api; else root.Domande = api;
 })(this);
