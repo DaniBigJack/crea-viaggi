@@ -274,9 +274,9 @@ header .logo{width:34px;height:34px;border-radius:50%;flex:none;box-shadow:0 0 0
 .pagina{scroll-margin-top:calc(env(safe-area-inset-top) + 118px)}.pagina h3{margin:22px 0 8px;font-size:1.125rem;font-weight:800}.pagina h3 small{margin-left:4px;font:.875rem "Open Sans",sans-serif;color:var(--mute)}
 .album .passati{margin:36px 0 -6px}
 .pagina .foto{display:grid;gap:4px;margin:0 -16px;grid-template-columns:minmax(0,1fr)}
-.sc{position:relative;overflow:hidden;background:var(--fjord);color:#fff;scroll-margin:calc(env(safe-area-inset-top) + 160px) 0 100px}
-.scimg{aspect-ratio:3/2}.scimg img{width:100%;height:100%;object-fit:cover;display:block}
-.sc h4{position:absolute;left:0;right:0;bottom:0;padding:44px 14px 10px;background:linear-gradient(transparent,rgba(6,18,26,.62) 44px,rgba(6,18,26,.8));margin:0;font:700 1.625rem/1 Caveat,cursive;pointer-events:none}
+.sc{position:relative;isolation:isolate;display:grid;grid-template:minmax(100%,auto)/minmax(0,1fr);overflow:hidden;background:var(--fjord);color:#fff;scroll-margin:calc(env(safe-area-inset-top) + 160px) 0 100px}
+.scimg{aspect-ratio:3/2}.scimg img{position:absolute;z-index:-1;inset:0;width:100%;height:100%;object-fit:cover}   /* la foto riempie il riquadro anche quando il nome, con il testo grande, lo fa crescere. Sta sotto a tutto: se no copre il contorno della tastiera */
+.sc>.scimg,.sc>h4{grid-area:1/1}.sc h4{position:relative;align-self:end;padding:44px 14px 10px;background:linear-gradient(transparent,rgba(6,18,26,.62) 44px,rgba(6,18,26,.8));margin:0;font:700 1.625rem/1 Caveat,cursive;pointer-events:none}
 .sc h4 button{pointer-events:auto;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;overflow-wrap:anywhere}
 .sc h4 button::after{content:"";position:absolute;inset:-100vh 0 0}   /* si tocca tutta la foto */
 .sc:has(:focus-visible){outline:3px solid var(--or);outline-offset:-3px;z-index:1}.sc button:focus-visible{outline:0}
@@ -483,6 +483,7 @@ body:is(.domanda,.anteprima) header{position:absolute;left:0;right:0;background:
 /* La strada del viaggio che si vede nella foto (scena.js): si disegna quando la foto cambia */
 .traccia{position:absolute;right:18px;top:calc(env(safe-area-inset-top) + 108px)}.traccia .strada{width:112px;height:75px;color:#fff;--via:#ff9a63;filter:drop-shadow(0 1px 3px rgba(8,22,32,.9))}.traccia .strada .inizio{fill:#123}.traccia .strada .svela{stroke:#fff;stroke-width:12;stroke-dasharray:1;animation:traccia 1.8s .5s ease-in-out backwards}.traccia .strada circle{animation:sfuma .6s .2s backwards}
 @media(max-width:359px){.traccia{display:none}}
+@media(min-width:400px) and (max-width:599px){.testa h2{max-width:calc(100% - 120px)}}   /* qui il titolo starebbe in una riga sola, sotto la strada: va a capo prima, come sui telefoni più stretti */
 @keyframes traccia{from{stroke-dashoffset:1}}
 .dove svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2}
 .foglio{position:relative;background:var(--bg);border-radius:26px 26px 0 0;margin-top:-26px;padding:20px 16px calc(14px + env(safe-area-inset-bottom))}
@@ -729,3 +730,13 @@ div.posti{display:flex;flex-wrap:wrap;gap:8px}.tessera{flex:1 1 136px;min-width:
   .viaggio main{padding-bottom:56px}.viaggio .toast,.viaggio .upd{bottom:24px}
 }
 @media(min-width:1100px) and (hover:hover){.viaggio nav.tabs a:hover:not([aria-current]){background:rgba(255,255,255,.09)}}
+
+/* Testo grande su un telefono stretto: qui, in fondo, vince sulle misure scritte sopra. Le foto delle schede crescono con il titolo, e il nome del luogo sulla prima foto sta in una riga */
+@media(max-width:17em){
+  .corta .pfoto{display:flex;align-items:flex-end;height:auto;min-height:12.5rem;padding:60px 0 14px}.corta .pfoto>img{position:absolute;inset:0}.corta .ptx{position:relative;left:auto;right:auto;bottom:auto;min-width:0;margin:0 16px;overflow-wrap:anywhere}
+  .testa .dove{left:16px;max-width:calc(100% - 32px);width:max-content;margin-left:auto;font-size:4vw}.dove svg{flex:none}.dove span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .filtri summary span{flex:1 0 100%;order:1}.pday{overflow-wrap:anywhere}
+  #cm-q{max-width:none;width:100%}.chips.wrap button{max-width:100%}
+}
+/* Prima che la pagina sia pronta si vede solo «Caricamento…»: il resto è vuoto, e quando prende il suo posto non conta come un salto */
+main:has(>#crea:not([hidden]):empty),main:has(>#crea[hidden]~.on>p.empty:only-child){visibility:hidden}main p.empty{visibility:visible}
