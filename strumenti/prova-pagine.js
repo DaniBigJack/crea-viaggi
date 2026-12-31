@@ -1162,9 +1162,10 @@ const server = http.createServer((q, r) => {
       }
     })),
     // In viaggio si tocca camminando e di fretta: SOS, "Naviga" e "Segna come visto" prendono il dito su almeno 44 punti
-    pagina('I pulsanti si toccano bene', '?v=' + VIAGGI[0].id + '#programma', '.sosbtn', { async poi(p, visto) {
+    // «Segna come visto» c'è solo dal primo giorno del viaggio: si guarda in viaggio
+    pagina('I pulsanti si toccano bene', '?v=' + VIAGGI[0].id + '#programma', '.sosbtn', { ora: VIAGGI[0].id.split('.')[2] + 'T10:00:00Z', async poi(p, visto) {
       await p.locator('#acc .acc > button').nth(1).click(); await p.locator('.stops .nav').first().scrollIntoViewIfNeeded();
-      const stretti = await p.evaluate(() => ['header .casa', '.temabtn', '.sosbtn', '.stops .nav', '.stampbtn', 'nav.tabs a'].filter(q => { const e = document.querySelector(q), r = e.getBoundingClientRect(), y = r.top + r.height / 2; return [y - 21, y + 21].some(v => !e.contains(document.elementFromPoint(r.left + r.width / 2, v))); }));
+      const stretti = await p.evaluate(() => ['header .casa', '.temabtn', '.sosbtn', '.stops .nav', '.stampbtn', '.acts .letto', 'nav.tabs a'].filter(q => { const e = document.querySelector(q); if (e.closest('.stops')) e.scrollIntoView({ block: 'center', behavior: 'instant' }); const r = e.getBoundingClientRect(), y = r.top + r.height / 2; return [y - 21, y + 21].some(v => !e.contains(document.elementFromPoint(r.left + r.width / 2, v))); }));
       if (stretti.length) visto.stretti = stretti;
     } }),
     // Un giorno di autobus: la corsa di adesso dice già in Oggi quale, da dove e che cosa fare se si perde, e "Naviga" chiede i mezzi pubblici. Il primo viaggio del catalogo che ha un giorno così
