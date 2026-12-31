@@ -116,3 +116,21 @@ The last 10 days have a `plan_b` for rain and thunder. Nothing about hours, stop
 | Ramkhamhaeng National Museum, Sukhothai | that it exists (virtualmuseum.finearts.go.th/ramkhamhaeng). Hours not found: the plan says to ask |
 
 Nothing indoors named on Koh Lanta: none looked for.
+
+## Read again as a traveller, 31 December 2026
+
+All 9 routes, day by day, with the hours the app shows, on every start date it offers. Order of days, nights, titles and ids are the same.
+
+**Corrected**
+- **Rain on the other coast.** Ao Nang and Ko Lanta are in their dry season from December, but the train goes to Surat Thani, on the Gulf side, where it still rains hard in December and in some years in January. Trains of the south stopped in January 2017 (en.wikipedia.org, 2016-17 floods: Surat Thani became the last station) and in November and December 2025 (nationthailand.com 40059064, further south). Heavy rain warnings on 19 and 30 November 2026 (nationthailand.com 40073694 and 40074110). Now a line in "Buono a sapersi" (December and January, only trips with Ao Nang) and in the `plan_b` of the night train in both Andaman routes.
+- **Loy Krathong 2027** (12 to 15 November, only for who sleeps in Sukhothai or Chiang Mai): new period. The night is 13 November on two pages, 14 on others. The ten evenings of Sukhothai had no 2027 dates yet.
+- **March.** Four routes start the ruins of Ayutthaya at 15:00, with about 35 degrees: the `plan_b` says to start near 16:00.
+- **Grand Palace closed:** the `plan_b` was missing in both Andaman routes; in "Bangkok e Ayutthaya" it sent people to "another day in Bangkok" that the trip does not have: now it is the last morning.
+- **Slow train back from Hua Hin:** 14:56, and 15:12 from 15 March 2027 (seat61.com, read today). Before, the text said only to ask, and one route did not name it.
+- Golden Triangle: viaggiaresicuri.it asks for the greatest caution there. Said to who goes to Chiang Rai; no route goes further north.
+
+**Looked at and right:** both timetables of seat61.com for Kanchanaburi, Nam Tok, Hua Hin, Surat Thani, Ayutthaya, Phitsanulok and Chiang Mai against the hours of the routes; vans and boats against the light; smoke (no night in the north after January); closing hours of the temples; the museum of Ayutthaya on Monday; advised-against areas (viaggiaresicuri.it, still the page of 22 September 2026). No place of the routes is a national park that closes for months.
+
+**Only proposals**
+- "Bangkok e Ayutthaya" and "Bangkok e il fiume Kwai" have no real second chance for the Grand Palace if they fall on 1 to 5 February 2027. If the closure is announced (none found on 31 December), put `closed_dates` on `th-grande-palazzo`.
+- From mid November to January the two Andaman routes could offer Hua Hin as a written variant for when the southern line is cut.
