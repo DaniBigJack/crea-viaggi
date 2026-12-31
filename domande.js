@@ -100,7 +100,7 @@
       tappe.push({ i, j, s, nome, corpo: unici(corpo), corsa: s.c === 'passaggio', volo: s.c === 'volo' });
     }));
     (T.sapere || []).forEach(x => ang(x, 'Da sapere', 'p', 'Buono a sapersi'));
-    (T.ingresso || []).forEach(([a, b]) => ang(b, 'Documenti', 'd', a));
+    (T.ingresso || []).forEach(([a, b]) => ang(b, a === 'Sicurezza' ? a : 'Documenti', 'd', a));
     (T.guida || []).forEach(x => ang(x, 'Guidare', 'g', `Guidare in ${T.paese}`));
     (T.feste || []).forEach(f => ang(`${f.nome}, ${f.quando}. ${f.testo || ''}`, 'Da sapere', 'p', f.nome));
     (T.valigia || []).forEach(v => paese.push({ t: v[1] + (v[2] ? `: ${v[2]}` : '') + '.', sez: 'Valigia', dove: 'v', titolo: 'In valigia' }));

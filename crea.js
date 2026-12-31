@@ -514,7 +514,7 @@ function toccaCuore(b) {
 }
 // Chi cambia mese o aeroporto a un viaggio già messo da parte ritrova quello che ha scelto per ultimo
 const segui = () => { if (prova && S.mio(prova.id)) S.metti(codiceOra(), prova.route.name); };
-const daParteHTML = () => { const n = S.lista().length, v = S.voti().length; return n || v ? `<p class="mete parte"><b>Messi da parte</b> <a class="btn sec" href="#da-parte">${[n && viaggi(n), v && (v === 1 ? '1 risposta' : v + ' risposte')].filter(Boolean).join(', ')}</a></p>` : ''; };
+const daParteHTML = () => { const n = S.lista().length, v = S.voti().length; return n || v ? `<p class="mete"><b>Messi da parte</b> <a class="btn sec" href="#da-parte">${[n && viaggi(n), v && (v === 1 ? '1 risposta' : v + ' risposte')].filter(Boolean).join(', ')}</a></p>` : ''; };
 
 // Un codice con quello che serve per mostrarlo. Il sommario non ha gli altri aeroporti: per quelli si legge la destinazione intera, e se non arriva vale il viaggio com'è scritto. null = nel catalogo non c'è più. perso: aveva dei giorni cambiati, che non reggono più
 async function voce(c) {

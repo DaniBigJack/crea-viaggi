@@ -78,7 +78,7 @@ nav.tabs a[aria-current=page] svg{background:light-dark(#fde7da,#3a2416)}
 .todo li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
 .todo input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--or);flex:none}
 .todo b{display:block}.todo small{color:var(--mute);font-size:14px}
-.gruppo{margin:26px 0 4px}h2+.gruppo{margin-top:12px}.gruppo+p{margin:0 0 4px}.btn.promemoria{margin-top:16px}.btn.manda{margin-top:14px}
+.gruppo{margin:26px 0 4px}h2+.gruppo{margin-top:12px}.gruppo+p{margin:0 0 4px}.btn.manda{margin-top:14px}
 .todo li.done b{text-decoration:line-through;color:var(--mute)}
 /* Quando e dove è stato letto (fonti.js): piano, sotto la cosa di cui parla */
 .todo li:has(.fonte,.voci){flex-wrap:wrap}.todo li:has(.fonte,.voci) label{flex:1;min-width:0}.todo .fonte,.todo .voci{flex-basis:100%;margin:-12px 0 0 36px;font-size:14px;color:var(--mute)}
@@ -200,6 +200,12 @@ nav.tabs a[aria-current=page] svg{background:light-dark(#fde7da,#3a2416)}
 .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;font-weight:600;font-size:15px;max-width:90vw;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 
 /* ——— info ——— */
+/* Le parti che si aprono sono righe, non schede: quelle chiuse stanno in poco e si leggono come un indice */
+.parte{border-bottom:1px solid var(--line)}.parte summary{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 0;cursor:pointer;list-style:none}.parte summary::-webkit-details-marker{display:none}.parte summary>span{flex:1}
+.parte h2{margin:0;font-size:18px}.parte summary small{display:block;margin-top:3px;font-size:14px;color:var(--mute)}.parte[open] h2{font-size:22px}.parte[open]>summary small{display:none}
+.parte>summary::after{content:"";flex:none;width:9px;height:9px;margin:0 5px 4px 0;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}.parte[open]>summary::after{transform:translateY(4px) rotate(225deg)}
+.parte .dentro{padding-bottom:20px}.parte .dentro>h3{margin:22px 0 10px;font-size:18px}.parte .dentro>:first-child{margin-top:0}.parte .gruppo{font-size:17px}.invia{margin-top:16px}.parte .dormire{margin:12px 0}.dormire .rbody{padding-top:0}
+#pratiche{margin:14px 0 0}.avviso{margin:0}#v-info .parte:is(.box+*,.tips+*,.numeri+*,.avviso+*,.credit+*,.road+*){margin-top:22px;border-top:1px solid var(--line)}.numeri .box{padding:10px 14px}.numeri .sos{line-height:38px}.numeri .box>b{font-size:14px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;overflow-wrap:break-word}
 .box{background:var(--card);border-radius:18px;padding:14px}
 .box b{font-family:Montserrat,sans-serif}
@@ -262,19 +268,29 @@ header .logo{width:34px;height:34px;border-radius:50%;flex:none;box-shadow:0 0 0
 
 /* ——— v0.3.1: Scopri, foto vere dei luoghi ——— */
 /* Le file di pulsanti che restano in alto mentre si scorre: i giorni in Scopri, le parti di Info */
-.fissi{position:sticky;top:calc(env(safe-area-inset-top) + 57px);z-index:5;margin:0 -16px;padding:8px 16px;background:var(--bg)}.fissi [aria-current]{background:var(--fjord);border-color:var(--fjord);color:#fff}#v-info [data-s],.sc{scroll-margin-top:calc(env(safe-area-inset-top) + 118px)}#v-info [data-s]{scroll-margin-top:calc(env(safe-area-inset-top) + 134px)}
-.sc{scroll-margin-top:calc(env(safe-area-inset-top) + 118px)}.schead{margin:20px 0 6px}
-.schead .hand{color:var(--or2);font-size:26px}
-.schead h2{margin:0 0 6px;font-size:30px}
-.sc{margin:18px -16px 8px}
-.scimg{position:relative;max-height:78vh;aspect-ratio:4/5;overflow:hidden;background:var(--fjord)}
-.scimg img{width:100%;height:100%;object-fit:cover;display:block}
-.sctx{position:absolute;left:16px;right:16px;bottom:16px;z-index:1;color:#fff}
-.sctx small{font:700 13px Montserrat,sans-serif;color:#ffd2b8}
-.sctx h3{font-size:32px;margin:2px 0}
-.sctx .hand{font-size:24px;color:#e6eef3}
-.scb{padding:12px 16px 4px}
-.scb p{margin:0 0 10px}
+.fissi{position:sticky;top:calc(env(safe-area-inset-top) + 57px);z-index:5;margin:0 -16px;padding:8px 16px;background:var(--bg)}.fissi [aria-current]{background:var(--fjord);border-color:var(--fjord);color:#fff}#v-info [data-s]{scroll-margin-top:calc(env(safe-area-inset-top) + 134px)}
+/* Un album: le foto da un bordo all'altro, attaccate, e sopra solo il nome del luogo (scritto a mano, come nelle altre foto). Ogni foto si apre in un foglio */
+.schead{display:flex;align-items:flex-start;gap:12px;margin:20px 0 8px}.schead>div{flex:1}.schead h2{margin:0 0 6px;font-size:30px}.schead p{margin:0}
+.cerca svg{width:18px;height:18px;margin-left:-4px;fill:none;stroke:var(--or2);stroke-width:2.4;stroke-linecap:round}
+.pagina{scroll-margin-top:calc(env(safe-area-inset-top) + 118px)}.pagina h3{margin:22px 0 8px;font-size:18px;font-weight:800}.pagina h3 small{margin-left:4px;font:14px "Open Sans",sans-serif;color:var(--mute)}
+.album .passati{margin:36px 0 -6px}
+.pagina .foto{display:grid;gap:4px;margin:0 -16px;grid-template-columns:minmax(0,1fr)}
+.sc{position:relative;overflow:hidden;background:var(--fjord);color:#fff;scroll-margin:calc(env(safe-area-inset-top) + 160px) 0 100px}
+.scimg{aspect-ratio:3/2}.scimg img{width:100%;height:100%;object-fit:cover;display:block}
+.sc h4{position:absolute;left:0;right:0;bottom:0;padding:44px 14px 10px;background:linear-gradient(transparent,rgba(6,18,26,.62) 44px,rgba(6,18,26,.8));margin:0;font:700 26px/1 Caveat,cursive;pointer-events:none}
+.sc h4 button{pointer-events:auto;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.sc h4 button::after{content:"";position:absolute;inset:-100vh 0 0}   /* si tocca tutta la foto */
+.sc:has(:focus-visible){outline:3px solid var(--or);outline-offset:-3px;z-index:1}.sc button:focus-visible{outline:0}
+.tocco .sc:has(:focus-visible){outline:0}
+.cuoricino{position:absolute;right:10px;top:10px;display:grid;place-items:center;width:32px;height:32px;border-radius:16px;background:rgba(6,18,26,.62);pointer-events:none}.cuoricino svg{width:17px;height:17px}
+/* Quante foto ha il giorno decide la pagina: una larga, due di fianco (la più grande ora a sinistra, ora a destra), tre con la prima larga, quattro in quadrato */
+.n2 .foto,.n3 .foto,.n4 .foto,.n5 .foto{grid-template-columns:repeat(2,minmax(0,1fr))}.n2 .foto{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.n2:nth-of-type(even) .foto{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+.n2 .scimg{aspect-ratio:auto;height:240px}.n3 .scimg,.n4 .scimg,.n5 .scimg{aspect-ratio:1}.n3 .sc:first-child,.n5 .sc:first-child{grid-column:1/-1}.n3 .sc:first-child .scimg,.n5 .sc:first-child .scimg{aspect-ratio:3/2}
+.foto:has(.sc+.sc) .sc:not(:first-child) h4,.n2 h4,.n4 h4{font-size:23px}
+#crediti{margin-top:28px}.autori{list-style:none;margin:0;padding:0;font-size:14px}.autori li{padding:6px 0}.autori a{display:inline-block;padding:3px 0}
+/* Il foglio di un luogo */
+.luogo .bdy p{margin:0 0 12px}.luogo .lfoto{display:block;width:calc(100% + 32px);max-width:none;height:auto;max-height:56vh;object-fit:cover;margin:0 -16px;background:var(--fjord)}.luogo .lfoto+.credit{margin:6px 0 12px!important}.luogo .hd{margin:0 -16px;padding:10px 16px}.luogo .hd h3{font-size:22px}.lquando{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.lquando .tag{margin:0}.luogo .avv{padding:10px 14px;border-left:4px solid var(--risk);border-radius:4px 12px 12px 4px;background:var(--card)}.luogo .row{margin:16px 0 8px}
+.sfoglia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.sfoglia button{min-height:52px;padding:8px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-align:left;cursor:pointer;overflow-wrap:anywhere}.sfoglia .dopo{text-align:right}.sfoglia small,.sfoglia b{display:block}.sfoglia small{font-size:13px;color:var(--mute)}.sfoglia b{font:700 14px/1.3 Montserrat,sans-serif}
 .wish{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);font:700 14px Montserrat,sans-serif;cursor:pointer;color:var(--ink)}
 .wish[aria-pressed=true]{background:light-dark(#fdeae2,#3a1f14);border-color:var(--orb);color:light-dark(#9e3b0b,#f08a55)}
 .wish svg{width:18px;height:18px}
@@ -283,7 +299,7 @@ header .logo{width:34px;height:34px;border-radius:50%;flex:none;box-shadow:0 0 0
 .sthumb{float:right;width:76px;height:56px;border-radius:10px;overflow:hidden;margin:2px 0 6px 10px;display:block}
 .sthumb img{width:100%;height:100%;object-fit:cover;display:block}
 .stops li::after{z-index:0}
-@media(min-width:600px){.scimg{aspect-ratio:3/2}.sc{margin-left:0;margin-right:0}.scimg{border-radius:20px}}
+@media(min-width:600px){.pagina .foto{margin:0}.luogo .pn{max-width:720px}}
 .stops li{display:flow-root}
 /* ——— v0.4: Giochi ——— */
 .ghead{margin:20px 0 4px}.ghead .hand{color:var(--or2);font-size:26px}.ghead h2{margin:0 0 6px;font-size:30px}
@@ -419,9 +435,9 @@ header h1{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .vcover img{width:100%;height:100%;object-fit:cover;display:block}
 /* Le parole bianche si devono leggere anche sulla foto più chiara (4,5 a 1, provato con tutte le copertine): il velo scuro sta dietro
    al testo e cresce con lui, se il titolo è lungo o se i caratteri del telefono sono grandi. --su: quanto sale sopra il testo prima di sparire */
-.vtx,.pfoto .ptx,.sctx{isolation:isolate}
-.vtx::before,.pfoto .ptx::before,.sctx::before,.scritta::before{--su:110px;content:"";position:absolute;z-index:-1;left:-100vw;right:-100vw;bottom:-60px;top:calc(-1*var(--su));pointer-events:none;background:linear-gradient(0deg,rgba(8,22,32,.88),rgba(8,22,32,.7) 90px,rgba(8,22,32,var(--alto,.63)) calc(100% - var(--su)),rgba(8,22,32,0))}
-.sctx::before,.scritta:not(:has(.intro))::before{--alto:.68}   /* qui in cima c'è una riga piccola */
+.vtx,.pfoto .ptx{isolation:isolate}
+.vtx::before,.pfoto .ptx::before,.scritta::before{--su:110px;content:"";position:absolute;z-index:-1;left:-100vw;right:-100vw;bottom:-60px;top:calc(-1*var(--su));pointer-events:none;background:linear-gradient(0deg,rgba(8,22,32,.88),rgba(8,22,32,.7) 90px,rgba(8,22,32,var(--alto,.63)) calc(100% - var(--su)),rgba(8,22,32,0))}
+.scritta:not(:has(.intro))::before{--alto:.68}   /* qui in cima c'è una riga piccola */
 .scritta{position:relative}.scritta::before{left:-20px;right:-20px;bottom:-44px}
 .vtx{position:absolute;left:16px;right:16px;bottom:46px;z-index:1}
 .vtx .hand{font-size:26px;color:#ffd2b8;line-height:1}
@@ -558,7 +574,7 @@ body:is(.domanda,.anteprima) header{position:absolute;left:0;right:0;background:
 .anteprima .azioni{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.anteprima .azioni .btn{flex:1 0 auto;max-width:100%}@media(max-width:359px){.anteprima .azioni .btn{padding:0 12px;font-size:14px}}
 .presenta .lnk{min-height:44px;margin:-10px 0;text-align:left}
 /* Sul telefono è una colonna sola, e la mappa sta tra il titolo dei giorni e il primo giorno: la strada esce da lì. Sul computer le colonne sono due (in fondo) */
-.colonne.scegli{display:flex;flex-direction:column}.sinistra,.lato{display:contents}.dopo{order:2}.corsa{order:3}.gg{margin-bottom:0}.anteprima .hero.vmap{order:1;width:100%;max-width:420px;margin:12px auto 0}
+.colonne.scegli{display:flex;flex-direction:column}.sinistra,.lato{display:contents}.scegli .dopo{order:2}.corsa{order:3}.gg{margin-bottom:0}.anteprima .hero.vmap{order:1;width:100%;max-width:420px;margin:12px auto 0}
 .alta{border-radius:18px;background:#163c54}.vmap .alta svg{width:auto;height:480px;max-width:100%;border-radius:0;margin:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16px calc(100% - 16px),transparent);mask-image:linear-gradient(90deg,transparent,#000 16px calc(100% - 16px),transparent)}
 .stagione{margin-top:28px}.stagione h2{margin:0;scroll-margin-top:84px}.stagione .attenti li{padding-block:5px}
 .piega{scroll-margin-top:calc(env(safe-area-inset-top) + 74px)}.piega summary{min-height:60px}.piega summary b{font:700 16px Montserrat,sans-serif}.piega summary small{font-size:14px}.piega .cambia{margin:0;padding:0;background:none}.piega .rbody>p:first-child{margin-top:0}
@@ -694,7 +710,8 @@ div.posti{display:flex;flex-wrap:wrap;gap:8px}.tessera{flex:1 1 136px;min-width:
   .colonne.scegli{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:stretch}.sinistra{display:block}.lato{display:flex;flex-direction:column}.anteprima .hero.vmap{flex:none;width:auto;max-width:none;margin:-30px 0 0;z-index:2}.corsa{flex:1;display:flex;flex-direction:column;justify-content:flex-end}.fianco{position:sticky;bottom:0}.barra,.giorni>:first-child::before{display:none!important}
   #v-mappa.on{display:grid;grid-template:repeat(6,auto) 1fr/minmax(0,3fr) minmax(0,2fr);gap:0 32px}
   #v-mappa>*{grid-column:1}#v-mappa>.lato{grid-column:2;grid-row:3/8}#v-mappa .mapbox{margin:0;border-radius:20px;overflow:hidden}#v-mappa .gmap{height:min(74vh,720px)}
-  #v-scopri.on{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}#v-scopri>:not(.sc){grid-column:1/-1}
+  /* Le pagine dell'album due per riga, tutte alte uguali. L'ultima, se resta sola, prende tutta la riga */
+  .album{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}.album>:not(.pagina){grid-column:1/-1}.pagina .foto{height:360px}.pagina .scimg,.n3 .sc:first-child .scimg,.n5 .sc:first-child .scimg{height:100%;aspect-ratio:auto}.n3 .foto,.n4 .foto{grid-template-rows:repeat(2,minmax(0,1fr))}.n3 .foto{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.n3 .sc:first-child{grid-column:1;grid-row:1/3}.n5 .foto{height:auto}.n5 .scimg{height:220px}.album:not(:has(.passati)) .pagina:nth-of-type(odd):last-of-type{grid-column:1/-1}
 }
 
 /* Computer largo, dentro un viaggio: le sezioni stanno nella testata, e in basso non resta una barra lunga quanto lo schermo */
