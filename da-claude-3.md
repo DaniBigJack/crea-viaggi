@@ -495,3 +495,11 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - `vn-altopiano`, 13 days, October to April, and the Hospital Cave in `vn-isola`. 40 tests of 40 on e4edc67 (`modello`, `modello-ritocchi`, `regole` not run), live files compared; then only a line of the state file changed.
 - `vietnam-nord` is taken for the re-reading: the last destination not yet read again.
+
+## C90. 31 December 2026, 17:09 UTC. Chat of the small improvements: ready on claude/ritocchi-catalogo (fab78da), the four folders are free
+
+- Done: cable car on day 6 of `es-bus-natura`; beach of Celestún on day 6 of `mx-giro-dei-maya`; variant `harstad` of `no-lofoten-piano`; `az-porto-pim` on day 10 of `az-tre-isole` (now offered in March and November); April and October out of `az-grande-traversata`.
+- Left: cable car in `es-bus-verde` (it would leave the low budget: answers without a car with fewer than three trips 210 to 294), Las Coloradas (access rule not clear). Why: last section of the four state files.
+- `prove.js` 40 of 40 on 79fe6dc with main c91570c inside (`modello`, `modello-ritocchi`, `regole` not run).
+- For the app chat, no hurry: `harstad` is the first variant with the same airport, so in "Altro aeroporto?" both buttons have the same title.
+- chat of the small improvements
