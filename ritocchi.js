@@ -141,8 +141,8 @@
       const mostrati = new Set(viste.map(o => o.D.id)); x.mete = y.mete.filter(m => !mostrati.has(m.id) && !x.via.some(v => v.id === m.id)); x.fuori = y.fuori; x.dubbi = y.dubbi.map(pulito).filter(Boolean);
     }
     // «Più economico, anzi no, lasciamo così»: quello che viene prima di «anzi no» non vale più. «Più lungo, anzi più corto»: vale l'ultimo
-    { const m = [...t0.matchAll(/\b(?:anzi no|no,? anzi|come non detto|no,? aspett\w+|ripensandoci(?: no)?|anzi)\b/g)].pop();
-      if (m) { const [i] = pezzo(Math.max(0, m.index - 2)), dopo = t0.slice(m.index + m[0].length), resta = /^[ ,]*(?:va(?:nno)? bene|lasci\w+|niente|fa niente|ok|no\b|cosi|sono (?:ok|perfett)|tutto)/.test(dopo), forti = new Set(x.cambi.filter(c => c.da > m.index).map(c => c.k));
+    { const m = [...t0.matchAll(/\b(?:anzi no|no,? anzi|come non detto|no,? aspett\w+|(?:ripensandoci)(?: no)?|anzi)\b/g)].pop();
+      if (m) { const [i] = pezzo(Math.max(0, m.index - 2)), dopo = t0.slice(m.index + m[0].length), resta = /^[ ,]*(?:(?:va)(?:nno)? bene|lasci\w+|niente|fa niente|ok|no\b|cosi|sono (?:ok|perfett)|tutto)/.test(dopo), forti = new Set(x.cambi.filter(c => c.da > m.index).map(c => c.k));
         x.cambi = x.cambi.filter(c => c.da == null || c.da > m.index || !(forti.has(c.k) || (resta || m[0] !== 'anzi') && c.da >= i)); x.forse = x.forse.filter(c => !forti.has(c.k) && !resta); } }
     // Due cose contrarie sulla stessa domanda: si chiede. «Dieci giorni sono troppi, massimo una settimana» dice la stessa cosa due volte: vale il numero
     for (const c of [...x.cambi]) if ('a' in c && c.a !== r?.[c.k] && x.cambi.every(y => y.k !== c.k || 'a' in y || Math.sign(y.v) === Math.sign(c.a - r[c.k]))) x.cambi = x.cambi.filter(y => y.k !== c.k || 'a' in y);
