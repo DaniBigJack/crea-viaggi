@@ -477,6 +477,18 @@
   "checked_at": "2026-12-24"
  },
  "periods": [
+  { "name": "Voli in ritardo", "from": "2026-12-31", "to": "2027-01-15",
+   "text": "Per l'azione militare degli Stati Uniti a Cuba, fino al 4 gennaio si consiglia alle compagnie europee di non volare nel cielo di Cuba. Il 30 dicembre a Cancún c'erano 68 voli in ritardo. La situazione può cambiare: si chiede alla compagnia prima di partire, all'andata e al ritorno.",
+   "sources": ["https://www.air-journal.fr/en/2026-12-29-us-strikes-on-cuba-the-faa-has-banned-flights-over-the-island-whilst-easa-recommends-avoiding-the-area-until-4-january-5285972.html", "https://noticaribe.com.mx/2026/12/30/suspendidos-vuelos-a-la-habana-restricciones-aereas-por-conflicto-entre-eu-y-cuba-mantienen-demoras-y-cancelaciones-en-cancun/", "https://www.gov.uk/foreign-travel-advice/cuba"], "checked_at": "2026-12-31" },
+  { "name": "Pellegrini sulle strade", "from": "12-01", "to": "12-12",
+   "text": "Per la festa della Madonna di Guadalupe, il 12 dicembre, migliaia di persone vanno ai santuari di corsa o in bicicletta lungo le strade, anche con bambini. Chi guida rallenta, lascia spazio e non sorpassa i gruppi.",
+   "sources": ["https://elmomentoyucatan.mx/piden-precaucion-ante-paso-de-antorchistas-en-carreteras-de-yucatan/", "https://www.yucatan.com.mx/merida/2026/12/01/prevencion-antorchista-en-merida-recomendaciones-viales-para-fieles-y-automovilistas.html"], "checked_at": "2026-12-31" },
+  { "name": "Carnevale di Mérida", "from": "2027-02-03", "to": "2027-02-10", "bases": ["merida"],
+   "text": "La festa è a Xmatkuil, alla periferia della città: ingresso e parcheggio sono gratis, e ci sono autobus gratuiti da diversi punti di Mérida.",
+   "sources": ["https://www.poresto.com/yucatan/merida/2026/11/11/cecilia-patron-presenta-oceano-tematica-carnaval-merida.html"], "checked_at": "2026-12-31" },
+  { "name": "Equinozio a Chichén Itzá", "from": "2027-03-20", "to": "2027-03-21", "bases": ["valladolid"],
+   "text": "Moltissima gente va a Chichén Itzá per il serpente d'ombra del pomeriggio. Nel 2026, in uno di quei giorni, il sito apriva alle 9 invece che alle 8: qualche giorno prima si guarda l'avviso dell'INAH. Chi vuole calma va a Ek Balam.",
+   "sources": ["https://www.poresto.com/yucatan/2026/3/13/gobierno-de-mexico-y-de-yucatan-colaboraran-en-el-operativo-equinoccio-de-primavera-en-chichen-itza.html"], "checked_at": "2026-12-31" },
   { "name": "Natale e Capodanno", "from": "12-21", "to": "01-05",
    "text": "Le scuole messicane sono chiuse all'incirca in questi giorni, e sulla costa c'è molta gente. Si prenota molto prima.",
    "sources": ["https://www.gob.mx/sep/prensa/boletin-235-publica-sep-calendario-escolar-2026-2027-para-educacion-basica-y-normal?idiom=es"], "checked_at": "2026-12-25" },
@@ -485,6 +497,14 @@
    "sources": ["https://www.gob.mx/sep/prensa/boletin-235-publica-sep-calendario-escolar-2026-2027-para-educacion-basica-y-normal?idiom=es", "https://en.wikipedia.org/wiki/List_of_dates_for_Easter"], "checked_at": "2026-12-25" }
  ],
  "good_to_know": [
+  {
+   "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+   "text": "Con ragazzi sotto i 18 anni si porta l'atto di nascita con i nomi dei genitori, meglio plurilingue: dal 14 novembre 2026 alberghi e agenzie devono controllare la parentela, e senza documenti possono rifiutare la camera. Se manca un genitore serve anche il suo consenso con la firma autenticata. Prima di partire si chiede all'albergo che cosa vuole vedere."
+  },
+  {
+   "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+   "text": "Con piogge molto forti o un uragano vicino le rovine possono chiudere tutte insieme, anche per qualche giorno: l'avviso esce sul sito dell'INAH."
+  },
   {
    "months": [
     12,
@@ -686,9 +706,9 @@
  ],
  "entry": {
   "documents": "Serve il passaporto, valido ancora almeno sei mesi dall'arrivo. Il controllo può chiedere la prenotazione dell'alloggio, il volo d'uscita e i mezzi per il soggiorno: si tengono a portata di mano. Con uno scalo negli Stati Uniti serve l'ESTA, anche solo per il transito; con uno scalo in Canada si controlla se serve l'eTA. Le sigarette elettroniche e le ricariche non si possono portare.",
-  "visa": "Non serve per turismo fino a 180 giorni, ma i giorni li decide il controllo: si legge subito il timbro o il biglietto dei varchi elettronici e lo si conserva fino all'uscita. Il Quintana Roo chiede anche la tassa Visitax, circa 15-21 dollari a persona: spesso la raccoglie l'albergo, altrimenti si paga sul sito ufficiale. La ricevuta si tiene: può essere chiesta in aeroporto alla partenza.",
+  "visa": "Non serve per turismo fino a 180 giorni, ma i giorni li decide il controllo: si legge subito il timbro o il biglietto dei varchi elettronici e lo si conserva fino all'uscita. Il Quintana Roo chiede anche la tassa Visitax, circa 21 dollari a persona, bambini compresi: si paga prima di partire, solo in rete, sul sito ufficiale visitax.gob.mx. La ricevuta si tiene: può essere chiesta in aeroporto alla partenza.",
   "health": "Nessuna vaccinazione obbligatoria. Ci sono dengue in forte aumento, chikungunya e Zika: ci si protegge dalle zanzare. Non si beve l'acqua del rubinetto, si evitano ghiaccio e cibo di strada. Le cure private costano moltissimo: serve un'assicurazione con spese mediche e rimpatrio.",
-  "safety": "A Cancún, Playa del Carmen e Tulum sono frequenti i furti di soldi e documenti. Si usano solo taxi dell'aeroporto, dell'albergo o delle stazioni ufficiali. In auto si viaggia solo di giorno, sulle strade principali. In mare ci sono correnti forti e spiagge senza bagnini. In lagune e mangrovie vivono coccodrilli: si nuota solo dove è permesso e non si cammina sulla riva. L'uso di droga è reato.",
+  "safety": "A Cancún, Playa del Carmen e Tulum sono frequenti i furti di soldi e documenti: la Farnesina raccomanda di uscire il meno possibile dall'albergo. Solo taxi dell'aeroporto, dell'albergo o delle stazioni ufficiali. In auto solo di giorno, sulle strade principali. In mare ci sono correnti forti e spiagge senza bagnini. In lagune e mangrovie vivono coccodrilli: si nuota solo dove è permesso. L'uso di droga è reato.",
   "sources": [
    "https://www.viaggiaresicuri.it/schede_paese/pdf/MEX.pdf",
    "https://www.gov.uk/foreign-travel-advice/mexico/entry-requirements",
@@ -698,7 +718,7 @@
    "https://www.cbp.gov/travel/international-visitors/esta/frequently-asked-questions-about-visa-waiver-program-vwp-and-electronic-system-travel",
    "https://www.viaggiaresicuri.it/schede_paese/pdf/CAN.pdf"
   ],
-  "checked_at": "2026-12-24",
+  "checked_at": "2026-12-31",
   "border": true
  },
  "driving": {
