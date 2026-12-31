@@ -255,10 +255,10 @@
       "text": "D'estate di giorno ci sono 22-26 gradi e il mare arriva a 22-23. Auto e alloggi sono pochi per tutti: si prenotano presto."
     },
     {
-      "months": [8, 9],
+      "months": [3, 4, 8, 9],
       "blocks": ["az-lagoa-fogo"],
       "car": true,
-      "text": "Nel 2026, dal 1° agosto al 30 settembre, tra le 9 e le 20 la strada della Lagoa do Fogo era chiusa alle auto private e a noleggio, tra Caldeira Velha e Casa da Água: si saliva con la navetta, 8 € a testa. Per il 2027 si guardano le date prima di partire: è già annunciata anche per le vacanze scolastiche di Pasqua."
+      "text": "Nel 2026, dal 1° agosto al 30 settembre, tra le 9 e le 20 la strada della Lagoa do Fogo era chiusa alle auto private e a noleggio, tra Caldeira Velha e Casa da Água: si saliva con la navetta, 8 € a testa. Nel 2027 la navetta torna già nelle vacanze scolastiche di Pasqua, dalle 9 alle 18: le date si guardano prima di partire. L'auto si lascia gratis a Caldeira Velha o a Casa da Água."
     },
     {
       "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
