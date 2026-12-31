@@ -2,7 +2,17 @@
 
 Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`.
 
-## State now (29 December 2026, evening): two trips online, with Daniele's yes
+## The mountain trip and the Hospital Cave, 31 December 2026 (branch `claude/vietnam-altopiano`, waits for Daniele's yes)
+
+`vn-altopiano` (13 days, October to April, about 70 euros a day) is back with its rides and 10 places, and the photos are here. `vn-ospedale` is a place again: 10:00 on day 5 of `vn-isola`, with a `plan_b` for rain that keeps the cave and leaves the fort. 27 places, 4 drafts, 12 links, 3 routes, 27 photos: the validator says OK. No published route was taken away and no day was moved.
+
+- **Border permit (changed the text):** checked for real since June 2026. Official fee 10 dollars, 200-300,000 dong with the service; the office can take 5 working days (bekatravel.com quotes the ministry's portal, which does not open from here), other operators say 20 minutes. Counted: 300,000 dong in the first car ride. gov.uk and travel.gc.ca also say that border villages need a permit. Only operators' pages say since when.
+- **Safety:** viaggiaresicuri.it (same sheet, valid at 22 September 2026) advises against no part of the north: rain and landslides June to November, border areas closed where signs say so.
+- **Road QL4C:** 15 places with landslides of 2025 under repair in June 2026 (baotuyenquang.com.vn), works near the Quan Ba pass on 6 October 2026 (senstay.vn). **Nothing found on December 2026:** the text says works and longer times. Read again before every season.
+- **Prices read again:** car with driver 10.5-15.5 million dong for 4 days (highest counted), others from 2.3 million a day; van 320-450,000 dong; Lung Cu 40,000 from 1 January 2026; palace 30,000 (40,000 in one guide, counted); museum 30,000.
+- **Hours:** museum of Ha Giang Tuesday to Sunday 8-11 and 14-17 (one article, vntravellive.com); palace about 7:30-17; Lung Cu 8-17, 839 steps (the old text said 389). The famous photo rock at Ma Pi Leng is closed since 1 July 2026 (check-in-out.com).
+
+## State on `main` (29 December 2026, evening): two trips online, with Daniele's yes
 
 16 places, 15 drafts, 5 rides, 2 routes, 16 photos (Van Long came last, from CommonCatalog, looked at full size). The validator says OK.
 

@@ -1,6 +1,13 @@
 # Photos for northern Vietnam
 
-State on 29 December 2026: **16 of 27 are here** (`catalogo/vietnam-nord/img/`, credits in `foto.json`). 11 are missing: the Hospital Cave, and 10 for the mountain trip. The 7-day and 10-day trips are complete without them.
+State on 31 December 2026: **all 27 are here** (`catalogo/vietnam-nord/img/`, credits in `foto.json`).
+
+`upload.wikimedia.org` answered 429 to our program on 30 December. The last nine came on 31 December from Daniele's browser, with the one-button page (`strumenti/pagina-foto.py`).
+
+## The nine of 31 December, every one looked at
+
+- First choice: `ma-pi-leng`, `thon-tha`, `quan-ba`, `lung-tam`, `lung-cu` (the flag seen from below, in the fog: no other free one), `ospedale` (upload with a grey strip on the left, cut away), `dong-van` (the Sunday market: people, none close; the second choice has the author's name on it).
+- Second choice: `ha-giang` (the town and the river Lo, Idan Robbins, CC BY-SA 4.0; where the cannons of the first one stand was not confirmed) and `meo-vac` (Benjamin Smith, CC BY-SA 4.0; in the first one a woman looks into the camera from close by).
 
 ## The 16 that are here
 
@@ -11,30 +18,10 @@ State on 29 December 2026: **16 of 27 are here** (`catalogo/vietnam-nord/img/`, 
 `upload.wikimedia.org` refuses programs and was not asked again. These come from two open collections that publish pictures for programs (`strumenti/foto-aperte.py` explains how): Google Landmarks v2 and Open Images. Every one was looked at.
 - Author and licence read on the Commons page: hoan-kiem, quartiere-vecchio, tempio-letteratura, trang-an, tam-coc, hoa-lu, bich-dong, cat-co, parco-cat-ba, cattedrale, forte, tran-quoc.
 - Only from the Open Images list, because Flickr does not open from here: `marionette` (mattjkelley, "water puppets hanoi") and `lan-ha` (Maria Ly, "hawaii 5-0 wall, cat ba island": climbing sites put that wall in Lan Ha bay).
+- **Mountain trip, 30 December: 2 of 10 found, from Open Images** (Khánh Hmoong, CC BY 2.0; the licence comes from the list, the Flickr page was not opened; white scan border trimmed): `sung-la` ("A H'mong house in Lủng Cẩm, Hà Giang") and `palazzo-hmong`.
+- Mountain trip, looked at and refused: Ma Pi Leng by haithanh (885f0fd072dba71f: the author's name is written across it), Dong Van c93cf5c5d04868a0 (a person in front of a wall). Most Open Images copies of the other places are gone (404).
+- Sites that said no on 30 December: staticflickr.com (429; do not use), pexels.com (403, blocks programs), huggingface.co (429 after many files; limit 500 calls to its API in 5 minutes). The title search in CommonCatalog did 1,243 of 8,856 files, found nothing, and was refused again on 31 December: finished, do not start it again.
 - `trang-an`: the collection gives no title. It is the only public domain picture of that shape in the Commons category Tràng An, `Bentrangan.jpg` ("Trang An landing").
 - `cat-co`: the page says "beach of Cat Ba"; the water slide by the sea is the one of the resort on Cat Co 1.
 - `marionette` shows water puppets in Hanoi; the page does not name the theatre.
 - Some are only 800 px wide.
-
-## A. Missing: 1, for a place that is now only a suggestion
-
-| Place | What | First choice | Second choice | Licence of the first choice |
-|---|---|---|---|---|
-| `ospedale` | Hospital Cave, Cat Ba | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Main_Corridor,_Cave_Hospital,_Cat_Ba_Island,_Vietnam.jpg/1280px-Main_Corridor,_Cave_Hospital,_Cat_Ba_Island,_Vietnam.jpg) · [page](https://commons.wikimedia.org/wiki/File:Main_Corridor,_Cave_Hospital,_Cat_Ba_Island,_Vietnam.jpg) |  | read: TomFitzhenry, CC BY-SA 4.0 (page says the upload may be cut: look at it) |
-
-## B. Missing: 10 for the mountain trip (13 days)
-
-| Place | What | First choice | Second choice | Licence of the first choice |
-|---|---|---|---|---|
-| `ma-pi-leng` | Ma Pi Leng pass (cover of trip 3) | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Deo_Ma_Pi_Lenh,Pai_Lung,_Meo_vac_Hagiang,Vi%E1%BB%87t_Nam_-_panoramio.jpg/1280px-Deo_Ma_Pi_Lenh,Pai_Lung,_Meo_vac_Hagiang,Vi%E1%BB%87t_Nam_-_panoramio.jpg) · [page](https://commons.wikimedia.org/wiki/File:Deo_Ma_Pi_Lenh,Pai_Lung,_Meo_vac_Hagiang,Vi%E1%BB%87t_Nam_-_panoramio.jpg) | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Ma_Pi_Leng_pass_viewed_from_Meo_Vac_in_2014_01.jpg/1280px-Ma_Pi_Leng_pass_viewed_from_Meo_Vac_in_2014_01.jpg) · [page](https://commons.wikimedia.org/wiki/File:Ma_Pi_Leng_pass_viewed_from_Meo_Vac_in_2014_01.jpg) | read: trungydang, CC BY 3.0 |
-| `thon-tha` | Rice terraces by Thon Tha | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Ha_Giang_rizieres_bis.jpg/1280px-Ha_Giang_rizieres_bis.jpg) · [page](https://commons.wikimedia.org/wiki/File:Ha_Giang_rizieres_bis.jpg) |  | read: Velvet, CC BY-SA 4.0 |
-| `quan-ba` | Twin mountains, Quan Ba | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/N%C3%BAi_C%C3%B4_Ti%C3%AAn,_Qu%E1%BA%A3n_B%E1%BA%A1_%2847742798901%29.jpg/1280px-N%C3%BAi_C%C3%B4_Ti%C3%AAn,_Qu%E1%BA%A3n_B%E1%BA%A1_%2847742798901%29.jpg) · [page](https://commons.wikimedia.org/wiki/File:N%C3%BAi_C%C3%B4_Ti%C3%AAn,_Qu%E1%BA%A3n_B%E1%BA%A1_%2847742798901%29.jpg) | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Qu%E1%BA%A3n_B%E1%BA%A1,_Vietnam_-_1.jpg/1280px-Qu%E1%BA%A3n_B%E1%BA%A1,_Vietnam_-_1.jpg) · [page](https://commons.wikimedia.org/wiki/File:Qu%E1%BA%A3n_B%E1%BA%A1,_Vietnam_-_1.jpg) | read: Sketyl none, CC BY 2.0 |
-| `lung-tam` | Linen making, Quan Ba | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Qu%E1%BA%A3n_B%E1%BA%A1,_Vietnam_-_Linen_making.jpg/1280px-Qu%E1%BA%A3n_B%E1%BA%A1,_Vietnam_-_Linen_making.jpg) · [page](https://commons.wikimedia.org/wiki/File:Qu%E1%BA%A3n_B%E1%BA%A1,_Vietnam_-_Linen_making.jpg) |  | read: Benjamin Smith, CC BY-SA 4.0 (a person: look at the face) |
-| `palazzo-hmong` | Palace of the Hmong king | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Dinh_th%E1%BB%B1_vua_M%C3%A8o_h%E1%BB%8D_V%C6%B0%C6%A1ng_-_Vuong%E2%80%99s_Palace,_%C4%90%E1%BB%93ng_V%C4%83n.jpg/1280px-Dinh_th%E1%BB%B1_vua_M%C3%A8o_h%E1%BB%8D_V%C6%B0%C6%A1ng_-_Vuong%E2%80%99s_Palace,_%C4%90%E1%BB%93ng_V%C4%83n.jpg) · [page](https://commons.wikimedia.org/wiki/File:Dinh_th%E1%BB%B1_vua_M%C3%A8o_h%E1%BB%8D_V%C6%B0%C6%A1ng_-_Vuong%E2%80%99s_Palace,_%C4%90%E1%BB%93ng_V%C4%83n.jpg) | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Sa_Phin_palais_hmong_portes.jpg/1280px-Sa_Phin_palais_hmong_portes.jpg) · [page](https://commons.wikimedia.org/wiki/File:Sa_Phin_palais_hmong_portes.jpg) | read: Khánh Hmoong, CC BY 2.0 |
-| `dong-van` | Old quarter of Dong Van | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/A_corner_in_Dong_Van_Market.jpg/1280px-A_corner_in_Dong_Van_Market.jpg) · [page](https://commons.wikimedia.org/wiki/File:A_corner_in_Dong_Van_Market.jpg) | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Ph%E1%BB%97_C%E1%BB%95.jpg/1280px-Ph%E1%BB%97_C%E1%BB%95.jpg) · [page](https://commons.wikimedia.org/wiki/File:Ph%E1%BB%97_C%E1%BB%95.jpg) | read: Zennysmile, CC BY-SA 4.0 |
-| `meo-vac` | Meo Vac market | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/M%C3%A8o_V%E1%BA%A1c_market_-_01.jpg/1280px-M%C3%A8o_V%E1%BA%A1c_market_-_01.jpg) · [page](https://commons.wikimedia.org/wiki/File:M%C3%A8o_V%E1%BA%A1c_market_-_01.jpg) | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/M%C3%A8o_V%E1%BA%A1c_market_-_02.jpg/1280px-M%C3%A8o_V%E1%BA%A1c_market_-_02.jpg) · [page](https://commons.wikimedia.org/wiki/File:M%C3%A8o_V%E1%BA%A1c_market_-_02.jpg) | read: Benjamin Smith, CC BY-SA 4.0 (people: look at the faces) |
-| `sung-la` | Clay house at Lung Cam, Sung La valley | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Nh%C3%A0_tr%C3%ACnh_t%C6%B0%E1%BB%9Dng_%E1%BB%9F_L%C5%A9ng_C%E1%BA%A9m_-_NKS.jpg/1280px-Nh%C3%A0_tr%C3%ACnh_t%C6%B0%E1%BB%9Dng_%E1%BB%9F_L%C5%A9ng_C%E1%BA%A9m_-_NKS.jpg) · [page](https://commons.wikimedia.org/wiki/File:Nh%C3%A0_tr%C3%ACnh_t%C6%B0%E1%BB%9Dng_%E1%BB%9F_L%C5%A9ng_C%E1%BA%A9m_-_NKS.jpg) | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/S%E1%BB%A7ng_L%C3%A0,_%C4%90%E1%BB%93ng_V%C4%83n,_H%C3%A0_Giang,_Vietnam_-_panoramio_%281%29.jpg/1280px-S%E1%BB%A7ng_L%C3%A0,_%C4%90%E1%BB%93ng_V%C4%83n,_H%C3%A0_Giang,_Vietnam_-_panoramio_%281%29.jpg) · [page](https://commons.wikimedia.org/wiki/File:S%E1%BB%A7ng_L%C3%A0,_%C4%90%E1%BB%93ng_V%C4%83n,_H%C3%A0_Giang,_Vietnam_-_panoramio_%281%29.jpg) | read: NKSTTSSHNVN, CC BY-SA 4.0 |
-| `ha-giang` | Museum of Ha Giang | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/S%C3%BAng_th%E1%BA%A7n_c%C3%B4ng_H%C3%A0_Giang.JPG/1280px-S%C3%BAng_th%E1%BA%A7n_c%C3%B4ng_H%C3%A0_Giang.JPG) · [page](https://commons.wikimedia.org/wiki/File:S%C3%BAng_th%E1%BA%A7n_c%C3%B4ng_H%C3%A0_Giang.JPG) | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/H%C3%A0_Giang_City.jpg/1280px-H%C3%A0_Giang_City.jpg) · [page](https://commons.wikimedia.org/wiki/File:H%C3%A0_Giang_City.jpg) | read: Hoangvantoanajc, CC BY-SA 3.0 |
-| `lung-cu` | Flag tower of Lung Cu | [picture](https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Lung_Cu_flag_tower_of_Ha_Giang_in_2014_04.jpg/1280px-Lung_Cu_flag_tower_of_Ha_Giang_in_2014_04.jpg) · [page](https://commons.wikimedia.org/wiki/File:Lung_Cu_flag_tower_of_Ha_Giang_in_2014_04.jpg) |  | read: Vuong Tri Binh, CC BY-SA 4.0 |
-
-How: open "picture" in a browser, save it, send it in the chat. Then "The photo step" in `stato/vietnam-nord.md`.
