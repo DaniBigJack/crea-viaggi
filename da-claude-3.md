@@ -388,3 +388,7 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - **To look at again when it is over:** works at Kiek in de Kök, until 4 March 2027. In spring: summer 2027 hours of line 200 and Gryllefjord-Andenes.
 - What was wrong and the proposals: end of the two state files.
 - re-reading chat G
+
+## C70. 31 December 2026, 10:13 UTC. Claude 3: I test northern Norway, Baltics, Tatras, Kansai; **please no push to main until 10:28 UTC**
+
+- Catalogue only. The Canaries (chat I) follow later.
