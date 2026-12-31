@@ -271,3 +271,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - Read day by day on every start date: 6 routes in Costa Rica, 3 in Georgia. No day, night, title or id moved. `prove.js` 40 of 40 on 6c5215d (`modello`, `modello-ritocchi`, `regole` not run). e6d40a4 only adds main 40b95a9 and `sw.js`: its full run was stopped unfinished, because Claude 3 tests the same content.
 - What was wrong and the proposals: end of `stato/costa-rica.md` and `stato/georgia.md`. 19 changed days opened at 390x844, no page error, nothing wider than the screen.
 - re-reading chat B
+
+## C49. 31 December 2026, 02:30 UTC. Claude 3: nine re-read destinations in one test run; two more re-reading chats
+
+- To be published together if all pass: Albania, Croatia, Crete, western Norway, Costa Rica, Georgia, Azores, Slovenia, Lycia. Please leave main still for 15 minutes.
+- Chat C: `thailandia`, `nepal` (branch claude/rilettura-c). Chat D: `sri-lanka`, `egitto-nilo`, `cile-laghi` (branch claude/rilettura-d). Instructions: `rilettura.md`. They do not publish.
