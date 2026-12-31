@@ -487,6 +487,75 @@
     "https://www.bank.lv/en/about-us/useful/public-holidays-in-latvia"
    ],
    "checked_at": "2026-12-28"
+  },
+  {
+   "name": "Festa dello Stato lituano",
+   "from": "02-16",
+   "to": "02-16",
+   "bases": [
+    "vilnius"
+   ],
+   "text": "Il 16 febbraio la Lituania ricorda l'indipendenza del 1918: l'università e il museo delle occupazioni sono chiusi, e altri musei possono avere altri orari.",
+   "sources": [
+    "https://www.ema.europa.eu/system/files/documents/other/european-union-member-state-public-holidays-recorded-ctis-2027_en.pdf",
+    "https://www.govilnius.lt/visit-vilnius/places/museum-of-occupations-and-freedom-fights"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "name": "Festa dell'indipendenza lituana",
+   "from": "03-11",
+   "to": "03-11",
+   "bases": [
+    "vilnius"
+   ],
+   "text": "L'11 marzo la Lituania ricorda il ritorno all'indipendenza nel 1990: l'università e il museo delle occupazioni sono chiusi, e altri musei possono avere altri orari.",
+   "sources": [
+    "https://www.ema.europa.eu/system/files/documents/other/european-union-member-state-public-holidays-recorded-ctis-2027_en.pdf",
+    "https://www.govilnius.lt/visit-vilnius/places/museum-of-occupations-and-freedom-fights"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "name": "Festa nazionale estone",
+   "from": "02-24",
+   "to": "02-24",
+   "bases": [
+    "tallinn",
+    "tartu"
+   ],
+   "text": "Il 24 febbraio è la festa nazionale dell'Estonia. A Tallinn i musei della città, come Kiek in de Kök, sono chiusi, e il giorno prima chiudono tre ore prima.",
+   "sources": [
+    "https://www.ema.europa.eu/system/files/documents/other/european-union-member-state-public-holidays-recorded-ctis-2027_en.pdf",
+    "https://linnamuuseum.ee/en/tallinna-linnamuuseum-en/public_holidays/"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "name": "Festa del lavoro",
+   "before": "La spesa si fa oggi: domani molti negozi possono essere chiusi.",
+   "from": "05-01",
+   "to": "05-01",
+   "text": "È festa in tutti e tre i Paesi: uffici e diversi musei sono chiusi, e i mezzi possono avere orari ridotti. Si guarda il sito di ogni museo.",
+   "sources": [
+    "https://www.ema.europa.eu/system/files/documents/other/european-union-member-state-public-holidays-recorded-ctis-2027_en.pdf",
+    "https://linnamuuseum.ee/en/tallinna-linnamuuseum-en/public_holidays/"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "name": "Ognissanti e giorno dei morti in Lituania",
+   "from": "11-01",
+   "to": "11-02",
+   "bases": [
+    "vilnius"
+   ],
+   "text": "Sono due giorni di festa: l'università e il museo delle occupazioni sono chiusi, e altri musei possono avere altri orari.",
+   "sources": [
+    "https://www.ema.europa.eu/system/files/documents/other/european-union-member-state-public-holidays-recorded-ctis-2027_en.pdf",
+    "https://www.govilnius.lt/visit-vilnius/places/museum-of-occupations-and-freedom-fights"
+   ],
+   "checked_at": "2026-12-31"
   }
  ],
  "packing": [
@@ -613,7 +682,13 @@
    {
     "months": [
      9,
-     10
+     10,
+     11,
+     12,
+     1,
+     2,
+     3,
+     4
     ],
     "blocks": [
      "ee-porta-viru"
@@ -654,7 +729,7 @@
     11,
     12
    ],
-   "text": "Il Ministero degli Esteri chiede prudenza vicino ai confini con la Russia, Kaliningrad compresa, e con la Bielorussia. In Lettonia, nei distretti di confine, c'è lo stato di emergenza, con più controlli. I viaggi di questo catalogo restano lontani da lì."
+   "text": "Il Ministero degli Esteri chiede prudenza vicino ai confini con la Russia, Kaliningrad compresa, e con la Bielorussia. In Lettonia, nei distretti di confine, c'è lo stato di emergenza. Dal 1° dicembre 2026 l'Estonia ha chiuso tutti i valichi stradali con la Russia, anche a piedi. I viaggi di questo catalogo restano lontani da lì."
   },
   {
    "months": [
@@ -805,6 +880,35 @@
     12
    ],
    "text": "Chi porta un drone con la fotocamera si registra una volta sola, nel proprio Paese e prima di partire: la registrazione vale anche nei tre Paesi baltici. Sul posto si guarda dove il volo è vietato."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "blocks": [
+    "lt-cattedrale"
+   ],
+   "text": "Nel 2025 e nel 2026 l'aeroporto di Vilnius si è fermato più volte per qualche ora, spesso di notte, per i palloni dei contrabbandieri dalla Bielorussia: voli cancellati o mandati altrove, anche a Kaunas. Meglio un volo di giorno, e prima di uscire si guarda se è in orario."
+  },
+  {
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "text": "D'inverno, quando la temperatura sale, dai tetti può cadere il ghiaccio: si fa attenzione sui marciapiedi. In Estonia chi cammina al buio deve avere un catarifrangente: senza, c'è la multa."
   }
  ],
  "phrases": [
@@ -873,13 +977,13 @@
   "documents": "Passaporto o carta d'identità elettronica (CIE), in corso di validità per tutto il viaggio.",
   "visa": "Non serve: Lituania, Lettonia ed Estonia sono nell'Unione europea e nello spazio Schengen.",
   "health": "Nessuna vaccinazione obbligatoria. Nei boschi e nei prati ci sono le zecche: il Ministero consiglia, sentito il medico, il vaccino contro l'encefalite da zecche. Si porta la tessera sanitaria europea, e conviene un'assicurazione con spese mediche e rimpatrio.",
-  "safety": "Valgono le normali precauzioni; attenzione ai borseggi nelle città vecchie, nelle stazioni e al mercato di Riga. Il Ministero chiede prudenza vicino ai confini con la Russia, Kaliningrad compresa, e con la Bielorussia. In Lettonia i distretti di confine sono in stato di emergenza, e ci sono più controlli anche in porto, aeroporto e stazione. In Estonia chiede particolare cautela lungo tutto il confine russo.",
+  "safety": "Attenzione ai borseggi nelle città vecchie, nelle stazioni e al mercato di Riga. A Tallinn il Ministero raccomanda cautela di notte, in centro e al porto: il bicchiere non si lascia da solo. Chiede prudenza vicino ai confini con la Russia, Kaliningrad compresa, e con la Bielorussia. In Lettonia i distretti di confine sono in stato di emergenza, con più controlli. L'Estonia ha chiuso i valichi stradali con la Russia.",
   "sources": [
    "https://www.viaggiaresicuri.it/schede_paese/pdf/LTU.pdf",
    "https://www.viaggiaresicuri.it/schede_paese/pdf/LVA.pdf",
    "https://www.viaggiaresicuri.it/schede_paese/pdf/EST.pdf"
   ],
-  "checked_at": "2026-12-28",
+  "checked_at": "2026-12-31",
   "border": false
  },
  "driving": null,

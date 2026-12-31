@@ -354,7 +354,6 @@
    ],
    "closed_days_months": [
     3,
-    4,
     10,
     11
    ],
@@ -363,7 +362,7 @@
     "up_m": null,
     "hours": null
    },
-   "warning": "Da maggio a settembre apre ogni giorno, 10-19; in marzo, aprile, ottobre e novembre è chiuso il lunedì e finisce alle 18. L'ultimo ingresso è mezz'ora prima, e nei giorni di festa e alla vigilia chiude un'ora prima. Nel palazzo dei granduchi ci sono lavori.",
+   "warning": "Da aprile a settembre apre ogni giorno, 10-19; in marzo, ottobre e novembre è chiuso il lunedì e finisce alle 18. L'ultimo ingresso è mezz'ora prima, e nei giorni di festa e alla vigilia chiude un'ora prima. Nel palazzo dei granduchi ci sono lavori.",
    "text": "Un castello di mattoni rossi in mezzo a un lago, con un lungo ponte di legno per arrivarci. Fu costruito nel Trecento e ci vivevano i granduchi di Lituania. Poi andò in rovina, e nel Novecento lo hanno rialzato. Intorno si cammina sulla riva o si prende una barca. Nel paese vivono i caraimi: si assaggiano i kibinai, i loro fagottini caldi di carne.",
    "photo": "trakai-castello",
    "art": "trakai",
@@ -375,7 +374,7 @@
     "https://www.govilnius.lt/visit-vilnius/places/trakai-castle",
     "https://en.wikivoyage.org/wiki/Trakai"
    ],
-   "checked_at": "2026-12-28"
+   "checked_at": "2026-12-31"
   },
   {
    "id": "lv-citta-vecchia",
@@ -687,7 +686,7 @@
     "10:00",
     "15:00"
    ],
-   "warning": "Da Sigulda parte il bus 3112, dieci minuti: circa alle 9:35, 12:05, 14:10, 17:10 e 19:25, da controllare con CATA, +371 64122121. A piedi sono circa cinque chilometri, un'ora e mezza, per la grotta di Gutmanis. Nel bosco ci sono le zecche: pantaloni lunghi.",
+   "warning": "Da Sigulda parte il bus 3112, dieci minuti: ogni giorno alle 9:35, 12:05, 14:10, 17:10 e 19:25. Da Turaida si torna alle 14:35, 16:45 e 17:35, e alle 15:35 ma non la domenica. L'orario è del 2023: si controlla con CATA, +371 64122121. A piedi sono circa cinque chilometri, un'ora e mezza, per la grotta di Gutmanis. Nel bosco ci sono le zecche: pantaloni lunghi.",
    "text": "Una torre rossa sopra il bosco e, sotto, il fiume che gira. È del 1214, e dall'alto si vede tutta la valle. Nel parco c'è la tomba di Maija, la Rosa di Turaida: una ragazza della leggenda, morta nel 1620 nella grotta di Gutmanis per restare fedele al fidanzato. La grotta, sulla strada del ritorno, è la più grande dei Paesi baltici.",
    "photo": "turaida",
    "art": "turaida",
@@ -697,7 +696,8 @@
     "https://turaida-muzejs.lv/blog/2026/03/10/turaidas-muzejrezervata-stajas-speka-jauns-publisko-maksas-pakalpojumu-cenradis/",
     "https://www.latvia.travel/en/sight/turaida-museum-reserve",
     "https://www.latvia.travel/en/sight/gutmans-cave",
-    "https://en.wikipedia.org/wiki/Legend_of_Turaida_Rose"
+    "https://en.wikipedia.org/wiki/Legend_of_Turaida_Rose",
+    "https://www.cata.lv/faili/autobusukustiba/sigulda/3112.pdf"
    ],
    "checked_at": "2026-12-28"
   },
@@ -1024,9 +1024,13 @@
    "level": "researched",
    "sources": [
     "https://visittallinn.ee/eng/visitor/see-do/things-to-do/attractions-museums/174728/kadriorg-art-museum",
-    "https://visittallinn.ee/eng/visitor/see-do/things-to-do/attractions-museums/174766/kadriorg-park"
+    "https://visittallinn.ee/eng/visitor/see-do/things-to-do/attractions-museums/174766/kadriorg-park",
+    "https://kadriorumuuseum.ekm.ee/en/"
    ],
-   "checked_at": "2026-12-28"
+   "checked_at": "2026-12-28",
+   "closed_dates": [
+    "12-31/01-01"
+   ]
   },
   {
    "id": "ee-kadriorg-parco",
@@ -1180,7 +1184,7 @@
     11,
     12
    ],
-   "warning": "Nelle gallerie fa freddo anche d'estate: serve una giacca.",
+   "warning": "Nelle gallerie fa freddo anche d'estate: serve una giacca. Dal 4 gennaio al 4 marzo 2027 la torre della Vergine, la torre della Porta e il camminamento tra le due sono chiusi per lavori.",
    "text": "È la torre più alta delle mura, cominciata nel 1475. Il nome vuol dire più o meno «sbircia in cucina», perché da quassù si vedeva dentro le case vicine. La mostra occupa sei piani. Un camminamento sulle mura la unisce ad altre tre torri, e sotto terra si scende nelle gallerie dei bastioni.",
    "photo": "kiek",
    "art": "mura",
@@ -1188,9 +1192,22 @@
    "level": "researched",
    "sources": [
     "https://visittallinn.ee/eng/visitor/see-do/things-to-do/attractions-museums/174740/kiek-in-de-kok-fortifications-museum",
-    "https://en.wikipedia.org/wiki/Kiek_in_de_K%C3%B6k,_Tallinn"
+    "https://en.wikipedia.org/wiki/Kiek_in_de_K%C3%B6k,_Tallinn",
+    "https://linnamuuseum.ee/en/kiek-in-de-kok/visitor-info/",
+    "https://linnamuuseum.ee/en/tallinna-linnamuuseum-en/public_holidays/"
    ],
-   "checked_at": "2026-12-28"
+   "checked_at": "2026-12-28",
+   "closed_dates": [
+    "01-01",
+    "02-24",
+    "05-01",
+    "06-23/06-24",
+    "08-20",
+    "12-24/12-26",
+    "2027-03-26",
+    "2027-03-28",
+    "2027-05-16"
+   ]
   }
  ]
 }
