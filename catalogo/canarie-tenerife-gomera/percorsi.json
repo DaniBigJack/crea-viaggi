@@ -1512,7 +1512,7 @@
           "waiting": [
             "es-arenas-negras"
           ],
-          "plan_b": "Con neve, vento forte, strada chiusa o alto rischio di incendio non si sale: si resta a Puerto de la Cruz. Il giorno dopo si cambia casa: se le previsioni sono brutte lo scambio si fa prima, con il giorno di Masca.",
+          "plan_b": "Con neve, vento forte, strada chiusa o alto rischio di incendio non si sale: si resta a Puerto de la Cruz. Con brutte previsioni il Teide si anticipa di un giorno, finché si dorme qui.",
           "stops": [
             { "link": "es-bus-puerto-parador", "at": "09:30" },
             { "block": "es-roques-giro", "at": "11:30" },
@@ -1872,7 +1872,7 @@
           "title": "Il Teide, con l'autobus delle 9:30",
           "art": "teide",
           "base": "puerto-de-la-cruz",
-          "plan_b": "Con neve, vento forte, strada chiusa o alto rischio di incendio non si sale: si resta a Puerto de la Cruz. Il giorno dopo si cambia casa: se le previsioni sono brutte si scambia prima, con il giorno del Drago. La teleferica si annulla gratis fino alle 18 del giorno prima. Se è chiusa solo la teleferica, si resta ai Roques fino all'autobus delle 16:00.",
+          "plan_b": "Con neve, vento forte, strada chiusa o alto rischio di incendio non si sale: si resta a Puerto de la Cruz. Con brutte previsioni il Teide si anticipa di un giorno, finché si dorme qui. La teleferica si annulla gratis fino alle 18 del giorno prima. Se è chiusa solo la teleferica, si resta ai Roques fino all'autobus delle 16:00.",
           "stops": [
             { "link": "es-bus-puerto-parador", "at": "09:30" },
             { "block": "es-roques-ruleta", "at": "11:15" },
