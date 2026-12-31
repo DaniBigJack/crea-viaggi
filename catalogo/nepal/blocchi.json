@@ -34,12 +34,12 @@
    "text": "Templi a pagoda uno accanto all'altro, un tempio di pietra con ventuno guglie, un re di bronzo in cima a una colonna. Di fronte c'è il palazzo: dietro il portone, cortili di mattoni e legno scolpito, una vasca reale piena di dei di pietra e un museo piccolo e chiaro, che spiega come nasce una statua. Alla fine ci si siede sui gradini a guardare la gente.",
    "open": [
     "10:30",
-    "15:30"
+    "13:30"
    ],
    "car_free": true,
    "art": "nppagoda",
    "cost_note": "1.000 rupie: piazza e museo, per tutto il giorno (listino ufficiale, dicembre 2026).",
-   "warning": "Il museo apre dalle 10:30 alle 17:30 (letto su una guida del 2023: si ricontrolla). Alcuni templi hanno i ponteggi: i restauri dopo il terremoto del 2015 continuano.",
+   "warning": "Il museo apre alle 10:30 e chiude alle 16:30 o alle 17:30: le guide non sono d'accordo, e la pagina ufficiale non si apre. Secondo una è chiuso il martedì e nei giorni di festa: si chiede in albergo il giorno prima. Alcuni templi hanno i ponteggi: i restauri dopo il terremoto del 2015 continuano.",
    "photo": "patan",
    "chapter": "patan",
    "level": "researched",
@@ -320,7 +320,10 @@
    "optional": false,
    "weather": true,
    "text": "Dal paese parte una lunga scala che sale nel bosco. A metà c'è il grande Buddha dorato di Shanti Ban, ferito dal terremoto del 2015. In cima, a 1.715 metri, ci sono un piccolo tempio, un caffè e la vista sulle colline. Nelle mattine limpide si vedono le montagne; spesso c'è foschia, e allora restano il bosco e gli uccelli.",
-   "open": "light",
+   "open": [
+    "07:00",
+    "15:00"
+   ],
    "car_free": true,
    "art": "npgradini",
    "walk": {
@@ -329,7 +332,7 @@
     "hours": 1.5
    },
    "cost_note": "Gratis. Fra il 2017 e il 2019 a volte chiedevano 100 rupie.",
-   "warning": "Circa 45 minuti di salita, quasi tutta a gradini. In cima c'è anche una piccola base militare: non si fotografa. Si scende prima del buio, con una torcia in tasca. La Farnesina chiede guide autorizzate per le escursioni in montagna: questa è una scala sopra il paese, ma se si vuole una guida la trova l'albergo. La foto è di un punto panoramico di Dhulikhel.",
+   "warning": "Circa 45 minuti di salita, quasi tutta a gradini. Si parte al più tardi alle 15, per scendere prima del buio: a novembre e dicembre il sole tramonta poco dopo le 17. In cima c'è anche una base militare: non si fotografa. La Farnesina chiede guide autorizzate per le escursioni in montagna: questa è una scala sopra il paese, ma la guida la trova l'albergo. La foto è di un altro punto di Dhulikhel.",
    "photo": "kali",
    "chapter": "kali",
    "level": "researched",
