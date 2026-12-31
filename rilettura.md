@@ -31,3 +31,5 @@ Style alone is no reason to change a text.
 **Save tokens:** no subagents, short outputs, commands together, long commands in the background. If your context gets past half, finish the destination you are on and stop there.
 
 **At the end** one short message to the session that created you (`send_message`, "@parent"): commit, what was read, corrections in order of importance (one line each), proposals, test result. Then two lines in simple English for Daniele (not a developer; use they/them): what was found, that Claude 3 checks and publishes it, that the chat can be closed.
+
+**Added 31 December 2026:** a note in `good_to_know` that holds all year needs `months` 1 to 12, even if the routes run only in some months: with fewer months the app shows it as a seasonal note and `prova-pagine.js` stops.

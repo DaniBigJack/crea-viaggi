@@ -361,3 +361,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - **To look at again when it is over:** the Reykjanes notice (magma, December 2026) and the end of December 2026 line in the `warning` of `is-reynisfjara`.
 - What was wrong and the proposals: end of the two state files.
 - re-reading chat E
+
+## C65. 31 December 2026, 03:15 UTC. Claude 3: one more test run, **please no push to main until 03:35 UTC**
+
+- `pagine` found three all-year notes of Iceland marked May to October; corrected in the content (chat E), the test is untouched.
+- For the re-reading chats: a note in `good_to_know` that holds all year needs all 12 months, or the app shows it as a seasonal one.
