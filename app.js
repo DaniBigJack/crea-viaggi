@@ -292,6 +292,8 @@ function optBox(o) {
 }
 // I link per cercare e prenotare: si vedono solo se sono accesi in config.js
 const cercaHTML = (tipo, dati) => dati && window.Partner ? Partner.html(tipo, dati) : '';
+// Lo stesso, con la spiegazione chiusa: sotto ogni notte è sempre la stessa. Se il link rende una commissione si legge subito
+const cercaCorta = (tipo, dati) => { const h = cercaHTML(tipo, dati); return window.PARTNER?.[tipo]?.commissione === false ? h.replace(/<p class="small mute">(.*)<\/p><\/div>$/, '<details class="checosa"><summary>Che cosa si apre</summary><p class="small mute">$1</p></details></div>') : h; };
 // Sotto la notte: la zona dove cercare da dormire. I pezzi [etichetta, testo] li usa anche il PDF. Manca nel viaggio d'esempio
 const lettoRighe = l => l.manca ? [['Dove dormire:', 'non abbiamo ancora controllato quale zona conviene.']] : [
   ['Dove dormire:', l.zona + (l.ancora ? ', come la notte prima.' : '.') + (l.perche ? ' ' + l.perche : '')],
@@ -302,7 +304,7 @@ const righeHTML = L => L.map(([a, b]) => `<p><b>${esc(a)}</b> ${esc(b)}</p>`).jo
 // Con l'alloggio salvato la zona dove cercare non serve più: restano le cose da sapere arrivando
 // Nel primo e nell'ultimo giorno, finché manca l'ora: la ricerca, e per chi ha creato il viaggio il modulo dove scriverla (o dove scegliere la città, che nella ricerca serve)
 const voloHTML = c => { const h = cercaHTML('volo', c), b = cambiaHTML(h || c.da ? 'Scrivi gli orari dei voli' : 'Scegli la città e cerca i voli'); return h || b ? `<div class="volo">${h}${b}</div>` : ''; };
-const lettoHTML = (l, i) => { const s = sosta(i); return s?.x ? casaHTML(s, righeHTML(lettoRighe(l).filter(([a]) => /^(Attenzione|Parcheggio):/.test(a)))) : `<div class="dormi">${righeHTML(lettoRighe(l))}${cercaHTML('hotel', l.cerca)}${cercaHTML('booking', l.cerca)}${s?.i === i ? `<p class="gia">Avete già prenotato? ${salvaCasa(s)}</p>` : ''}</div>`; };
+const lettoHTML = (l, i) => { const s = sosta(i); return s?.x ? casaHTML(s, righeHTML(lettoRighe(l).filter(([a]) => /^(Attenzione|Parcheggio):/.test(a)))) : `<div class="dormi">${righeHTML(lettoRighe(l))}${cercaCorta('hotel', l.cerca)}${cercaHTML('booking', l.cerca)}${s?.i === i ? `<p class="gia">Avete già prenotato? ${salvaCasa(s)}</p>` : ''}</div>`; };
 
 // Lo stesso nel riquadro dei voli, che nel Programma si vede senza aprire nessun giorno: la ricerca per tutti, il modulo per chi ha creato il viaggio
 const senzaVoliHTML = () => {
@@ -630,32 +632,35 @@ function incollato(e, chiudi) {
   const s = e.clipboardData?.getData('text') || '', A = Alloggi.dalLink(s), N = Note.dalLink(s), S = Spese.dalLink(s); if (!A && !N && !S) return;
   e.preventDefault(); chiudi(); A ? riceviAlloggi(A) : N ? riceviNote(N) : riceviSpese(S);
 }
-function dayHTML(d, i) {
-  const l = luce(d), facts = d.sap || [], fi = (factIdx[i] || 0) % Math.max(1, facts.length);
+// sotto: il giorno aperto sotto la sua riga, che dice già data, titolo e notte e resta in alto mentre si scorre. Nella mappa quella riga non c'è, e il titolo si vede qui
+function dayHTML(d, i, sotto) {
+  const l = luce(d), corto = d.base && d.km && (d.rit || d.drive), facts = d.sap || [], fi = (factIdx[i] || 0) % Math.max(1, facts.length), conNote = noteDi(i).length;
   const li = (x, j) => {
     const st = !!stamp(i, j), stampable = !SPOSTA.includes(x.c);
-    // Accanto al prezzo e alla durata, senza una riga in più: la data. Le pagine sono a un tocco
-    const letto = x.fonte ? ` <button class="letto" type="button" data-act="fonte" data-i="${i}" data-j="${j}">Letto ${esc(x.fonte.quando)}</button>` : '';
-    return `<li class="${x.opt ? 'opt' : ''}${st ? ' seen' : ''}">${x.foto && SC.some(s => s.k === x.foto) ? `<a class="sthumb" href="#scopri" data-act="scopri-go" data-k="${x.foto}" aria-label="Foto di ${esc(x.n)}"><img src="${imgURL(x.foto, true)}" alt="" loading="lazy"></a>` : ''}${x.h ? `<div class="t">${esc(x.h)}</div>` : ''}<span class="n">${esc(x.n)}</span>${x.opt ? ' <span class="tag opt">facoltativa</span>' : ''}${livTag(x)}<p>${esc(x.p)}</p>
-    ${x.info ? `<p class="small mute">${esc(x.info)}${x.mezzi ? '' : letto}</p>` : ''}${x.avv ? `<p class="small avv"><b>Attenzione:</b> ${esc(x.avv)}</p>` : ''}${consiglio(x.tip)}
+    // Nella fila dei pulsanti, senza una riga in più: la data. Le pagine sono a un tocco
+    const letto = x.fonte ? `<button class="letto" type="button" data-act="fonte" data-i="${i}" data-j="${j}">Letto ${esc(x.fonte.quando)}</button>` : '';
+    // La corsa di ritorno con le stesse parole dell'andata: si leggono una volta. Avvisi e prezzi restano
+    const gia = x.p?.length > 120 && d.stops.findIndex(s => s.p === x.p), detto = gia !== false && gia >= 0 && gia < j ? `<details class="checosa"><summary>Come all'andata${d.stops[gia].h ? ', alle ' + esc(d.stops[gia].h) : ''}</summary><p>${esc(x.p)}</p></details>` : `<p>${esc(x.p)}</p>`;
+    return `<li class="${x.opt ? 'opt' : ''}${st ? ' seen' : ''}">${x.foto && SC.some(s => s.k === x.foto) ? `<a class="sthumb" href="#scopri" data-act="scopri-go" data-k="${x.foto}" aria-label="Foto di ${esc(x.n)}"><img src="${imgURL(x.foto, true)}" alt="" loading="lazy"></a>` : ''}${x.h ? `<div class="t">${esc(x.h)}</div>` : ''}<span class="n">${esc(x.n)}</span>${x.opt ? ' <span class="tag opt">facoltativa</span>' : ''}${x.liv === 'visited' || !x.fonte ? livTag(x) : ''}${detto}
+    ${x.info ? `<p class="small mute">${esc(x.info)}</p>` : ''}${x.avv ? `<p class="small avv"><b>Attenzione:</b> ${esc(x.avv)}</p>` : ''}${consiglio(x.tip)}
     ${x.trek ? trekHTML(x.trek) : ''}
-    ${x.mezzi ? `<p class="small"><b>${esc(x.mezzi[0])}</b> ${esc(x.mezzi[1])}${letto}</p>` : ''}
+    ${x.mezzi ? `<p class="small"><b>${esc(x.mezzi[0])}</b> ${esc(x.mezzi[1])}</p>` : ''}
     ${x.cerca && d.d >= today() ? voloHTML(x.cerca) : ''}
     ${x.s && x.why ? `<p class="verif"><b>Da verificare:</b> ${esc(x.why)}</p>` : ''}
-    ${x.opt ? optBox(x.opt) : ''}<div class="row acts"><a class="nav" href="${gnav(dove(x), d)}" target="_blank" rel="noopener">Naviga →</a>${stampable ? `<button class="stampbtn" type="button" data-act="stamp" data-i="${i}" data-j="${j}" aria-pressed="${st}">${st ? '<span class="ink">✓</span> Visto' : 'Segna come visto'}</button>` : ''}${cambiatoHTML(x, i, j)}</div></li>`;
+    ${x.opt ? optBox(x.opt) : ''}<div class="row acts"><a class="nav" href="${gnav(dove(x), d)}" target="_blank" rel="noopener">Naviga →</a>${stampable && (st || phase() !== 'pre') ? `<button class="stampbtn" type="button" data-act="stamp" data-i="${i}" data-j="${j}" aria-pressed="${st}">${st ? '<span class="ink">✓</span> Visto' : 'Segna come visto'}</button>` : ''}${cambiatoHTML(x, i, j)}${letto}</div></li>`;
   };
-  return `<div class="day" id="day-${i}">${cover(d)}<div class="dayin"><h3>Giorno ${i + 1} · ${esc(d.t)}</h3><p class="sub">${fmtD(d.d)}${d.base ? ` · si dorme ${prepA(d.base)} <b>` + esc(d.base) + '</b>' : ''}</p>
-  <div class="facts${d.km && (d.rit || d.drive) ? ' f4' : ''}">${d.rit || d.drive ? `<div><small>${d.rit ? 'Partenza' : 'Guida'}</small><b>${esc(d.rit ? d.rit.h : d.drive)}</b></div>` : ''}${d.km ? `<div><small>In auto</small><b>${kmFmt(d.km)} km</b></div>` : ''}${luceBox(l.box)}</div>
+  return `<div class="day" id="day-${i}"><div class="dayin"><h3${sotto ? ' class="sr"' : ''}>Giorno ${i + 1} · ${esc(d.t)}</h3><p class="sub">${sotto ? `Giorno ${i + 1}, ` : ''}${fmtD(d.d)}${d.base && !sotto ? ` · si dorme ${prepA(d.base)} <b>` + esc(d.base) + '</b>' : ''}</p>
+  <div class="facts${!corto && d.km && (d.rit || d.drive) ? ' f4' : ''}">${d.rit || d.drive ? `<div><small>${d.rit ? 'Partenza' : 'Guida'}</small><b>${esc(d.rit ? d.rit.h : d.drive)}</b></div>` : ''}${d.km ? `<div><small>In auto</small><b>${kmFmt(d.km)} km</b></div>` : ''}${luceBox(corto ? l.box.slice(0, 1) : l.box)}</div>
   ${luceFrase(l)}
   ${d.rit && d.rit.dove ? `<p class="small mute prep">${esc(d.rit.dove)}.</p>` : ''}
   ${festaHTML(d)}${d.orologio ? `<p class="small"><b>Orologio:</b> ${esc(d.orologio)}</p>` : ''}
   ${d.lungo ? `<p class="small avv"><b>Giornata lunga:</b> ${esc(d.lungo)}</p>` : ''}
   ${meteoSlot(i)}
-  ${d.strada === false ? '' : `<a class="btn sec wide route" href="${routeURL(i)}" target="_blank" rel="noopener">Percorso del giorno in Google Maps</a>`}
-  ${noteHTML(i)}
+  ${d.strada === false ? '' : `<a class="btn sec wide route" href="${routeURL(i)}" target="_blank" rel="noopener">Percorso in Google Maps</a>`}
+  ${conNote ? noteHTML(i) : ''}
   <ol class="stops">${d.stops.map(li).join('')}
-  ${d.base ? `<li class="base"><span class="n">Notte ${prepA(d.base)} ${esc(d.base)}</span><p>${l.alba}${d.drive ? ` · guida del giorno ${esc(d.drive)}${kmTxt(d)}` : ''}</p>${d.letto ? lettoHTML(d.letto, i) : ''}</li>` : ''}</ol>
-  ${d.b ? `<div class="planb"><b>Piano B.</b> ${esc(d.b)}</div>` : ''}
+  ${d.base ? `<li class="base"><span class="n">Notte ${prepA(d.base)} ${esc(d.base)}</span><p>${l.alba}${corto && l.box[1]?.[0] === 'Luce' && l.box[0][0] === 'Tramonto' ? `, ${esc(l.box[1][1])} di luce` : ''}</p>${d.letto ? lettoHTML(d.letto, i) : ''}</li>` : ''}</ol>
+  ${d.b ? `<div class="planb"><b>Piano B.</b> ${esc(d.b)}</div>` : ''}${conNote ? '' : scriviNota(i)}
   ${facts.length ? `<div class="fact"><span class="hand">Lo sapevi?</span><p>${esc(facts[fi])}</p>${facts.length > 1 ? `<button type="button" data-act="fact" data-i="${i}">Un'altra curiosità →</button>` : ''}</div>` : ''}</div></div>`;
 }
 
@@ -896,8 +901,8 @@ function contoHTML(ph) {
 
 // Feste e periodi particolari del Paese (componi.js): spiegati una volta in cima, e ricordati nel loro giorno e nel giorno prima.
 // In Oggi la spiegazione si apre con un tocco; quello che c'è da fare il giorno prima (before nel catalogo) si vede subito
-// Una passeggiata in numeri: quello che il catalogo non sa ("—") non prende posto
-const trekHTML = t => { const L = [[t.km, 'distanza'], [t.su, 'salita'], [t.ore, 'a piedi'], [t.diff, 'difficoltà']].filter(([v]) => v && v !== '—'); return `<div class="trek n${L.length}">${L.map(([v, n]) => `<div><b>${esc(v)}</b><small>${n}</small></div>`).join('')}</div>`; };
+// Una passeggiata in numeri: quello che il catalogo non sa ("—") non prende posto. Le stesse parole del PDF
+const trekHTML = t => { const L = [t.km, t.su !== '—' && t.su + ' di salita', t.ore, t.diff && t.diff !== '—' && 'difficoltà ' + t.diff.toLowerCase()].filter(v => v && v !== '—'); return L.length ? `<p class="small apiedi"><b>A piedi:</b> ${esc(L.join(', '))}.</p>` : ''; };
 const festeHTML = () => (T.feste || []).length ? `<div class="box" id="feste"><b>Nei giorni del viaggio</b><ul class="small">${T.feste.map(f => `<li><b>${esc(f.nome)}</b>, ${esc(f.quando)}. ${esc(f.testo)}</li>`).join('')}</ul></div>` : '';
 const festaHTML = (d, oggi) => [d.festa, d.vigilia].filter(Boolean).map(f => {
   const riga = `<b>${esc(f[0])}</b> ${esc(f[1])}`, L = oggi ? (f[2] || []).map(k => T.feste[k]).filter(Boolean) : [];
@@ -922,7 +927,7 @@ function renderProg() {
   ${festeHTML()}
   ${T.chiusure?.restano ? '' : chiusure}${T.voli?.guaio ? '' : voli}
   ${opts.length && ph !== 'post' ? `<h2>Attività facoltative</h2><p class="small mute">Apri ognuna e scegli: sì, forse o no. Gli altri vedono le tue scelte solo se le mandi.</p>${opts.map(s => { const m = scelta(s.opt.id); return `<a class="optsum" href="#programma" data-act="open-day" data-i="${s.i}"><span><b>${esc(s.n)}</b><br><small>${esc(dayLabel(s.i))}${m ? ' · hai scelto: ' + LAB[m] : ''}</small></span><span class="go" aria-hidden="true"></span></a>`; }).join('')}${opts.some(s => scelta(s.opt.id)) ? '<button class="btn sec manda" type="button" data-act="scelte">Manda le mie scelte</button>' : ''}` : ''}`;
-  const conta = note().giorni, giorni = `<h2>Giorno per giorno</h2><div id="acc">${DAYS.map((d, i) => { const o = openDays.has(i); return `<div class="acc${o ? ' open' : ''}"><button type="button" data-act="acc" data-i="${i}" aria-expanded="${o}"><span class="num">${pd(d.d).getDate()}<small>${pd(d.d).toLocaleDateString('it-IT', { month: 'short' })}</small></span>${figura(i)}<span><span class="ti">${esc(d.t)}</span><br><span class="ro">${d.base ? `Notte ${prepA(d.base)} ` + esc(d.base) : d.notte ? 'Notte ' + esc(d.notte) : 'Volo di ritorno'}${d.km ? ' · ' + kmFmt(d.km) + ' km' : ''}${conta[i].length ? ` · <b>${quanteNote(conta[i].length)}</b>` : ''}</span></span><span class="chev" aria-hidden="true"></span></button><div class="body">${o ? dayHTML(d, i) : ''}</div></div>`; }).join('')}</div>`;
+  const conta = note().giorni, giorni = `<h2>Giorno per giorno</h2><div id="acc">${DAYS.map((d, i) => { const o = openDays.has(i); return `<div class="acc${o ? ' open' : ''}"><button type="button" data-act="acc" data-i="${i}" aria-expanded="${o}"><span class="num">${pd(d.d).getDate()}<small>${pd(d.d).toLocaleDateString('it-IT', { month: 'short' })}</small></span>${figura(i)}<span><span class="ti">${esc(d.t)}</span><br><span class="ro">${d.base ? `Notte ${prepA(d.base)} ` + esc(d.base) : d.notte ? 'Notte ' + esc(d.notte) : 'Volo di ritorno'}${d.km ? ' · ' + kmFmt(d.km) + ' km' : ''}${conta[i].length ? ` · <b>${quanteNote(conta[i].length)}</b>` : ''}</span></span><span class="chev" aria-hidden="true"></span></button><div class="body">${o ? dayHTML(d, i, true) : ''}</div></div>`; }).join('')}</div>`;
   // In viaggio prima oggi e i giorni, poi il resto. Prima di partire: che viaggio è, i giorni, e sotto costi, voli e attività da scegliere
   el.innerHTML = (ph === 'during' ? `${oggiHTML(dayIdx(today()))}${novita}${amicoHTML()}${giorni}<h2>Tutto il viaggio</h2>${fatti}${salvaLinkHTML()}${guai}${viaggio}${resto}`
     : `<div class="vcover">${pic ? `<img src="${imgURL(pic.k)}" alt="${esc(pic.n)}">` : ''}${stradaFatta(ph === 'post' ? DAYS.length : -1)}<div class="vtx"><span class="hand">Il tuo viaggio</span><h2>${esc(T.titolo)}</h2><p>${esc((T.slogan || [])[0] || T.motto || '')}</p></div></div>
@@ -936,7 +941,8 @@ function renderProg() {
 // ——— MAPPA ———
 // Due mappe: quella interattiva (MapLibre su OpenFreeMap, con rilievi 3D) quando c'è rete,
 // e quella disegnata (SVG) che funziona sempre, anche offline. Si passa dall'una all'altra in un tocco.
-let msel = null;
+const inMappa = i => i < DAYS.length - 1 || DAYS[i].stops.some(s => s.c !== 'volo');   // l'ultimo giorno solo se c'è altro oltre al volo
+let msel = phase() === 'during' && inMappa(dayIdx(today())) ? dayIdx(today()) : null;   // in viaggio si parte da oggi, come in Scopri
 const ML_DIR = 'vendor/maplibre-5.24.2/';
 const MAP_STYLE = 'https://tiles.openfreemap.org/styles/liberty';
 const DEM_TILES = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
@@ -1070,7 +1076,8 @@ function passHTML() {
 }
 function renderMap() {
   const c = $('#mchips');
-  c.innerHTML = `<button type="button" data-act="msel" data-i="" aria-pressed="${msel == null}">Tutto</button>` + DAYS.map((d, i) => i < DAYS.length - 1 || d.stops.some(s => s.c !== 'volo') ? `<button type="button" data-act="msel" data-i="${i}" aria-pressed="${msel === i}">G${i + 1}<span class="sr">, giorno ${i + 1}: ${esc(d.t)}</span></button>` : '').join('');   // l'ultimo giorno solo se c'è altro oltre al volo
+  c.innerHTML = `<button type="button" data-act="msel" data-i="" aria-pressed="${msel == null}">Tutto</button>` + DAYS.map((d, i) => inMappa(i) ? `<button type="button" data-act="msel" data-i="${i}" aria-pressed="${msel === i}">G${i + 1}<span class="sr">, giorno ${i + 1}: ${esc(d.t)}</span></button>` : '').join('');
+  const mio = c.querySelector('[aria-pressed=true]'); if (mio && (mio.offsetLeft < c.scrollLeft || mio.offsetLeft + mio.offsetWidth > c.scrollLeft + c.clientWidth)) c.scrollLeft = mio.offsetLeft - (c.clientWidth - mio.offsetWidth) / 2;   // il giorno scelto si vede nella fila
   const m = $('#map'), w = m.clientWidth || Math.min(innerWidth, 640), tmp = document.createElement('div');
   tmp.innerHTML = mapSVG(msel, null, w); const s = tmp.firstElementChild;
   m.setAttribute('viewBox', s.getAttribute('viewBox')); m.innerHTML = s.innerHTML;
@@ -1316,12 +1323,12 @@ const quizDone = () => T.quiz.map((_, k) => G('quiz_' + k)).filter(Boolean);
 const misTot = () => T.missioni.reduce((n, m) => n + !!m.s + !!m.p, 0), misFatte = () => T.missioni.reduce((n, _, d) => n + (G(`mis_${d}_s`) ? 1 : 0) + (G(`mis_${d}_p`) ? 1 : 0), 0);
 function renderGiochi() {
   const q = quizDone(), ok = q.filter(x => x.ok).length, nb = [...Array(16).keys()].filter(i => G('bingo_' + i)).length, bl = bingoLines(), P = passport();
-  $('#v-giochi').innerHTML = `<div class="ghead"><span class="hand">si gioca!</span><h2>Giochi</h2><p class="mute">Per le ore ${kmTot() ? 'in auto' : 'in viaggio'} e per guardarsi intorno. I risultati restano su questo telefono.</p></div>
+  $('#v-giochi').innerHTML = `<div class="ghead"><h2>Giochi</h2><p class="mute">Per le ore ${kmTot() ? 'in auto' : 'in viaggio'} e per guardarsi intorno. I risultati restano su questo telefono.</p></div>
   <div class="games">
-    ${T.quiz.length ? `<button class="gcard g2" type="button" data-act="g-quiz"><span class="gicon">?</span><span class="gtx"><small>${T.quiz.length} domande</small><b>Quiz del viaggio</b><span>${q.length ? `${ok} giuste su ${q.length} risposte` : 'Quanto ne sai prima di partire?'}</span></span></button>` : ''}
-    ${misTot() ? `<button class="gcard" type="button" data-act="g-mis"><span class="gicon m">${flagSVG}</span><span class="gtx"><small>Insieme e per conto tuo</small><b>Missioni</b><span>${misFatte()} fatte su ${misTot()}</span></span></button>` : ''}
-    ${T.bingo.length >= 16 ? `<button class="gcard" type="button" data-act="g-bingo"><span class="gicon b">${nb}<small>/16</small></span><span class="gtx"><small>${kmTot() ? 'Per i viaggi in auto' : 'Dal finestrino e a piedi'}</small><b>Bingo della strada</b><span>${nb ? `${bl} ${bl === 1 ? 'riga completa' : 'righe complete'}` : 'Chi avvista qualcosa tocca la casella'}</span></span></button>` : ''}
-    <a class="gcard" href="#mappa"><span class="gicon s">${P.seen.length}<small>/${P.all.length}</small></span><span class="gtx"><small>Timbri e badge</small><b>Passaporto</b><span>${P.badges.filter(b => b.done).length} badge su ${P.badges.length}</span></span></a>
+    ${T.quiz.length ? `<button class="gcard g2" type="button" data-act="g-quiz"><span class="gicon">?</span><span class="gtx"><b>Quiz del viaggio</b><span>${q.length ? `${ok} giuste su ${q.length} risposte, di ${T.quiz.length} domande` : `${T.quiz.length} domande: quanto ne sai${phase() === 'pre' ? ' prima di partire' : ''}?`}</span></span></button>` : ''}
+    ${misTot() ? `<button class="gcard" type="button" data-act="g-mis"><span class="gicon m">${flagSVG}</span><span class="gtx"><b>Missioni</b><span>${misFatte()} fatte su ${misTot()}, insieme e per conto tuo</span></span></button>` : ''}
+    ${T.bingo.length >= 16 ? `<button class="gcard" type="button" data-act="g-bingo"><span class="gicon b">${nb}<small>/16</small></span><span class="gtx"><b>Bingo della strada</b><span>${nb ? `${bl} ${bl === 1 ? 'riga completa' : 'righe complete'}` : `${kmTot() ? 'In auto' : 'Dal finestrino e a piedi'}: chi avvista qualcosa tocca la casella`}</span></span></button>` : ''}
+    <a class="gcard" href="#mappa"><span class="gicon s">${P.seen.length}<small>/${P.all.length}</small></span><span class="gtx"><b>Passaporto</b><span>I timbri dei luoghi visti. ${P.badges.filter(b => b.done).length} badge su ${P.badges.length}</span></span></a>
   </div>`;
 }
 function quizSheet() {
@@ -1355,9 +1362,10 @@ function quizSheet() {
   });
 }
 function misSheet() {
+  const oggi = phase() === 'during' ? dayIdx(today()) : -1;   // in viaggio il foglio si apre sulle missioni di oggi
   const riga = (d, k, lab, txt) => { const on = !!G(`mis_${d}_${k}`); return `<li class="${on ? 'done' : ''}"><input type="checkbox" id="ms-${d}-${k}" data-m="mis_${d}_${k}" ${on ? 'checked' : ''}><label for="ms-${d}-${k}"><b>${lab}</b><small>${esc(txt)}</small></label></li>`; };
-  sheet('Missioni', T.missioni.map((m, d) => DAYS[d] && (m.s || m.p) ? `<p class="dh"><b>${esc(dayLabel(d))}</b> · ${esc(DAYS[d].t)}</p><ul class="todo">${m.s ? riga(d, 's', 'Insieme', m.s) : ''}${m.p ? riga(d, 'p', 'Per conto tuo', m.p) : ''}</ul>` : '').join(''), {
-    mount: b => b.addEventListener('change', e => { const c = e.target.closest('[data-m]'); if (!c) return; c.checked ? Store.put('giochi', c.dataset.m, { t: Date.now() }) : Store.del('giochi', c.dataset.m); c.closest('li').classList.toggle('done', c.checked); })
+  sheet('Missioni', T.missioni.map((m, d) => DAYS[d] && (m.s || m.p) ? `<p class="dh"${d === oggi ? ' data-oggi' : ''}><b>${esc(dayLabel(d))}</b> · ${esc(DAYS[d].t)}</p><ul class="todo">${m.s ? riga(d, 's', 'Insieme', m.s) : ''}${m.p ? riga(d, 'p', 'Per conto tuo', m.p) : ''}</ul>` : '').join(''), {
+    mount: b => { b.addEventListener('change', e => { const c = e.target.closest('[data-m]'); if (!c) return; c.checked ? Store.put('giochi', c.dataset.m, { t: Date.now() }) : Store.del('giochi', c.dataset.m); c.closest('li').classList.toggle('done', c.checked); }); b.querySelector('[data-oggi]')?.scrollIntoView({ block: 'start', behavior: 'instant' }); }
   });
 }
 function bingoSheet() {
@@ -1700,7 +1708,7 @@ document.addEventListener('click', async e => {
     case 'ritardo-via': ls('ritardo', null); resta(renderProg); vaiA($('.rifai')); break;
     case 'stamp': { const k = stopKey(i, +a.dataset.j); Store.get('timbri', k) ? Store.del('timbri', k) : Store.put('timbri', k, { t: Date.now() }); break; }
     case 'opz': scelta(a.dataset.opt) === a.dataset.v ? Store.del('facoltative', a.dataset.opt) : Store.put('facoltative', a.dataset.opt, { v: a.dataset.v }); break;
-    case 'fact': factIdx[i] = (factIdx[i] || 0) + 1; { const box = a.closest('.day'); if (box) resta(() => { box.outerHTML = dayHTML(DAYS[i], i); }); } break;
+    case 'fact': factIdx[i] = (factIdx[i] || 0) + 1; { const box = a.closest('.day'); if (box) resta(() => { box.outerHTML = dayHTML(DAYS[i], i, !!box.closest('#acc')); }); } break;
     case 'acc': {
       // Il titolo di un giorno aperto resta in vista mentre si scorre: chiudendolo da lì si resta su quel giorno, non in fondo alla pagina
       const y = a.getBoundingClientRect().top; openDays.has(i) ? openDays.delete(i) : openDays.add(i); resta(renderProg);

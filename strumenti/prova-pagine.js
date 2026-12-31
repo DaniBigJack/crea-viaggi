@@ -781,6 +781,21 @@ const server = http.createServer((q, r) => {
       await vai(() => scrollTo(0, 1e6)); await stato('fondo', false); await vai(() => scrollTo(0, document.querySelector('.giorni').getBoundingClientRect().top + scrollY)); await stato('risalendo', true); if (await largo(p)) visto.largo = true;
       await c.locator('button').click(); await stato('modulo', false); if (await p.evaluate(() => document.activeElement.closest('[data-parti]') === null)) visto.fuoco = true;
     } }),
+    // Un giorno aperto non ripete la riga che ha sopra e chiude solo le spiegazioni: avvisi, piano B e orari si leggono senza toccare niente. Prima di partire non c'è niente da segnare come visto
+    pagina('Un giorno aperto: niente di ripetuto, e gli avvisi sempre in vista', `?v=islanda.is-ring-road.${anno}-07-03.7-11-2-0-3-5#programma`, '#v-programma .acc', { async poi(p, visto) {
+      const T = await p.evaluate(() => TRIP.days.map(d => ({ t: d.t, b: d.b, avv: d.stops.map(s => s.avv).filter(Boolean), note: d.stops.map(s => s.info).filter(Boolean) }))), liscio = s => s.replace(/\s+/g, ' ');
+      for (let i = 0; i < T.length; i++) { await p.locator('#acc .acc > button').nth(i).click(); const g = p.locator('#acc #day-' + i), t = liscio(await g.innerText()), manca = [...T[i].avv, ...T[i].note, T[i].b].filter(x => x && !t.includes(liscio(x))); if (manca.length) (visto.chiusi ||= {})[i] = manca; if (!(await g.locator('h3').textContent()).includes(T[i].t) || await g.locator('h3:not(.sr), .cover, .stampbtn').count()) (visto.ripete ||= []).push(i); }
+      const c = p.locator('#acc .checosa', { hasText: 'Che cosa si apre' }).first(); if (await c.locator('p').isVisible()) visto.spiega = 'aperta'; await c.locator('summary').click(); if (!/Sponsorizzato/.test(await c.innerText())) visto.spiega = await c.innerText();
+      const stretti = await p.locator('#acc .day').nth(1).evaluate(e => [...e.querySelectorAll('.acts > *, .checosa summary, .scrivi, .route')].filter(x => x.getClientRects().length && x.getBoundingClientRect().height < 44).map(x => x.textContent)); if (stretti.length) visto.stretti = stretti;
+    } }),
+    // In viaggio Mappa e Missioni si aprono su oggi; come si legge la mappa sta a un tocco
+    pagina('In viaggio la mappa e le missioni partono da oggi', `?v=islanda.is-ring-road.${anno}-07-03.7-11-2-0-3-5#mappa`, '#mlist .day', { ora: `${anno}-07-11T10:00:00Z`, async poi(p, visto) {
+      const b = p.locator('#mchips [aria-pressed=true]'), q = await b.boundingBox(); if (await b.getAttribute('data-i') !== '8' || q.x < 0 || q.x + q.width > 390) visto.oggi = [await b.innerText(), q]; if (!await p.locator('#mlist .day h3').isVisible()) visto.titolo = 'manca';
+      if (await p.locator('#mlegend').isVisible()) visto.legenda = 'aperta'; await p.locator('.aiuto summary').click(); if (!/dove si dorme/.test(await p.locator('#mlegend').innerText())) visto.legenda = await p.locator('#mlegend').innerText();
+      if (!await p.locator('#mlist .stampbtn').first().isVisible()) visto.timbro = 'in viaggio deve esserci';
+      await p.locator('#mchips button').first().click(); if (await p.locator('#mlist .day').count()) visto.tutto = 'resta il giorno';
+      await p.locator('nav.tabs a[href="#giochi"]').click(); await p.locator('[data-act="g-mis"]').click(); const o = await p.locator('.sheet [data-oggi]').boundingBox(); if (o.y < 60 || o.y > 420) visto.missioni = o;
+    } }),
     // eco: il database finto risponde con quello che la pagina gli ha appena scritto, invece che con un viaggio pronto
     // Per creare il viaggio basta il giorno: due tocchi, il pulsante già sullo schermo. Poi si dice che cosa si ha in mano: un link da mandare, e il proprio da tenere
     pagina('Creare il viaggio con due tocchi, e che cosa farne', '#scheda-is-ring-road', '[data-parti]', { memoria: { [K]: RISPOSTE }, async poi(p, visto) {
