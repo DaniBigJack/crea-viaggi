@@ -514,6 +514,22 @@
     "https://www.nationthailand.com/news/general/40070369"
    ],
    "checked_at": "2026-12-25"
+  },
+  {
+   "name": "Loy Krathong, la festa delle luci",
+   "from": "2027-11-12",
+   "to": "2027-11-15",
+   "bases": [
+    "sukhothai",
+    "chiang-mai"
+   ],
+   "before": "Domani comincia Loy Krathong: si conferma il letto e si comprano oggi i biglietti di autobus e treni.",
+   "text": "È la notte di luna piena in cui si mettono sull'acqua piccole barche di fiori con una candela: nel 2027 cade il 13 novembre, secondo alcuni calendari il 14. Sukhothai e Chiang Mai sono i posti dove si festeggia di più: letti, treni e autobus si prenotano mesi prima. A Sukhothai la festa è dentro il parco e nel 2026 è durata dieci sere: le date del 2027 non ci sono ancora, si controllano prima di partire.",
+   "sources": [
+    "https://www.thaiholidayguide.com/events/sukhothai-loy-krathong-festival/",
+    "https://www.phuket101.net/loy-krathong/"
+   ],
+   "checked_at": "2026-12-31"
   }
  ],
  "good_to_know": [
@@ -583,6 +599,27 @@
     3
    ],
    "text": "Da metà febbraio a metà aprile nel nord si bruciano i campi e a Chiang Mai e Chiang Rai l'aria diventa molto cattiva. Per questo i viaggi nel nord qui finiscono a gennaio."
+  },
+  {
+   "months": [
+    12,
+    1
+   ],
+   "blocks": [
+    "th-ao-nang"
+   ],
+   "text": "Il sud ha due coste, con piogge diverse. A Krabi e a Ko Lanta, sul mare delle Andamane, questa è la stagione buona. Il treno però arriva a Surat Thani, sull'altra costa, dove a dicembre, e in certi anni a gennaio, piove ancora forte: a gennaio 2017 e a dicembre 2025 le alluvioni hanno fermato una parte dei treni del sud. Prima di partire si guardano gli avvisi su tmd.go.th."
+  },
+  {
+   "months": [
+    11,
+    12,
+    1
+   ],
+   "blocks": [
+    "th-tempio-bianco"
+   ],
+   "text": "Questo viaggio si ferma a Chiang Rai e non va al Triangolo d'oro, più a nord. Lì Viaggiare Sicuri chiede la massima cautela, soprattutto vicino ai confini con il Laos e il Myanmar."
   },
   {
    "months": [
