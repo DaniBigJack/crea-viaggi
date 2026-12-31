@@ -385,6 +385,7 @@ function confronto(P, dove = 'viaggio') {
   return `<details class="confronto"><summary><b>${confrontaTesto(n)}</b></summary>${n > 3 ? '<p class="small mute scorri">Scorri di lato per vederli tutti.</p>' : ''}<div class="cfs" style="--n:${n}" role="region" aria-label="Confronto" tabindex="0"><table class="cf n${n}"><thead><tr>${P.map(o => `<th scope="col"><a href="#${dove}-${esc(o.id)}">${Cartina.strada(letti(o.route, o.D), 72, 50)}${esc(nome(o))}</a></th>`).join('')}</tr></thead>${RIGHE.filter(([, L]) => !uguale(L)).map(([t, L]) => `<tbody><tr><th colspan="${n}" scope="rowgroup"><span>${esc(t)}</span></th></tr><tr>${L.map(v => `<td>${esc(v)}</td>`).join('')}</tr></tbody>`).join('')}</table></div>
     ${stessi.length ? `<p class="small mute"><b>Uguale per ${n === 2 ? 'tutti e due' : 'tutti'}.</b> ${stessi.map(([t, L]) => `${esc(t)}: ${esc(L[0])}`).join('. ')}.</p>` : ''}<p class="small mute">Costi stimati, senza il volo.${P.some(o => fuoriConto(o).length) ? ' * Manca qualche prezzo: sulla scheda c\'è scritto quale.' : ''}</p></details>`;
 }
+let ospiti = 0;   // e in quanti sono, se il link lo dice
 let ospite = '';   // le risposte arrivate con il link di un altro: finché sono quelle si dice di chi sono
 const diUnAltro = () => ospite && ospite === V.numeri(r) ? '<p class="nota">Sono le proposte per chi ti ha mandato il link, con le sue risposte. <a href="#1">Rispondi tu</a></p>' : '';
 let chiPrima = null;   // e in quanti e da dove, se li ha cambiati una frase
@@ -626,7 +627,8 @@ function apri(codice) {
   if (sue && uno(id)) { if (via) varianti[id] = via; if (cambiate && window.SU_MISURA) misura[id] = { gusti: new Set(), ids: cambiate.split('~'), detto: '' }; if (giorni && window.MODIFICHE) cambi[id] = window.Cambia.nuovo(giorni); }   // una variante, o un cambio, che non va più li toglie viaggio()
   else if (r = mie || {}, !mie || !uno(id)) r = A.risposte(D.routes.find(x => x.id === id), D, R());
   prima = mie && !stesse(mie, r) ? mie : null; chiPrima = null; salva();
-  if (sue && siamo >= V.PERSONE[0] && siamo <= V.PERSONE[1] && Number(siamo) !== chi.persone) { chiPrima = prima && chi; chi = { ...chi, persone: Number(siamo) }; salvaChi(); }
+  ospiti = sue && siamo >= V.PERSONE[0] && siamo <= V.PERSONE[1] ? Number(siamo) : 0;
+  if (ospiti && ospiti !== chi.persone) { chiPrima = prima && chi; chi = { ...chi, persone: ospiti }; salvaChi(); }
   location.replace('#viaggio-' + id);
 }
 // Il link di una proposta, prima che il viaggio esista: porta con sé le risposte, la variante e le tappe cambiate
@@ -723,7 +725,7 @@ async function viaggio(id, su = prova?.id === id && prova.su || { href: '#propos
   const attenti = [pocoSole(o, D, rr.mese), ...avvisi(o).map(sua)].filter(Boolean).map(esc);
   if (sapere.length) attenti.unshift(`<button class="lnk" type="button" data-sapere>Da sapere ${esc(A.aMese(rr.mese))}: ${sapere.length === 1 ? 'una cosa' : sapere.length + ' cose'} su questa stagione</button>`);
   mostra(`${cima(o, cuore(codiceOra(), route.name))}
-    <div class="colonne scegli"><div class="sinistra"><div class="presenta"><div class="insintesi">${strada(o)}${quattro(perQuanti() || o)}${perQuanti() ? `<div class="gente"><p><span id="lgente">In quanti siete?</span><b></b></p><div class="conta" role="group" aria-labelledby="lgente"><button type="button" data-gente="-1" aria-label="Una persona in meno">−</button><output></output><button type="button" data-gente="1" aria-label="Una persona in più">+</button></div></div>` : ''}<button class="btn sec" type="button" data-manda aria-live="polite">Manda a chi viene con te</button></div>${daAltri ? '<p class="nota">Questo viaggio te l\'ha mandato un\'altra persona: mese, giorni e budget sono quelli che ha scelto. <a href="#1">Rispondi tu</a></p>' : ''}<p class="racconto">${esc(o.route.text)}</p>
+    <div class="colonne scegli"><div class="sinistra"><div class="presenta"><div class="insintesi">${strada(o)}${quattro(perQuanti() || o)}${perQuanti() ? `<div class="gente"><p><span id="lgente">In quanti siete?</span><b></b></p><div class="conta" role="group" aria-labelledby="lgente"><button type="button" data-gente="-1" aria-label="Una persona in meno">−</button><output></output><button type="button" data-gente="1" aria-label="Una persona in più">+</button></div></div>` : ''}<button class="btn sec" type="button" data-manda aria-live="polite">Manda a chi viene con te</button></div>${daAltri ? '<p class="nota">Questo viaggio te l\'ha mandato un\'altra persona: ' + (ospiti === quanti() ? 'mese, giorni, budget e numero di persone' : 'mese, giorni e budget') + ' sono quelli che ha scelto. <a href="#1">Rispondi tu</a></p>' : ''}<p class="racconto">${esc(o.route.text)}</p>
     <div class="azioni">${mesi1 ? '<button class="btn sec" type="button" data-mesi>Cambia mese</button>' : ''}${cambia ? `<button class="btn sec" type="button" data-cambia>${suo.L.length ? 'Cambiato da voi: vedi che cosa' : 'Cambia qualcosa'}</button>` : ''}</div>
     ${attenti.length ? `<ul class="attenti">${attenti.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}</div>
     ${date.length ? `<div class="barra"><span><b>Quando partite?</b><small>${maiu(A.aMese(rr.mese))}</small></span><button class="btn" type="button" data-date>Scegli la data</button></div>` : ''}<h2 class="gg">Giorno per giorno</h2>
