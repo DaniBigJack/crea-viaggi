@@ -466,6 +466,10 @@ body:is(.domanda,.anteprima) header{position:absolute;left:0;right:0;background:
 .scena::after,.anteprima .pfoto.grande::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,22,32,.66),rgba(8,22,32,.5) 48px,rgba(8,22,32,0) 130px)}
 .testa .dove{position:absolute;z-index:1;right:16px;top:calc(env(safe-area-inset-top) + 76px);display:flex;align-items:center;gap:5px;padding:4px 10px 4px 7px;border-radius:13px;background:rgba(8,22,32,.6);text-shadow:none;font:700 13px Montserrat,sans-serif}
 .testa .dove[hidden]{display:none}
+/* La strada del viaggio che si vede nella foto (scena.js): si disegna quando la foto cambia */
+.traccia{position:absolute;right:18px;top:calc(env(safe-area-inset-top) + 108px)}.traccia .strada{width:112px;height:75px;color:#fff;--via:#ff9a63;filter:drop-shadow(0 1px 3px rgba(8,22,32,.9))}.traccia .strada .inizio{fill:#123}.traccia .strada .svela{stroke:#fff;stroke-width:12;stroke-dasharray:1;animation:traccia 1.8s .5s ease-in-out backwards}.traccia .strada circle{animation:sfuma .6s .2s backwards}
+@media(max-width:359px){.traccia{display:none}}
+@keyframes traccia{from{stroke-dashoffset:1}}
 .dove svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2}
 .foglio{position:relative;background:var(--bg);border-radius:26px 26px 0 0;margin-top:-26px;padding:20px 16px calc(14px + env(safe-area-inset-bottom))}
 .foglio .scelte,.foglio .cursore{margin:0}
@@ -644,6 +648,7 @@ ul.si,.attenti{list-style:none;margin:12px 0;padding:0;font-size:15px}
   .testa h2{font-size:52px}
   .scritta::before{left:-48px;right:-48px;bottom:-64px}
   .passi,.testa .dove{left:48px;right:48px}.testa .dove{left:auto}
+  .traccia{right:64px;top:22vh}.traccia .strada{width:min(26vw,380px);height:auto}
   .foglio{margin:0;border-radius:0;display:flex;flex-direction:column;justify-content:center;padding:90px clamp(32px,5vw,88px) 32px}
   .domanda .temabtn{background:var(--card);color:var(--ink)}
   body:not(.viaggio,.domanda,.anteprima) main:has(.proposte){max-width:1080px}
