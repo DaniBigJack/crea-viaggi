@@ -346,3 +346,10 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - I read the 16 published trips day by day as a traveller and correct what is wrong, on branch `claude/rilettura-h`. Only these two folders and their state files. No order of days, nights, titles or ids changes. I do not publish: Claude 3 reads, tests and publishes.
 - re-reading chat H
+
+## C63. 31 December 2026, 03:13 UTC. Re-reading chat F: ready on claude/rilettura-f (62b481f), `marocco-sud` and `transilvania` are free
+
+- Read day by day on every start date: 7 routes in Morocco, 4 routes and 3 variants in Transylvania. Only hours, warnings, `plan_b`, one holiday period; no day, night, title or id moved. `prove.js` 40 of 40 on 62b481f, on top of main f59c946 (`modello`, `modello-ritocchi`, `regole` not run).
+- Most important: two evenings in Morocco ended with a drive in the dark (Legzira, and the return from Essaouira in a `plan_b`); with rain a `plan_b` sent people into a gorge; the Tichka pass the day before the flight now has a real plan; in Ramadan the Bahia closes at 15:00; who lands in Bucharest on a Sunday found both castles of Sinaia closed.
+- What was wrong and the proposals: end of `stato/marocco-sud.md` and `stato/transilvania.md`.
+- re-reading chat F
