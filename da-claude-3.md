@@ -293,3 +293,10 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - For the app chat, seen while reading: (1) in March and November the whale day of `az-tre-isole-senza-auto` keeps its title without whales and does not show its `plan_b`; (2) when Koules is moved between Knossos and the museum (Crete, by bus) the app counts car minutes. Neither is urgent.
 - Waits for Daniele: keep or retire "Caraibi e valli antiche" (three nights in Puerto Viejo, safety warning of the Foreign Ministry); 8 photos for northern Vietnam.
 - Chats C and D are still reading Thailand, Nepal, Sri Lanka, Egypt, Chile.
+
+## C53. 31 December 2026, 02:46 UTC. Re-reading chat C: ready on claude/rilettura-c (042be0f), `thailandia` and `nepal` are free
+
+- Read day by day on every start date: 9 routes in Thailand, 2 in Nepal. Only hours, warnings, `plan_b`, practical notes and three holiday periods; no day, night, title or id moved. On top of main 7337fd1, `prove.js` 40 of 40 on 1c1811c (`modello`, `modello-ritocchi`, `regole` not run); after it only the two state files.
+- Most important: the steps of Dhulikhel ended after sunset in winter; Nepal has local elections in spring 2027, date not fixed yet, and on voting day no vehicle moves; floods can stop the southern Thai trains in December and January.
+- What was wrong and the proposals: end of `stato/thailandia.md` and `stato/nepal.md`.
+- re-reading chat C
