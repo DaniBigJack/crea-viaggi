@@ -90,8 +90,8 @@ const stesso = e => !e || e === document.body ? null : e.isConnected ? e : [...(
 // Anche i riquadri che si aprono (il costo, il piano B…) restano aperti: se si richiudono, la pagina salta
 const riquadro = d => d.id || (d.dataset.pb || '') + d.querySelector('summary')?.textContent;   // il titolo può cambiare: chi ha un nome si riconosce da quello
 const resta = fai => {
-  const a = document.activeElement, sez = '#v-' + curView + ' details', aperti = new Set([...document.querySelectorAll(sez + '[open]')].map(riquadro)), chiusi = new Set([...document.querySelectorAll(sez + '.parte:not([open])')].map(riquadro)); fai();
-  document.querySelectorAll(sez + '.parte').forEach(d => { if (chiusi.has(riquadro(d))) d.open = false; });   // le parti di Info che si aprono da sole, chiuse da chi legge, restano chiuse
+  const a = document.activeElement, sez = '#v-' + curView + ' details', aperti = new Set([...document.querySelectorAll(sez + '[open]')].map(riquadro)), chiusi = new Set([...document.querySelectorAll(sez + '.voceinfo:not([open])')].map(riquadro)); fai();
+  document.querySelectorAll(sez + '.voceinfo').forEach(d => { if (chiusi.has(riquadro(d))) d.open = false; });   // le parti di Info che si aprono da sole, chiuse da chi legge, restano chiuse
   if (aperti.size) document.querySelectorAll(sez).forEach(d => { if (aperti.has(riquadro(d))) d.open = true; });
   // Un attimo dopo, quando esperimenti.js ha rimesso il libro: misurando la pagina prima, Chrome la farebbe scorrere di quel pezzo
   queueMicrotask(() => { if (a !== document.activeElement) stesso(a)?.focus({ preventScroll: true }); });
@@ -660,9 +660,9 @@ function dayHTML(d, i) {
 }
 
 // ——— OGGI: durante il viaggio è la prima cosa che si vede ———
-// Una tappa è passata se è segnata come vista, se quella dopo è già cominciata, o se il suo tempo è finito da mezz'ora. Dopo l'ultima passata viene quella di adesso
+// Una tappa è passata se è segnata come vista, se quella dopo è già cominciata, o se il suo tempo è finito (mezz'ora di margine se la durata non si sa, e per l'ultima: dopo non c'è una prossima da segnare). Dopo l'ultima passata viene quella di adesso, o la prossima
 function aChePunto(i, ora, M = minuti(i), no = []) {
-  const S = DAYS[i].stops, finita = (s, j) => stamp(i, j) || M[j] != null && ora > M[j] + (s.dur || 2) * 60 + 30, iniziata = j => M[j] != null && ora >= M[j];
+  const S = DAYS[i].stops, u = S.findLastIndex((s, j) => !no.includes(j)), finita = (s, j) => stamp(i, j) || M[j] != null && ora >= M[j] + (s.dur || 2) * 60 + (s.dur && j < u ? 0 : 30), iniziata = j => M[j] != null && ora >= M[j];
   let a = 0; S.forEach((s, j) => { if (no.includes(j)) return; if (finita(s, j)) a = j + 1; else if (iniziata(j)) a = j; });
   while (no.includes(a)) a++;
   return a;
@@ -1273,7 +1273,7 @@ const fotoAlbum = s => { const mia = !!Store.get('attese', s.k); return `<articl
 const paginaAlbum = g => { const L = SC.filter(s => s.day === g), q = quandoAlbum(g); return `<section class="pagina n${Math.min(L.length, 5)}" data-g="${g}"><h3>${q} <small>${q.startsWith('Giorno') ? '' : `giorno ${g + 1}, `}${fmtD(DAYS[g].d)}</small></h3><div class="foto">${L.map(fotoAlbum).join('')}</div></section>`; };
 function renderScopri() {
   const el = $('#v-scopri'), { poi, passati } = giorniAlbum(), dopo = poi.length ? passati : [], G = poi.length ? poi : passati;
-  el.innerHTML = `<div class="schead"><div><h2>${phase() === 'post' ? 'I luoghi del viaggio' : 'Dove andiamo'}</h2><p class="mute">${SC.length} luoghi in ${DAYS.length} giorni. Tocca una foto per saperne di più.</p></div><button class="btn sec cerca" type="button" data-act="domanda" aria-label="Chiedi al viaggio"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>Chiedi</button></div>${giorniScopri([...poi, ...passati])}
+  el.innerHTML = `<div class="schead"><div><h2>${phase() === 'post' ? 'I luoghi del viaggio' : 'Dove andiamo'}</h2><p class="mute">${SC.length} luoghi in ${DAYS.length} giorni. Tocca una foto per saperne di più.</p></div><button class="btn sec chiediqui" type="button" data-act="domanda" aria-label="Chiedi al viaggio"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>Chiedi</button></div>${giorniScopri([...poi, ...passati])}
   <div class="album">${G.slice(0, 2).map(paginaAlbum).join('')}<div data-libro></div>${G.slice(2).map(paginaAlbum).join('')}${dopo.length ? `<h2 class="passati">I giorni passati</h2>${dopo.map(paginaAlbum).join('')}` : ''}</div>
   <details class="road" id="crediti"><summary><span><b>Chi ha fatto le foto</b><small>Autori e licenze di tutte le ${SC.length} foto</small></span></summary><div class="rbody"><ul class="autori">${SC.map(s => `<li><b>${esc(s.n)}</b> ${credit(s)}</li>`).join('')}</ul></div></details>`;
   segui('scopri', el.querySelectorAll('.pagina'), e => el.querySelector(`.fissi [data-i="${e.dataset.g}"]`));
@@ -1283,11 +1283,11 @@ function renderScopri() {
 function luogoSheet(k) {
   const L = [...SC].sort((a, b) => a.day - b.day), s = L.find(x => x.k === k); if (!s) return;
   const pagina = s => {
-    const d = DAYS[s.day], j = d.stops.findIndex(x => x.foto === s.k), x = d.stops[j] || {}, n = L.indexOf(s), mia = !!Store.get('attese', s.k), vai = (y, verso) => y ? `<button type="button" class="${verso}" data-luogo="${y.k}"><small>${verso === 'prima' ? 'Prima' : 'Dopo'}</small><b>${esc(y.n)}</b></button>` : '<span></span>';
+    const d = DAYS[s.day], j = d.stops.findIndex(x => x.foto === s.k), x = d.stops[j] || {}, n = L.indexOf(s), mia = !!Store.get('attese', s.k), vai = (y, verso) => y ? `<button type="button" class="${verso}" data-luogo="${y.k}"><small>${verso === 'sf-prima' ? 'Prima' : 'Dopo'}</small><b>${esc(y.n)}</b></button>` : '<span></span>';
     return `<img class="lfoto" src="${imgURL(s.k)}" alt="${esc(s.n)}" width="${s.w}" height="${s.h}"><p class="credit">${credit(s)}</p>
     <p class="lquando"><span><b>Giorno ${s.day + 1}</b>, ${fmtD(d.d)}</span> <span class="tag fonti">${esc(s.hook)}</span>${livTag(s)}</p><p>${esc(s.txt)}</p>${x.avv ? `<p class="avv"><b>Attenzione:</b> ${esc(x.avv)}</p>` : ''}${consiglio(x.tip)}
     <div class="row"><button class="wish" type="button" data-act="wish" data-k="${s.k}" aria-pressed="${mia}">${heartSVG(mia)} Non vedo l'ora</button><button class="shr" type="button" data-act="story" data-k="${s.k}" aria-label="Condividi ${esc(s.n)} come storia">${shareSVG} Condividi</button>${window.Saga?.(s.k) || ''}<a class="btn ghost" href="#programma" data-act="open-day" data-i="${s.day}"${j < 0 ? '' : ` data-j="${j}"`}>Il giorno ${s.day + 1} →</a></div>${fonteHTML(x.fonte, `data-i="${s.day}" data-j="${j}"`)}
-    <nav class="sfoglia" aria-label="Altri luoghi">${vai(L[n - 1], 'prima')}${vai(L[n + 1], 'dopo')}</nav>`;
+    <nav class="sfoglia" aria-label="Altri luoghi">${vai(L[n - 1], 'sf-prima')}${vai(L[n + 1], 'sf-dopo')}</nav>`;
   };
   sheet(s.n, pagina(s), { mount: (b, chiudi) => {
     const w = b.closest('.sheet'), pn = b.closest('.pn'), h = pn.querySelector('.hd h3'); w.classList.add('luogo'); w.dataset.k = s.k;
@@ -1386,16 +1386,21 @@ function party(icon, title, sub) {
 // Così un lettore di schermo legge le frasi con la voce giusta. Solo lingue che nel catalogo sono scritte con le loro lettere
 const LINGUE = { albanese: 'sq', croato: 'hr', finlandese: 'fi', francese: 'fr', inglese: 'en', islandese: 'is', norvegese: 'nb', portoghese: 'pt', spagnolo: 'es', tedesco: 'de' };
 // Le cose da prenotare in ordine di urgenza. componi.js dice il gruppo (q) e, dove la fonte lo scrive, la data (entro, o apre se prima non si può). Il viaggio d'esempio non li ha: resta un elenco solo
+// Quando serve una cosa, in giorni dall'arrivo: i voli, poi l'auto per il primo giorno in cui si guida, e ogni letto, corsa o visita al suo giorno. In viaggio quelle dei giorni passati vanno in fondo
+function serve(k) {
+  const g = k === 'volo' ? -2 : k === 'ingresso' ? -1 : k === 'auto' ? Math.max(0, DAYS.findIndex(d => d.drive || d.km)) - .5 : /^notte-/.test(k) ? +k.slice(6) + .5 : /^p-/.test(k) ? parseInt(k.slice(2)) - .2 : /^g-/.test(k) ? Math.max(0, DAYS.findIndex(d => d.stops.some(s => s.id === k.slice(2)))) : -.4;
+  return phase() === 'during' && g >= 0 && Math.floor(g) < dayIdx(today()) ? g + 1000 : g;
+}
 function gruppiTodo() {
   if (!T.todo.some(x => x[3]?.q)) return [{ t: '', nota: '', L: T.todo }];
   // Quello con la data già passata, o che si può già prenotare, sale tra le prime cose, subito dopo i voli
-  const G = q => T.todo.filter(x => x[3]?.q === q), P = G('primi'), D = G('data').map(([k, a, b, c]) => { const s = Componi.scadenza(c, today()); return { d: s.d, x: [k, a, phase() === 'pre' || s.d ? `${s.testo} ${b}` : b, c] }; });
-  const voli = P.some(x => x[0] === 'volo'), primi = [...P.filter(x => x[0] === 'volo'), ...D.filter(x => !x.d).map(x => x.x), ...P.filter(x => x[0] !== 'volo')];
+  const G = q => T.todo.filter(x => x[3]?.q === q), P = G('primi'), D = G('data').map(([k, a, b, c]) => { const s = Componi.scadenza(c, today()); return { d: s.d, tardi: s.tardi, x: [k, a, phase() === 'pre' || s.d ? `${s.testo} ${b}` : b, c] }; });
+  const voli = P.some(x => x[0] === 'volo'), ora = D.filter(x => !x.d).map(x => x.x), primi = [...P.filter(x => x[0] === 'volo'), ...ora, ...P.filter(x => x[0] !== 'volo')], conData = { t: 'Con una data', nota: '', L: D.filter(x => x.d).sort((a, b) => a.d < b.d ? -1 : 1).map(x => x.x) }, fine = { t: 'Prima di partire', nota: '', L: G('fine').filter(x => !x[3].ric) };
+  // Se un consiglio è già scaduto, o manca una settimana, le date consigliate non aiutano più: conta che cosa serve prima
+  if (D.some(x => x.tardi) || (pd(T.start) - pd(today())) / 864e5 <= 7) return [{ t: 'Da fare adesso', nota: `${voli ? 'I voli decidono le date. Poi' : 'Sono'} in ordine di quando servono.`, L: [...P, ...ora, ...G('dopo')].sort((a, b) => serve(a[0]) - serve(b[0])) }, conData, fine].filter(g => g.L.length);
   return [
     { t: 'Per primi', nota: [voli && 'I voli decidono le date.', primi.some(x => /^notte-/.test(x[0])) && 'In questo periodo i letti si prenotano con largo anticipo.'].filter(Boolean).join(' '), L: primi },
-    { t: 'Con una data', nota: '', L: D.filter(x => x.d).sort((a, b) => a.d < b.d ? -1 : 1).map(x => x.x) },
-    { t: voli ? 'Quando avete i voli' : 'Poi', nota: '', L: G('dopo') },
-    { t: 'Prima di partire', nota: '', L: G('fine').filter(x => !x[3].ric) }
+    conData, { t: voli ? 'Quando avete i voli' : 'Poi', nota: '', L: G('dopo') }, fine
   ].filter(g => g.L.length);
 }
 // Quello che può essere cambiato da quando lo abbiamo letto (fonti.js). ora: da guardare adesso; dopo: ha senso solo da "dal", due settimane prima. In viaggio restano le cose da oggi in poi, dopo niente.
@@ -1518,18 +1523,18 @@ const quanteFatte = () => { const n = daFare().length, f = n - mancaTodo().lengt
 const fatteHTML = () => phase() === 'pre' && daFare().length ? `<div class="fatte">${quanteFatte()}</div>` : '';
 // Gli avvisi di sicurezza non si chiudono mai, e il catalogo non dice quali righe di "Buono a sapersi" lo sono. Così si chiudono solo quelle che di sicuro non lo sono: prese, telefono, mance. Nel dubbio una riga resta aperta
 const TRANQUILLA = /^(Le prese (elettriche )?sono|La mancia|Le mance|Con un operatore italiano|Le offerte per il telefono|Chi porta un drone con la fotocamera si registra|L'acqua del rubinetto (di città e paesi |in Polonia )?si beve\b(?! quasi)|L'orologio è)|\bsi entra gratis\.$/;
-// Le notti da prenotare possono essere dieci: insieme in un riquadro, che dice quante sono fatte
+// Le notti da prenotare possono essere dieci: insieme in un riquadro, che dice quante sono fatte. Quelle da qui a dopodomani restano fuori, in vista
 const dormireQuante = (f, n) => f === n ? 'Tutti prenotati' : `${f} su ${n} ${f === 1 ? 'prenotato' : 'prenotati'}`;
 function prenotaHTML(L, g = 0) {
-  const s = ls('todo') || {}, N = L.filter(x => /^notte-/.test(x[0])), i = L.indexOf(N[0]); if (N.length < 4) return listaTodo('todo', L);
+  const s = ls('todo') || {}, tutte = L.filter(x => /^notte-/.test(x[0])), presto = x => { const n = (pd(DAYS[+x[0].slice(6)].d) - pd(today())) / 864e5; return n >= 0 && n <= 2; }, N = tutte.filter(x => !presto(x)), i = L.indexOf(N[0]); if (N.length < 4) return listaTodo('todo', L);
   const prima = L.slice(0, i), dopo = L.slice(i).filter(x => !N.includes(x));
-  return `${prima.length ? listaTodo('todo', prima) : ''}<details class="road dormire" id="dormire-${g}"><summary><span><b>Dove dormire: ${N.length} posti</b><small>${dormireQuante(N.filter(x => s[x[0]]).length, N.length)}</small></span></summary><div class="rbody">${listaTodo('todo', N)}</div></details>${dopo.length ? listaTodo('todo', dopo) : ''}`;
+  return `${prima.length ? listaTodo('todo', prima) : ''}<details class="road dormire" id="dormire-${g}"><summary><span><b>${N.length < tutte.length ? 'Le altre notti' : 'Dove dormire'}: ${N.length} posti</b><small>${dormireQuante(N.filter(x => s[x[0]]).length, N.length)}</small></span></summary><div class="rbody">${listaTodo('todo', N)}</div></details>${dopo.length ? listaTodo('todo', dopo) : ''}`;
 }
 // Info segue il momento: prima di partire è aperto quello che c'è da fare, in viaggio quello che serve lì. Il resto è una riga che si apre, e i pulsanti in cima portano a ogni parte
 function renderInfo() {
   const el = $('#v-info'), tm = temaGet(), inP = T.paese ? ' in ' + esc(T.paese) : '', ph = phase(), pre = ph === 'pre', qui = ph === 'during', vicino = pre && (pd(T.start) - pd(today())) / 864e5 <= 14;
   // nome: quello breve, per l'indice. sotto: che cosa c'è dentro, da leggere quando è chiusa
-  const parte = (nome, titolo, sotto, html, aperta) => html ? `<details class="parte" id="p-${nome.toLowerCase().replace(/\W/g, '-')}"${aperta ? ' open' : ''}><summary><span><h2 data-s="${nome}">${titolo}</h2><small>${sotto}</small></span></summary><div class="dentro">${html}</div></details>` : '';
+  const parte = (nome, titolo, sotto, html, aperta) => html ? `<details class="voceinfo" id="p-${nome.toLowerCase().replace(/\W/g, '-')}"${aperta ? ' open' : ''}><summary><span><h2 data-s="${nome}">${titolo}</h2><small>${sotto}</small></span></summary><div class="dentro">${html}</div></details>` : '';
   const fissa = (nome, titolo, html) => html ? `<h2 data-s="${nome}">${titolo}</h2>${html}` : '', righe = L => `<ul class="tips">${L.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`, cose = n => n === 1 ? 'Una cosa' : n + ' cose';
   const gruppi = gruppiTodo(), lingua = LINGUE[T.lingua] ? ` lang="${LINGUE[T.lingua]}"` : '', manca = mancaTodo().length, R = daRicontrollare(), nR = R.ora.length + R.dopo.length, fatte = ls('todo') || {};
   const manda = [promemoria().length && '<button class="btn sec" type="button" data-act="ics">Promemoria nel calendario</button>', gruppi.length > 1 && '<button class="btn sec" type="button" data-act="todo-manda">Manda l\'elenco agli altri</button>', alloggi().soste.some(siManda) && '<button class="btn sec" type="button" data-act="alloggio-manda">Manda gli alloggi agli altri</button>'].filter(Boolean).join('');
@@ -1540,8 +1545,8 @@ function renderInfo() {
   const documenti = parte('Documenti', `Entrare${inP}`, 'Documenti, visto, salute', ingresso ? `<ul class="tips">${ingresso.map(([a, b]) => `<li><b>${esc(a)}.</b> ${esc(b)}</li>`).join('')}</ul>${fonteHTML(T.ingressoFonte)}`
     : T.ingresso === null ? '<p class="nota">Non abbiamo ancora controllato documenti, visto e regole sanitarie. Guarda la scheda del Paese su <a href="https://www.viaggiaresicuri.it" target="_blank" rel="noopener">viaggiaresicuri.it</a>, il sito del Ministero degli Esteri.</p>' : '', pre);
   const valigia = parte('Valigia', 'Valigia', `${cose(T.valigia.length)} da portare`, `${pre ? '<p class="small" id="meteo-valigia"></p>' : ''}${T.tempo ? `<p class="small mute">${esc(T.tempo)}</p>` : ''}${listaTodo('bag', T.valigia)}`, vicino);
-  const emergenze = fissa('Emergenze', `Emergenze${inP}`, `<div class="grid2 numeri">${T.emergenze.map(([n, w]) => `<div class="box"><a class="sos${n.length > 6 ? ' lungo' : ''}" href="${telHref(n)}">${esc(n)}</a><b>${esc(w)}</b></div>`).join('')}</div>${ambHTML()}`);
-  const sicurezza = fissa('Sicurezza', 'Sicurezza', (T.ingresso || []).filter(([a]) => a === 'Sicurezza').map(([, b]) => `<p class="avviso">${esc(b)}</p>${fonteHTML(T.ingressoFonte)}`).join(''));
+  const emergenze = fissa('Emergenze', `Emergenze${inP}`, `<div class="grid2 numerisos">${T.emergenze.map(([n, w]) => `<div class="box"><a class="sos${n.length > 6 ? ' lungo' : ''}" href="${telHref(n)}">${esc(n)}</a><b>${esc(w)}</b></div>`).join('')}</div>${ambHTML()}`);
+  const sicurezza = fissa('Sicurezza', 'Sicurezza', (T.ingresso || []).filter(([a]) => a === 'Sicurezza').map(([, b]) => `<p class="avvinfo">${esc(b)}</p>${fonteHTML(T.ingressoFonte)}`).join(''));
   // Regole e avvisi: aperti prima e durante. Dopo il viaggio non servono più, e si chiudono
   const avvisi = (nome, titolo, sotto, html) => ph === 'post' ? parte(nome, titolo, sotto, html) : fissa(nome, titolo, html);
   const guidare = avvisi('Guidare', `Guidare${inP}`, 'Limiti, strade, regole', T.guida.length ? righe(T.guida) : '');

@@ -221,7 +221,7 @@ const server = http.createServer((q, r) => {
       const q = await p.context().newPage(); await q.addInitScript(k => { if (!sessionStorage.x) { localStorage.removeItem(k); sessionStorage.x = 1; } }, K); await q.goto(p.url().split('#')[0] + '#apri-' + sue); await q.locator('.dayx, [data-parti]').first().waitFor(); await q.locator('.indietro').click(); await q.locator('.prop').first().waitFor();
       if (!/chi ti ha mandato il link/.test(await q.locator('main').innerText())) visto.sue = (await q.locator('main').innerText()).slice(0, 300); await q.close(); } }),
     // Due pagine con lo stesso nome di classe si rompono a vicenda, e nessun testo manca: si guarda che le parti grandi siano larghe quanto lo schermo
-    ...[['#proposte', '.prop .fatti4'], ['#scheda-is-ring-road', '.insintesi .fatti4, .racconto'], ['#mete-islanda', '.prop .fatti4, .confronto'], ['', '.testa h2, .foglio form']].map(([dove, che]) => pagina('Niente è schiacciato: ' + (dove || 'la prima pagina'), dove, che.split(', ')[0], { memoria: dove ? { [K]: RISPOSTE } : {}, async poi(p, visto) {
+    ...[['#proposte', '.prop .fatti4'], ['#scheda-is-ring-road', '.insintesi .fatti4, .racconto'], ['#mete-islanda', '.prop .fatti4, .confronto'], ['', '.testa h2, .foglio form'], ...[['scopri', '.pagina, .pagina .foto, .n1 .sc'], ['info', '.voceinfo, .alviaggio, .box.conv']].map(([v, che]) => ['?v=islanda.is-ring-road.2027-07-03.7-11-2-0-3-5#' + v, che])].map(([dove, che]) => pagina('Niente è schiacciato: ' + (dove || 'la prima pagina'), dove, che.split(', ')[0], { memoria: dove ? { [K]: RISPOSTE } : {}, async poi(p, visto) {
       const L = await p.locator(che).evaluateAll(L => L.filter(e => e.offsetParent).map(e => [e.className || e.tagName, Math.round(e.getBoundingClientRect().width / innerWidth * 100)])); const stretti = L.filter(([, w]) => w < 70); if (!L.length || stretti.length) visto.stretti = stretti; } })),
     // Chi ha scelto caratteri più grandi nel browser li trova più grandi anche qui (misure in rem), e la pagina non esce di lato
     ...['#proposte', '#mete', '#scheda-is-ring-road'].map(dove => pagina('Caratteri più grandi: ' + dove, dove, '#crea h2', { memoria: { [K]: RISPOSTE }, async poi(p, visto) {
@@ -713,8 +713,8 @@ const server = http.createServer((q, r) => {
       const n = await p.evaluate(() => TRIP.days.flatMap(d => d.stops).filter(s => s.liv === 'visited').length), giorni = p.locator('.stops .consiglio'), L = await giorni.locator('p').allInnerTexts();
       if (!visitati || !n || L.length !== n || L.some(t => t !== FINTO)) visto.giorni = { visitati, n, L: L.slice(0, 2) };
       await p.goto(U + V + '#scopri'); await p.locator('#v-scopri.on .sc').first().waitFor(); let s = 0; const L2 = p.locator('.luogo'); await p.locator('.sc button').first().click();
-      for (let k = await p.locator('.sc').count(); k; k--) { const suo = await L2.locator('.tag', { hasText: 'Visitato da Daniele' }).count(); s += suo; if (await L2.locator('.consiglio').count() !== suo) (visto.scopri ||= []).push(await L2.locator('h3').innerText()); if ((await L2.innerHTML()).includes('NON VISITATO')) visto.inventato = true; if (k > 1) await L2.locator('.sfoglia .dopo').click(); }
-      if (!s || await L2.locator('.sfoglia .dopo').count()) visto.scopri = s;
+      for (let k = await p.locator('.sc').count(); k; k--) { const suo = await L2.locator('.tag', { hasText: 'Visitato da Daniele' }).count(); s += suo; if (await L2.locator('.consiglio').count() !== suo) (visto.scopri ||= []).push(await L2.locator('h3').innerText()); if ((await L2.innerHTML()).includes('NON VISITATO')) visto.inventato = true; if (k > 1) await L2.locator('.sfoglia .sf-dopo').click(); }
+      if (!s || await L2.locator('.sfoglia .sf-dopo').count()) visto.scopri = s;
       // In viaggio, il 4 luglio alle 9:30: la riga di Kirkjufell dice che lì c'è un consiglio, e porta lì
       await p.clock.setFixedTime(new Date('2027-07-04T09:30:00Z')); await p.goto(U + '?privacy'); await p.goto(U + V); const riga = p.locator('.adesso .che', { has: p.locator('.dritta') }); await riga.first().waitFor(); if (await riga.count() !== 1) visto.adesso = await riga.count();
       await riga.first().click(); const li = p.locator('.stops>li:focus'); await li.waitFor(); if (!await li.locator('.consiglio').isVisible()) visto.arrivo = await li.innerText();
@@ -792,6 +792,18 @@ const server = http.createServer((q, r) => {
       if (x.g[0] !== 3 || x.g.at(-1) !== 2 || !/^Oggi/.test(x.t) || x.n || !x.sotto) visto.ordine = x;
       await p.locator('.sc button').first().click(); await p.locator('.luogo .wish').click(); if (await p.locator('.luogo .wish').getAttribute('aria-pressed') !== 'true') visto.cuore = 'nel foglio'; await p.keyboard.press('Escape'); await p.reload(); await p.locator('.sc.mia .cuoricino').waitFor();
     } }),
+    // La sera prima: niente date passate da mesi, e le cose in ordine di quando servono. Con le date ancora davanti l'ordine è quello di sempre
+    ...[['la sera prima', '2027-07-02T19:00:00Z'], ['un consiglio già passato', '2027-02-20T10:00:00Z'], ['date ancora davanti', '2026-12-31T10:00:00Z']].map(([nome, ora], n) => pagina('Che cosa prenotare: ' + nome, '?v=islanda.is-ring-road.2027-07-03.7-11-2-0-3-5#info', '#p-prenotare', { ora, async poi(p, visto) {
+      const t = await p.locator('#p-prenotare').textContent(), L = await p.locator('#p-prenotare .todo input').evaluateAll(L => L.map(e => e.dataset.k)), notti = L.filter(k => /^notte-/.test(k)).map(k => +k.slice(6)), fuori = await p.locator('#p-prenotare .todo input[id^="todo-notte-"]').evaluateAll(L => L.filter(e => !e.closest('.dormire')).map(e => e.dataset.k));
+      if (/gennaio/.test(t) !== (n === 2) || /È tardi: fatelo oggi/.test(t) !== (n < 2)) visto.testo = t.slice(0, 600);
+      if (n < 2 && (L[0] !== 'volo' || L[1] !== 'auto' || notti.some((x, i) => i && x < notti[i - 1])) || n === 2 && L[1] === 'auto') visto.ordine = L;
+      if (fuori.join() !== (n ? '' : 'notte-0,notte-1')) visto.vicine = fuori; if (await largo(p)) visto.largo = true;
+      if (!n) { await p.locator('nav.tabs a[href="#programma"]').click(); const c = await p.locator('.conto[href="#info"]').innerText(); if (/gennaio/.test(c)) visto.conto = c; }
+    } })),
+    // «Adesso» finisce quando la visita è finita: 12:30 più un'ora. Poi tocca alla prossima, e quella di prima è passata
+    ...[['13:20', 'Adesso', 'Djúpalónssandur'], ['13:35', 'Prossima tappa', 'Kirkjufell']].map(([ora, dice, dove]) => pagina(`Adesso o prossima tappa, alle ${ora}`, '?v=islanda.is-ring-road.2027-07-03.7-11-2-0-3-5', '#v-programma .adesso', { ora: `2027-07-04T${ora}:00Z`, async poi(p, visto) {
+      const o = p.locator('#v-programma > .adesso .ora'), t = await o.innerText(); if (await o.count() !== 1 || !t.startsWith(dice) || !t.includes(dove)) visto.ora = t;
+    } })),
     pagina('Info: l\'indice segue la pagina, e si vede quante cose sono fatte', '?t=albania-sud#info', '#v-info .fissi', { async poi(p, visto) {
       const ora = () => p.evaluate(() => document.querySelector('#v-info .fissi [aria-current]')?.dataset.k), voci = await p.locator('.indice button').evaluateAll(L => L.map(b => b.dataset.k));
       for (const k of [voci.at(-1), voci[1]]) { await p.locator(`.indice [data-k="${k}"]`).click(); await p.waitForTimeout(250); const y = await p.evaluate(k => document.querySelector(`#v-info [data-s="${k}"]`).getBoundingClientRect().top - document.querySelector('.indice').getBoundingClientRect().bottom, k); if (await ora() !== k || y < 0) (visto.indice ||= []).push([k, await ora(), y]); }
@@ -891,7 +903,7 @@ const server = http.createServer((q, r) => {
       await p.locator('.acc > button').nth(1).click(); const L = p.locator('.day .letto'), n = await p.evaluate(() => TRIP.days[1].stops.filter(s => s.fonte).length); if (!n || await L.count() !== n) visto.giorno = [n, await L.count()];
       await L.first().click(); if (!/Da allora può essere cambiato/.test(await foglio())) visto.foglio = true;
       await p.locator('nav.tabs a[href="#scopri"]').click(); await p.locator('#v-scopri.on .sc').first().waitFor(); const F = p.locator('.luogo'); await p.locator('.sc button').first().click();
-      for (let k = await p.locator('.sc').count(); k; k--) { if (await F.locator('.credit', { hasText: /^Letto ad? / }).count() !== 1 || !await F.locator('.credit', { hasText: /^Foto: / }).locator('a').count()) (visto.scopri ||= []).push(await F.locator('h3').innerText()); if (k > 1) await F.locator('.sfoglia .dopo').click(); }
+      for (let k = await p.locator('.sc').count(); k; k--) { if (await F.locator('.credit', { hasText: /^Letto ad? / }).count() !== 1 || !await F.locator('.credit', { hasText: /^Foto: / }).locator('a').count()) (visto.scopri ||= []).push(await F.locator('h3').innerText()); if (k > 1) await F.locator('.sfoglia .sf-dopo').click(); }
       // Gli autori anche tutti insieme, in fondo alla pagina
       await p.keyboard.press('Escape'); await p.locator('#crediti summary').click(); if (await p.locator('#crediti li:has(a)').count() !== await p.locator('.sc').count()) visto.autori = true;
     } }),

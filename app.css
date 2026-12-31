@@ -201,11 +201,11 @@ nav.tabs a[aria-current=page] svg{background:light-dark(#fde7da,#3a2416)}
 
 /* ——— info ——— */
 /* Le parti che si aprono sono righe, non schede: quelle chiuse stanno in poco e si leggono come un indice */
-.parte{border-bottom:1px solid var(--line)}.parte summary{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 0;cursor:pointer;list-style:none}.parte summary::-webkit-details-marker{display:none}.parte summary>span{flex:1}
-.parte h2{margin:0;font-size:1.125rem}.parte summary small{display:block;margin-top:3px;font-size:.875rem;color:var(--mute)}.parte[open] h2{font-size:1.375rem}.parte[open]>summary small{display:none}
-.parte>summary::after{content:"";flex:none;width:9px;height:9px;margin:0 5px 4px 0;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}.parte[open]>summary::after{transform:translateY(4px) rotate(225deg)}
-.parte .dentro{padding-bottom:20px}.parte .dentro>h3{margin:22px 0 10px;font-size:1.125rem}.parte .dentro>:first-child{margin-top:0}.parte .gruppo{font-size:1.0625rem}.invia{margin-top:16px}.parte .dormire{margin:12px 0}.dormire .rbody{padding-top:0}
-#pratiche{margin:14px 0 0}.avviso{margin:0}#v-info .parte:is(.box+*,.tips+*,.numeri+*,.avviso+*,.credit+*,.road+*){margin-top:22px;border-top:1px solid var(--line)}.numeri .box{padding:10px 14px}.numeri .sos{line-height:2.375rem}.numeri .box>b{font-size:.875rem}
+.voceinfo{border-bottom:1px solid var(--line)}.voceinfo summary{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 0;cursor:pointer;list-style:none}.voceinfo summary::-webkit-details-marker{display:none}.voceinfo summary>span{flex:1}
+.voceinfo h2{margin:0;font-size:1.125rem}.voceinfo summary small{display:block;margin-top:3px;font-size:.875rem;color:var(--mute)}.voceinfo[open] h2{font-size:1.375rem}.voceinfo[open]>summary small{display:none}
+.voceinfo>summary::after{content:"";flex:none;width:9px;height:9px;margin:0 5px 4px 0;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}.voceinfo[open]>summary::after{transform:translateY(4px) rotate(225deg)}
+.voceinfo .dentro{padding-bottom:20px}.voceinfo .dentro>h3{margin:22px 0 10px;font-size:1.125rem}.voceinfo .dentro>:first-child{margin-top:0}.voceinfo .gruppo{font-size:1.0625rem}.invia{margin-top:16px}.voceinfo .dormire{margin:12px 0}.dormire .rbody{padding-top:0}
+#pratiche{margin:14px 0 0}.avvinfo{margin:0}#v-info .voceinfo:is(.box+*,.tips+*,.numerisos+*,.avvinfo+*,.credit+*,.road+*){margin-top:22px;border-top:1px solid var(--line)}.numerisos .box{padding:10px 14px}.numerisos .sos{line-height:2.375rem}.numerisos .box>b{font-size:.875rem}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;overflow-wrap:break-word}
 .box{background:var(--card);border-radius:18px;padding:14px}
 .box b{font-family:Montserrat,sans-serif}
@@ -273,7 +273,7 @@ header .logo{width:34px;height:34px;border-radius:50%;flex:none;box-shadow:0 0 0
 .fissi{position:sticky;top:calc(env(safe-area-inset-top) + 57px);z-index:5;margin:0 -16px;padding:8px 16px;background:var(--bg)}.fissi [aria-current]{background:var(--fjord);border-color:var(--fjord);color:#fff}#v-info [data-s]{scroll-margin-top:calc(env(safe-area-inset-top) + 134px)}
 /* Un album: le foto da un bordo all'altro, attaccate, e sopra solo il nome del luogo (scritto a mano, come nelle altre foto). Ogni foto si apre in un foglio */
 .schead{display:flex;align-items:flex-start;gap:12px;margin:20px 0 8px}.schead>div{flex:1}.schead h2{margin:0 0 6px;font-size:1.875rem}.schead p{margin:0}
-.cerca svg{width:18px;height:18px;margin-left:-4px;fill:none;stroke:var(--or2);stroke-width:2.4;stroke-linecap:round}
+.chiediqui svg{width:18px;height:18px;margin-left:-4px;fill:none;stroke:var(--or2);stroke-width:2.4;stroke-linecap:round}
 .pagina{scroll-margin-top:calc(env(safe-area-inset-top) + 118px)}.pagina h3{margin:22px 0 8px;font-size:1.125rem;font-weight:800}.pagina h3 small{margin-left:4px;font:.875rem "Open Sans",sans-serif;color:var(--mute)}
 .album .passati{margin:36px 0 -6px}
 .pagina .foto{display:grid;gap:4px;margin:0 -16px;grid-template-columns:minmax(0,1fr)}
@@ -286,13 +286,13 @@ header .logo{width:34px;height:34px;border-radius:50%;flex:none;box-shadow:0 0 0
 .tocco .sc:has(:focus-visible){outline:0}
 .cuoricino{position:absolute;right:10px;top:10px;display:grid;place-items:center;width:32px;height:32px;border-radius:16px;background:rgba(6,18,26,.62);pointer-events:none}.cuoricino svg{width:17px;height:17px}
 /* Quante foto ha il giorno decide la pagina: una larga, due di fianco (la più grande ora a sinistra, ora a destra), tre con la prima larga, quattro in quadrato */
-.n2 .foto,.n3 .foto,.n4 .foto,.n5 .foto{grid-template-columns:repeat(2,minmax(0,1fr))}.n2 .foto{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.n2:nth-of-type(even) .foto{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
-.n2 .scimg{aspect-ratio:auto;height:240px}.n3 .scimg,.n4 .scimg,.n5 .scimg{aspect-ratio:1}.n3 .sc:first-child,.n5 .sc:first-child{grid-column:1/-1}.n3 .sc:first-child .scimg,.n5 .sc:first-child .scimg{aspect-ratio:3/2}
-.foto:has(.sc+.sc) .sc:not(:first-child) h4,.n2 h4,.n4 h4{font-size:1.4375rem}
+.pagina.n2 .foto,.pagina.n3 .foto,.pagina.n4 .foto,.pagina.n5 .foto{grid-template-columns:repeat(2,minmax(0,1fr))}.pagina.n2 .foto{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.pagina.n2:nth-of-type(even) .foto{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+.pagina.n2 .scimg{aspect-ratio:auto;height:240px}.pagina.n3 .scimg,.pagina.n4 .scimg,.pagina.n5 .scimg{aspect-ratio:1}.pagina.n3 .sc:first-child,.pagina.n5 .sc:first-child{grid-column:1/-1}.pagina.n3 .sc:first-child .scimg,.pagina.n5 .sc:first-child .scimg{aspect-ratio:3/2}
+.foto:has(.sc+.sc) .sc:not(:first-child) h4,.pagina.n2 h4,.pagina.n4 h4{font-size:1.4375rem}
 #crediti{margin-top:28px}.autori{list-style:none;margin:0;padding:0;font-size:.875rem}.autori li{padding:6px 0}.autori a{display:inline-block;padding:3px 0}
 /* Il foglio di un luogo */
 .luogo .bdy p{margin:0 0 12px}.luogo .lfoto{display:block;width:calc(100% + 32px);max-width:none;height:auto;max-height:56vh;object-fit:cover;margin:0 -16px;background:var(--fjord)}.luogo .lfoto+.credit{margin:6px 0 12px!important}.luogo .hd{margin:0 -16px;padding:10px 16px}.luogo .hd h3{font-size:1.375rem}.lquando{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.lquando .tag{margin:0}.luogo .avv{padding:10px 14px;border-left:4px solid var(--risk);border-radius:4px 12px 12px 4px;background:var(--card)}.luogo .row{margin:16px 0 8px}
-.sfoglia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.sfoglia button{min-height:52px;padding:8px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-align:left;cursor:pointer;overflow-wrap:anywhere}.sfoglia .dopo{text-align:right}.sfoglia small,.sfoglia b{display:block}.sfoglia small{font-size:.8125rem;color:var(--mute)}.sfoglia b{font:700 .875rem/1.3 Montserrat,sans-serif}
+.sfoglia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.sfoglia button{min-height:52px;padding:8px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-align:left;cursor:pointer;overflow-wrap:anywhere}.sfoglia .sf-dopo{text-align:right}.sfoglia small,.sfoglia b{display:block}.sfoglia small{font-size:.8125rem;color:var(--mute)}.sfoglia b{font:700 .875rem/1.3 Montserrat,sans-serif}
 .wish{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);font:700 .875rem Montserrat,sans-serif;cursor:pointer;color:var(--ink)}
 .wish[aria-pressed=true]{background:light-dark(#fdeae2,#3a1f14);border-color:var(--orb);color:light-dark(#9e3b0b,#f08a55)}
 .wish svg{width:18px;height:18px}
@@ -713,7 +713,7 @@ div.posti{display:flex;flex-wrap:wrap;gap:8px}.tessera{flex:1 1 136px;min-width:
   #v-mappa.on{display:grid;grid-template:repeat(6,auto) 1fr/minmax(0,3fr) minmax(0,2fr);gap:0 32px}
   #v-mappa>*{grid-column:1}#v-mappa>.lato{grid-column:2;grid-row:3/8}#v-mappa .mapbox{margin:0;border-radius:20px;overflow:hidden}#v-mappa .gmap{height:min(74vh,720px)}
   /* Le pagine dell'album due per riga, tutte alte uguali. L'ultima, se resta sola, prende tutta la riga */
-  .album{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}.album>:not(.pagina){grid-column:1/-1}.pagina .foto{height:360px}.pagina .scimg,.n3 .sc:first-child .scimg,.n5 .sc:first-child .scimg{height:100%;aspect-ratio:auto}.n3 .foto,.n4 .foto{grid-template-rows:repeat(2,minmax(0,1fr))}.n3 .foto{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.n3 .sc:first-child{grid-column:1;grid-row:1/3}.n5 .foto{height:auto}.n5 .scimg{height:220px}.album:not(:has(.passati)) .pagina:nth-of-type(odd):last-of-type{grid-column:1/-1}
+  .album{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}.album>:not(.pagina){grid-column:1/-1}.pagina .foto{height:360px}.pagina .scimg,.pagina.n3 .sc:first-child .scimg,.pagina.n5 .sc:first-child .scimg{height:100%;aspect-ratio:auto}.pagina.n3 .foto,.pagina.n4 .foto{grid-template-rows:repeat(2,minmax(0,1fr))}.pagina.n3 .foto{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.pagina.n3 .sc:first-child{grid-column:1;grid-row:1/3}.pagina.n5 .foto{height:auto}.pagina.n5 .scimg{height:220px}.album:not(:has(.passati)) .pagina:nth-of-type(odd):last-of-type{grid-column:1/-1}
 }
 
 /* Computer largo, dentro un viaggio: le sezioni stanno nella testata, e in basso non resta una barra lunga quanto lo schermo */
