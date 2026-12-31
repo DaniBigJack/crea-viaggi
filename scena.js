@@ -42,7 +42,8 @@
     el, metti,
     // Parte dalla prima foto diversa da quella che si vede, poi cambia da sola
     gira(L) {
-      coda = L.slice(0, AL_MASSIMO); corri(); if (L.length) metti(avanti());
+      // Ogni copertina una volta: due viaggi con la stessa, uno dopo l'altro, fermavano tutto, perché la foto dopo era sempre lei
+      coda = L.filter((x, i) => L.findIndex(y => y.url === x.url) === i).slice(0, AL_MASSIMO); corri(); if (L.length) metti(avanti());
     },
     smetti() { coda = []; corri(); }
   };

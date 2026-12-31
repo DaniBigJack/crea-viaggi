@@ -129,7 +129,7 @@ const chiaro = s => s.replace(/&(amp|lt|gt|quot|#39);/g, (_, x) => ({ amp: '&', 
       const buone = { mese: 7, giorni: 11, budget: 2, clima: 0, selvaggio: 3, fatica: 4 }, due = await apri({}, { [K]: buone });
       await due.p.goto(U + ring.dove); await due.p.locator(bottone).first().click(); await titolo(due.p);
       prova('se le sue risposte vanno già bene restano le sue', JSON.stringify(await due.p.evaluate(k => JSON.parse(localStorage.getItem(k)), K)) === JSON.stringify(buone)); await due.cx.close();
-      const tre = await apri(); await tre.p.goto(U + '#apri-non-esiste'); await tre.p.locator('.quale', { hasText: 'Domanda 1' }).waitFor().then(() => prova('un viaggio che non c\'è porta alla prima domanda', true), e => prova('un viaggio che non c\'è porta alla prima domanda', false, e.message.slice(0, 200))); await tre.cx.close();
+      const tre = await apri(); await tre.p.goto(U + '#apri-non-esiste'); await tre.p.locator('.nota', { hasText: 'non si propone più' }).waitFor().then(() => prova('un viaggio che non c\'è più lo dice, e fa vedere gli altri', true), e => prova('un viaggio che non c\'è più lo dice, e fa vedere gli altri', false, e.message.slice(0, 200))); await tre.cx.close();
     }
     {
       // Un telefono che ha già l'app: il service worker risponde a tutto il sito, ma non deve mettere l'app al posto delle pagine

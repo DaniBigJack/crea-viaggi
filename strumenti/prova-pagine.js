@@ -1090,6 +1090,11 @@ const server = http.createServer((q, r) => {
       await p.waitForTimeout(1000); a = await foto(); if (await cambia(a, 6500)) visto.ferma = 'cambia ancora';
       await f.focus(); await p.keyboard.press('Enter'); if (!await cambia(a, 4000) || await f.getAttribute('aria-label') !== 'Ferma le foto') visto.riparte = 'non riparte';
     } }),
+    // Due viaggi con la stessa copertina uno dopo l'altro: la foto dopo è comunque un'altra (prima si restava fermi lì, una volta su sette)
+    pagina('Le foto della prima pagina non si inceppano su due copertine uguali', '#1', '.testa .dove span', { altro: { reducedMotion: 'no-preference' }, async poi(p, visto) {
+      await p.evaluate(() => { const uno = (nome, x) => ({ url: Foto.url('islanda', x), nome, credito: '', giorni: 1 }); Scena.gira([uno('A', 'jokulsarlon'), uno('B', 'jokulsarlon'), uno('C', 'skogafoss')]); });
+      const nome = p.locator('.testa .dove span'); await nome.filter({ hasText: /^[AC], 1/ }).waitFor({ timeout: 3500 }).catch(() => { visto.subito = 'la prima foto non arriva subito'; }); await nome.filter({ hasText: 'A, 1' }).waitFor({ timeout: 9000 }).catch(() => { visto.prima = true; }); await nome.filter({ hasText: 'C, 1' }).waitFor({ timeout: 14000 }).catch(() => { visto.inceppata = true; });
+    } }),
     // «Siamo stanchi», chiesto al viaggio: c'è il pulsante che rifà il programma di oggi, e si apre. Prima di partire no
     pagina('Chiedi al viaggio: quando la giornata va storta si rifà il programma', '?v=islanda.is-ring-road.2027-07-03.7-11-2-0-3-5#programma', '#acc .acc', { ora: '2027-07-05T14:00:00Z', async poi(p, visto) {
       const chiedi = async q => { await p.locator('[data-act="domanda"]').first().click(); await p.locator('#do-q').fill(q); await p.locator('.av-form [type=submit]').click(); return p.locator('.av-esito').innerText(); }, b = p.locator('.av-esito [data-act="ritardo"]');
