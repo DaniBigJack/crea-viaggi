@@ -477,7 +477,7 @@
     "2027-01-01/2027-01-02"
    ],
    "book_ahead": true,
-   "warning": "Aperto dal mercoledì alla domenica: il mercoledì dalle 10, gli altri giorni dalle 9:15; ultimo ingresso alle 16, il 24 e il 31 dicembre alle 13. Il biglietto ha giorno e ora e non si cambia: si compra su bilete.peles.ro o alle macchinette vicino al castello.",
+   "warning": "Aperto dal mercoledì alla domenica: il mercoledì dalle 10, gli altri giorni dalle 9:15; ultimo ingresso alle 16, il 24 e il 31 dicembre alle 13. Il biglietto ha giorno e ora e non si cambia: si compra su bilete.peles.ro o alle macchinette vicino al castello. Qui a volte passano gli orsi: si va con la luce, sulla strada principale.",
    "text": "Il castello d'estate di Carlo I, il primo re di Romania, nel bosco sopra Sinaia. Fu inaugurato nel 1883 e i lavori andarono avanti fino al 1914. Fuori è tutto torri e travi, dentro ci sono circa 160 stanze di legno scolpito, vetrate, armi e specchi. La corrente elettrica arrivò nel 1884, da un generatore del castello. Con la neve sembra disegnato.",
    "photo": "peles",
    "art": "peles",
@@ -489,9 +489,10 @@
     "https://en.wikipedia.org/wiki/Pele%C8%99_Castle",
     "https://romaniatourism.com/castles-fortresses-romania-peles-castle-sinaia.html",
     "https://wowbrasov.com/en/discovering-peles-castle-a-magnificent-romanian-landmark",
-    "https://chefdevacanta.ro/castelul-peles-tarife-program-vizitare/"
+    "https://chefdevacanta.ro/castelul-peles-tarife-program-vizitare/",
+    "https://agerpres.ro/2026/01/01/prahova-alerta-privind-prezenta-unui-urs-la-sinaia-aproape-de-castelul-peles--1515975"
    ],
-   "checked_at": "2026-12-26"
+   "checked_at": "2026-12-31"
   },
   {
    "id": "ro-pelisor",
