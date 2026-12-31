@@ -361,6 +361,10 @@ Checked on 24 December 2026: rules, texts and links that come from an address or
 - `foglio()` in `app.js` opens the share menu of the phone; if it does not open (after a wait the phone may refuse, as in SOS after the GPS) it copies the text instead. No button stays silent.
 - The preview of a link in WhatsApp is the same for every trip (`og:` in `index.html`). **Never add `og:url` or `rel="canonical"`:** some apps would open that address and lose the code of the trip.
 
+**The poster** (`manifestoSheet()` in `app.js`, `creaManifesto()` in `ricordo.js`, from the first day, beside the PDF): an A3 sheet to hang, as a JPEG (2480 px) and as a PDF of one page written by hand (`foglio()`, no library, works offline). The photo has the real shape of the country, the road goes over it, the days are listed below.
+- White (printing uses little ink) or dark. The photo is one of the trip, with its author, or one of the person's own: it stays in the page, it is not saved.
+- `Cartina.tela` draws it in three layers: the land as a mask, the photo inside, then road and names (`piena`: a solid line without arrows). Islands too small for a photo (`misura()` below 10%: the Azores) are light on a photo that fills the sea.
+
 ## 18. The look
 
 Chosen by Daniele on 24 December 2026.

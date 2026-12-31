@@ -105,8 +105,8 @@ function svg(sel, mode, width, forma) {
 }
 return { svg };
 }
-// La mappa di copertina su una tela larga w pixel, per il PDF e per l'immagine ricordo: un'immagine fatta dall'svg non avrebbe i nostri caratteri. Senza il colore del mare lo sfondo resta trasparente. sfuma: in quanti pixel la terra si spegne ai bordi, della tela o del disegno; il percorso e i nomi restano interi
-Cartina.tela = (svg, w, { mare, terra, costa, vicini, via, segno, giro, nomi, alone, sfuma }) => {
+// La mappa di copertina su una tela larga w pixel, per il PDF e per l'immagine ricordo: un'immagine fatta dall'svg non avrebbe i nostri caratteri. Senza il colore del mare lo sfondo resta trasparente. sfuma: in quanti pixel la terra si spegne ai bordi, della tela o del disegno; il percorso e i nomi restano interi. piena: il percorso è una linea continua, senza frecce, con il bordo di questo colore
+Cartina.tela = (svg, w, { mare, terra, costa, vicini, via, segno, giro, nomi, alone, sfuma, piena }) => {
   const s = new DOMParser().parseFromString(svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '), 'image/svg+xml').documentElement;
   const [vx, vy, vw, vh] = s.getAttribute('viewBox').split(' ').map(Number), c = document.createElement('canvas'), x = c.getContext('2d'), k = w / vw, px = n => n / k * w / 800;
   c.width = w; c.height = Math.round(vh * k); x.scale(k, k); x.translate(-vx, -vy); x.lineJoin = 'round';
@@ -115,15 +115,17 @@ Cartina.tela = (svg, w, { mare, terra, costa, vicini, via, segno, giro, nomi, al
   const spegni = () => {
     x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'destination-out';
     const T = s.dataset.terra.split(' ').map(Number), [a, b, d, e] = [Math.max(0, (T[0] - vx) * k), Math.max(0, (T[1] - vy) * k), Math.min(w, (T[2] - vx) * k), Math.min(c.height, (T[3] - vy) * k)];
-    for (const [x0, y0, x1, y1] of [[a, 0, a + sfuma, 0], [d, 0, d - sfuma, 0], [0, b, 0, b + sfuma], [0, e, 0, e - sfuma]]) { const g = x.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, w, c.height); }
+    // Solo dove la terra continua oltre il disegno: dove finisce col mare il bordo è la costa, e resta netta
+    const N = [...s.querySelectorAll('path')].flatMap(q => q.getAttribute('d').match(/-?\d+(\.\d+)?/g).map(Number)), tocca = (asse, f) => N.some((z, i) => i % 2 === asse && f(z));
+    for (const [x0, y0, x1, y1] of [tocca(0, z => z < 2) && [a, 0, a + sfuma, 0], tocca(0, z => z > T[2] - 2) && [d, 0, d - sfuma, 0], tocca(1, z => z < 2) && [0, b, 0, b + sfuma], tocca(1, z => z > T[3] - 2) && [0, e, 0, e - sfuma]].filter(Boolean)) { const g = x.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, w, c.height); }
     x.restore(); sfuma = 0;
   };
   for (const e of s.children) {
     if (e.matches('.spulse')) continue;
     if (sfuma && e.tagName === 'polyline') spegni();
     if (e.tagName === 'path') { const p = new Path2D(e.getAttribute('d')), v = e.matches('.vicini'); x.fillStyle = v ? vicini : terra; x.fill(p); x.strokeStyle = v ? vicini : costa; x.lineWidth = px(2); x.stroke(p); }
-    else if (e.tagName === 'polyline') { x.strokeStyle = via; x.lineWidth = px(4); x.setLineDash([px(12), px(9)]); x.stroke(punti(e)); x.setLineDash([]); }
-    else if (e.tagName === 'polygon') { const p = punti(e); p.closePath(); x.fillStyle = via; x.fill(p); }
+    else if (e.tagName === 'polyline') { const p = punti(e); if (piena) { x.lineCap = 'round'; x.strokeStyle = piena; x.lineWidth = px(9); x.stroke(p); } x.strokeStyle = via; x.lineWidth = px(piena ? 5.5 : 4); if (!piena) x.setLineDash([px(12), px(9)]); x.stroke(p); x.setLineDash([]); x.lineCap = 'butt'; }
+    else if (e.tagName === 'polygon' && !piena) { const p = punti(e); p.closePath(); x.fillStyle = via; x.fill(p); }
     else if (e.tagName === 'circle') { x.beginPath(); x.arc(n(e, 'cx'), n(e, 'cy'), n(e, 'r'), 0, 7); x.fillStyle = segno; x.fill(); x.strokeStyle = e.getAttribute('stroke') === '#e4682b' ? via : giro; x.lineWidth = px(3.5); x.stroke(); }
     else if (e.tagName === 'text') {
       x.font = `800 ${n(e, 'font-size')}px Montserrat, sans-serif`; x.textAlign = { start: 'left', end: 'right', middle: 'center' }[e.getAttribute('text-anchor')];

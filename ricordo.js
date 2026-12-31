@@ -68,4 +68,71 @@ window.creaRicordo = async function ({ sopra, titolo, sotto, mappa, numeri, luog
   const alta = Math.round(giu - su); x.drawImage(Cartina.tela(mappa(470, W / alta), W, NOTTE), 0, su, W, alta);
   return new Promise((ok, ko) => c.toBlob(b => b ? ok({ blob: b, foto: L.length }) : ko(new Error('immagine vuota')), 'image/jpeg', .9));
 };
+
+// ——— Il manifesto: un foglio A3 da appendere. La foto del viaggio ha la forma vera del Paese, la strada ci passa sopra, e sotto ci sono i giorni ———
+// Si disegna in un foglio largo 1000 e alto 1414, ingrandito K volte: 2480 pixel, che stampati su un A3 sono 210 per pollice
+const FL = 1000, FH = 1414, K = 2.48, M0 = 66, ARIA = FL - M0 * 2;
+const CARTA = { fondo: '#ffffff', titolo: '#123a53', mano: '#b84a14', testo: '#24353f', piano: '#5b6870', numero: '#b84a14', linea: '#c9d5dc', terra: '#cfdde5', vicini: '#eef2f5', velo: 'rgba(18,58,83,.10)', nomi: '#0f2c40', alone: 'rgba(255,255,255,.92)', via: '#e4682b', segno: '#fff', giro: '#123a53' };
+const SERA = { fondo: '#0f2c40', titolo: '#ffffff', mano: '#ffb58a', testo: '#e6eef3', piano: '#a9bfcc', numero: '#ff9a63', linea: '#33566c', terra: '#24597a', vicini: '#163c54', velo: 'rgba(15,44,64,.26)', nomi: '#ffffff', alone: 'rgba(15,44,64,.88)', via: '#ff8146', segno: '#fff', giro: '#0f2c40' };
+const VUOTO = { terra: 'rgba(0,0,0,0)', costa: 'rgba(0,0,0,0)', vicini: 'rgba(0,0,0,0)', via: 'rgba(0,0,0,0)', segno: 'rgba(0,0,0,0)', giro: 'rgba(0,0,0,0)', nomi: 'rgba(0,0,0,0)', alone: 'rgba(0,0,0,0)' };
+// Sopra e sotto la terra si spegne, se continua: un taglio dritto in mezzo al foglio sembrerebbe un errore. Di lato arriva al bordo del foglio
+function sfumata(c) {
+  const x = c.getContext('2d'), h = c.height, z = Math.min(150, h * .1); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'destination-out';
+  for (const [a, b] of [[0, z], [h, h - z]]) { const g = x.createLinearGradient(0, a, 0, b); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, Math.min(a, b), c.width, z); }
+  x.globalCompositeOperation = 'source-over'; return c;
+}
+// La terra riempita con la foto. senza foto (manca la rete) resta di un colore solo
+// mare: isole troppo piccole per farci stare la foto (Azzorre): la foto è il mare, e le isole sono chiare
+function terraFoto(svg, w, foto, C, mare) {
+  const c = Cartina.tela(svg, w, { ...VUOTO, terra: C.terra, costa: C.terra, sfuma: 150 }), x = c.getContext('2d'); if (!foto) return c;
+  if (mare) { const isole = Cartina.tela(svg, w, { ...VUOTO, terra: 'rgba(255,255,255,.82)', costa: '#fff' }), [t, y] = tela(c.width, c.height); y.fillRect(0, 0, t.width, t.height); x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(t, 0, 0); riempi(x, c, foto, C); x.globalCompositeOperation = 'source-over'; x.drawImage(isole, 0, 0); return c; }
+  riempi(x, c, foto, C); return c;
+}
+function riempi(x, c, foto, C) {
+  const k = Math.max(c.width / foto.width, c.height / foto.height); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-in'; x.imageSmoothingQuality = 'high';
+  x.drawImage(foto, (c.width - foto.width * k) / 2, (c.height - foto.height * k) / 2, foto.width * k, foto.height * k); x.globalCompositeOperation = 'source-atop'; x.fillStyle = C.velo; x.fillRect(0, 0, c.width, c.height);
+}
+// Quanta parte del disegno è terra, e di quanto spostarla perché un'isola stia in mezzo al suo posto, in parti dell'altezza. Se la terra arriva al bordo, sopra o sotto, resta dov'è
+function misura(t) {
+  const h = 200, [, x] = tela(100, h); x.drawImage(t, 0, 0, 100, h); const D = x.getImageData(0, 0, 100, h).data, Y = []; let n = 0;
+  for (let y = 0; y < h; y++) { let q = 0; for (let i = 0; i < 100; i++) q += D[(y * 100 + i) * 4 + 3] > 40; if (q) Y.push(y); n += q; }
+  return { quanta: n / 100 / h, sposta: !Y.length || Y[0] < 2 || Y.at(-1) > h - 3 ? 0 : (h / 2 - (Y[0] + Y.at(-1)) / 2) / h };
+}
+// Un PDF di una pagina sola, con dentro il JPEG così com'è: non serve la libreria
+async function foglio(jpeg, w, h) {
+  const b = new Uint8Array(await jpeg.arrayBuffer()), [pw, ph] = [841.89, 1190.55], e = new TextEncoder(), P = [], dove = []; let n = 0;
+  const metti = p => { const u = typeof p === 'string' ? e.encode(p) : p; P.push(u); n += u.length; }, ogg = (i, ...x) => { dove[i] = n; metti(i + ' 0 obj\n'); x.forEach(metti); metti('\nendobj\n'); }, disegna = `q ${pw} 0 0 ${ph} 0 0 cm /F Do Q`;
+  metti('%PDF-1.4\n'); ogg(1, '<</Type/Catalog/Pages 2 0 R>>'); ogg(2, '<</Type/Pages/Kids[3 0 R]/Count 1>>'); ogg(3, `<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${pw} ${ph}]/Resources<</XObject<</F 4 0 R>>>>/Contents 5 0 R>>`);
+  ogg(4, `<</Type/XObject/Subtype/Image/Width ${w}/Height ${h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${b.length}>>\nstream\n`, b, '\nendstream'); ogg(5, `<</Length ${disegna.length}>>\nstream\n${disegna}\nendstream`);
+  const x = n; metti('xref\n0 6\n0000000000 65535 f \n' + [1, 2, 3, 4, 5].map(i => String(dove[i]).padStart(10, '0') + ' 00000 n \n').join('') + `trailer<</Size 6/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
+  return new Blob(P, { type: 'application/pdf' });
+}
+// sopra: il Paese. giorni: i titoli, nell'ordine. numeri: ['11 giorni', …]. foto: { src, cr } o { foto } già pronta, senza autore. scuro: di sera, per lo schermo; se no bianco, che stampato non consuma inchiostro. mappa(larga, forma) come sopra
+window.creaManifesto = async function ({ sopra, titolo, quando, numeri, giorni, foto, scuro, mappa }) {
+  const [logo, pic] = await Promise.all([carica('icons/logo.png'), foto.foto || carica(foto.src), ...['800 90px Montserrat', '700 40px Montserrat', '600 70px Caveat', '400 22px "Open Sans"'].map(f => document.fonts.load(f).catch(() => {}))]);
+  const C = scuro ? SERA : CARTA, [c, x] = tela(Math.round(FL * K), Math.round(FH * K)); x.fillStyle = C.fondo; x.fillRect(0, 0, c.width, c.height); x.scale(K, K); x.imageSmoothingQuality = 'high';
+
+  // In alto il Paese e il titolo
+  let su = M0 + 34; x.fillStyle = C.mano; x.font = `600 52px ${MANO}`; x.fillText(sopra, M0, su); su += 8;
+  const [dim, T] = adatta(x, titolo, ARIA, 2, 92, 54, d => `800 ${d}px ${TITOLI}`); x.fillStyle = C.titolo; T.forEach(r => { su += dim * 1.04; x.fillText(r, M0 - dim * .04, su); }); su += 22;
+
+  // Dal basso: la firma, i giorni in colonna, la data e i numeri
+  let giu = FH - 46; x.textBaseline = 'middle'; const lx = M0 + (logo ? 34 : 0); if (logo) { x.save(); x.beginPath(); x.arc(M0 + 13, giu, 13, 0, 7); x.clip(); x.drawImage(logo, M0, giu - 13, 26, 26); x.restore(); }
+  x.font = `800 15px ${TITOLI}`; x.fillStyle = C.titolo; x.fillText('I Viaggi di Daniele', lx, giu);
+  if (pic && foto.cr) { x.textAlign = 'right'; x.font = `400 11px ${TESTO}`; x.fillStyle = C.piano; x.fillText(`Foto: ${foto.cr.a} (${foto.cr.l})`, FL - M0, giu); x.textAlign = 'left'; }
+  giu -= 40; x.textBaseline = 'alphabetic';
+  const col = giorni.length > 5 ? 2 : 1, tra = 36, cw = (ARIA - tra * (col - 1)) / col, G = giorni.length > 16 ? 14.5 : 16.5, riga = G * 1.24, L = giorni.map(t => { x.font = `400 ${G}px ${TESTO}`; return righe(x, t, cw - 40); }), alto = l => l.length * riga + 9;
+  // Le colonne: le prima metà dei giorni a sinistra, poi si ricomincia in alto
+  const meta = Math.ceil(giorni.length / col), colonne = Array.from({ length: col }, (_, i) => L.slice(i * meta, (i + 1) * meta)), H1 = Math.max(...colonne.map(q => q.reduce((s, l) => s + alto(l), 0))); giu -= H1;
+  colonne.forEach((q, i) => { let y = giu + G; const x0 = M0 + i * (cw + tra); q.forEach((l, j) => { x.fillStyle = C.numero; x.font = `800 ${G}px ${TITOLI}`; x.fillText(i * meta + j + 1, x0, y); x.fillStyle = C.testo; x.font = `400 ${G}px ${TESTO}`; l.forEach((r, z) => x.fillText(r, x0 + 34, y + z * riga)); y += alto(l); }); });
+  giu -= 20; x.fillStyle = C.linea; x.fillRect(M0, giu, ARIA, 1.2); giu -= 20;
+  x.fillStyle = C.titolo; x.font = `800 27px ${TITOLI}`; x.fillText(quando, M0, giu); x.textAlign = 'right'; x.font = `600 17px ${TITOLI}`; x.fillStyle = C.piano; x.fillText(numeri.join('   '), FL - M0, giu); x.textAlign = 'left'; giu -= 42;
+
+  // In mezzo, da un bordo all'altro, la terra con la foto e la strada
+  const alta = giu - su, svg = mappa(620, FL / alta), w = c.width, strato = t => x.drawImage(t, 0, su, FL, alta);
+  const vicini = Cartina.tela(svg, w, { ...VUOTO, vicini: C.vicini, sfuma: 150 }), nuda = misura(terraFoto(svg, w, null, C)), mare = pic && nuda.quanta < .1, terra = sfumata(terraFoto(svg, w, pic, C, mare)); if (!mare && misura(vicini).quanta < .02) su += nuda.sposta * alta;   // con altri Paesi intorno il disegno riempie già il suo posto
+  strato(sfumata(vicini)); strato(terra); strato(Cartina.tela(svg, w, { ...VUOTO, via: C.via, segno: C.segno, giro: C.giro, nomi: C.nomi, alone: C.alone, piena: C.segno }));
+  const blob = await new Promise((ok, ko) => c.toBlob(b => b ? ok(b) : ko(new Error('immagine vuota')), 'image/jpeg', .9));
+  return { blob, pdf: await foglio(blob, c.width, c.height), foto: !!pic };
+};
 })();

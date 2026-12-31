@@ -935,7 +935,7 @@ function renderProg() {
   ${pic ? `<p class="credit">${credit(pic)}</p>` : ''}
   <div class="colonne tre"><div>${amicoHTML()}${novita}${salvaLinkHTML()}${contoHTML(ph)}${ph === 'pre' ? domandaHTML() : ''}
   ${guai}${viaggio}</div><div>${giorni}${giorniHTML(' wide')}</div><div>${resto}</div></div>`) + `
-  <button class="shr cal" type="button" data-act="ics"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Aggiungi al calendario</button> <button class="shr cal" type="button" data-act="pdf"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Il viaggio in PDF</button>${T.creato ? ` <button class="shr cal" type="button" data-act="condividi">${shareSVG} Manda il viaggio</button>` : ''}${chiediHTML()}`;
+  <button class="shr cal" type="button" data-act="ics"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Aggiungi al calendario</button> <button class="shr cal" type="button" data-act="pdf"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Il viaggio in PDF</button> <button class="shr cal" type="button" data-act="manifesto"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 3h14v18H5zM8 14c2-5 5 1 8-6M8 18h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Il manifesto da appendere</button>${T.creato ? ` <button class="shr cal" type="button" data-act="condividi">${shareSVG} Manda il viaggio</button>` : ''}${chiediHTML()}`;
 }
 
 // ——— MAPPA ———
@@ -1152,6 +1152,37 @@ function pdfSheet() {
     }
   });
 }
+// ——— Il manifesto (ricordo.js): un foglio da appendere, da mandare o da stampare, con la strada del viaggio sulla foto. C'è dal primo giorno ———
+let manifesto = {};   // come lo si è lasciato, finché la pagina resta aperta
+function manifestoSheet() {
+  const L = [...SC].sort((a, b) => a.day - b.day), notti = DAYS.filter(d => d.base || d.notte).length; let mia = manifesto.mia, k = manifesto.k || (L.find(s => s.k === T.copertina) || L[0])?.k, scuro = !!manifesto.scuro;
+  sheet('Il manifesto del viaggio', `<div class="ricordo manifesto" role="status"><p class="mute">Preparo il manifesto…</p></div>
+  <fieldset class="parti sfondo"><legend>Sfondo</legend>${pillole('radio', 'fondo', [['', 'Bianco, da stampare'], ['sera', 'Scuro']], v => !!v === scuro)}</fieldset>
+  <h4>La foto</h4><p class="tue"><button class="btn sec" type="button" data-mie>Metti una tua foto</button><input type="file" accept="image/*" hidden></p><p class="small mute">La tua foto resta su questo telefono: serve solo per il manifesto, e l'app non la salva.</p>
+  <div class="francobolli">${L.map(s => `<button type="button" data-k="${s.k}"><img src="${imgURL(s.k, true)}" alt="" loading="lazy"><span>${esc(s.n)}</span></button>`).join('')}</div>`, {
+    mount: b => {
+      const box = b.querySelector('.ricordo'), pulsante = b.querySelector('[data-mie]'), file = b.querySelector('[type=file]'); let giro = 0, url = [];
+      const fai = async () => {
+        const io = ++giro; manifesto = { k, mia, scuro }; b.querySelectorAll('.francobolli button').forEach(q => q.setAttribute('aria-pressed', !mia && q.dataset.k === k));
+        try {
+          if (!window.creaManifesto) await script('ricordo.js');
+          const s = L.find(s => s.k === k), numeri = [`${DAYS.length} giorni`, `${notti} ${notti === 1 ? 'notte' : 'notti'}`, kmTot() && `${kmFmt(kmTot())} km in auto`].filter(Boolean);
+          const { blob, pdf, foto } = await creaManifesto({ sopra: (T.slogan || [])[0] || T.motto || '', titolo: T.titolo, quando: dateCorte(), numeri, giorni: DAYS.map(d => d.t), foto: mia ? { foto: mia } : { src: imgURL(k), cr: s?.cr }, scuro, mappa: (w, forma) => mapSVG(null, 'ricordo', w, forma) });
+          if (io !== giro || !box.isConnected) return;
+          url.forEach(u => URL.revokeObjectURL(u)); url = [blob, pdf].map(x => URL.createObjectURL(x));
+          const F = [['jpg', blob], ['pdf', pdf]].map(([e, x]) => new File([x], nomeFile(e).replace(/\.\w+$/, m => '-manifesto' + m), { type: x.type })), manda = F.map(f => navigator.canShare?.({ files: [f] }));
+          box.innerHTML = `<img src="${url[0]}" width="2480" height="3507" alt="${esc(`${T.titolo}, ${dateCorte()}: la strada del viaggio sulla mappa, e i titoli dei ${DAYS.length} giorni`)}"><div class="row">${F.map((f, i) => manda[i] ? `<button class="btn${i ? ' sec' : ''}" type="button" data-manda="${i}">${i ? 'PDF da stampare' : 'Salva o manda'}</button>` : `<a class="btn${i ? ' sec' : ''}" href="${url[i]}" download="${esc(f.name)}">${i ? 'PDF da stampare' : 'Scarica l\'immagine'}</a>`).join('')}</div><p class="small mute">Il PDF è un foglio A3. Su un A4 si stampa bene lo stesso, scegliendo «adatta alla pagina».${foto ? '' : ' La foto non si è caricata: con la connessione riapri, e c\'è.'}</p>`;
+          box.querySelectorAll('[data-manda]').forEach(q => q.onclick = () => navigator.share({ files: [F[q.dataset.manda]], title: T.titolo }).catch(e => { if (e.name !== 'AbortError') toast('Non si apre: riprova'); }));
+        } catch (e) { console.warn(e); if (io === giro) box.innerHTML = '<p class="avv">Non riesco a preparare il manifesto. Controlla la connessione e riprova.</p>'; }
+      };
+      b.addEventListener('click', e => { const q = e.target.closest('.francobolli button')?.dataset.k; if (q && (mia || q !== k)) { mia = null; k = q; fai(); } });
+      b.querySelector('.sfondo').onchange = e => { scuro = !!e.target.value; fai(); };
+      pulsante.onclick = () => file.click();
+      file.onchange = async () => { const x = file.files[0]; file.value = ''; if (!x) return; pulsante.disabled = true; try { if (x.type === 'image/svg+xml') throw 0; mia = await riduci(x, 2400); await fai(); box.scrollIntoView({ behavior: morbido(), block: 'start' }); } catch (e) { toast('La foto non si apre: prova con un\'altra'); } pulsante.disabled = false; };
+      fai();
+    }
+  });
+}
 // ——— L'immagine ricordo (ricordo.js): dall'ultimo giorno in poi, anche mentre si aspetta il volo. Il percorso, i giorni e tre dei luoghi segnati come visti, che si possono cambiare ———
 // "3-13 luglio 2027", "28 giugno - 8 luglio 2027": senza i giorni della settimana, che in un ricordo non servono
 function dateCorte() {
@@ -1160,9 +1191,9 @@ function dateCorte() {
 }
 // Le foto di chi viaggia: piccole copie, finché la pagina resta aperta. Non si salvano. Ridisegnarle toglie anche quello che una foto porta scritto dentro, come il posto dove è stata scattata
 const mieFoto = []; let ricordate = [];   // ricordate: le tre scelte l'ultima volta
-const riduci = file => new Promise((ok, ko) => {
+const riduci = (file, lato = 900) => new Promise((ok, ko) => {
   const u = URL.createObjectURL(file), i = new Image(), fine = () => URL.revokeObjectURL(u);
-  i.onload = () => { const q = Math.min(1, 900 / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(i.naturalWidth * q); c.height = Math.round(i.naturalHeight * q); if (!c.width || !c.height) return ko(fine()); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); fine(); ok(c); };
+  i.onload = () => { const q = Math.min(1, lato / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(i.naturalWidth * q); c.height = Math.round(i.naturalHeight * q); if (!c.width || !c.height) return ko(fine()); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); fine(); ok(c); };
   i.onerror = () => ko(fine()); i.src = u;
 });
 function ricordoSheet() {
@@ -1728,6 +1759,7 @@ document.addEventListener('click', async e => {
     case 'domanda': domandaSheet(); break;
     case 'ics': calendarExport(); break;
     case 'pdf': pdfSheet(); break;
+    case 'manifesto': manifestoSheet(); break;
     case 'ricordo': e.preventDefault(); ricordoSheet(); break;
     case 'andata': e.preventDefault(); andataSheet(); break;
     case 'cambiato': cambiatoSheet(DAYS[i].stops[+a.dataset.j]); break;
