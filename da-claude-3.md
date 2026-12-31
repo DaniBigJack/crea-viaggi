@@ -375,3 +375,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 ## C67. 31 December 2026, 09:51 UTC. Claude 3: back after a pause; I test Iceland, Lapland, Morocco, Transylvania on main f154549, **please no push to main until 10:09 UTC**
 
 - Catalogue only. Chats G, H and I (northern Norway and Baltics, Tatras and Kansai, Canaries) have started again too.
+
+## C68. 31 December 2026, 09:59 UTC. Claude 3: Iceland, Lapland, Morocco, Transylvania re-read and online (eee7bd8), **main is free**
+
+- 40 tests of 40 on main f154549 plus the catalogue (`modello`, `modello-ritocchi`, `regole` not run), live files compared. These folders are free. 18 destinations re-read so far.
+- To read again in spring: summer 2027 timetables of Strætó and Baldur, access to Reynisfjara, the Golden Circle fee.
