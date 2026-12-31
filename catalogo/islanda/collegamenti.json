@@ -17,14 +17,17 @@
       "runs_back": ["11:00", "21:00"],
       "operator": "Strætó",
       "text": "È l'autobus di linea 55, il modo più economico. Fuori dall'aeroporto si sale alla fermata KEF Komur, vicino al parcheggio dei pullman; al ritorno scende davanti all'ingresso. Si paga a bordo con carta o contanti, senza prenotare. Molte corse finiscono a Fjörður, in centro a Hafnarfjörður: lì si cambia con la linea 1 per il centro. L'ora e mezza conta anche il cambio.",
-      "warning": "Il sabato e la domenica passa ogni due ore, e la domenica comincia tardi. Per un volo presto o un arrivo di notte c'è il Flybus: parte circa 40 minuti dopo ogni atterraggio (il prezzo non l'abbiamo trovato). Gli orari letti valgono da dicembre 2026: quelli dell'estate 2027 non erano ancora usciti.",
+      "warning": "Il sabato e la domenica passa ogni due ore, e la domenica comincia tardi. Vale anche nei giorni di festa: il 17 giugno come di sabato, il lunedì di Pentecoste e il primo lunedì di agosto come di domenica. Per un volo presto o un arrivo di notte c'è il Flybus: parte circa 40 minuti dopo ogni atterraggio. Gli orari dell'estate 2027 non erano ancora usciti.",
       "sources": [
         "https://www.straeto.is/en/route-planner/to-and-from-kef-airport",
         "https://www.straeto.is/en/fares/pricing",
+        "https://www.straeto.is/en/news/straeto-schedule-on-17-june",
+        "https://www.straeto.is/en/news/straetos-schedule-on-commerse-day",
+        "https://www.straeto.is/en/news/straeto-schedule-over-pentecost-hvitasunna-3",
         "https://www.kefairport.com/bus",
         "https://visitreykjavik.is/service/flybus-airport-transfer"
       ],
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-31"
     },
     {
       "id": "is-bus-landeyjahofn",
@@ -39,15 +42,17 @@
       "cost_note": "6.000 corone a tratta, riportate da due siti di viaggio e non dal sito della compagnia (novembre 2026): si controlla prima di partire.",
       "book_ahead": false,
       "operator": "Strætó",
-      "text": "Dalla stazione Mjódd, a circa 8 km dal centro con un autobus di città, si prende il 51 fino a Selfoss e lì il 53 per il molo. D'inverno parte alle 07:55, il sabato e la domenica alle 07:45, e arriva alle 10:06. Nell'estate 2026 partiva verso le 09:20 e arrivava alle 11:28. Al ritorno lascia il molo alle 10:25 ed è a Mjódd alle 12:39. Si paga a bordo, senza prenotare.",
-      "warning": "L'autobus per il molo passa solo due volte al giorno, mattina e sera. L'orario dell'estate 2027 non era ancora uscito, e l'ora del mattino può cambiare durante la stagione: si guarda sul sito prima di prenotare il traghetto e di nuovo il giorno prima.",
+      "text": "Dalla stazione Mjódd, a circa 8 km dal centro con un autobus di città, si prende il 51 fino a Selfoss e lì il 53 per il molo. D'inverno parte alle 07:55, il sabato e la domenica alle 07:45, e arriva alle 10:06. L'orario estivo 2026 valeva solo dal 20 luglio al 23 agosto: partenza verso le 09:20, arrivo alle 11:28. Al ritorno lascia il molo alle 10:25 ed è a Mjódd alle 12:39. Si paga a bordo, senza prenotare.",
+      "warning": "L'autobus per il molo passa solo due volte al giorno, mattina e sera. L'orario dell'estate 2027 non era ancora uscito, e a giugno, inizio luglio e fine agosto quello del mattino può partire un'ora e mezza prima: si guarda su straeto.is prima di prenotare il traghetto e di nuovo il giorno prima.",
       "sources": [
         "https://www.straeto.is/en/news/schedule-for-routes-51-and-53-during-thjodhatid-festival-2026",
         "https://www.straeto.is/en/news/summer-schedule-2026",
+        "https://www.straeto.is/en/news",
+        "https://opendata.straeto.is/data/gtfs/",
         "https://herjolfur.is/en/bus-schedule",
         "https://sliceoficeland.is/articles/public-transport-iceland-guide"
       ],
-      "checked_at": "2026-12-26"
+      "checked_at": "2026-12-31"
     },
     {
       "id": "is-traghetto-vestmannaeyjar",
@@ -112,16 +117,19 @@
       "cost_note": "3.600 corone a tratta (estate 2026).",
       "book_ahead": false,
       "closed_days": [6],
+      "closed_dates": ["06-17"],
       "board": { "name": "Akureyri, Hof", "ll": [65.68395, -18.08767] },
       "board_back": { "name": "Húsavík", "ll": [66.047566, -17.342922] },
       "operator": "Strætó",
-      "text": "È la linea 79, circa un'ora e dieci. Nell'estate 2026, dal lunedì al venerdì, partiva da Akureyri alle 08:32, 16:32 e 19:52, e da Húsavík alle 06:35, 14:35 e 17:58. Si paga a bordo, senza prenotare.",
-      "warning": "La domenica le corse sono due: alle 13:37 e 20:17 da Akureyri, alle 11:30 e 17:30 da Húsavík. Se la data cade nel giorno senza autobus, si resta una notte in più dove si è. L'orario dell'estate 2027 non era ancora uscito: si guarda su straeto.is prima di prenotare i letti.",
+      "text": "È la linea 79, circa un'ora e dieci. Dal 1° giugno al 16 agosto 2026, dal lunedì al venerdì, partiva da Akureyri alle 08:32, 16:32 e 19:52, e da Húsavík alle 06:35, 14:35 e 17:58. Dopo vale l'orario invernale, letto a dicembre: da Akureyri 08:45, 16:25 e 19:45, da Húsavík 06:45, 14:45 e 17:50. Si paga a bordo, senza prenotare.",
+      "warning": "La domenica, e il primo lunedì di agosto che è festa, le corse sono due: alle 13:37 e 20:17 da Akureyri, alle 11:30 e 17:30 da Húsavík (dal 17 agosto 12:10 e 20:10, 10:30 e 17:40). Se la data cade in un giorno senza autobus, si resta una notte in più dove si è. L'orario dell'estate 2027 non era ancora uscito: si guarda su straeto.is prima di prenotare i letti.",
       "sources": [
         "https://www.visitakureyri.is/static/files/2012-VISIT/pdf/public-transport-summer-2026.pdf",
-        "https://opendata.straeto.is/"
+        "https://opendata.straeto.is/",
+        "https://www.straeto.is/en/news/summer-schedule-2026",
+        "https://www.straeto.is/en/news/straeto-schedule-on-17-june"
       ],
-      "checked_at": "2026-12-30"
+      "checked_at": "2026-12-31"
     },
     {
       "id": "is-bus-husavik-godafoss",
@@ -136,15 +144,18 @@
       "cost_note": "Prezzo di questo pezzo non trovato: tutta la corsa fino ad Akureyri costa 3.600 corone (circa 26 €), e da Goðafoss ad Akureyri 1.800.",
       "book_ahead": false,
       "closed_days": [6],
+      "closed_dates": ["06-17"],
       "board": { "name": "Húsavík", "ll": [66.047566, -17.342922] },
       "operator": "Strætó",
-      "text": "È la stessa linea 79 per Akureyri: si scende alla fermata Fosshóll - Goðafoss, a circa 600 metri dalla cascata. Nell'estate 2026, dal lunedì al venerdì, partiva alle 14:35 e arrivava lì alle 15:12.",
-      "warning": "La domenica partiva alle 11:30 e arrivava alle 12:07. L'orario dell'estate 2027 non era ancora uscito: si guarda su straeto.is prima di prenotare i letti.",
+      "text": "È la stessa linea 79 per Akureyri: si scende alla fermata Fosshóll - Goðafoss, a circa 600 metri dalla cascata. Dal 1° giugno al 16 agosto 2026, dal lunedì al venerdì, partiva alle 14:35 e arrivava lì alle 15:12; dal 17 agosto dieci minuti dopo.",
+      "warning": "La domenica, e il primo lunedì di agosto che è festa, partiva alle 11:30 e arrivava alle 12:07; dal 17 agosto un'ora prima. L'orario dell'estate 2027 non era ancora uscito: si guarda su straeto.is prima di prenotare i letti.",
       "sources": [
         "https://www.visitakureyri.is/static/files/2012-VISIT/pdf/public-transport-summer-2026.pdf",
-        "https://opendata.straeto.is/"
+        "https://opendata.straeto.is/",
+        "https://www.straeto.is/en/news/summer-schedule-2026",
+        "https://www.straeto.is/en/news/straeto-schedule-on-17-june"
       ],
-      "checked_at": "2026-12-30"
+      "checked_at": "2026-12-31"
     },
     {
       "id": "is-bus-godafoss-akureyri",
@@ -159,16 +170,19 @@
       "cost_note": "1.800 corone (estate 2026).",
       "book_ahead": false,
       "closed_days": [6],
+      "closed_dates": ["06-17"],
       "board": { "name": "Fosshóll - Goðafoss", "ll": [65.686275, -17.538817] },
       "operator": "Strætó",
-      "text": "Nell'estate 2026, dal lunedì al venerdì, la linea 79 passava alle 15:12 e alle 18:35, e arrivava ad Akureyri in poco più di mezz'ora. Tra le due corse ci sono più di tre ore: accanto alla fermata c'è la locanda Fosshóll, con un ristorante aperto d'estate.",
-      "warning": "Quella delle 18:35 era l'ultima corsa: alla fermata ci si va in anticipo. La domenica passava alle 12:07 e alle 18:07. L'orario dell'estate 2027 non era ancora uscito: si guarda su straeto.is prima di prenotare i letti.",
+      "text": "Dal 1° giugno al 16 agosto 2026, dal lunedì al venerdì, la linea 79 passava alle 15:12 e alle 18:35, e arrivava ad Akureyri in poco più di mezz'ora. Tra le due corse ci sono più di tre ore: accanto alla fermata c'è la locanda Fosshóll, con un ristorante aperto d'estate.",
+      "warning": "Quella della sera è l'ultima corsa: dal 17 agosto 2026 passava prima, alle 18:27, quindi alla fermata ci si va in anticipo. La domenica, e il primo lunedì di agosto che è festa, passava alle 12:07 e alle 18:07; dal 17 agosto alle 11:07 e alle 18:17. L'orario dell'estate 2027 non era ancora uscito: si guarda su straeto.is prima di prenotare i letti.",
       "sources": [
         "https://www.visitakureyri.is/static/files/2012-VISIT/pdf/public-transport-summer-2026.pdf",
         "https://opendata.straeto.is/",
+        "https://www.straeto.is/en/news/summer-schedule-2026",
+        "https://www.straeto.is/en/news/straeto-schedule-on-17-june",
         "https://en.wikivoyage.org/wiki/Fossholl"
       ],
-      "checked_at": "2026-12-30"
+      "checked_at": "2026-12-31"
     }
   ]
 }

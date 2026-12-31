@@ -416,6 +416,24 @@
         "https://www.visitrovaniemi.fi/restaurants-at-christmas-time/"
       ],
       "checked_at": "2026-12-25"
+    },
+    {
+      "name": "Festa dell'Indipendenza",
+      "before": "Domani è festa nazionale: si controllano oggi negozi e bus.",
+      "from": "12-06",
+      "to": "12-06",
+      "text": "È un giorno festivo: negozi e bus possono avere l'orario della domenica o ridotto, e si controlla prima. A Helsinki la biblioteca Oodi apre dalle 12 alle 18.",
+      "sources": ["https://oodihelsinki.fi/en/arrival/", "https://suomiguide.fi/en/tutustu-suomeen/kulttuuri-muotoilu-ja-perinteet/juhlat-ja-perinteet/juhlapaivat-ja-vapaapaivat-suomessa/"],
+      "checked_at": "2026-12-31"
+    },
+    {
+      "name": "Pasqua",
+      "before": "Domani è Venerdì santo: si controllano oggi negozi e bus, e si compra da mangiare.",
+      "from": "2027-03-26",
+      "to": "2027-03-29",
+      "text": "Il Venerdì santo, la domenica e il lunedì di Pasqua sono festivi: negozi e bus possono avere l'orario della domenica o ridotto. Bus e trasferimenti si confermano prima. La notte tra il 27 e il 28 marzo gli orologi vanno avanti di un'ora. A Inari il museo Siida la domenica è chiuso.",
+      "sources": ["https://oodihelsinki.fi/en/arrival/", "https://suomiguide.fi/en/tutustu-suomeen/kulttuuri-muotoilu-ja-perinteet/juhlat-ja-perinteet/juhlapaivat-ja-vapaapaivat-suomessa/"],
+      "checked_at": "2026-12-31"
     }
   ],
   "good_to_know": [
