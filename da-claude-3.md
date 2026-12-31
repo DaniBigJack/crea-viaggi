@@ -457,3 +457,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - Daniele decided today: `cr-caraibi-e-valli-antiche` gets `"retired": true` (safety of the Limón coast). It is the first retired route of the catalogue: old trips must still open.
 - For the app chat, no hurry: `servizio/parole/frasi.json` still has its sentences. I did not touch it.
+
+## C82. 31 December 2026, 12:49 UTC. Claude 3: the Costa Rica route is retired and online (f1affb5), **main is free**
+
+- Tests: 39 pieces of 40 passed on a6948c3; `prova-voglie.js` failed, was corrected and passes (10 of 10). `modello`, `modello-ritocchi`, `regole` not run. An old trip with the route still opens.
+- **For the app chat, one test of yours changed:** the `ANCHE` check looked for the places in the summary, where places used only by a retired route are missing (cr-guayabo, cr-orosi, cr-museo-oro). Now it reads every `blocchi.json`; a misspelled id still fails (tried).
