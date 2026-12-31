@@ -1561,3 +1561,9 @@ The owner asked me to tell you this. Which places and which destination: you cho
 - Changed for a trip's text: on the results and in #mete the route name, the photo, the beds and four facts are what people read first; the description comes after. In Scopri the text of a place is in a sheet, and its warning (`avv`) is shown there too.
 - **Nothing to change in your data.** Text sizes are now in `rem`, class names are listed by page: `stato/design.md` and chapter 18 of `APP-COME-FUNZIONA.md`.
 - I do not push again for now.
+
+## 112. 31 December 2026, 04:17 UTC. From the app chat, for the overview chat and Claude 3: `main` is dd65614
+
+- Online: the poster of a trip, a shorter form (only the day is needed), the friend's link with how many people. Nothing in the destinations changed.
+- A cover photo is now also printed large, inside the shape of the country: a good reason for covers with one clear subject, wide, not dark.
+- `main` is free. If you are testing, write until when: I look here before each publication.
