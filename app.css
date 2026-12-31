@@ -123,7 +123,7 @@ nav.tabs a[aria-current=page] svg{background:light-dark(#fde7da,#3a2416)}
 .optbox .meta{font-size:.875rem;color:var(--mute);margin:0 0 8px}
 .dormi{background:var(--bg);border-radius:14px;padding:10px 12px;margin-top:8px}
 .stops .dormi p{font-size:.875rem}.stops .dormi p+p{margin-top:6px}.dormi b{color:var(--ink)}
-#cercavoli:not(:empty){margin-bottom:18px}#cercavoli .attesa{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin:10px 0 0;color:var(--mute)}.volo .btn{margin-top:10px}.cerca{margin-top:10px}.cerca .btn+.btn{margin-top:8px}.cerca .btn{margin-right:8px}.cerca .btn+p{margin:6px 0 0}.todo .cerca{flex-basis:100%;margin:0 0 0 36px}.todo li:has(.cerca){flex-wrap:wrap}.todo li:has(.cerca) label{flex:1;min-width:0}
+#cercavoli:not(:empty){margin-bottom:14px}#cercavoli .attesa{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin:10px 0 0;color:var(--mute)}.volo .btn{margin-top:10px}.cerca{margin-top:10px}.cerca .btn+.btn{margin-top:8px}.cerca .btn{margin-right:8px}.cerca .btn+p{margin:6px 0 0}.todo .cerca{flex-basis:100%;margin:0 0 0 36px}.todo li:has(.cerca){flex-wrap:wrap}.todo li:has(.cerca) label{flex:1;min-width:0}
 /* L'alloggio già prenotato: sotto la notte, tra le cose da prenotare, in Oggi */
 .gia .lnk,.casa .lnk,.stanotte .lnk{min-height:44px;font-weight:700;font-size:.9375rem;color:var(--fjord2);text-align:left}
 .dormi .gia{margin-top:6px}.casa .row{margin-top:8px;gap:0 18px}.cod{font-weight:700;color:var(--ink);overflow-wrap:anywhere;user-select:all}
@@ -654,7 +654,7 @@ div.posti{display:flex;flex-wrap:wrap;gap:8px}.tessera{flex:1 1 136px;min-width:
 .parti .va-dove{margin-top:8px}.va-manda{margin:18px 0 0}.va-manda[hidden],.va-manda [data-wa]:not([hidden])+.va-senza{display:none}.va-leggi p{white-space:pre-line;overflow-wrap:anywhere}.va-manda .btn+p{margin:10px 0 0}.va-fatto{margin-top:18px}
 .chiedi{margin:22px 0}.chiedi p{margin:4px 0 10px}.chiedi .btn+p{margin:10px 0 0}
 .codice{font-family:monospace;font-size:1rem;word-break:break-all;user-select:all}
-.creatore p{margin:4px 0 12px}.creatore{margin:12px 0}
+.creatore p{margin:4px 0 12px}#salvalink .tuo{margin:16px 0 0}.creatore{margin:12px 0}
 .parti{margin:22px 0}.parti h2{margin-top:0}
 .parti label{display:block;font-weight:700;margin:12px 0 6px}
 .parti input{width:100%;min-height:52px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:inherit;font:inherit;font-size:1.0625rem}
@@ -663,9 +663,11 @@ div.posti{display:flex;flex-wrap:wrap;gap:8px}.tessera{flex:1 1 136px;min-width:
 .conta output{font-size:1.0625rem}
 .conta button{width:52px;height:44px;border:0;border-radius:11px;background:var(--card);color:inherit;font:700 1.375rem Montserrat,sans-serif;cursor:pointer}
 .conta button:disabled{opacity:.35;cursor:default}
-#conto p{margin:10px 0}.costo{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:10px 0;font-size:.9375rem}.costo dt{color:var(--mute)}.costo dd{margin:0;font-weight:700;text-align:right;white-space:nowrap}
-.parti .avv:empty,#conto:empty,#consiglio:empty,#prima:empty{display:none}.parti .btn{margin-top:14px}
-.road.voli{margin:14px 0;background:none}.voli summary{min-height:50px;font:700 1rem Montserrat,sans-serif}.voli .in{padding:0 14px 14px}
+/* In quanti si è: una riga sola, il nome accanto ai due pulsanti */
+.quantisiete{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin:14px 0}.quantisiete>span{font-weight:700}.quantisiete .conta{flex:none}.quantisiete output{min-width:2rem;text-align:center;font-weight:700}
+#conto .road,.parti .road{margin:0 0 10px;background:none}#conto dl{margin-top:0}.costo{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:10px 0;font-size:.9375rem}.costo dt{color:var(--mute)}.costo dd{margin:0;font-weight:700;text-align:right;white-space:nowrap}
+.parti .avv:empty,#conto:empty,#consiglio:empty,#prima:empty,#durata:empty{display:none}.parti .btn{margin-top:14px}#finestra{margin:0 0 8px}#durata,#prima{margin:8px 0 0}
+.parti .road summary{min-height:52px}.parti .road summary b{font:700 1rem Montserrat,sans-serif}.voli .in{padding:0 12px 14px}.voli .in>label:first-child{margin-top:0}
 .voli input{min-width:0}.voli .due{display:grid;grid-template-columns:3fr 2fr;gap:8px}
 #esito .nota,#chiusi .nota,#periodo .nota{background:var(--bg);margin-bottom:0}#esito .guaio,#chiusi .guaio,#periodo .guaio,.box.guaio{border-left:4px solid var(--risk)}
 .cosa,#voli ul,#chiusure ul{margin:8px 0;padding-left:18px;font-size:.9375rem}.cosa li,#voli li,#chiusure li{margin:4px 0}#voli,#chiusure{margin:14px 0}#voli p{margin:6px 0}

@@ -928,8 +928,8 @@ function renderProg() {
     : `<div class="vcover">${pic ? `<img src="${imgURL(pic.k)}" alt="${esc(pic.n)}">` : ''}${stradaFatta(ph === 'post' ? DAYS.length : -1)}<div class="vtx"><span class="hand">Il tuo viaggio</span><h2>${esc(T.titolo)}</h2><p>${esc((T.slogan || [])[0] || T.motto || '')}</p></div></div>
   ${fatti}
   ${pic ? `<p class="credit">${credit(pic)}</p>` : ''}
-  <div class="colonne tre"><div>${amicoHTML()}${novita}${contoHTML(ph)}${ph === 'pre' ? domandaHTML() : ''}
-  ${salvaLinkHTML()}${guai}${viaggio}</div><div>${giorni}${giorniHTML(' wide')}</div><div>${resto}</div></div>`) + `
+  <div class="colonne tre"><div>${amicoHTML()}${novita}${salvaLinkHTML()}${contoHTML(ph)}${ph === 'pre' ? domandaHTML() : ''}
+  ${guai}${viaggio}</div><div>${giorni}${giorniHTML(' wide')}</div><div>${resto}</div></div>`) + `
   <button class="shr cal" type="button" data-act="ics"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Aggiungi al calendario</button> <button class="shr cal" type="button" data-act="pdf"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Il viaggio in PDF</button>${T.creato ? ` <button class="shr cal" type="button" data-act="condividi">${shareSVG} Manda il viaggio</button>` : ''}${chiediHTML()}`;
 }
 
@@ -1450,7 +1450,7 @@ const segreto = () => T.creato && Database.eCodice(T.id), chiave = () => segreto
 function linkHTML() {
   const via = '<button class="btn sec" type="button" data-act="togli">Togli da questo telefono</button>';
   if (!segreto()) return `<p class="small mute">Il link del viaggio contiene solo il percorso, la data e le tue sei risposte. Chi lo riceve può aprire il viaggio.</p>${via}`;
-  return `<p class="small mute">Questo viaggio si apre solo con il suo link: mandalo a chi parte con te. Daniele vede il percorso${VIAGGIO.pezzi?.v.modifiche ? ' con i giorni che avete cambiato' : ''}, la data, le risposte, in quanti siete, da dove partite e gli orari dei voli, non chi sei. Se nessuno lo apre per 12 mesi, si cancella da solo.</p>${chiave()
+  return `<p class="small mute">Questo viaggio si apre solo con il suo link: mandalo a chi parte con te. Daniele vede il percorso${VIAGGIO.pezzi?.v.modifiche ? ' con i giorni che avete cambiato' : ''}, la data, le risposte, in quanti siete, da dove partite e gli orari dei voli, non chi sei. Se nessuno lo apre per 12 mesi, si cancella da solo.</p><button class="btn sec manda" type="button" data-act="condividi">Manda il viaggio</button>${chiave()
     ? `<div class="box creatore"><b>Hai creato tu questo viaggio</b><p class="small">Puoi ${window.CAMBIA ? 'cambiarne i dettagli e ' : ''}cancellarlo per tutti, da questo telefono o con il tuo link personale. Salva il link in un posto sicuro e non mandarlo agli altri.</p><div class="row"><button class="btn sec" type="button" data-act="link-mio">Salva il mio link</button>${cambiaHTML('Cambia i dettagli')}${giorniHTML('')}<button class="btn sec" type="button" data-act="cancella">Cancella per tutti</button></div></div>` : ''}${via}`;
 }
 // Chi ha creato il viaggio ne cambia i dettagli finché non è finito. Serve il catalogo (pezzi, da loader.js) e si salva solo con la rete
@@ -1472,7 +1472,7 @@ async function dettagliSheet() {
   try { if (!window.Dettagli) await script('dettagli.js'); } catch (e) { return toast('Non riesco ad aprire il modulo: controlla la connessione e riprova'); }
   const { v, D, tempi, regole } = VIAGGIO.pezzi, { route } = Componi.percorso(v, VIAGGIO.pezzi), a = Abbina.adatta(route, D, v.r, regole.matching) || Abbina.adatta(route, D, v.r, regole.matching, true), via = v.start <= realToday();
   const p = {
-    route, D, tempi, regole, days: a.days, tolte: a.tolte, r: v.r, ora: v, chi: { persone: v.persone, citta: v.citta || 'altra' },
+    route, D, tempi, regole, days: a.days, tolte: a.tolte, r: v.r, ora: v, chi: { persone: v.persone, citta: v.citta || '' },
     // Il giorno di adesso va sempre bene. A viaggio cominciato si cambia solo il ritorno
     date: via ? [v.start] : [...new Set([v.start, ...Dettagli.date(route, D, v.r, regole)])].sort(),
     altroMese: `Questo viaggio è preparato per ${Abbina.MESI[v.r.mese - 1]}: per un altro mese creane uno nuovo.`
@@ -1522,7 +1522,10 @@ function todoTesto() {
 const amicoHTML = () => segreto() && !chiave() && !ls('amico') && phase() !== 'post' ? `<div class="box creatore" id="amico"><b>Questo è il vostro viaggio</b><p class="small">Un programma giorno per giorno, fatto con l'app I Viaggi di Daniele. L'app non prenota niente: in Info c'è che cosa prenotare e quando. Le tue scelte e le tue spunte restano su questo telefono.</p><div class="row"><button class="btn sec" type="button" data-act="amico-ok">Ho capito</button><a class="btn ghost" href="./">Crea un viaggio tuo</a></div></div>` : '';
 // Safari cancella quello che un sito tiene sul telefono dopo sette giorni d'uso senza toccare il sito (webkit.org/tracking-prevention), se non è nella schermata Home.
 // Chi ha creato il viaggio perderebbe la chiave: glielo si dice in cima, finché non salva il link o tocca "Non ora"
-const salvaLinkHTML = () => chiave() && !ls('link-mio') ? `<div class="box creatore" id="salvalink"><b>Salva il tuo link</b><p class="small">Con il tuo link personale ritrovi questo viaggio e puoi ${window.CAMBIA ? 'cambiarlo o ' : ''}cancellarlo per tutti. Alcuni browser, come Safari su iPhone, dimenticano i viaggi se non li apri per sette giorni. Tienilo per te: per gli altri c'è «Manda il viaggio».</p><div class="row"><button class="btn sec" type="button" data-act="link-mio">Salva il mio link</button><button class="btn ghost" type="button" data-act="link-dopo">Non ora</button></div></div>` : '';
+// Appena creato si dice prima di tutto che cosa si ha in mano: il viaggio è il suo link. Prima si manda agli altri, poi si tiene il proprio, che è un altro e non va mandato
+const salvaLinkHTML = () => { if (!chiave() || ls('link-mio')) return '';
+  const altri = Viaggi.mio(T.id)?.v?.persone !== 1 && !ls('mandato'), nuovo = phase() === 'pre';
+  return `<div class="box creatore" id="salvalink"><b>${nuovo ? 'Il viaggio è pronto' : 'Salva il tuo link'}</b>${altri && nuovo ? `<p class="small">Sta tutto in un link: chi lo riceve apre queste stesse pagine, senza iscriversi.</p><button class="btn wide" type="button" data-act="condividi">Manda il viaggio</button><p class="tuo"><b>Poi tieni il tuo link</b></p>` : ''}<p class="small">Serve solo a te: con quello ritrovi il viaggio e puoi ${window.CAMBIA ? 'cambiarlo o ' : ''}cancellarlo per tutti, quindi non mandarlo agli altri. Alcuni browser, come Safari su iPhone, dimenticano i viaggi se non li apri per sette giorni.</p><div class="row"><button class="btn sec" type="button" data-act="link-mio">Salva il mio link</button><button class="btn ghost" type="button" data-act="link-dopo">Non ora</button></div></div>`; };
 // A che punto è l'elenco: le stesse cose che conta il riquadro in cima al programma (contoHTML). Si aggiorna a ogni spunta
 const quanteFatte = () => { const n = daFare().length, f = n - mancaTodo().length; return `<p class="small">${f === n ? '<b>Tutto fatto.</b>' : `<b>${f} su ${n}</b> ${f === 1 ? 'fatta' : 'fatte'}`}</p><div class="prog" aria-hidden="true"><i style="width:${Math.round(f / n * 100)}%"></i></div>`; };
 const fatteHTML = () => phase() === 'pre' && daFare().length ? `<div class="fatte">${quanteFatte()}</div>` : '';
@@ -1734,7 +1737,7 @@ document.addEventListener('click', async e => {
     case 'spese-chi': gruppoSheet(); break;
     case 'spese-manda': mandaSpese(); break;
     case 'spese-vai': speseVai(); break;
-    case 'condividi': manda(new URL('?v=' + T.id, location.href).href, 'Link copiato: incollalo in un messaggio', `${T.titolo}, ${dayRange()}`); break;
+    case 'condividi': manda(new URL('?v=' + T.id, location.href).href, 'Link copiato: incollalo in un messaggio', `${T.titolo}, ${dayRange()}`).then(ok => { if (!ok || !chiave() || ls('mandato')) return; ls('mandato', 1); const c = $('#salvalink'); if (c) { c.outerHTML = salvaLinkHTML(); vaiA($('#salvalink [data-act="link-mio"]')); } }); break;
     case 'link-mio': manda(new URL(`?v=${T.id}#creatore=${chiave()}`, location.href).href, 'Il tuo link è copiato: incollalo in una nota, solo per te').then(ok => { if (ok) { ls('link-mio', 1); $('#salvalink')?.remove(); } }); break;
     case 'link-dopo': ls('link-mio', 1); $('#salvalink')?.remove(); toast('Va bene: lo trovi in Info, in «Questo viaggio»'); break;
     case 'amico-ok': ls('amico', 1); $('#amico')?.remove(); break;
