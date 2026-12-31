@@ -78,7 +78,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 
 **Trips without a car.** Of 29,700 answers without a car, **210** have fewer than three trips and **7** none (30 December 2026; at the start 629 and 20). **Measure with the real cost:** for Iceland the estimate had invented a cheap trip. The best new trip we could think of repairs only about 30 answers: the gaps left are low budget and cool weather, July and August, 4 to 6 days, and need a cheaper country. Prices, months and measures: `stato/viaggi.md`, "Trips of 29 December 2026", and the file of each destination.
 
-**Read again as a traveller, 30 and 31 December 2026:** every published destination but northern Vietnam, day by day. What was found and what is only proposed is at the end of each state file.
+**Read again as a traveller, 30 and 31 December 2026:** every published destination, day by day. What was found and what is only proposed is at the end of each state file.
 
 | What | When |
 |---|---|
@@ -91,7 +91,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | Kumano buses, before the season | March 2027 |
 | Vilnius, Riga and Tallinn: summer times of all the trains (works between Tapa and Tartu), Riga-Sigulda trains and Turaida bus, beds in July and August: `stato/baltici.md` | March and May 2027 |
 | Chile, the lakes and Chiloé: fares and hours of the local buses and of Puerto Varas-Ancud (looked for again on 30 December: not published), winter hours of the churches (source of 2023), train to Llanquihue, days of the flights from Mocopulli; five places without a photo: `stato/cile-laghi.md` | March 2027 |
-| Northern Vietnam: works and landslides on the QL4C road, border permit, prices of car, van and boat; not yet read again as a traveller (the mountain trip was written on 30 December): `stato/vietnam-nord.md` | before every season; prices September 2027 |
+| Northern Vietnam: works and landslides on the QL4C road, border permit, prices of car, van and boat, the 11:29 train from Ninh Binh (one source only): `stato/vietnam-nord.md` | before every season; prices September 2027 |
 | New Zealand by bus: InterCity hours and fares (booking pages closed to programs), Tekapo Bus season, five photo licences on Commons: `stato/nuova-zelanda-sud.md` | April and July 2027 |
 | Georgia: Svaneti (no source for the temperatures), minibus law, Vardzia, bus hours from Batumi: `stato/georgia.md` | Spring 2027 |
 | Sri Lanka: tickets, trains and parks on the official pages (the sites do not open from here), beds, train Nanu Oya to Ella: `stato/sri-lanka.md` | January 2027 |
