@@ -1286,6 +1286,483 @@
      "non_lo_sa": true
     }
    ]
+  },
+  {
+   "codice": "creta.gr-heraklion-piano.2027-05-12.5-5-1-2-3-3",
+   "domande": [
+    {
+     "giorno": 1,
+     "domanda": "siamo atterrati adesso, che autobus prendiamo per il centro",
+     "deve": [
+      "5, 6, 10, 11 e 12"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 1,
+     "domanda": "il volo è arrivato a mezzanotte ci sono ancora i bus?",
+     "deve": [
+      "Di notte si prende il taxi"
+     ],
+     "anche": [
+      "Se si arriva tardi conviene il taxi"
+     ],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 1,
+     "domanda": "il biglietto del bus lo faccio a bordo?",
+     "deve": [
+      "a bordo costa 2,30 €"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 1,
+     "domanda": "dove ceniamo stasera senza andare lontano",
+     "deve": [
+      "si cena senza fretta"
+     ],
+     "anche": [
+      "le taverne sono a piedi"
+     ],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "i ragazzi non vogliono andare all'acquario, cosa facciamo invece",
+     "deve": [
+      "Una mattina libera a Heraklion"
+     ],
+     "anche": [
+      "mattina libera"
+     ],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "quanto paga una bambina di 7 anni all'acquario",
+     "deve": [
+      "6 €"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "ho 67 anni ho lo sconto all'acquario?",
+     "deve": [
+      "sopra i 65 si pagano 6 €"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "a che ora chiude l'acquario",
+     "deve": [
+      "19:00"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "piove forte ad archanes ci andiamo lo stesso?",
+     "deve": [
+      "Con pioggia si resta a Heraklion"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "come torniamo da archanes se è domenica",
+     "deve": [
+      "18:00"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 3,
+     "domanda": "a che ora c'è l'ultimo pullman per tornare",
+     "deve": [
+      "tardo pomeriggio"
+     ],
+     "anche": [
+      "17:30"
+     ],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 3,
+     "domanda": "piove, possiamo fare domani al posto di oggi?",
+     "deve": [
+      "si scambia con il giorno dopo"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 3,
+     "domanda": "numero di telefono degli autobus",
+     "deve": [
+      "+30 2810 246530"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 3,
+     "domanda": "si può andare a spinalonga",
+     "deve": [
+      "Spinalonga"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 3,
+     "domanda": "dove pranziamo",
+     "deve": [
+      "si pranza vicino all'acqua"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 3,
+     "domanda": "c'è una spiaggia bella vicino a elounda",
+     "deve": [
+      "nove spiagge hanno la Bandiera Blu"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 4,
+     "domanda": "che caldo, cnosso è aperto lo stesso?",
+     "deve": [
+      "ha chiuso per qualche ora"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 4,
+     "domanda": "cnosso ha chiuso per il caldo e adesso",
+     "deve": [
+      "si comincia dal museo"
+     ],
+     "anche": [
+      "hh.gr"
+     ],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 4,
+     "domanda": "diluvia, da dove cominciamo",
+     "deve": [
+      "si comincia dal museo"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 4,
+     "domanda": "con che autobus si va a cnosso",
+     "deve": [
+      "autobus di città numero 2"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 4,
+     "domanda": "ultimo ingresso al museo",
+     "deve": [
+      "20 minuti prima"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 4,
+     "domanda": "c'è ombra a cnosso o no",
+     "deve": [
+      "C'è poca ombra"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 4,
+     "domanda": "dentro il museo c'è un bar per un caffè?",
+     "deve": [
+      "C'è un caffè"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 4,
+     "domanda": "il museo di mercoledì apre tardi?",
+     "deve": [
+      "13:00"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 4,
+     "domanda": "gli affreschi di cnosso sono quelli veri?",
+     "deve": [
+      "copie"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 5,
+     "domanda": "abbiamo il volo di mattina riusciamo a vedere san marco",
+     "deve": [
+      "si salta la passeggiata"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 5,
+     "domanda": "quanto ci mette l'autobus per l'aeroporto",
+     "deve": [
+      "Circa 30 min"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 5,
+     "domanda": "si paga per entrare a san marco",
+     "deve": [
+      "Gratis"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "il pos ce l'hanno tutti o serve contante",
+     "deve": [
+      "devono accettare le carte"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "l'acqua del lavandino si beve o è meglio di no",
+     "deve": [
+      "quella in bottiglia"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "c'è sciopero",
+     "deve": [
+      "Sono possibili scioperi"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "quanta mancia si lascia in taverna",
+     "deve": [
+      "dal 5 al 10%"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "sento un terremoto!! che faccio",
+     "deve": [
+      "mySafetyPlan"
+     ],
+     "anche": [
+      "112"
+     ],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 3,
+     "domanda": "il mare è freddo a maggio?",
+     "deve": [
+      "19-20 gradi"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "possiamo dormire in tenda in spiaggia",
+     "deve": [
+      "Il campeggio libero è vietato"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "cosa si mangia di tipico qui, io però non mangio carne",
+     "deve": [
+      "insalate, formaggi"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "come si dice grazie in greco",
+     "deve": [
+      "Grazie:"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 1,
+     "domanda": "che ora è qui, devo spostare l'orologio?",
+     "deve": [
+      "un'ora più avanti"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "serve il visto anzi no il passaporto, o basta la carta d'identità",
+     "deve": [
+      "Passaporto o carta d'identità elettronica"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 4,
+     "domanda": "siamo stanchi, il museo si può fare un altro giorno?",
+     "deve": [
+      "si scambiano due giorni"
+     ],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 3,
+     "domanda": "è sabato, ci sono meno bus per elounda?",
+     "deve": [
+      "7:00, 12:00 e 17:00"
+     ],
+     "anche": [
+      "Nel fine settimana gli autobus per Elounda sono pochi"
+     ],
+     "mai": [],
+     "non_lo_sa": false
+    },
+    {
+     "giorno": 2,
+     "domanda": "dove posso noleggiare un gommone",
+     "deve": [],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": true
+    },
+    {
+     "giorno": 4,
+     "domanda": "c'è una guida in italiano a cnosso",
+     "deve": [],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": true
+    },
+    {
+     "giorno": 1,
+     "domanda": "l'albergo ha l'ascensore",
+     "deve": [],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": true
+    },
+    {
+     "giorno": 3,
+     "domanda": "dove posso comprare un ombrello",
+     "deve": [],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": true
+    },
+    {
+     "giorno": 2,
+     "domanda": "a che ora passa la messa in italiano",
+     "deve": [],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": true
+    },
+    {
+     "giorno": 1,
+     "domanda": "c'è una farmacia di turno stanotte",
+     "deve": [],
+     "anche": [],
+     "mai": [],
+     "non_lo_sa": true
+    }
+   ]
   }
  ]
 }

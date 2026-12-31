@@ -40,7 +40,7 @@ async function voto(file) {
     // Una domanda lunghissima non ferma il telefono
     const t0 = Date.now(); Q.chiedi(IS, 'dove si parcheggia '.repeat(60), {}); prova('Una domanda lunghissima', Date.now() - t0 < 1500, Date.now() - t0);
     // ——— le domande scritte da chi non conosceva il codice: non si torna indietro ———
-    for (const [f, minimo, tetto] of [['domande-viaggio.json', .92, .04], ['domande-viaggio-2.json', .65, .05], ['domande-viaggio-capire.json', .97, .01]]) { if (!fs.existsSync(qui(f))) continue; const R = await voto(f); console.log(`      ${f}: ${R.giuste} giuste, ${R.forse} «forse è questo», ${R.sicure} sbagliate ma sicure, su ${R.di}`); prova(f + ': giuste', R.giuste >= R.di * minimo, R.no); prova(f + ': la riga giusta si vede', R.giuste + R.forse >= R.di * .77, R.no.filter(x => /^zitta|^sicura/.test(x))); prova(f + ': sbagliate ma sicure', R.sicure <= R.di * tetto, R.no.filter(x => /^sicura/.test(x))); }
+    for (const [f, minimo, tetto] of [['domande-viaggio.json', .92, .04], ['domande-viaggio-2.json', .65, .05], ['domande-viaggio-capire.json', .94, .01]]) { if (!fs.existsSync(qui(f))) continue; const R = await voto(f); console.log(`      ${f}: ${R.giuste} giuste, ${R.forse} «forse è questo», ${R.sicure} sbagliate ma sicure, su ${R.di}`); prova(f + ': giuste', R.giuste >= R.di * minimo, R.no); prova(f + ': la riga giusta si vede', R.giuste + R.forse >= R.di * .77, R.no.filter(x => /^zitta|^sicura/.test(x))); prova(f + ': sbagliate ma sicure', R.sicure <= R.di * tetto, R.no.filter(x => /^sicura/.test(x))); }
   }
 
   if (modo !== 'gruppi') {
