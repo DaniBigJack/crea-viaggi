@@ -91,3 +91,18 @@ Simulation with invented trips of this shape: fewer than three from 1,287 to abo
 - La spiaggia ha come posizione il punto di mezzo tra il parco dei Miracoli e le fontane danzanti (coordinate di georgia.travel).
 - **Da verificare:** gli orari del pullman da Batumi (la guida dice solo "tre al giorno"); le ore dei treni (circa le 8 e le 17).
 - **Misura vera:** meno di tre proposte 1.287 -> 944, senza auto 4.440 -> 3.484; vuote 17 -> 16, senza auto 67 -> 65.
+
+## Read again as a traveller, 30 December 2026
+
+All 3 routes, day by day, on all 366 start dates. Order of days, nights, titles and ids are the same.
+
+**Corrected**
+- **Rabati is closed on national holidays** (wander-lush.org, page of June 2026): `closed_dates` with the holidays we already had (1-2, 7 and 19 January, Orthodox Easter 30 April-3 May 2027, 26 May, 14 October). The app now moves the Vardzia day by itself where it can, or says it. Vardzia "is generally closed" too, but sometimes open for the liturgy: only in its `warning`, with whom to ask, and in the `plan_b`.
+- Vardzia in winter: very slippery stairs with ice, closes at 17:00 (same site, September 2026). Leave Rabati by 16:30 in December and January.
+- Road Tbilisi-Borjomi: the E60 runs close to the line with South Ossetia (travel.gc.ca leaves the E60 out of the 5 km it advises against): stay on the motorway.
+- `plan_b`: the little train to Bakuriani leaves at 11, when our visit starts, so it is chosen before; the museum of Sighnaghi is closed on Monday.
+
+**Looked at and right:** no route goes near Abkhazia or over a high pass; the Foreign Ministry's page is the one of 20 December 2026 and still advises against Abkhazia and South Ossetia, as we write. Hours of Vardzia fit in every season. No long day: the longest is Vardzia, about 4 and a half hours by car with a driver, back by 17:45 with lunch.
+
+**Only proposals**
+- `closed_dates` has Easter of 2027 only: add 2028 (14-17 April) at the end of 2027. Other national holidays (3 and 8 March, 9 April, 9 and 12 May, 28 August, 23 November) were not found on a page we can read.

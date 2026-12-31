@@ -254,3 +254,23 @@ Measured with A, B and D: 101 answers helped, 87 now have three trips, 5 no long
 
 - Found: National Theatre guided visit 3,500 CRC for foreigners (teatronacional.go.cr/Visitenos/turismo, page says "27 July", no year; said so in the text). Not in the cost.
 - Not tried again (tried on 29 and 30 December): shuttle prices, Monteverde, waterfall opening hour. Orosi museum: no official page looked for.
+
+## Read again as a traveller, 30 December 2026
+
+All 6 routes, day by day, with the hours the app shows, on every start date it offers. Order of days, nights, titles and ids are the same.
+
+**Corrected**
+- **Tickets that are not sold at the gate.** Los Quetzales: none at the entrance, and almost no phone signal. Irazú: online only (SINAC leaflet, version 2023, on visitcostarica.com). Carara: online. Source for the three: costaricavibes.com, page of 1 December 2026. Said in the `warning`, and `book_ahead` on these three, on `cr-manuel-antonio` and on `cr-monteverde`, whose texts already asked for it: now the app lists them among the things to book. At the gate the parks take cards only.
+- **Safety.** The Foreign Ministry (viaggiaresicuri.it) names the coast Limón-Cahuita-Manzanillo for robberies and Puerto Viejo for assaults on women: it was not in our texts, and "Caraibi e valli antiche" cycles there. Now in the entry rules and in the `warning` of `cr-puerto-viejo` and `cr-manzanillo`.
+- **Drake.** The 16:00 boat of the `plan_b` lands on the beach in the dark: now it says so. Walk at 14:30 (was 15:00: in December it ended 15 minutes before sunset, and the text said sunset 17:30, it is 17:15). Way back with the 14:30 boat: Uvita or Sierpe.
+- Road to the Caribbean (day 2 by car): it can close for landslides (viaggiaresicuri.it), now in the `plan_b`.
+- Manuel Antonio closed on Tuesday, 8-day route: the `plan_b` said to come earlier without saying how; now the day before, without Carara. In the 13-day route the visit starts at 8:00: the first bus from Quepos is at 7:00.
+- `cr-canali` has `weather`: the rain plan of that day was hidden from February to April, when the turtles are taken out.
+- Uvita: the tide table is to be read before booking the whale boat. Bus of 12:45 and afternoon taxi-boat-taxi: they arrive at dusk, now said.
+
+**Looked at and right:** all drives end before 17:00; Fortuna, Tortuguero and Monteverde shuttles arrive with the light; Finca 6 on Monday; Cahuita, Guayabo, Tenorio, Irazú hours (read again on visitcostarica.com).
+
+**Only proposals**
+- "Caraibi e valli antiche" sleeps three nights in Puerto Viejo, while the trips without a car leave that coast out for safety. The warning is honest now; whether to keep offering the route is a decision for the lead chat.
+- In "Dal quetzal al tapiro" a missed boat at Sierpe loses the Corcovado, booked a month before: a night in Sierpe before the boat would be safer, but it changes the nights.
+- Entry prices of the parks: the same page says about 18 $ for Manuel Antonio, as ours. Not compared one by one.

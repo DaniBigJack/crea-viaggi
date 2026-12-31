@@ -498,6 +498,7 @@
    "cost_eur": 7.2,
    "optional": false,
    "weather": false,
+   "closed_dates": ["01-01/01-02", "01-07", "01-19", "2027-04-30/2027-05-03", "05-26", "10-14"],
    "text": "Dentro le stesse mura ci sono una moschea con la cupola dorata, una chiesa, i bagni e giardini con le vasche. È stato molto restaurato, e si vede. Ma tra torri, archi e fontane si capisce che da qui sono passati in tanti, ognuno con la sua religione. Dalla torre si guarda la città vecchia.",
    "car_free": false,
    "cost_note": "20 lari il castello. Il museo dentro le mura costa altri 15 lari ed è chiuso il lunedì (2026).",
@@ -549,7 +550,7 @@
    "text": "Un monastero scavato nella parete di una montagna, nel dodicesimo secolo: centinaia di stanze, scale, cantine e una chiesa dipinta, uno sopra l'altro. Si cammina su terrazze affacciate sulla valle del Mtkvari. I monaci ci vivono ancora, in una parte chiusa alle visite. Chi non sale guarda tutta la parete dallo spiazzo sull'altra riva, dove l'auto può fermarsi, e aspetta in un caffè sul fiume.",
    "car_free": false,
    "cost_note": "15 lari, più 2 per la navetta che evita la prima salita (2026).",
-   "warning": "Dopo una frana del 2026 metà del percorso è chiusa, dopo la chiesa: si torna indietro dalla stessa parte (guida di settembre 2026). Scale ripide, bordi alti e tratti bassi: scarpe chiuse e mani libere.",
+   "warning": "Dopo una frana del 2026 metà del percorso è chiusa, dopo la chiesa: si torna indietro dalla stessa parte (guida di settembre 2026). Scale ripide, bordi alti e tratti bassi: scarpe chiuse e mani libere. Con il ghiaccio le scale sono molto scivolose, e d'inverno chiude alle 17. Nelle feste nazionali può essere chiusa: si chiede prima all'ufficio turistico di Akhaltsikhe.",
    "open": [
     "10:00",
     "15:00"

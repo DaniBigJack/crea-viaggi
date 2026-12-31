@@ -27,19 +27,19 @@
       "cost_note": "Sentiero gratuito. Il parcheggio costa 275 NOK per auto oltre le 2 ore.",
       "optional": false,
       "weather": true,
-      "warning": "In cima non ci sono parapetti: restare lontani dal bordo. Con nebbia, vento forte o ghiaccio non si sale.",
+      "warning": "In cima non ci sono parapetti: restare lontani dal bordo. Con nebbia, vento forte o ghiaccio non si sale. Per scendere con la luce non si parte a piedi dopo le 16:30 a maggio e agosto, le 17:30 a giugno e luglio, le 14:30 a settembre, le 13 a ottobre (preikestolen365.com).",
       "walk": {
         "km": 8,
         "up_m": 500,
         "hours": 4
       },
-      "text": "Il Pulpito: una terrazza di roccia quasi piatta, 604 metri a picco sul Lysefjord. Sono 4 km a tratta su un sentiero di pietra ben tenuto, circa 2 ore a salire. D'estate conviene partire prima delle 8 o dopo le 16.",
+      "text": "Il Pulpito: una terrazza di roccia quasi piatta, 604 metri a picco sul Lysefjord. Sono 4 km a tratta su un sentiero di pietra ben tenuto, circa 2 ore a salire. Conviene partire prima delle 8 oppure, a giugno e luglio, dopo le 16.",
       "photo": "preikestolen",
       "art": "preikestolen",
       "chapter": "preikestolen",
       "level": "researched",
       "sources": [
-        "https://www.fjordnorway.com/en/see-and-do/preikestolen",
+        "https://preikestolen365.com/hike-preikestolen-off-season/", "https://www.fjordnorway.com/en/see-and-do/preikestolen",
         "https://preikestolen365.com/parking-at-preikestolen/",
         "https://en.wikipedia.org/wiki/Preikestolen"
       ],
@@ -580,7 +580,7 @@
       "optional": true,
       "alternative": "Museo dei ghiacciai del Breheimsenteret, con vista sulla valle.",
       "weather": true,
-      "warning": "Mai superare le corde né avvicinarsi al fronte: il ghiaccio cade all'improvviso. Sul ghiacciaio si sale solo con una guida.",
+      "warning": "Mai superare le corde né avvicinarsi al fronte: il ghiaccio cade all'improvviso. Sul ghiacciaio si sale solo con una guida. La barca viaggia da fine maggio o giugno a settembre, senza date esatte sulla pagina: a inizio giugno e a fine settembre si chiede prima al Breheimsenteret, +47 57 68 32 50.",
       "walk": {
         "km": 3,
         "up_m": null,
@@ -1190,7 +1190,7 @@
       "cost_note": "Il sentiero è gratuito: si paga l'autobus.",
       "optional": true,
       "weather": true,
-      "warning": "In cima non ci sono parapetti: si resta lontani dal bordo. Con vento forte, nebbia o temporali non si sale. Dopo la pioggia la roccia è scivolosa: scarponi, giacca, cibo e acqua. Sul sentiero non ci sono bagni.",
+      "warning": "In cima non ci sono parapetti: si resta lontani dal bordo. Con vento forte, nebbia o temporali non si sale. Dopo la pioggia la roccia è scivolosa: scarponi, giacca, cibo e acqua. Sul sentiero non ci sono bagni. Per scendere con la luce non si parte a piedi dopo le 16:30 a maggio e agosto, le 17:30 a giugno e luglio, le 14:30 a settembre.",
       "walk": {
         "km": 8,
         "up_m": 500,
@@ -1202,7 +1202,7 @@
       "chapter": "preikestolen",
       "level": "researched",
       "sources": [
-        "https://www.fjordnorway.com/en/see-and-do/preikestolen",
+        "https://preikestolen365.com/hike-preikestolen-off-season/", "https://www.fjordnorway.com/en/see-and-do/preikestolen",
         "https://preikestolen365.com/how-to-get-to-preikestolen/",
         "https://www.fjordnorway.com/en/inspiration/transport-to-preikestolen"
       ],

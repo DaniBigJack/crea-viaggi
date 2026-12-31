@@ -35,7 +35,7 @@
           "waiting": [
             "no-manafossen"
           ],
-          "plan_b": "Con nebbia, vento o pioggia forte non si sale: si sposta la partenza al pomeriggio, quando il sentiero si svuota, oppure si resta sul fiordo.",
+          "plan_b": "Con nebbia, vento o pioggia forte non si sale: si sposta la partenza al pomeriggio, quando il sentiero si svuota, ma non dopo le 16:30 ad agosto e le 14:30 a settembre: servono cinque ore, e si scende con la luce. Oppure si resta sul fiordo.",
           "stops": [
             {
               "block": "no-preikestolen",
@@ -463,7 +463,7 @@
               "title": "Il Pulpito",
               "art": "preikestolen",
               "base": "jorpeland",
-              "plan_b": "Con nebbia, vento o pioggia forte non si sale: si sposta la partenza al pomeriggio, quando il sentiero si svuota, oppure si resta sul fiordo.",
+              "plan_b": "Con nebbia, vento o pioggia forte non si sale: si sposta la partenza al pomeriggio, quando il sentiero si svuota, ma non dopo le 16:30 ad agosto e le 14:30 a settembre: servono cinque ore, e si scende con la luce. Oppure si resta sul fiordo.",
               "stops": [
                 {
                   "block": "no-preikestolen",
@@ -1121,7 +1121,7 @@
           "title": "La passerella sul vuoto e il treno",
           "art": "ryfylke",
           "base": "flam",
-          "plan_b": "Il treno si può spostare a un altro orario: allora si sale a Stegastein verso sera, quando c'è meno gente.",
+          "plan_b": "Il treno si può spostare a un altro orario: allora si sale a Stegastein verso sera, prima del buio, quando c'è meno gente.",
           "stops": [
             { "block": "no-stegastein", "at": "09:00" },
             { "block": "no-flamsbana" }
@@ -1220,7 +1220,7 @@
           "title": "La passerella sul vuoto e il treno",
           "art": "ryfylke",
           "base": "flam",
-          "plan_b": "Il treno si può spostare a un altro orario: allora si sale a Stegastein verso sera, quando c'è meno gente.",
+          "plan_b": "Il treno si può spostare a un altro orario: allora si sale a Stegastein verso sera, prima del buio, quando c'è meno gente.",
           "stops": [
             { "block": "no-stegastein", "at": "09:00" },
             { "block": "no-flamsbana" }
@@ -1477,7 +1477,7 @@
           "title": "Sul Pulpito, sopra il Lysefjord",
           "art": "preikestolen",
           "base": "stavanger",
-          "plan_b": "Con vento forte, nebbia o temporali non si sale. Se è cattivo solo la mattina, si prende un autobus più tardi; altrimenti si resta a Stavanger, tra i caffè della via colorata e il museo delle scatolette.",
+          "plan_b": "Con vento forte, nebbia o temporali non si sale. Se è cattivo solo la mattina, si prende un autobus più tardi, ma servono cinque ore prima dell'ultimo ritorno, e a settembre non ci si incammina dopo le 14:30; altrimenti si resta a Stavanger, tra i caffè della via colorata e il museo delle scatolette.",
           "stops": [
             {
               "link": "no-bus-stavanger-preikestolen",
@@ -1644,7 +1644,7 @@
           "title": "Sul Pulpito, sopra il Lysefjord",
           "art": "preikestolen",
           "base": "stavanger",
-          "plan_b": "Con vento forte, nebbia o temporali non si sale. Se è cattivo solo la mattina, si prende un autobus più tardi; altrimenti si resta a Stavanger, tra i caffè della via colorata e il museo delle scatolette.",
+          "plan_b": "Con vento forte, nebbia o temporali non si sale. Se è cattivo solo la mattina, si prende un autobus più tardi, ma servono cinque ore prima dell'ultimo ritorno, e a settembre non ci si incammina dopo le 14:30; altrimenti si resta a Stavanger, tra i caffè della via colorata e il museo delle scatolette.",
           "stops": [
             {
               "link": "no-bus-stavanger-preikestolen",
@@ -1841,7 +1841,7 @@
           "title": "Sul Pulpito, sopra il Lysefjord",
           "art": "preikestolen",
           "base": "stavanger",
-          "plan_b": "Con vento forte, nebbia o temporali non si sale. Se è cattivo solo la mattina, si prende un autobus più tardi; altrimenti si resta a Stavanger, tra i caffè della via colorata e il museo delle scatolette.",
+          "plan_b": "Con vento forte, nebbia o temporali non si sale. Se è cattivo solo la mattina, si prende un autobus più tardi, ma servono cinque ore prima dell'ultimo ritorno, e a settembre non ci si incammina dopo le 14:30; altrimenti si resta a Stavanger, tra i caffè della via colorata e il museo delle scatolette.",
           "stops": [
             { "link": "no-bus-stavanger-preikestolen", "at": "09:00" },
             { "block": "no-preikestolen-bus", "at": "10:00" },
