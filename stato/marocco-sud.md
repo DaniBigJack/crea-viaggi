@@ -66,3 +66,5 @@ All 7 routes, day by day, on every start date the app offers. Order of days, nig
 - With a start on 1 March 2027, day 9 of `ma-dune-e-kasbah` is still in Ramadan and the Bahia (15:30) is closed. The `warning` says it and the `plan_b` moves it to the next morning. A key for hours in Ramadan would let the app say it alone.
 - In November the evening on the dunes could start at 15:00: the app has one hour for all the months.
 - The state of the pass today was not found: only general pages (goyaalah.com, December 2026: closures usually last hours, reopening the same day or the next).
+
+**Tests:** `build.ps1` accepts everything; `prove.js` 40 of 40 (`modello`, `modello-ritocchi`, `regole` not run), no test changed. 13 days seen at 390x844, among them the changed ones of the main routes (not the days of the variants): no page error, nothing wider than the screen.

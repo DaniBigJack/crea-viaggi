@@ -87,3 +87,5 @@ All 4 routes and 3 variants, day by day, on every start date of the year. Order 
 **Only proposals**
 - In the same variant the app could swap days 3 and 4 by itself when day 3 is a Tuesday; now it cannot, because day 4 ends in Bucharest. Or not offer arrivals on Sunday.
 - Christmas 2027 and New Year 2028: Peleș and Pelișor have closing dates only for 2026-2027. The text of the period says it; dates to add when peles.ro publishes them.
+
+**Tests:** `build.ps1` accepts everything; `prove.js` 40 of 40 (`modello`, `modello-ritocchi`, `regole` not run), no test changed. 13 days seen at 390x844, among them the changed ones of the main routes (not the days of the variants): no page error, nothing wider than the screen.
