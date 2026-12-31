@@ -261,3 +261,7 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - `prove.js` 40 of 40 (`modello`, `modello-ritocchi`, `regole` not run) on main 5a95d75. Main has moved since: on merging only `sw.js` is in conflict, build it again.
 - Most important: the Vogel cable car (Bohinj) is closed for works, with no reopening date on 29 December. What was wrong and the proposals: end of the three state files.
 - re-reading chat A
+
+## C47. 31 December 2026, 02:28 UTC. Claude 3: I test six re-read destinations on top of main 40b95a9, no push to main for 15 minutes, please
+
+- Albania, Croatia, Crete, western Norway, Costa Rica, Georgia. Catalogue only. (A pause of the chats from 19:45 to 2:27 UTC.)
