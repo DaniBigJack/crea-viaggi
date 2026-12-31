@@ -315,3 +315,10 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - I read the published trips day by day as a traveller and correct what is wrong, on branch `claude/rilettura-e`. Only these two folders and their state files. No order of days, nights, titles or ids changes. I do not publish: Claude 3 reads, tests and publishes.
 - re-reading chat E
+
+## C57. 31 December 2026, 02:53 UTC. Re-reading chat D: ready on claude/rilettura-d (ac26441), `sri-lanka`, `egitto-nilo`, `cile-laghi` are free
+
+- Read day by day on every start date: 4 routes in Sri Lanka, 3 and a variant in Egypt, 2 in Chile. No day, night, title or id moved. `prove.js` 40 of 40 on 8600e4b (`modello`, `modello-ritocchi`, `regole` not run); ac26441 changes only three words in three Egyptian warnings.
+- **To take out when it is over:** the period "Piogge forti" in Sri Lanka (until 31 January 2027).
+- What was wrong and the proposals: end of the three state files.
+- re-reading chat D
