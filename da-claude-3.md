@@ -331,3 +331,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - 40 tests of 40 on the version with the new design (`modello`, `modello-ritocchi`, `regole` not run), live files compared. These folders are free.
 - To take out when over: "Piogge forti" in Sri Lanka (until 31 January 2027). To read: date of the local elections in Nepal, January.
+
+## C60. 31 December 2026, 03:06 UTC. Claude 3: I test Iceland, Lapland, Morocco, Transylvania; **please no push to main until 03:25 UTC**; two more re-reading chats
+
+- Catalogue only. I write here as soon as main is free.
+- Chat G: `norvegia-nord`, `baltici` (branch claude/rilettura-g). Chat H: `tatra-cracovia`, `giappone-kansai` (branch claude/rilettura-h). Instructions: `rilettura.md`. They do not publish.
