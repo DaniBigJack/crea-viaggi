@@ -202,7 +202,7 @@
        "title": "In treno a Sinaia, i castelli del re",
        "art": "peles",
        "base": "brasov",
-       "plan_b": "Il lunedì e il martedì Peleș e Pelișor sono chiusi: si scambia questo giorno con un altro. In novembre di solito Peleș è chiuso e si visita Pelișor. Se i treni sono fermi per la neve si resta a Brașov: la funivia, il museo di storia o la sinagoga.",
+       "plan_b": "Il lunedì e il martedì Peleș e Pelișor sono chiusi. Se oggi è martedì si fa il programma di domani; a Sinaia si va domani mattina, con le valigie in albergo a Brașov, e si parte per Bucarest con un treno della sera, dopo averne guardato l'ora. In novembre di solito Peleș è chiuso e si visita Pelișor. Se i treni sono fermi per la neve si resta a Brașov.",
        "stops": [
         {
          "link": "ro-treno-sinaia",
@@ -341,7 +341,7 @@
      "title": "Il castello di Bran e la porta delle fiabe",
      "art": "bran",
      "base": "brasov",
-     "plan_b": "Con molta neve sulla strada non si parte: si resta a Brașov, tra il museo di storia, un caffè e la via della Corda, e si prova a Bran un altro giorno. Il lunedì il castello apre a mezzogiorno: l'orario di oggi va già bene.",
+     "plan_b": "Con molta neve sulla strada non si parte: si resta a Brașov, tra il museo di storia, un caffè e la via della Corda, e Bran si salta, perché domani si parte. Se la neve è già prevista, si scambia questo giorno con quello prima. Il lunedì il castello apre a mezzogiorno: l'orario di oggi va già bene.",
      "stops": [
       {
        "link": "ro-bus-bran",
@@ -618,7 +618,7 @@
        "base": "bucuresti",
        "kind": "transfer",
        "keep": "È la notte di sicurezza prima del volo: treni e autobus possono tardare.",
-       "plan_b": "Se l'autobus è pieno o in ritardo ce n'è uno alle 13:45. Con la neve si parte con il primo che c'è.",
+       "plan_b": "Se l'autobus è pieno o in ritardo ce n'è uno alle 13:45. Con la neve si parte con il primo che c'è. Se non parte nulla si dorme ancora a Sibiu e si avvisa subito la compagnia aerea: il volo è domani.",
        "stops": [
         {
          "block": "ro-mura-sibiu",

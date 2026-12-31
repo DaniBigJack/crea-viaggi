@@ -45,3 +45,24 @@ Good to know:
 ## Rain plans, 30 December 2026
 
 Ouzoud (`ma-atlante-e-vento`, day 3): with rain the trip is skipped. Dar El Bacha museum: Tuesday to Sunday 10-18, closed Monday (fnm.ma/museums/26, read on 30 December 2026). Prices not read.
+
+## Read again as a traveller, 31 December 2026
+
+All 7 routes, day by day, on every start date the app offers. Order of days, nights, titles and ids are the same.
+
+**Corrected**
+- `ma-deserto-e-oceano`, day 11: Legzira ended at 18:00, 17 minutes after sunset at the end of November, with 34 minutes of road still to drive. Now Tiznit at 11:00 and Legzira 15:00-17:00: at Mirleft with the light.
+- Same route, day 14: the `plan_b` said to stay in Essaouira "until the evening", so almost three hours of driving in the dark. Now they leave by 14:00.
+- Same route, day 10: with rain the `plan_b` sent people to the gorge of Aït Mansour. Now with rain they do not go there.
+- `ma-dune-e-kasbah`, day 9: the flight is the day after the Tizi n'Tichka, and the `plan_b` only said to wait. Now: ask the evening before, climb only with the light, and the other road by Taroudant and the motorway, about eight hours (OSRM: Ouarzazate-Taroudant about 4 h 45, Taroudant-Marrakech about 3 h 20).
+- `ma-marrakech-e-montagna`, day 4: if snow is expected in the night they go down to Marrakech in the afternoon, because the flight is the day after.
+- Aït Benhaddou 15:00 (was 15:30) and, coming from Imlil, the beach of Essaouira 15:30 (was 16:00): in November both ended about half an hour after sunset.
+- Ramadan: the Bahia closes at 15:00 (visitbahiapalace.com, which shows the ministry's sign at the gate), the Saadian Tombs 10-16 (one guide, generationvoyage.fr). In the text of the period, and a `warning` at the Bahia.
+- Erg Chebbi: the border with Algeria is near and closed (viaggiaresicuri.it, page of 19 April 2026, and gov.uk, both read on 31 December 2026).
+
+**Looked at and right:** the two trips by bus (only the days and the texts), Friday, the Tuesday of Dar Si Said, the two feasts, all the other sunsets. Accepted: the walk at N'Kob ends up to 7 minutes after sunset in late November, in the village where they sleep. The desert evening ends in the dark: the `warning` asks for a local guide and a light.
+
+**Only proposals**
+- With a start on 1 March 2027, day 9 of `ma-dune-e-kasbah` is still in Ramadan and the Bahia (15:30) is closed. The `warning` says it and the `plan_b` moves it to the next morning. A key for hours in Ramadan would let the app say it alone.
+- In November the evening on the dunes could start at 15:00: the app has one hour for all the months.
+- The state of the pass today was not found: only general pages (goyaalah.com, December 2026: closures usually last hours, reopening the same day or the next).
