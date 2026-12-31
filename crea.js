@@ -458,8 +458,12 @@ function elencoMete() {
 }
 // Lo stesso mese in «Tutte le mete» e nella pagina di una meta: si cambia da tutte e due
 const sceltaMese = () => `<label class="sr" for="cm-q">In che mese?</label><select id="cm-q"><option value="0">Ogni mese</option>${A.MESI.map((m, i) => `<option value="${i + 1}"${quando === i + 1 ? ' selected' : ''}>${esc(maiu(m))}</option>`).join('')}</select>`;
+// Un link a un viaggio tolto dal catalogo (o scritto male) porta qui, e lo dice: una volta sola
+let mancava = false;
+const nonCe = () => { mancava = true; location.replace('#mete'); };
 function mete() {
-  mostra(`<h2>Tutte le mete</h2>
+  const nota = mancava ? '<p class="nota" role="status">Il viaggio di questo link non si propone più. Qui ci sono tutti gli altri.</p>' : ''; mancava = false;
+  mostra(`<h2>Tutte le mete</h2>${nota}
     <form class="cercamete" role="search"><label class="sr" for="cm-t">Cerca un posto</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="cm-t" type="search" maxlength="60" autocomplete="off" enterkeyhint="search" placeholder="Cerca" value="${esc(cercata)}">${sceltaMese()}</form>
     <p class="small mute" role="status" id="mete-n"></p>${daParteHTML()}
     <div id="mete-l"></div>
@@ -493,7 +497,7 @@ let vere = null;
 const meseDi = o => { const m = quando || r.mese; return o.route.months.includes(m) ? m : o.mese; };
 function guarda(id) {
   const D = cat.destinazioni.find(D => D.routes.some(x => x.id === id)), x = D?.routes.find(x => x.id === id);
-  if (!x) return location.replace('#mete');
+  if (!x) return nonCe();
   const m = quando || r.mese; if (!mesi[id] && x.months.includes(m)) mesi[id] = m;
   vere = r; r = A.risposte(x, D, R());
   return viaggio(id, { href: '#mete-' + D.id, t: D.dest.name });
@@ -599,7 +603,7 @@ async function voto(s) {
 }
 // Un viaggio con le sue risposte: quelle di chi guarda tornano appena si esce, come dalle mete. Il mese si può cambiare
 function vedi(c, su) {
-  const x = S.leggi(c), D = x && cat.destinazioni.find(D => D.routes.some(y => y.id === x.id)), route = D?.routes.find(y => y.id === x.id); if (!route) return location.replace('#mete');
+  const x = S.leggi(c), D = x && cat.destinazioni.find(D => D.routes.some(y => y.id === x.id)), route = D?.routes.find(y => y.id === x.id); if (!route) return nonCe();
   vere = r; r = { ...x.r, mese: 0 }; if (!uno(x.id)) r = A.risposte(route, D, R());
   mesi[x.id] = x.r.mese; varianti[x.id] = x.via; delete misura[x.id]; delete cambi[x.id]; if (x.m && window.MODIFICHE) cambi[x.id] = window.Cambia.nuovo(x.m); if (x.s && window.SU_MISURA) misura[x.id] = { gusti: new Set(), ids: x.s.split('~'), detto: '' };
   return viaggio(x.id, su);
@@ -622,7 +626,7 @@ function uno(id) {
 // In quanti si è (.p4) è il numero che chi manda ha accanto al prezzo; i link di prima non ce l'hanno. Un'app non ancora aggiornata la prende per una variante che non c'è, e apre lo stesso il viaggio
 function apri(codice) {
   const [, resto, siamo] = codice.match(/^(.*?)(?:\.p(\d{1,2}))?$/), [id, n, via, cambiate, giorni] = resto.split('.'), D = cat.destinazioni.find(D => D.routes.some(x => x.id === id));
-  if (!D) return location.replace('#');
+  if (!D) return nonCe();
   const mie = mancante() < 0 ? { ...r } : null, sue = V.risposte(n);
   if (sue) { r = sue; ospite = mie && V.numeri(mie) === V.numeri(sue) ? '' : V.numeri(sue); }   // con le stesse risposte è il proprio link, riaperto
   if (sue && uno(id)) { if (via) varianti[id] = via; if (cambiate && window.SU_MISURA) misura[id] = { gusti: new Set(), ids: cambiate.split('~'), detto: '' }; if (giorni && window.MODIFICHE) cambi[id] = window.Cambia.nuovo(giorni); }   // una variante, o un cambio, che non va più li toglie viaggio()

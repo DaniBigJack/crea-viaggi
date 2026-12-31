@@ -103,7 +103,7 @@ The details, one chapter for each part. Open only the chapter you need: `STATO-A
 `componi.js` builds the whole trip on the phone, from that destination only, without AI. `Componi.componi()` gives the object `T` that `app.js`, `pdf.js` and `esperimenti.js` read.
 
 - **The database holds only the id of the route, the date and the answers.** The days are put together again from the catalogue every time a trip opens, so a correction in the catalogue reaches the old trips too.
-- **So a route, a variant or a destination is never deleted, and never changes airport or number of days:** people have their flights. It stays with `"retired": true` and the new one gets a new id. A retired route is not in `sommario.json` and not in the pages for Google, but its trips open.
+- **So a route, a variant or a destination is never deleted, and never changes airport or number of days:** people have their flights. It stays with `"retired": true` and the new one gets a new id. A retired route is not in `sommario.json` and not in the pages for Google, but its trips open. A friend's link or a page of a route that is no longer offered goes to #mete, which says so once (`nonCe()` in `crea.js`); a trip put aside with the heart says it with its name.
 - `prova-vecchi.js` compares this folder with `origin/main`: every trip that could be created yesterday must open today. It also lists what people will find changed.
 - A route that no longer suits its month opens all the same: `adatta(…, true)` in `abbina.js` takes out the closed stops and `rivedere` says what is wrong (box "Da rivedere" in Programma and in the PDF). A trip just created never has it.
 - "Il programma è cambiato": `loader.js` compares with the copy on the phone and names the nights that moved, for a week.

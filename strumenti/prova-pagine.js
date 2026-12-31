@@ -1097,6 +1097,11 @@ const server = http.createServer((q, r) => {
       const n = await chiedi('dove dormiamo stanotte?'); if (await b.count() || !/Barðaströnd/.test(n)) visto.notte = n;
       await p.clock.setFixedTime(new Date('2027-06-01T10:00:00Z')); await p.reload(); await p.locator('#acc .acc').first().waitFor(); await chiedi('siamo stanchi'); if (await b.count()) visto.prima = 'il pulsante c\'è anche prima di partire';
     } }),
+    // Un viaggio ritirato (percorsi.json, "retired") non è più nell'elenco: chi apre il link di un amico, o la sua scheda, lo legge in cima a tutte le mete, una volta sola
+    ...['#apri-is-ritirato.9-10-1-2-3-2.p2', '#scheda-is-ritirato'].map(h => pagina('Un link a un viaggio che non c\'è più lo dice: ' + h.slice(0, 8), h, '#mete-l a', { async poi(p, visto) {
+      const n = p.locator('main .nota'), t = await n.innerText().catch(() => ''); if (!/non si propone più\. Qui ci sono tutti gli altri/.test(t) || !p.url().endsWith('#mete') || await largo(p)) visto.nota = [t, p.url()];
+      await p.locator('#mete-l a').first().click(); await p.waitForFunction(() => /#mete-./.test(location.hash)); await p.evaluate(() => { location.hash = 'mete'; }); await p.locator('#mete-l a').first().waitFor(); if (await n.count()) visto.resta = await n.innerText();
+    } })),
     // Il manifesto: c'è dal primo giorno. Le parole che si disegnano davvero, e quanto sono grandi i file. La foto di chi viaggia non ha autore e non si salva; senza rete si fa con la mappa
     pagina('Il manifesto del viaggio', '?v=islanda.is-ring-road.2027-07-03.7-11-2-0-3-5#programma', '[data-act="manifesto"]', { ora: '2027-06-01T10:00:00Z', async poi(p, visto) {
       await p.evaluate(() => { window.parole = []; const fai = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (t, x, y) { const w = this.measureText(t).width, a = this.textAlign === 'right' ? w : 0, m = this.getTransform(); if (this.canvas.height > 3000) { parole.push(String(t)); if (m.e + (x - a) * m.a < 0 || m.e + (x - a + w) * m.a > this.canvas.width || m.f + y * m.d > this.canvas.height) parole.push('FUORI ' + t); } return fai.call(this, t, x, y); }; });
