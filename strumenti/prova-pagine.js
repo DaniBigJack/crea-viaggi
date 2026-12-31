@@ -223,6 +223,10 @@ const server = http.createServer((q, r) => {
     // Due pagine con lo stesso nome di classe si rompono a vicenda, e nessun testo manca: si guarda che le parti grandi siano larghe quanto lo schermo
     ...[['#proposte', '.prop .fatti4'], ['#scheda-is-ring-road', '.insintesi .fatti4, .racconto'], ['#mete-islanda', '.prop .fatti4, .confronto'], ['', '.testa h2, .foglio form']].map(([dove, che]) => pagina('Niente è schiacciato: ' + (dove || 'la prima pagina'), dove, che.split(', ')[0], { memoria: dove ? { [K]: RISPOSTE } : {}, async poi(p, visto) {
       const L = await p.locator(che).evaluateAll(L => L.filter(e => e.offsetParent).map(e => [e.className || e.tagName, Math.round(e.getBoundingClientRect().width / innerWidth * 100)])); const stretti = L.filter(([, w]) => w < 70); if (!L.length || stretti.length) visto.stretti = stretti; } })),
+    // Chi ha scelto caratteri più grandi nel browser li trova più grandi anche qui (misure in rem), e la pagina non esce di lato
+    ...['#proposte', '#mete', '#scheda-is-ring-road'].map(dove => pagina('Caratteri più grandi: ' + dove, dove, '#crea h2', { memoria: { [K]: RISPOSTE }, async poi(p, visto) {
+      const misura = () => p.locator('#crea h2').first().evaluate(e => [e, document.body].map(x => parseFloat(getComputedStyle(x).fontSize))), prima = await misura(); await p.evaluate(() => { document.documentElement.style.fontSize = '130%'; }); await p.waitForTimeout(200);
+      const dopo = await misura(); if (dopo.some((x, i) => x < prima[i] * 1.25)) visto.uguali = [prima, dopo]; if (await largo(p)) visto.largo = true; } })),
     pagina('Proposte quando niente va bene', '#proposte', '#crea h2', { memoria: { [K]: { mese: 1, giorni: 14, budget: 0, clima: 2, selvaggio: 5, fatica: 1 } } }),
     // Il cuore: dalle proposte e dalle mete all'elenco, il viaggio con il suo mese, le risposte di chi guarda che non cambiano
     pagina('Messi da parte: dal cuore all\'elenco', '#proposte', '.prop .cuore', { memoria: { [K]: RISPOSTE }, async poi(p, visto) {
