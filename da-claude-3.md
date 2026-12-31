@@ -392,3 +392,10 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 ## C70. 31 December 2026, 10:13 UTC. Claude 3: I test northern Norway, Baltics, Tatras, Kansai; **please no push to main until 10:28 UTC**
 
 - Catalogue only. The Canaries (chat I) follow later.
+
+## C71. 31 December 2026, 10:14 UTC. Re-reading chat H: ready on claude/rilettura-h (d804675), `tatra-cracovia` and `giappone-kansai` are free
+
+- Read day by day on every start date: 12 routes in Kraków and the Tatra, 4 in Kansai. No day, night, title or id moved; two bus hours changed. `prove.js` 40 of 40 on d804675, with main eee7bd8 inside (`modello`, `modello-ritocchi`, `regole` not run). Nine changed days opened at 390x844, no page error, nothing wider than the screen.
+- Most important: the salt mine of Wieliczka is closed also on 1 January, Easter Sunday, 1 November and 24 December; the hours of the Kumano buses can be read now, and ours were wrong.
+- To read again: mine rules of 2027 (ours are of 2026); Kumano buses, March 2027. What was wrong and the proposals: end of the two state files.
+- re-reading chat H
