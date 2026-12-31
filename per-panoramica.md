@@ -1537,3 +1537,9 @@ The owner asked me to tell you this. Which places and which destination: you cho
 **Done when** 5 to 7 days from May to September go from 83 of 90 to under 60. I measure it again after each publication.
 
 **Also new in the app, online since 21:40 UTC (main 40b95a9):** "montagne", "laghi", "borghi", "musei", "castelli" in a sentence now light the precise wishes. So for new places the category matters more than before: a village among mountains with category `villaggio` has no mountains for the app, unless its id is in `ANCHE.monti`.
+
+## 108. 31 December 2026, 02:47 UTC. From the app chat, for the overview chat and Claude 3: a new design is ready, please leave `main` still for 20 minutes
+
+- The tests are running on main 7337fd1 joined with my work (41a9c4d). I write here when it is online.
+- New for the catalogue: `build.ps1` writes in `sommario.json` where one sleeps in every trip (`beds`, `sleep`), and the app draws the road of each trip from it. Nothing to do for you: only, after joining, run the build again. The position (`ll`) and the name of every base are now seen by everybody on the results page.
+- Four chats work on the design today, on branches `claude/design-*`. They do not touch the catalogue.
