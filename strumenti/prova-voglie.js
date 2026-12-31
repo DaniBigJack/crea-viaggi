@@ -53,7 +53,8 @@ else (async () => {
   // ——— quello che si dice di un viaggio viene dal catalogo ———
   const categorie = [...new Set(cat.destinazioni.flatMap(D => Object.values(D.blocks).map(b => b.category)))], nuove = categorie.filter(c => !A.NESSUNO.has(c) && !Object.values(A.GENERI).some(G => G.has(c)));
   if (nuove.length) console.log('guarda categorie che nessun desiderio conosce (GENERI o NESSUNO in abbina.js): ' + nuove.join(', '));
-  const luoghi = cat.destinazioni.flatMap(D => Object.values(D.blocks)), persi = Object.values(A.ANCHE).flatMap(S => [...S]).filter(id => !luoghi.some(b => b.id === id));
+  const luoghi = cat.destinazioni.flatMap(D => Object.values(D.blocks)), tutti = new Set((await leggi('indice.json')).destinations.flatMap(d => JSON.parse(fs.readFileSync(path.join(radice, 'catalogo', d, 'blocchi.json'), 'utf8')).blocks.map(b => b.id))),   // il catalogo intero, non il sommario: lì mancano i luoghi che stanno solo in un percorso ritirato
+    persi = Object.values(A.ANCHE).flatMap(S => [...S]).filter(id => !tutti.has(id));
   prova('ogni luogo scritto a mano per un desiderio (ANCHE) è nel catalogo', !persi.length, persi);
   // Solo da guardare: il nome fa pensare a un desiderio, ma né la categoria né ANCHE lo dicono
   const FORSE = { animali: /\b(?:balene|delfini|elefanti|leopardi|pinguini|foche|otarie|tartarughe|coccodrilli|fenicotteri|safari)\b/i, barca: /\bin (?:barca|battello|feluca|zattera|canoa)\b/i, terme: /\b(?:terme|bagni di|acque calde|sauna)\b/i, musei: /\bmuseo\b/i, acqua: /\b(?:lago|laghi|cascat[ae])\b/i, monti: /\b(?:vulcano|ghiacciaio|monte)\b/i, antico: /\b(?:tempio|castello|rovine|fortezza)\b/i };
