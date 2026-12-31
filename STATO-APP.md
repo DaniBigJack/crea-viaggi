@@ -106,7 +106,7 @@ The steps are in `LAVORO.md`. For this app:
 - **The code of a trip is the trip:** never in a log, a calendar, an address sent to others. No `og:url`, no `canonical`.
 - **Never** set a custom domain in GitHub Pages, rename, hide or delete this repository: phones would stay on an old copy for ever.
 - Photos through `Foto.url()` or `imgURL()`; white words on them in `.vtx`, `.ptx`, `.sctx` or `.scritta`.
-- A new file that every page needs: the first list of `loader.js` and the `preload` lines of `index.html`.
+- A new file that a page needs: one of the lists of `avvio.js`, and `CORE` in `strumenti/sw-modello.js`.
 - `config.js`, `partner.js` and the texts are public. No numbers of clients, no keys, **never Daniele's home address**.
 - Never change the repository `DaniBigJack/Viaggi`: it is another app, on the same address.
 

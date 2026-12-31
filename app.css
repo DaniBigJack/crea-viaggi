@@ -742,3 +742,5 @@ div.posti{display:flex;flex-wrap:wrap;gap:8px}.tessera{flex:1 1 136px;min-width:
 }
 /* Prima che la pagina sia pronta si vede solo «Caricamento…»: il resto è vuoto, e quando prende il suo posto non conta come un salto */
 main:has(>#crea:not([hidden]):empty),main:has(>#crea[hidden]~.on>p.empty:only-child){visibility:hidden}main p.empty{visibility:visible}
+/* Finché arriva la prima domanda (loader.js) il foglio bianco tiene già il suo posto: il titolo non si sposta */
+.foglio.attesa{min-height:40.9rem}@media(min-width:560px){.foglio.attesa{min-height:39.6rem}}

@@ -2,11 +2,8 @@
 // Non inventa niente: ogni luogo, prezzo, orario e numero arriva dal catalogo; quello che manca diventa "Da verificare".
 (function (root) {
   const A = typeof module === 'object' ? require('./abbina.js') : root.Abbina, O = typeof module === 'object' ? require('./voli.js') : root.Voli, Costi = typeof module === 'object' ? require('./costi.js') : root.Costi, Fonti = typeof module === 'object' ? require('./fonti.js') : root.Fonti;
-  const piu = (s, n) => new Date(Date.parse(s + 'T00:00Z') + n * 864e5).toISOString().slice(0, 10);
+  const { piu, data, con, elenco } = A;
   const mese = s => Number(s.slice(5, 7));
-  const data = (s, o = { day: 'numeric', month: 'long' }) => new Date(s + 'T00:00Z').toLocaleDateString('it-IT', { ...o, timeZone: 'UTC' });
-  // "il 12 giugno", ma "l'8 giugno" e "dall'11 giugno"
-  const con = (prep, s, o) => { const t = data(s, o).replace(/^1 /, '1° '); return /^(8|11)\b/.test(t) ? { il: 'l\'', al: 'all\'', dal: 'dall\'' }[prep] + t : prep + ' ' + t; };
   const Maiu = s => s[0].toUpperCase() + s.slice(1);
   const ore = h => { const m = Math.round(h * 60), o = Math.floor(m / 60), r = m % 60; return [o && o + ' h', r && r + ' min'].filter(Boolean).join(' '); };
   // I centesimi sono due o nessuno: "4,80 €", non "4,8 €"
@@ -113,7 +110,6 @@
   const OGNI_GIORNO = 'Spostamenti di ogni giorno';
   const PARTI = { noleggio: 'Auto a noleggio', strada: 'Carburante, pedaggi e parcheggi', letti: 'Letti', cibo: 'Cibo', biglietti: 'Ingressi e biglietti' };
   // Quello che il conto non può contare, perché manca il prezzo: le corse con il loro giorno, le visite per nome se sono una o due
-  const elenco = L => L.length > 1 ? L.slice(0, -1).join(', ') + ' e ' + L.at(-1) : L.join('');
   const CORSE = { train: ['il treno', 'i treni'], bus: ['l\'autobus', 'gli autobus'], ferry: ['il traghetto', 'i traghetti'], boat: ['il battello', 'i battelli'], flight: ['il volo interno', 'i voli interni'], transfer: ['il trasferimento', 'i trasferimenti'], cable_car: ['la funivia', 'le funivie'] };
   function fuoriConto(days) {
     const corse = new Map(), visite = new Map();
