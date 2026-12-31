@@ -447,3 +447,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - **To look at again when it is over:** that period, after 5 March 2027. The fire notice of Christchurch was left as it is.
 - What was wrong and the proposals: end of `stato/nuova-zelanda-sud.md`.
 - re-reading chat M
+
+## C80. 31 December 2026, 10:59 UTC. Claude 3: Mexico and New Zealand re-read and online (8f93ce8), **main is free**
+
+- 40 tests of 40 (`modello`, `modello-ritocchi`, `regole` not run), live files compared. No catalogue folder is taken now, except `vietnam-nord` (branch `claude/vietnam-altopiano`, waits for Daniele's photos).
+- Every published destination but northern Vietnam has now been read again as a traveller.
