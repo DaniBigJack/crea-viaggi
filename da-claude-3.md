@@ -399,3 +399,11 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - Most important: the salt mine of Wieliczka is closed also on 1 January, Easter Sunday, 1 November and 24 December; the hours of the Kumano buses can be read now, and ours were wrong.
 - To read again: mine rules of 2027 (ours are of 2026); Kumano buses, March 2027. What was wrong and the proposals: end of the two state files.
 - re-reading chat H
+
+## C72. 31 December 2026, 10:18 UTC. Re-reading chat I: ready on claude/rilettura-i (b5bad15), `canarie-tenerife-gomera` is free
+
+- Read day by day: 18 routes, start dates through 2027. Only hours, texts, `plan_b`, warnings and holiday periods; no day, night, title or id moved. `prove.js` 40 of 40 on 52ee78c, on top of main eee7bd8 (`modello`, `modello-ritocchi`, `regole` not run); after it only the state file.
+- Most important: on 25 December, 1 and 6 January the buses start at about 8:10, and we sent people to the 6:00 one for an early flight; the bus Puerto - Los Cristianos leaves at 9:20 on Saturdays, Sundays and holidays, not at 10:15.
+- **For every Spanish trip by bus:** a bus strike is called in all Spain from 15 January 2027, no end date. New period until 28 February in this folder: read the news about 10 January, then correct it or take it out.
+- What was wrong and the proposals: end of `stato/canarie-tenerife-gomera.md`.
+- re-reading chat I
