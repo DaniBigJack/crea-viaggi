@@ -369,7 +369,7 @@
       "cost_note": "Area gratuita; parcheggio da prenotare, 1.500 corone per auto fino a 5 posti (2026).",
       "optional": false,
       "weather": true,
-      "warning": "Si arriva da nord sulla F208 e si parcheggia prima dei guadi. Il tempo cambia in fretta.",
+      "warning": "Si arriva da nord sulla F208, in media aperta dal 20 giugno al 15 settembre, e si parcheggia prima dei guadi. Il posto auto si prenota per chi arriva tra le 9 e le 16 (nel 2026 dal 20 giugno al 13 settembre). Il tempo cambia in fretta.",
       "walk": { "km": 12, "up_m": null, "hours": 5 },
       "vehicle": "4x4",
       "text": "Montagne a strisce rosa, verdi e gialle e colate di ossidiana: un giorno intero a piedi, e alla fine un bagno nel fiume caldo vicino al rifugio.",
@@ -383,9 +383,10 @@
         "https://www.ust.is/english/visiting-iceland/protected-areas/south/fjallabak-nature-reserve/landmannalaugar/faq/",
         "https://parka.is/parking/landmannalaugar/",
         "https://www.fi.is/en/hiking-trails/landmannalaugar",
+        "https://www.fi.is/en/mountain-huts/all-mountain-huts/landmannalaugar",
         "https://www.vegagerdin.is/en/the-transportation-system/the-road-system/roads/opening-of-mountain-roads"
       ],
-      "checked_at": "2026-12-23",
+      "checked_at": "2026-12-31",
       "open": "light"
     },
     {
@@ -509,14 +510,14 @@
       "cost_note": "Ingresso gratuito; parcheggio 1.110 corone per auto (2026).",
       "optional": false,
       "weather": false,
-      "warning": "Nell'ottobre 2026 il parco segnalava la chiusura temporanea del parcheggio principale: controllare prima di andare.",
+      "warning": "Non si sale sugli iceberg e non si entra in acqua: il ghiaccio si spacca o si gira senza preavviso. A Diamond Beach le onde anomale arrivano lontano: si resta indietro e non si volta mai la schiena al mare.",
       "text": "La laguna glaciale: gli iceberg galleggiano nel silenzio, soprattutto la mattina presto. Di fronte c'è Diamond Beach.",
       "photo": "jokulsarlon",
       "art": "iceberg",
       "chapter": "jokulsarlon",
       "level": "visited",
-      "sources": ["https://www.vatnajokulsthjodgardur.is/en/areas/jokulsarlon", "https://guidetoiceland.is/travel-iceland/drive/jokulsarlon"],
-      "checked_at": "2026-12-23",
+      "sources": ["https://www.vatnajokulsthjodgardur.is/en/areas/jokulsarlon", "https://guidetoiceland.is/travel-iceland/drive/jokulsarlon", "https://guidetoiceland.is/travel-iceland/drive/diamond-beach"],
+      "checked_at": "2026-12-31",
       "open": "light"
     },
     {
@@ -742,14 +743,14 @@
       "cost_note": "Spiaggia gratuita; parcheggio 1.000 corone per auto, o 750 in quello più lontano (2026).",
       "optional": false,
       "weather": true,
-      "warning": "Onde anomale che hanno ucciso: mai dare le spalle al mare, restare ad almeno 25 metri dall'acqua e guardare sempre la luce all'ingresso. Con il rosso la spiaggia è chiusa.",
+      "warning": "Onde anomale che hanno ucciso: mai dare le spalle al mare, restare ad almeno 25 metri dall'acqua e guardare sempre la luce all'ingresso. Con il rosso la spiaggia è chiusa. Vicino alla parete cadono sassi. A fine dicembre 2026 si andava solo al punto panoramico, anche senza il rosso: valgono i cartelli del giorno e safetravel.is.",
       "text": "La spiaggia nera con le colonne di basalto e i faraglioni. Nel 2026 il mare ne ha eroso una parte, e una luce all'ingresso dice fin dove si può andare.",
       "photo": "reynisfjara",
       "art": "basalto",
       "chapter": "reynisfjara",
       "level": "researched",
-      "sources": ["https://guidetoiceland.is/travel-iceland/drive/reynisfjara", "https://en.wikipedia.org/wiki/Reynisfjara"],
-      "checked_at": "2026-12-24",
+      "sources": ["https://safetravel.is/travel-conditions/blackbeach-safety/", "https://guidetoiceland.is/travel-iceland/drive/reynisfjara", "https://en.wikipedia.org/wiki/Reynisfjara"],
+      "checked_at": "2026-12-31",
       "open": "light"
     },
     {

@@ -97,3 +97,18 @@ Branch `claude/inverno-nord`, checked again on 24 and 25 December 2026. 8 ready 
 **Closed for us, not got around:** matkahuolto (liput., reittiopas.), onnibus.com, flixbus.fi, ilmarislantky.com, airportbus.fi, santasexpress.fi, linkkari.fi, santaclausvillage.info, visitinari.fi, saariselka.com, saariselkatourism.com, skisaariselka.com, laplandtripplanner.com, visitfinland.com, rovaniemi.fi, suomi.fi, 112.fi, korundi.fi, metsa.fi, classic.nationalparks.fi, project-osrm.org, openstreetmap.org, uarctic.org, and the travel sites with prices (meganstarr.com, ontheluce.com, machupicchu.org, levi.fi, bigworldsmallpockets.com, bridgesandballoons.com, thetraveler.org, tourlane.de). open-meteo answered 429.
 
 Sledges with dogs are in no route; the visit to a reindeer family is a draft, optional, with the guidance of the Sámi Parliament.
+
+## Read again as a traveller, 31 December 2026 (re-reading chat E)
+
+All 4 routes, day by day; the daylight on every start date, and the trips that cross Christmas and New Year. Order of days, nights, titles and ids are the same.
+
+**Corrected**
+- **Siida on 25 December opens at 12**, on the 24th it closes at 14 (siida.fi): two trips started the visit at 10 or 11. In the `plan_b` of `fi-inari-sami` day 3 and `fi-helsinki-lago-inari` day 11.
+- **Bus Ivalo airport-Saariselkä:** the January 2027 timetable was out (eskelisen.fi). Same two times, except on 4 January (17:55). In the link and in the `plan_b` of the last day of `fi-inari-sami`.
+- **`periods`, new:** 6 December, Independence Day, and Easter 26-29 March 2027 with the change of the clocks.
+
+**Looked at and right:** walks are in the light or in the midday twilight; arrivals in the dark are in towns. After the aurora evening the first activity is at 10 or later. The app moves by itself the Arktikum day when it falls on 24 December. Texts on cold, ice, reindeer and polar night hold. The Foreign Ministry's page was read.
+
+**Only proposals**
+- `periods` has Easter of 2027 only: add 2028 (14-17 April) at the end of 2027.
+- In spring 2027 read the February and March timetables of the airport bus, and the opening days of Oodi for the next winter.
