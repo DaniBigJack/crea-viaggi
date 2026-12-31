@@ -149,3 +149,17 @@ Branch `claude/determined-goodall-7k46eo`. **The owner said yes on 25 December 2
 
 - `tr-kaputas` stays empty: a beach with an entrance to pay, and lycian-way.com has only the hours of the buses.
 - **`tr-saklikent` and `tr-letoon` without a car: nothing changed.** What stops them is the fault of the app written above (strange days), not the source. The rides are confirmed: lycian-way.com, read on 29 December 2026, has the timetables of November 2026: Fethiye-Saklıkent about every 40 minutes from 7:20 and back until 18:45, Fethiye-Karadere via Kınık from 6:50 to 21:00. It is a guide: the operator is Muttaş, lines 5-13 and 5-15, and ulasim.muttas.com.tr is closed to this network.
+
+## Read again as a traveller, 30 December 2026 (re-reading chat A)
+
+Both routes and the `dalaman` variant, on every start date of 2027.
+
+**Corrected**
+- Heat: tomb of Aminta at 15:00, no shade: in June and September first the bazaar, then the tomb towards 18 after asking the last entry. Phaselis at 10:30: ruins first, then the swim.
+- Flames of Yanartaş: in May and June it is dark after 21 and people come back towards midnight: who is tired goes up at sunset, always with a torch.
+- Kayaköy to the lagoon: nobody said how. Minibus 3-44 to Hisarönü (lycian-way.com, read today: it goes via Ovacık and Hisarönü), then the one for Ölüdeniz.
+- Cable car of Babadağ in October: the sun sets at about 18:30, so leave the lagoon at 15. The hour of the last cabin was not found (the official site does not open): the warning says to ask.
+
+**Looked at, right:** last minibus to Çıralı, winter hours of the sites, feast of 15 to 19 May, sea and boat of Kekova with its `plan_b`.
+
+**Only a proposal:** in `tr-costa-licia`, day 5, the bazaar before the tomb needs a later last start in `open` of `tr-tombe-fethiye`: the winter closing hour is not known.
