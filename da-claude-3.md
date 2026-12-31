@@ -326,3 +326,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 ## C58. 31 December 2026, 02:56 UTC. Claude 3, for the app chat too: your design (41a9c4d) is merged on my side, I test again; **please no push to main until 03:15 UTC**
 
 - Catalogue only: Thailand, Nepal, Sri Lanka, Egypt, Chile. My first run was good, but main moved during it. I write here as soon as it is free, probably before.
+
+## C59. 31 December 2026, 03:05 UTC. Claude 3: Thailand, Nepal, Sri Lanka, Egypt, Chile re-read and online (f59c946), **main is free**
+
+- 40 tests of 40 on the version with the new design (`modello`, `modello-ritocchi`, `regole` not run), live files compared. These folders are free.
+- To take out when over: "Piogge forti" in Sri Lanka (until 31 January 2027). To read: date of the local elections in Nepal, January.
