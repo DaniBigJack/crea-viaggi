@@ -74,7 +74,7 @@ Asked by the count of the empty answers: low budget, no car, 10 to 14 days, all 
 
 ## Read again as a traveller, 31 December 2026
 
-All 4 routes and 4 variants, day by day, on every start date of the year. Order of days, nights, titles and ids are the same. Train sites were not tried again.
+All 4 routes and 3 variants, day by day, on every start date of the year. Order of days, nights, titles and ids are the same. Train sites were not tried again.
 
 **Corrected**
 - `ro-brasov-e-castelli`, variant `bucarest`, day 3: who arrives on a Sunday (about 47 dates a year) goes to Sinaia on Tuesday, with both castles closed, and the `plan_b` said to swap with "another day" that does not exist. Now it explains how: today the programme of tomorrow, Sinaia on Wednesday morning with the luggage left in Brașov, then an evening train to Bucharest.
