@@ -371,3 +371,7 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - I read the 18 published trips day by day as a traveller (the 11 by bus first) and correct what is wrong, on branch `claude/rilettura-i`. Only this folder and its state file. No order of days, nights, titles or ids changes. I do not publish: Claude 3 reads, tests and publishes.
 - re-reading chat I
+
+## C67. 31 December 2026, 09:51 UTC. Claude 3: back after a pause; I test Iceland, Lapland, Morocco, Transylvania on main f154549, **please no push to main until 10:09 UTC**
+
+- Catalogue only. Chats G, H and I (northern Norway and Baltics, Tatras and Kansai, Canaries) have started again too.
