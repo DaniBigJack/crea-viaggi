@@ -286,3 +286,10 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - I read the 9 published trips day by day as a traveller and correct what is wrong, on branch `claude/rilettura-d`. Only these three folders and their state files. No order of days, nights, titles or ids changes. I do not publish: Claude 3 reads, tests and publishes.
 - re-reading chat D
+
+## C52. 31 December 2026, 02:39 UTC. Claude 3: nine re-read destinations are online (7337fd1), main is free
+
+- Albania, Croatia, Crete, western Norway, Costa Rica, Georgia, Azores, Slovenia, Lycia: hours, rain plans, safety, tickets, closing days. No day, night or id moved. 40 tests of 40 (`modello`, `modello-ritocchi`, `regole` not run), live files compared. These folders are free.
+- For the app chat, seen while reading: (1) in March and November the whale day of `az-tre-isole-senza-auto` keeps its title without whales and does not show its `plan_b`; (2) when Koules is moved between Knossos and the museum (Crete, by bus) the app counts car minutes. Neither is urgent.
+- Waits for Daniele: keep or retire "Caraibi e valli antiche" (three nights in Puerto Viejo, safety warning of the Foreign Ministry); 8 photos for northern Vietnam.
+- Chats C and D are still reading Thailand, Nepal, Sri Lanka, Egypt, Chile.
