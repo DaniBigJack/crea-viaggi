@@ -33,11 +33,13 @@
       "optional": false,
       "weather": false,
       "text": "Una visita leggera, adatta a cominciare o a finire il viaggio: il giardino botanico lungo il fiume Avon e, dall'altra parte della strada, i 22 edifici neogotici dell'Arts Centre, riaperti a poco a poco dopo i terremoti del 2010 e 2011. Ci si arriva a piedi o con il tram storico.",
+      "warning": "Il 25 dicembre e il venerdì santo l'Arts Centre è chiuso, e il 25 aprile apre alle 13: in quei giorni si va nel giardino.",
       "photo": "christchurch",
       "art": "rientro",
       "chapter": "christchurch",
       "level": "researched",
       "sources": [
+        "https://www.artscentre.org.nz/visit/general-information/",
         "https://tohuwhenua.nz/regions/waitaha-canterbury/te-matatiki-toi-ora-the-arts-centre",
         "https://ccc.govt.nz/parks-and-gardens/christchurch-botanic-gardens/visit",
         "https://www.artscentre.org.nz/visit/getting-here"
@@ -348,7 +350,7 @@
         "up_m": null,
         "hours": 1.5
       },
-      "warning": "Con le nuvole basse le montagne non si vedono: il giro nella foresta resta bello lo stesso.",
+      "warning": "Con le nuvole basse le montagne non si vedono: il giro nella foresta resta bello lo stesso. A marzo il sole sorge dopo le 7:15: si parte da Franz Josef ancora col buio, piano.",
       "text": "Il lago dove si specchiano le due cime più alte del Paese, Aoraki e il monte Tasman. L'acqua è scura per le foglie della foresta, e per questo riflette così bene. Serve una mattina senza vento: all'alba è il momento migliore.",
       "photo": "matheson",
       "art": "laghi",
@@ -646,7 +648,7 @@
         "up_m": null,
         "hours": 0.2
       },
-      "warning": "Il parco calcola due ore e mezza da Te Anau a Milford senza soste, più fino a 20 minuti di semaforo alla galleria. Niente benzina né negozi lungo la strada. Prima di partire si controlla che sia aperta.",
+      "warning": "Il parco calcola due ore e mezza da Te Anau a Milford senza soste, più fino a 20 minuti di semaforo alla galleria. Niente benzina né negozi lungo la strada. Prima di partire si controlla che sia aperta, anche per il ritorno: di sera può chiudere per lavori (a dicembre 2026 dalle 20 alle 5).",
       "text": "La strada per Milford è già metà del viaggio: valli scavate dai ghiacciai, laghetti che riflettono le montagne, cascate dopo ogni pioggia e la galleria Homer, 1,2 chilometri in discesa nella roccia. Ai Mirror Lakes si cammina dieci minuti su una passerella.",
       "photo": "milford-road",
       "art": "fiordo",
@@ -687,7 +689,7 @@
       "cost_note": "Crociera di circa due ore: da 199 NZ$ per adulto. Partenze ogni giorno alle 10:30, 13:00 e 15:25. Il parcheggio si paga a parte: 3,50 NZ$ ogni mezz'ora, massimo 35 al giorno per auto.",
       "optional": false,
       "weather": false,
-      "warning": "Si arriva un'ora prima: dal parcheggio al molo ci sono 20 minuti a piedi. Da dicembre a febbraio si prenota da quattro a sei settimane prima. Repellente per gli insetti.",
+      "warning": "Si arriva un'ora prima: dal parcheggio al molo ci sono 20 minuti a piedi. Con la barca delle 15:25 si è di nuovo a Te Anau verso le 20:30: da metà marzo ad aprile si prende quella delle 13:00, per non guidare al buio. Da dicembre a febbraio si prenota da quattro a sei settimane prima. Repellente per gli insetti.",
       "book_days_before": 42,
       "text": "Pareti di roccia che escono dall'acqua per più di un chilometro e mezzo, la punta di Mitre Peak, cascate che bagnano il ponte e otarie al sole sugli scogli. La barca arriva fino al mar di Tasman. Con la pioggia è ancora più bello: ne nascono decine di nuove, alcune alte quasi mille metri.",
       "photo": "milford-sound",
@@ -735,17 +737,25 @@
       "optional": false,
       "weather": false,
       "guide": true,
-      "warning": "Si prenota. Dalla città ci vogliono 50 minuti di strada stretta lungo l'acqua. Il vento è forte anche d'estate.",
+      "warning": "Si prenota, e ci si presenta 15 minuti prima. Dalla città ci vogliono 50 minuti o un'ora di strada stretta lungo l'acqua. Il vento è forte anche d'estate. A settembre i piccoli volano via e i nidi nuovi si fanno a fine ottobre: soprattutto in ottobre può capitare di non vedere nessun albatro. In quel caso regalano un'altra visita entro un anno.",
       "text": "In fondo alla penisola di Otago nidifica l'albatro reale del nord, un gigante del mare. È l'unica colonia al mondo su una terraferma abitata: più di cento uccelli. Con la guida si sale all'osservatorio e si guardano i nidi da dietro un vetro, senza disturbare.",
       "photo": "albatros",
       "art": "albatro",
       "chapter": "albatros",
       "level": "researched",
       "sources": [
+        "https://albatross.org.nz/contact/",
         "https://albatross.org.nz/albatross-classic/",
         "https://en.wikipedia.org/wiki/Taiaroa_Head"
       ],
-      "checked_at": "2026-12-23"
+      "checked_at": "2026-12-31",
+      "open": [
+        "11:00",
+        "15:00"
+      ],
+      "closed_dates": [
+        "12-25"
+      ]
     },
     {
       "id": "nz-moeraki",
@@ -1235,6 +1245,9 @@
       "open": [
         "10:00",
         "14:30"
+      ],
+      "closed_dates": [
+        "12-25"
       ],
       "car_free": true,
       "text": "Un silo per il grano del 1883, in pietra di Oamaru, pieno di macchine inventate, sculture, film e suoni: il futuro come lo sognavano ai tempi del vapore. Si tocca, si gira, si curiosa. Davanti c'è una locomotiva che sembra uscita da un sogno strano. È proprio all'ingresso del quartiere vittoriano, e d'inverno dentro fa freddo: meglio un maglione.",

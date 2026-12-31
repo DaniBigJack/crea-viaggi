@@ -465,6 +465,20 @@
       ],
       "checked_at": "2026-12-30"
     },
+    {
+      "name": "Lavori sulla SH6 a Granity Narrows",
+      "from": "2027-02-09",
+      "to": "2027-03-05",
+      "bases": [
+        "kaiteriteri",
+        "punakaiki"
+      ],
+      "text": "Tra Kaiteriteri e Punakaiki, dopo Kawatiri e prima di Murchison, la strada è chiusa dal lunedì al venerdì dalle 9:15 alle 15. Si passa solo per 15 minuti alle 10, 11, 12, 13 e 14, e non c'è una deviazione: si arriva lì un po' prima di una di queste ore. Le date possono cambiare: si guarda journeys.nzta.govt.nz.",
+      "sources": [
+        "https://www.journeys.nzta.govt.nz/traffic-bulletins/daytime-closures-on-state-highway-6-at-granity-narrows-from-february"
+      ],
+      "checked_at": "2026-12-31"
+    },
     { "name": "Natale", "before": "La spesa si fa oggi: domani i supermercati sono chiusi.", "from": "12-25", "to": "12-25",
       "text": "I negozi sono chiusi, supermercati compresi. Restano aperti di solito solo distributori, farmacie, piccoli alimentari, bar e ristoranti: la spesa si fa prima. Non partono le uscite per le balene di Kaikōura e sono chiuse le terme di Hanmer Springs.",
       "sources": ["https://en.wikipedia.org/wiki/Public_holidays_in_New_Zealand", "https://whalewatch.co.nz/our-tours/faqs/", "https://hanmersprings.co.nz/plan-your-visit/opening-hours/"], "checked_at": "2026-12-25" },
@@ -527,7 +541,7 @@
       ],
       "text": "Alla frontiera i controlli su cibo, piante, animali e terra sono severissimi. Scarponi, bastoncini e tenda si puliscono bene prima di partire e si dichiarano. Nel dubbio si dichiara sempre: per chi sbaglia c'è una multa immediata di 400 dollari neozelandesi."
     },
-    { "months": [10, 11, 12, 1, 2, 3, 4], "blocks": ["nz-milford-sound"], "text": "Milford Sound è affollata soprattutto dalle 9:30 alle 13:30: il parco consiglia di arrivare dopo le 13:30. Dal 27 dicembre 2026 al 10 gennaio 2027 c'è un bus gratuito da Knobs Flat, da prenotare online." },
+    { "months": [10, 11, 12, 1, 2, 3, 4], "blocks": ["nz-milford-sound"], "text": "Milford Sound è affollata soprattutto dalle 9:30 alle 13:30: il parco consiglia di arrivare dopo le 13:30. Con la barca delle 15:25 però si torna tardi: va bene quando le giornate sono lunghe, fino a metà marzo. Per quella delle 13:00 si parte presto e si lascia tempo per il parcheggio. Dal 27 dicembre 2026 al 10 gennaio 2027 c'è un bus gratuito da Knobs Flat, da prenotare online." },
     {
       "months": [
         5,
@@ -577,7 +591,7 @@
       ],
       "text": "Dal 2026 molti parcheggi del parco si pagano, solo con carta: di solito 2,50 dollari neozelandesi ogni mezz'ora, di più a Milford e nella valle Hooker. I primi minuti sono gratuiti."
     },
-    {"months":[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],"text":"In Nuova Zelanda la mancia non si usa. Chi paga con la carta può trovare un piccolo supplemento sul prezzo."},
+    {"months":[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],"text":"In Nuova Zelanda la mancia non si usa. Nei giorni di festa bar e ristoranti possono chiedere un supplemento, e lo devono dire prima: tra questi 1 e 2 gennaio, 6 febbraio, venerdì santo, lunedì di Pasqua, 25 aprile, 25 e 26 dicembre. Se la festa cade nel fine settimana, a volte vale il lunedì dopo. Chi paga con la carta può trovare un piccolo supplemento sul prezzo."},
     {"months":[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],"text":"L'acqua del rubinetto di città e paesi si beve."},
     {"months":[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],"text":"Le offerte per il telefono valide nell'Unione europea non coprono la Nuova Zelanda: prima di accendere i dati si chiede il prezzo al proprio operatore."},
     {"months":[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],"text":"Nei parchi nazionali un drone di qualunque peso vuole un permesso, e nel Fiordland e in quasi tutti gli altri parchi viene rifiutato."}
@@ -686,7 +700,7 @@
   "driving": {
     "rules": [
       "Si guida a sinistra e si sorpassa a destra. Agli incroci e nelle rotonde ci si ripete: tenere la sinistra.",
-      "Il primo giorno, dopo il volo lungo, non si guida per ore: si ritira l'auto e si dorme vicino all'aeroporto.",
+      "Il primo giorno, dopo il volo lungo, non si guida per ore. Chi è stanco va in albergo in autobus o in taxi e ritira l'auto il giorno dopo: a sinistra, col sonno, si sbaglia facilmente.",
       "Con la patente italiana serve il permesso internazionale di guida oppure una traduzione in inglese.",
       "Il limite generale fuori città è 100 km/h. Vale sempre il cartello, e sulle strade di montagna si va più piano.",
       "Alcol: 50 mg per 100 ml di sangue; zero sotto i 20 anni.",
