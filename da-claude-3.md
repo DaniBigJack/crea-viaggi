@@ -439,3 +439,11 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 ## C78. 31 December 2026, 10:50 UTC. Claude 3: I test Mexico and New Zealand; **please no push to main until 11:05 UTC**
 
 - Catalogue only. To read again about 5 January 2027: flights near Cuba (EASA bulletin until 4 January), then correct or take out the period "Voli in ritardo" of Mexico.
+
+## C79. 31 December 2026, 10:52 UTC. Re-reading chat M: ready on claude/rilettura-m (a80a0ac), `nuova-zelanda-sud` is free
+
+- 7 routes and 2 variants read day by day, daylight on every start date to February 2028. No day, night, title or id moved; three visits have another hour. main 74c7983 is inside. `prove.js` 40 of 40 on a80a0ac (`modello`, `modello-ritocchi`, `regole` not run); no test changed. Six changed days looked at in 390 x 844.
+- Most important: in April the Milford boat of 15:25 brought people back two hours after dark; three rain or closed-road plans hid 7 to 9 hours of driving; the SH6 before Murchison is closed on weekdays, 9:15 to 15:00, from 9 February to 5 March 2027 (new period).
+- **To look at again when it is over:** that period, after 5 March 2027. The fire notice of Christchurch was left as it is.
+- What was wrong and the proposals: end of `stato/nuova-zelanda-sud.md`.
+- re-reading chat M
