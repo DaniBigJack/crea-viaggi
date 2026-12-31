@@ -134,6 +134,7 @@
     {
       "id": "cr-caraibi-e-valli-antiche",
       "name": "Caraibi e valli antiche",
+      "retired": true,
       "text": "L'altra Costa Rica: un villaggio senza strade tra i canali, il calypso di Puerto Viejo, una città perduta nella foresta e un vulcano sopra le nuvole. Funziona anche a settembre e ottobre, quando sul Pacifico piove di più.",
       "photo": "canali",
       "months": [

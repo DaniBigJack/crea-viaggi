@@ -271,6 +271,6 @@ All 6 routes, day by day, with the hours the app shows, on every start date it o
 **Looked at and right:** all drives end before 17:00; Fortuna, Tortuguero and Monteverde shuttles arrive with the light; Finca 6 on Monday; Cahuita, Guayabo, Tenorio, Irazú hours (read again on visitcostarica.com).
 
 **Only proposals**
-- "Caraibi e valli antiche" sleeps three nights in Puerto Viejo, while the trips without a car leave that coast out for safety. The warning is honest now; whether to keep offering the route is a decision for the lead chat.
+- "Caraibi e valli antiche" sleeps three nights in Puerto Viejo, while the trips without a car leave that coast out for safety. **Decided by Daniele on 31 December 2026: it is not offered any more (`"retired": true`), for the robberies and assaults that the Foreign Ministry reports on that coast.** Who already has the trip keeps it, with the warning. Do not offer it again without asking.
 - In "Dal quetzal al tapiro" a missed boat at Sierpe loses the Corcovado, booked a month before: a night in Sierpe before the boat would be safer, but it changes the nights.
 - Entry prices of the parks: the same page says about 18 $ for Manuel Antonio, as ours. Not compared one by one.
