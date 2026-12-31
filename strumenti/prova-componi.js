@@ -556,7 +556,7 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
     delete b.book_opens_days; const senza = di(nel(copia), 'g-' + b.id); b.book_ahead = true; const con = di(nel(copia), 'g-' + b.id);
     prova('  una tappa da prenotare (book_ahead) è nell\'elenco anche quando la fonte non dice quanto prima, e senza data', !senza && con?.q === 'dopo' && !con.entro && !con.apre, [senza, con]);
     const S = (c, g) => { const x = C.scadenza(c, g); return [x.d || (x.subito ? 'subito' : '?'), x.testo].join(' | '); }, viste = [S({ entro: '2027-01-08' }, '2027-01-08'), S({ entro: '2027-01-08' }, '2027-01-09'), S({ apre: '2027-01-08' }, '2027-01-07'), S({ apre: '2027-01-08' }, '2027-01-08')];
-    prova('  una data passata diventa "subito", una vendita aperta "si può già prenotare"', JSON.stringify(viste) === JSON.stringify(["2027-01-08 | Entro l'8 gennaio.", "subito | Subito: il consiglio è di farlo entro l'8 gennaio.", "2027-01-08 | Si prenota da circa l'8 gennaio.", 'subito | Si può già prenotare.']) && C.scadenza({ q: 'primi' }, '2027-01-08') === null, viste);
+    prova('  una data passata non si scrive più: "è tardi", una vendita aperta "si può già prenotare"', JSON.stringify(viste) === JSON.stringify(["2027-01-08 | Entro l'8 gennaio.", 'subito | È tardi: fatelo oggi.', "2027-01-08 | Si prenota da circa l'8 gennaio.", 'subito | Si può già prenotare.']) && C.scadenza({ q: 'primi' }, '2027-01-08') === null, viste);
   }
 
   // Un viaggio già creato si apre sempre, anche se poi il catalogo è cambiato e il percorso in quel mese non va più bene: si dice che cosa rivedere

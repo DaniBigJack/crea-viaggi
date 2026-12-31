@@ -3,14 +3,18 @@
 (function () {
   const PAUSA = 5200, AL_MASSIMO = 6 /* foto diverse per domanda: pesano 80 KB l'una */, ferma = matchMedia('(prefers-reduced-motion:reduce)');
   const el = document.createElement('div'); el.className = 'scena';
-  el.innerHTML = '<p class="dove" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span></span></p>';
-  const dove = el.firstChild;
+  el.innerHTML = '<p class="dove" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span></span></p><div class="traccia" aria-hidden="true"></div>';
+  const dove = el.firstChild, traccia = el.lastChild;
   let coda = [], ora = null, volta = 0, orologio;
+
+  // La strada vera del viaggio della foto, che si disegna una volta sola. Una linea a puntini non si può allungare: si scopre con una linea piena che le passa sopra (mask)
+  const disegna = svg => { const d = svg.match(/<path d="([^"]+)"\/>/)?.[1]; return !d ? '' : svg.replace(/<path [^>]*>/, `<mask id="tr-m" maskUnits="userSpaceOnUse" x="-20" y="-20" width="400" height="400"><path class="svela" pathLength="1" d="${d}"/></mask><g mask="url(#tr-m)"><path d="${d}"/></g>`); };
 
   // Il credito sta in fondo alla pagina, che si riscrive a ogni domanda
   function firma() {
     dove.hidden = !ora; if (!ora) return;
-    dove.lastChild.textContent = ora.nome;
+    dove.lastChild.textContent = ora.nome + (ora.giorni ? `, ${ora.giorni} giorni` : '');
+    if (traccia.dataset.di !== ora.url) { traccia.dataset.di = ora.url; traccia.innerHTML = disegna(ora.strada || ''); }
     const c = document.querySelector('[data-credito]'); if (c) c.innerHTML = ora.credito;
   }
   // x = { url, nome, credito }. Senza rete resta la foto di prima, o il fondo blu

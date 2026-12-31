@@ -2,7 +2,7 @@
 // Non tira a indovinare. Quello che non è detto resta aperto; quello che è detto in due modi diversi resta aperto, con le risposte fra cui scegliere; quello che le domande non chiedono si dice. La pagina è verifica.js, il servizio dell'AI servizio/parole/.
 // Prove: strumenti/prova-racconto.js. Una frase vera che va storta si aggiunge prima lì.
 (function (root) {
-  const P = typeof module === 'object' ? require('./parole.js') : root.Parole, LUNGO = P.LUNGO;
+  const P = typeof module === 'object' ? require('./parole.js') : root.Parole, LUNGO = 700;   // l'AI ne legge 300 (worker.js): il resto lo legge solo il telefono
   const CHIAVI = ['mese', 'giorni', 'budget', 'clima', 'selvaggio', 'fatica'];
   // Una lettera per una, come in parole.js, più quelle del nord e della Turchia: "Tromsø" si trova scrivendo "tromso"
   const LETTERE = { 'ø': 'o', 'Ø': 'o', 'ł': 'l', 'Ł': 'l', 'ı': 'i', 'æ': 'a', 'Æ': 'a', 'ð': 'd', 'Ð': 'd', 'þ': 't', 'Þ': 't' };

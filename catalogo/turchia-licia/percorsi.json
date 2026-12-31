@@ -36,7 +36,7 @@
           "title": "Rovine nel bosco, mare e fuoco nella roccia",
           "art": "fiamme",
           "base": "cirali",
-          "plan_b": "Se il mare è mosso si resta tra le rovine, all'ombra degli alberi, e si gira il villaggio in bicicletta. Se piove, la salita alle fiamme si sposta: le pietre bagnate scivolano.",
+          "plan_b": "Se il mare è mosso si resta tra le rovine, all'ombra degli alberi, e si gira il villaggio in bicicletta. Se piove, la salita alle fiamme si sposta: le pietre bagnate scivolano. A maggio e a giugno fa buio tardi e si torna verso mezzanotte: chi è stanco sale già al tramonto, sempre con la torcia per la discesa.",
           "stops": [
             {
               "block": "tr-olympos",
@@ -85,7 +85,7 @@
           "title": "Xanthos e la tomba di Aminta",
           "art": "tempio",
           "base": "fethiye",
-          "plan_b": "Si viaggia con gli zaini, e un deposito a Xanthos non è stato trovato: si tengono leggeri, oppure si chiede in biglietteria. Con troppo caldo si salta Xanthos e si prende l'autobus diretto da Kaş a Fethiye, che parte dalla stazione alta.",
+          "plan_b": "Si viaggia con gli zaini, e un deposito a Xanthos non è stato trovato: si tengono leggeri, oppure si chiede in biglietteria. Con troppo caldo si salta Xanthos e si prende l'autobus diretto da Kaş a Fethiye, che parte dalla stazione alta. Alla tomba di Aminta non c'è ombra: a giugno e a settembre si va prima al bazar e si sale verso le 18, dopo aver chiesto l'ultimo ingresso.",
           "stops": [
             {
               "link": "tr-bus-kas-kinik",
@@ -114,7 +114,7 @@
           "title": "Il villaggio vuoto e la laguna blu",
           "art": "laguna",
           "base": "fethiye",
-          "plan_b": "Se il mare è mosso si fa il bagno nella laguna, che è riparata. Con vento forte la funivia si ferma: si guardano i parapendii dalla spiaggia. Se è martedì, al mattino c'è anche il grande mercato di Fethiye.",
+          "plan_b": "Da Kayaköy alla laguna si prende il minibus per Fethiye fino a Hisarönü, e lì quello per Ölüdeniz. Con il mare mosso si fa il bagno nella laguna, che è riparata. Con vento forte la funivia si ferma: si guardano i parapendii dalla spiaggia. A ottobre il sole scende verso le 18:30: si lascia la laguna alle 15 e si sale prima. Se è martedì, al mattino c'è anche il grande mercato di Fethiye.",
           "stops": [
             {
               "block": "tr-kayakoy",
@@ -254,7 +254,7 @@
           "title": "Olympos nel bosco e le fiamme",
           "art": "fiamme",
           "base": "cirali",
-          "plan_b": "Il pomeriggio è libero, per un primo bagno. Se piove, la salita alle fiamme si sposta: le pietre bagnate scivolano.",
+          "plan_b": "Il pomeriggio è libero, per un primo bagno. Se piove, la salita alle fiamme si sposta: le pietre bagnate scivolano. A maggio e a giugno fa buio tardi e si torna verso mezzanotte: chi è stanco sale già al tramonto, sempre con la torcia per la discesa.",
           "stops": [
             {
               "block": "tr-olympos",
@@ -294,7 +294,7 @@
           "title": "Phaselis, rovine e tre baie",
           "art": "rovine",
           "base": "antalya",
-          "plan_b": "Con il mare mosso Phaselis si visita lo stesso: la strada antica, le terme e il teatro sono tra i pini.",
+          "plan_b": "Con il mare mosso Phaselis si visita lo stesso: la strada antica, le terme e il teatro sono tra i pini. A giugno e a settembre nelle ore centrali fa molto caldo: prima le rovine, poi il bagno, con acqua e cappello. L'autobus per tornare passa ogni mezz'ora.",
           "stops": [
             {
               "link": "tr-bus-antalya-phaselis",
