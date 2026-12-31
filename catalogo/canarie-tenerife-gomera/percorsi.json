@@ -1044,6 +1044,7 @@
           "title": "Il mercato, poi le piscine di mare",
           "art": "auditorio",
           "base": "la-laguna",
+          "plan_b": "Con onde alte, vento o pioggia le piscine di Punta del Hidalgo si saltano: dopo il mercato si torna tra i palazzi di La Laguna. Alla Casa Lercaro c'è il museo di storia di Tenerife (lunedì-sabato 9-19, domenica e festivi 10-17; chiuso il 24, 25 e 31 dicembre, l'1 e il 6 gennaio).",
           "stops": [
             { "link": "es-bus-laguna-santacruz", "at": "09:00" },
             { "block": "es-santa-cruz", "at": "09:30" },
@@ -1059,8 +1060,8 @@
           "base": "puerto-de-la-cruz",
           "plan_b": "Con pioggia forte, vento o alto rischio di incendio il sentiero può chiudere, e la navetta può fermarsi: si resta tra i palazzi di La Laguna e si prende la 103 per Puerto de la Cruz quando si vuole.",
           "stops": [
-            { "link": "es-bus-laguna-anaga", "at": "08:15" },
-            { "block": "es-anaga-enigmi", "at": "09:00" },
+            { "link": "es-bus-laguna-anaga", "at": "08:25" },
+            { "block": "es-anaga-enigmi", "at": "09:10" },
             { "link": "es-bus-anaga-laguna", "at": "11:55" },
             { "link": "es-bus-laguna-puerto", "at": "13:50" },
             { "block": "es-giardino-botanico", "at": "15:15" }
@@ -1229,6 +1230,7 @@
           "title": "Il mercato, poi le piscine di mare",
           "art": "auditorio",
           "base": "la-laguna",
+          "plan_b": "Con onde alte, vento o pioggia le piscine di Punta del Hidalgo si saltano: dopo il mercato si torna tra i palazzi di La Laguna. Alla Casa Lercaro c'è il museo di storia di Tenerife (lunedì-sabato 9-19, domenica e festivi 10-17; chiuso il 24, 25 e 31 dicembre, l'1 e il 6 gennaio).",
           "stops": [
             { "link": "es-bus-laguna-santacruz", "at": "09:00" },
             { "block": "es-santa-cruz", "at": "09:30" },
@@ -1244,8 +1246,8 @@
           "base": "la-laguna",
           "plan_b": "Con pioggia forte, vento o alto rischio di incendio il sentiero può chiudere, e la navetta può fermarsi: si resta tra i palazzi di La Laguna.",
           "stops": [
-            { "link": "es-bus-laguna-anaga", "at": "09:15" },
-            { "block": "es-anaga-sentidos", "at": "10:00" },
+            { "link": "es-bus-laguna-anaga", "at": "09:25" },
+            { "block": "es-anaga-sentidos", "at": "10:15" },
             { "link": "es-bus-anaga-laguna", "at": "11:55" }
           ]
         },
@@ -1327,7 +1329,7 @@
           "title": "La mulattiera delle mille curve",
           "art": "laurisilva",
           "base": "la-laguna",
-          "plan_b": "Con pioggia, vento, caldo forte, sassi caduti o alto rischio di incendio non si cammina: si va a Taganana con la 946 da Santa Cruz, se la strada è aperta, oppure si resta a La Laguna. Se domani è più bello, si scambiano i giorni.",
+          "plan_b": "Con pioggia, vento, caldo forte, sassi caduti o alto rischio di incendio non si cammina: si va a Taganana con la 946 da Santa Cruz, se la strada è aperta, oppure si resta a La Laguna.",
           "stops": [
             { "link": "es-bus-laguna-cumbre", "at": "10:00" },
             { "block": "es-vueltas-taganana", "at": "11:30" },
@@ -1338,6 +1340,7 @@
           "title": "Verso Puerto e le palme di Castro",
           "art": "banani",
           "base": "puerto-de-la-cruz",
+          "plan_b": "Dopo una tempesta, con pioggia forte o alto rischio di incendio il sentiero delle palme può essere chiuso: si guarda tenerifeon.es la mattina. Allora si resta a Puerto de la Cruz, tra il vecchio porto e i vicoli, lontano dai moli se ci sono onde.",
           "swappable": [],
           "stops": [
             { "link": "es-bus-laguna-puerto", "at": "11:10" },
@@ -1391,7 +1394,7 @@
           "base": "los-cristianos",
           "plan_b": "È un giorno di trasferimento: il viaggio si fa anche con la pioggia. All'arrivo si lascia il lungomare per una schiarita: il pomeriggio dopo la Montaña Amarilla, tra due giorni, è libero.",
           "stops": [
-            { "link": "es-bus-puerto-cristianos", "at": "10:15" },
+            { "link": "es-bus-puerto-cristianos", "at": "09:20" },
             { "block": "es-los-cristianos", "at": "16:00" }
           ]
         },
@@ -1473,7 +1476,7 @@
           "title": "La mulattiera delle mille curve",
           "art": "laurisilva",
           "base": "la-laguna",
-          "plan_b": "Con pioggia, vento, caldo forte, sassi caduti o alto rischio di incendio non si cammina: si va a Taganana con la 946 da Santa Cruz, se la strada è aperta, oppure si resta a La Laguna. Se domani è più bello, si scambiano i giorni.",
+          "plan_b": "Con pioggia, vento, caldo forte, sassi caduti o alto rischio di incendio non si cammina: si va a Taganana con la 946 da Santa Cruz, se la strada è aperta, oppure si resta a La Laguna.",
           "stops": [
             { "link": "es-bus-laguna-cumbre", "at": "10:00" },
             { "block": "es-vueltas-taganana", "at": "11:30" },
@@ -1484,6 +1487,7 @@
           "title": "Verso Puerto e le palme di Castro",
           "art": "banani",
           "base": "puerto-de-la-cruz",
+          "plan_b": "Dopo una tempesta, con pioggia forte o alto rischio di incendio il sentiero delle palme può essere chiuso: si guarda tenerifeon.es la mattina. Allora si resta a Puerto de la Cruz, tra il vecchio porto e i vicoli, lontano dai moli se ci sono onde.",
           "swappable": [],
           "stops": [
             { "link": "es-bus-laguna-puerto", "at": "11:10" },
@@ -1508,7 +1512,7 @@
           "waiting": [
             "es-arenas-negras"
           ],
-          "plan_b": "Con neve, vento forte, strada chiusa o alto rischio di incendio non si sale: si resta a Puerto de la Cruz, al sole, e si scambia con un altro giorno.",
+          "plan_b": "Con neve, vento forte, strada chiusa o alto rischio di incendio non si sale: si resta a Puerto de la Cruz. Il giorno dopo si cambia casa: se le previsioni sono brutte lo scambio si fa prima, con il giorno di Masca.",
           "stops": [
             { "link": "es-bus-puerto-parador", "at": "09:30" },
             { "block": "es-roques-giro", "at": "11:30" },
@@ -1612,6 +1616,7 @@
           "title": "La città antica, poi le piscine di mare",
           "art": "balconi",
           "base": "la-laguna",
+          "plan_b": "Con onde alte, vento o pioggia le piscine di Punta del Hidalgo si saltano e si resta a La Laguna. Alla Casa Lercaro c'è il museo di storia di Tenerife (lunedì-sabato 9-19, domenica e festivi 10-17; chiuso il 24, 25 e 31 dicembre, l'1 e il 6 gennaio).",
           "swappable": [],
           "stops": [
             { "block": "es-la-laguna", "at": "10:00" },
@@ -1624,7 +1629,7 @@
           "title": "La mulattiera delle mille curve",
           "art": "laurisilva",
           "base": "la-laguna",
-          "plan_b": "Con pioggia, vento, caldo forte, sassi caduti o alto rischio di incendio non si cammina: si va a Taganana con la 946 da Santa Cruz, se la strada è aperta, oppure si resta a La Laguna. Se domani è più bello, si scambiano i giorni.",
+          "plan_b": "Con pioggia, vento, caldo forte, sassi caduti o alto rischio di incendio non si cammina: si va a Taganana con la 946 da Santa Cruz, se la strada è aperta, oppure si resta a La Laguna.",
           "stops": [
             { "link": "es-bus-laguna-cumbre", "at": "10:00" },
             { "block": "es-vueltas-taganana", "at": "11:30" },
@@ -1708,7 +1713,7 @@
           "title": "La mulattiera delle mille curve",
           "art": "laurisilva",
           "base": "la-laguna",
-          "plan_b": "Con pioggia, vento, caldo forte, sassi caduti o alto rischio di incendio non si cammina: si va a Taganana con la 946 da Santa Cruz, se la strada è aperta, oppure si resta a La Laguna. Se domani è più bello, si scambiano i giorni.",
+          "plan_b": "Con pioggia, vento, caldo forte, sassi caduti o alto rischio di incendio non si cammina: si va a Taganana con la 946 da Santa Cruz, se la strada è aperta, oppure si resta a La Laguna.",
           "stops": [
             { "link": "es-bus-laguna-cumbre", "at": "10:00" },
             { "block": "es-vueltas-taganana", "at": "11:30" },
@@ -1719,6 +1724,7 @@
           "title": "Verso Puerto e le palme di Castro",
           "art": "banani",
           "base": "puerto-de-la-cruz",
+          "plan_b": "Dopo una tempesta, con pioggia forte o alto rischio di incendio il sentiero delle palme può essere chiuso: si guarda tenerifeon.es la mattina. Allora si resta a Puerto de la Cruz, tra il vecchio porto e i vicoli, lontano dai moli se ci sono onde.",
           "swappable": [],
           "stops": [
             { "link": "es-bus-laguna-puerto", "at": "11:10" },
@@ -1756,7 +1762,7 @@
           "base": "los-cristianos",
           "plan_b": "È un giorno di trasferimento: il viaggio si fa anche con la pioggia. All'arrivo si lascia il lungomare per una schiarita: domani pomeriggio si è a Las Vistas, lì accanto.",
           "stops": [
-            { "link": "es-bus-puerto-cristianos", "at": "10:15" },
+            { "link": "es-bus-puerto-cristianos", "at": "09:20" },
             { "block": "es-los-cristianos", "at": "16:00" }
           ]
         },
@@ -1866,7 +1872,7 @@
           "title": "Il Teide, con l'autobus delle 9:30",
           "art": "teide",
           "base": "puerto-de-la-cruz",
-          "plan_b": "Con neve, vento forte, strada chiusa o alto rischio di incendio non si sale: si resta a Puerto de la Cruz e si scambia con un altro giorno. La teleferica si annulla gratis fino alle 18 del giorno prima. Se è chiusa solo la teleferica, si resta ai Roques fino all'autobus delle 16:00.",
+          "plan_b": "Con neve, vento forte, strada chiusa o alto rischio di incendio non si sale: si resta a Puerto de la Cruz. Il giorno dopo si cambia casa: se le previsioni sono brutte si scambia prima, con il giorno del Drago. La teleferica si annulla gratis fino alle 18 del giorno prima. Se è chiusa solo la teleferica, si resta ai Roques fino all'autobus delle 16:00.",
           "stops": [
             { "link": "es-bus-puerto-parador", "at": "09:30" },
             { "block": "es-roques-ruleta", "at": "11:15" },
@@ -2018,6 +2024,7 @@
           "title": "Palme sull'oceano e il borgo di Las Aguas",
           "art": "banani",
           "base": "puerto-de-la-cruz",
+          "plan_b": "Dopo una tempesta, con pioggia forte o alto rischio di incendio il sentiero delle palme può essere chiuso: si guarda tenerifeon.es la mattina. Allora si resta a Puerto de la Cruz, tra il porto e i caffè. Con le onde alte anche Las Aguas si guarda da lontano, o si lascia per un altro viaggio.",
           "stops": [
             { "block": "es-rambla-castro", "at": "10:00" },
             { "block": "es-san-juan-rambla", "at": "15:00" }
@@ -2038,6 +2045,7 @@
           "title": "Il mercato, poi le piscine di mare",
           "art": "auditorio",
           "base": "la-laguna",
+          "plan_b": "Con onde alte, vento o pioggia le piscine di Punta del Hidalgo si saltano: dopo il mercato si torna tra i palazzi di La Laguna. Alla Casa Lercaro c'è il museo di storia di Tenerife (lunedì-sabato 9-19, domenica e festivi 10-17; chiuso il 24, 25 e 31 dicembre, l'1 e il 6 gennaio).",
           "stops": [
             { "link": "es-bus-laguna-santacruz", "at": "09:00" },
             { "block": "es-santa-cruz", "at": "09:30" },
@@ -2053,8 +2061,8 @@
           "base": "la-laguna",
           "plan_b": "Con pioggia forte, vento o alto rischio di incendio il sentiero può chiudere, e la navetta può fermarsi: si resta tra i palazzi di La Laguna.",
           "stops": [
-            { "link": "es-bus-laguna-anaga", "at": "09:15" },
-            { "block": "es-anaga-sentidos", "at": "10:00" },
+            { "link": "es-bus-laguna-anaga", "at": "09:25" },
+            { "block": "es-anaga-sentidos", "at": "10:15" },
             { "link": "es-bus-anaga-laguna", "at": "11:55" }
           ]
         },
@@ -2133,6 +2141,7 @@
           "title": "Verso Puerto e le palme di Castro",
           "art": "banani",
           "base": "puerto-de-la-cruz",
+          "plan_b": "Dopo una tempesta, con pioggia forte o alto rischio di incendio il sentiero delle palme può essere chiuso: si guarda tenerifeon.es la mattina. Allora si resta a Puerto de la Cruz, tra il vecchio porto e i vicoli, lontano dai moli se ci sono onde.",
           "swappable": [],
           "stops": [
             { "link": "es-bus-laguna-puerto", "at": "11:10" },
@@ -2168,7 +2177,7 @@
           "base": "los-cristianos",
           "plan_b": "È un giorno di trasferimento: il viaggio si fa anche con la pioggia. All'arrivo si lascia il lungomare per una schiarita: ci sono altri giorni qui, e il pomeriggio dopo la Montaña Amarilla è libero.",
           "stops": [
-            { "link": "es-bus-puerto-cristianos", "at": "10:15" },
+            { "link": "es-bus-puerto-cristianos", "at": "09:20" },
             { "block": "es-los-cristianos", "at": "16:00" }
           ]
         },
@@ -2261,6 +2270,7 @@
           "title": "Le palme di Castro, sull'oceano",
           "art": "banani",
           "base": "la-laguna",
+          "plan_b": "Dopo una tempesta, con pioggia forte o alto rischio di incendio il sentiero delle palme può essere chiuso: si guarda tenerifeon.es la mattina. Allora si resta a Puerto de la Cruz, tra il vecchio porto e il Giardino botanico, prima dell'autobus per La Laguna.",
           "swappable": [],
           "stops": [
             { "block": "es-rambla-castro", "at": "10:00" },
