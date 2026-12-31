@@ -125,10 +125,21 @@
    "closed_days": [
     7
    ],
+   "closed_dates": [
+    "01-01/01-02",
+    "02-08",
+    "2027-03-29",
+    "04-27",
+    "05-01/05-02",
+    "06-25",
+    "08-15",
+    "10-31/11-01",
+    "12-25/12-26"
+   ],
    "car_free": true,
    "art": "mercato",
    "cost_note": "Si entra gratis. Si paga solo quello che si mangia.",
-   "warning": "Nei giorni di festa è chiuso. Il mercato coperto il sabato chiude alle 14, nei giorni feriali alle 16.",
+   "warning": "Il mercato coperto il sabato chiude alle 14, nei giorni feriali alle 16.",
    "text": "Bancarelle di frutta, verdura e fiori in due piazze, un mercato coperto con pane, salumi e formaggi, e lungo il fiume i portici che Plečnik disegnò tra il 1940 e il 1944, curvi come la riva. Al piano di sotto c'è il pesce. Da metà marzo a fine ottobre, il venerdì, i cuochi dei ristoranti cucinano in piazza: si chiama Cucina aperta, e con la pioggia salta. Il sabato c'è anche il mercato biologico.",
    "photo": "mercato",
    "chapter": "mercato",
@@ -707,7 +718,7 @@
    },
    "art": "funivia",
    "cost_note": "Andata e ritorno: 35 € in luglio e agosto; 32 € fino al 30 giugno, 33 € in settembre (listino 2026).",
-   "warning": "Per la manutenzione la funivia resta ferma a lungo: nel 2026 dal 7 al 28 aprile e dal 21 settembre a dicembre. Prima di andare si guarda vogel.si. In alto fa fresco anche d'estate, e i temporali arrivano nel pomeriggio: si sale la mattina.",
+   "warning": "La funivia è ferma per lavori dal 21 settembre 2026 e a fine dicembre non c'era ancora una data di riapertura: prima di partire si controlla su vogel.si. Negli anni normali si ferma in aprile e dalla fine di settembre. A maggio sul sentiero può esserci ancora neve: si chiede alla cassa. In alto fa fresco anche d'estate, e i temporali arrivano nel pomeriggio: si sale la mattina.",
    "text": "La funivia sale dal lago ai 1.535 metri della stazione alta, e la vista sul Triglav e sull'acqua è già tutta lì. Da qui un sentiero segnato porta alla Šija, 1.880 metri: un'ora e mezza e 340 metri di salita tra prati e roccia chiara. Chi vuole meno fatica si ferma a Orlove glave, mezz'ora. È la passeggiata più alta del viaggio, e si torna giù con la funivia.",
    "photo": "vogel",
    "chapter": "vogel",
@@ -718,9 +729,10 @@
     "https://vogel.si/en/hiking/",
     "https://www.hiking-trail.net/hiking_tour/ski_hotel_vogel_sija/1/463/750",
     "https://www.ap-ljubljana.si/en/tourism/bohinj",
-    "https://www.bohinj.si/en/top-viewpoints/vogar/"
+    "https://www.bohinj.si/en/top-viewpoints/vogar/",
+    "https://promet.bohinj.si/en/2026/11/current-conditions-in-bohinj/"
    ],
-   "checked_at": "2026-12-26"
+   "checked_at": "2026-12-30"
   },
   {
    "id": "si-postojna",

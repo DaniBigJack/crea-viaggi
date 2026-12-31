@@ -59,7 +59,7 @@
               "at": "13:30"
             }
           ],
-          "plan_b": "Con la pioggia Furnas è bella lo stesso: nella vasca calda si sta bene anche sotto l'acqua. Se il belvedere è nella nebbia si riprova al ritorno."
+          "plan_b": "Con la pioggia Furnas è bella lo stesso: nella vasca calda si sta bene anche sotto l'acqua. Se all'andata la valle è nella nebbia, dall'alto si guarda al ritorno."
         },
         {
           "title": "Il lago del fuoco, il bagno e il tè",
@@ -79,7 +79,7 @@
               "at": "14:30"
             }
           ],
-          "plan_b": "Se in alto c'è nebbia si comincia dal bagno di Caldeira Velha e si riprova dopo. Quando la strada è chiusa alle auto si sale con la navetta, che ferma ai belvedere."
+          "plan_b": "Se in alto c'è nebbia si scende a Ribeira Grande, sulla costa, e si risale dopo il bagno: il turno di Caldeira Velha è prenotato e resta alla sua ora. Quando la strada è chiusa alle auto si parcheggia gratis a Caldeira Velha e si sale con la navetta: il giro dura circa un'ora e ferma ai belvedere."
         },
         {
           "title": "Ultima passeggiata e volo",
@@ -148,7 +148,7 @@
               "at": "11:30"
             }
           ],
-          "plan_b": "Se in alto c'è nebbia si comincia dal bagno di Caldeira Velha e si riprova dopo. Quando la strada è chiusa alle auto si sale con la navetta, che ferma ai belvedere."
+          "plan_b": "Se in alto c'è nebbia si scende a Ribeira Grande, sulla costa, e si risale dopo il bagno: il turno di Caldeira Velha è prenotato e resta alla sua ora. Quando la strada è chiusa alle auto si parcheggia gratis a Caldeira Velha e si sale con la navetta: il giro dura circa un'ora e ferma ai belvedere."
         },
         {
           "title": "La costa del tè, fino a Furnas",
@@ -279,7 +279,7 @@
               "at": "13:30"
             }
           ],
-          "plan_b": "Con la pioggia Furnas è bella lo stesso: nella vasca calda si sta bene anche sotto l'acqua. Se il belvedere è nella nebbia si riprova al ritorno."
+          "plan_b": "Con la pioggia Furnas è bella lo stesso: nella vasca calda si sta bene anche sotto l'acqua. Se all'andata la valle è nella nebbia, dall'alto si guarda al ritorno."
         },
         {
           "title": "Il lago del fuoco, il bagno e il tè",
@@ -299,7 +299,7 @@
               "at": "14:30"
             }
           ],
-          "plan_b": "Se in alto c'è nebbia si comincia dal bagno di Caldeira Velha e si riprova dopo. Quando la strada è chiusa alle auto si sale con la navetta, che ferma ai belvedere."
+          "plan_b": "Se in alto c'è nebbia si scende a Ribeira Grande, sulla costa, e si risale dopo il bagno: il turno di Caldeira Velha è prenotato e resta alla sua ora. Quando la strada è chiusa alle auto si parcheggia gratis a Caldeira Velha e si sale con la navetta: il giro dura circa un'ora e ferma ai belvedere."
         },
         {
           "title": "In volo verso Pico",
@@ -329,7 +329,7 @@
               "at": "10:00"
             }
           ],
-          "plan_b": "Con la pioggia si va prima nelle cantine e nel museo del vino di Madalena, e si cammina quando smette."
+          "plan_b": "Con la pioggia si va prima nelle cantine e nel museo del vino di Madalena, chiuso il lunedì, e si cammina quando smette."
         },
         {
           "title": "I laghi alti sotto la montagna",
@@ -342,7 +342,7 @@
             }
           ],
           "waiting": ["az-lajes-balene"],
-          "plan_b": "Con le nuvole basse si resta sulla costa: le piscine naturali e le cantine di Madalena, oppure il giro dell'isola sulla strada bassa."
+          "plan_b": "Con le nuvole basse si resta sulla costa: le cantine di Madalena, le piscine naturali, dove si entra solo con il mare calmo, oppure il giro dell'isola sulla strada bassa."
         },
         {
           "title": "In nave a Horta",
@@ -384,7 +384,7 @@
               "at": "09:00"
             }
           ],
-          "plan_b": "Con il mare mosso l'uscita si annulla: si va a piedi a Porto Pim e al museo nella vecchia fabbrica delle balene. Se domani è più calmo si scambiano i due giorni."
+          "plan_b": "Con il mare mosso l'uscita si annulla: si va a piedi a Porto Pim e al museo nella vecchia fabbrica delle balene, che il sabato e la domenica di solito è chiuso. Domani c'è il volo e non si può rimandare: appena arrivati a Horta si guardano le previsioni, e se il mare è più calmo il giorno di Capelinhos si scambiano i due giorni."
         },
         {
           "title": "Un ultimo sguardo al Pico e volo",
@@ -462,7 +462,7 @@
               "at": "15:00"
             }
           ],
-          "plan_b": "Con il mare mosso l'uscita si annulla: si va con calma a Porto Pim e al museo nella vecchia fabbrica delle balene. Se domani è più calmo si scambiano i due giorni."
+          "plan_b": "Con il mare mosso l'uscita si annulla: si va con calma a Porto Pim e al museo nella vecchia fabbrica delle balene, che il sabato e la domenica di solito è chiuso. Domani c'è la nave per Pico: appena arrivati a Horta si guardano le previsioni, e se il mare è più calmo il giorno di Capelinhos si scambiano i due giorni."
         },
         {
           "title": "In nave a Pico",
@@ -492,7 +492,7 @@
               "at": "10:00"
             }
           ],
-          "plan_b": "Con la pioggia si va prima nelle cantine e nel museo del vino di Madalena, e si cammina quando smette."
+          "plan_b": "Con la pioggia si va prima nelle cantine e nel museo del vino di Madalena, chiuso il lunedì, e si cammina quando smette."
         },
         {
           "title": "I laghi alti sotto la montagna",
@@ -505,7 +505,7 @@
             }
           ],
           "waiting": ["az-lajes-balene"],
-          "plan_b": "Con le nuvole basse si resta sulla costa: le piscine naturali e le cantine di Madalena, oppure il giro dell'isola sulla strada bassa."
+          "plan_b": "Con le nuvole basse si resta sulla costa: le cantine di Madalena, le piscine naturali, dove si entra solo con il mare calmo, oppure il giro dell'isola sulla strada bassa."
         },
         {
           "title": "Un ultimo sguardo al Pico e volo",
@@ -579,7 +579,7 @@
               "at": "16:30"
             }
           ],
-          "plan_b": "Se in alto c'è nebbia si comincia dal bagno di Caldeira Velha e si riprova dopo. Quando la strada è chiusa alle auto si sale con la navetta, che ferma ai belvedere."
+          "plan_b": "Se in alto c'è nebbia si scende a Ribeira Grande, sulla costa, e si risale dopo il bagno: il turno di Caldeira Velha è prenotato e resta alla sua ora. Quando la strada è chiusa alle auto si parcheggia gratis a Caldeira Velha e si sale con la navetta: il giro dura circa un'ora e ferma ai belvedere."
         },
         {
           "title": "Il lago, il cozido e la grande vasca",
@@ -658,7 +658,7 @@
               "at": "10:00"
             }
           ],
-          "plan_b": "Se il tempo è perfetto e domani peggiora, si scambia con il giorno della montagna. Con la pioggia si va prima nelle cantine e nel museo del vino di Madalena, e si cammina quando smette: la giornata è libera. Con il vento forte si va solo fino al mulino e si torna, con attenzione alla lava bagnata."
+          "plan_b": "Se il tempo è perfetto e domani peggiora, si scambia con il giorno della montagna. Con la pioggia si va prima nelle cantine e nel museo del vino di Madalena, chiuso il lunedì, e si cammina quando smette: la giornata è libera. Con il vento forte si va solo fino al mulino e si torna, con attenzione alla lava bagnata."
         },
         {
           "title": "La cima del monte Pico",
@@ -670,7 +670,7 @@
               "at": "07:30"
             }
           ],
-          "plan_b": "Con vento, pioggia o nebbia non si sale: si scambia con il giorno prima o quello dopo, se la prenotazione si può spostare. Altrimenti si va in auto fino alla Casa da Montanha, oppure lungo la costa."
+          "plan_b": "Con vento, pioggia o nebbia non si sale: si scambia con domani, perché la data della prenotazione si può cambiare fino a due ore prima, se c'è posto. Altrimenti si va in auto fino alla Casa da Montanha, oppure lungo la costa."
         },
         {
           "title": "I laghi alti sotto la montagna",
@@ -683,7 +683,7 @@
             }
           ],
           "waiting": ["az-lajes-balene"],
-          "plan_b": "Con le nuvole basse si resta sulla costa: le piscine naturali e le cantine di Madalena, oppure il giro dell'isola sulla strada bassa."
+          "plan_b": "Con le nuvole basse si resta sulla costa: le cantine di Madalena, le piscine naturali, dove si entra solo con il mare calmo, oppure il giro dell'isola sulla strada bassa."
         },
         {
           "title": "In nave a Horta",
@@ -729,7 +729,7 @@
               "at": "15:00"
             }
           ],
-          "plan_b": "Con il mare mosso l'uscita si annulla: si va a piedi a Porto Pim e al museo nella vecchia fabbrica delle balene. Se domani è più calmo si scambiano i due giorni."
+          "plan_b": "Con il mare mosso l'uscita si annulla: si va a piedi a Porto Pim e al museo nella vecchia fabbrica delle balene, che il sabato e la domenica di solito è chiuso. Domani c'è il volo e non si può rimandare: appena arrivati a Horta si guardano le previsioni, e se il mare è più calmo il giorno di Capelinhos si scambiano i due giorni."
         },
         {
           "title": "Un ultimo sguardo al Pico e volo",
@@ -780,7 +780,7 @@
               "at": "10:00"
             }
           ],
-          "plan_b": "Se il giro è pieno o c'è nebbia si scambia con domani. In paese arriva anche l'autobus, ma non al belvedere. Nei giorni feriali parte alle 8:32 da Forte de São Brás e torna alle 12:00, con un cambio a Várzea. Il sabato parte alle 7:15 dall'Alfândega e torna alle 16:25, la domenica parte alle 8:30 e torna alle 18:00."
+          "plan_b": "Se il giro è pieno o c'è nebbia si scambia con domani. In paese arriva anche l'autobus, ma non al belvedere. Nei giorni feriali parte alle 8:32 da Forte de São Brás e torna alle 12:00, ma il cambio a Várzea non è garantito: si chiede all'autista. Il sabato parte alle 7:15 dall'Alfândega e torna alle 16:25, la domenica parte alle 8:30 e torna alle 18:00."
         },
         {
           "title": "Il lago del fuoco",
@@ -881,7 +881,7 @@
               "at": "10:00"
             }
           ],
-          "plan_b": "Con la pioggia si aspetta nelle cantine e nel museo del vino di Madalena, e si cammina quando smette. Se non si trova un taxi c'è l'autobus delle 10, la domenica alle 9:15."
+          "plan_b": "Con la pioggia si aspetta nelle cantine e nel museo del vino di Madalena, chiuso il lunedì, e si cammina quando smette. Se oggi in alto è limpido e domani no, si fanno prima i laghi. Se non si trova un taxi c'è l'autobus delle 10, la domenica alle 9:15; a luglio e ad agosto gli orari sono altri e si chiedono in albergo."
         },
         {
           "title": "I laghi alti sotto la montagna",
@@ -897,7 +897,7 @@
               "at": "10:00"
             }
           ],
-          "plan_b": "Con le nuvole basse si scambia con ieri, se si può. Altrimenti si resta a Madalena, tra le piscine naturali e le cantine: tutto è a piedi."
+          "plan_b": "Con le nuvole basse non si sale: si resta a Madalena, tra le cantine e le piscine naturali, dove si entra solo con il mare calmo. Tutto è a piedi. Per questo si guardano le previsioni già ieri, e nel giorno più limpido si fanno i laghi."
         },
         {
           "title": "In nave a Horta",
@@ -933,7 +933,7 @@
               "at": "10:00"
             }
           ],
-          "plan_b": "Con vento molto forte si visita solo il museo, che è sotto terra. A marzo e a novembre la domenica e il lunedì il museo è chiuso: si scambia con domani, oppure si cammina solo fuori."
+          "plan_b": "Con vento molto forte si visita solo il museo, che è sotto terra. A marzo e a novembre il museo è chiuso la domenica e il lunedì: il lunedì si può scambiare con domani, la domenica si cammina solo fuori."
         },
         {
           "title": "In mare a cercare le balene",
@@ -949,7 +949,7 @@
               "at": "15:00"
             }
           ],
-          "plan_b": "Con il mare mosso l'uscita si annulla: la mattina si va al museo nella vecchia fabbrica delle balene, a piedi. A marzo e a novembre non si contano le uscite in barca: vale lo stesso programma."
+          "plan_b": "Con il mare mosso l'uscita si annulla: la mattina si va a piedi al museo nella vecchia fabbrica delle balene, che il sabato e la domenica di solito è chiuso. Domani c'è il volo: se il mare è più calmo il giorno di Capelinhos si scambiano i due giorni, e si decide appena arrivati a Horta. A marzo e a novembre non si contano le uscite in barca: valgono il museo e Porto Pim."
         },
         {
           "title": "Un ultimo sguardo al Pico e volo",
@@ -1049,7 +1049,7 @@
               "at": "10:00"
             }
           ],
-          "plan_b": "Se il giro è pieno o c'è nebbia si scambia con un altro giorno. In paese arriva anche l'autobus, ma non al belvedere. Nei giorni feriali parte alle 8:32 da Forte de São Brás e torna alle 12:00, con un cambio a Várzea. Il sabato parte alle 7:15 dall'Alfândega e torna alle 16:25, la domenica parte alle 8:30 e torna alle 18:00."
+          "plan_b": "Se il giro è pieno o c'è nebbia si va a Vila Franca con la linea 315. In paese arriva anche l'autobus, ma non al belvedere. Nei giorni feriali parte alle 8:32 da Forte de São Brás e torna alle 12:00, ma il cambio a Várzea non è garantito: si chiede all'autista. Il sabato parte alle 7:15 dall'Alfândega e torna alle 16:25, la domenica parte alle 8:30 e torna alle 18:00."
         },
         {
           "title": "Un ultimo giro sul porto e volo",
