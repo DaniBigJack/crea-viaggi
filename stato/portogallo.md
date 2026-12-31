@@ -11,11 +11,12 @@ Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`
 - Ambasciata L.go Conde Pombeiro 6, Lisbona, +351 213515320, emergenze +351 919523500. Console onorario a Porto +351 226006546.
 
 ## Treni (CP, `https://www.cp.pt/info/en/w/trains-timetables-pdf`, PDF in `/info/documents/d/cp/<nome>`, in vigore dal 13/12/2026)
-- Lisbona S. Apolónia-Oriente-Coimbra-B-Aveiro-Porto Campanhã (`comboios-alfa-pendular-intercidades-lisboa-norte-sul`), ogni giorno: IC 8:15 (Oriente 8:23, Coimbra-B 9:50), IC 9:30 (9:39, 11:35, Aveiro 12:07, Porto 12:54), IC 15:30 (Coimbra 17:35), IC 17:30 (Coimbra 19:34); AP 9:00 (Coimbra 10:46, Porto 11:59).
-- Tomar (`comboios-regionais-lisboa-tomar`): da Lisbona ogni giorno 8:45 (Tomar 10:47 circa, da rileggere), 1h50-2h; da Tomar.
-- Entroncamento-Coimbra-B (`comboios-regionais-coimbra-entroncamento`): 8:40, 10:40, 12:40 ogni giorno, circa 1h45.
-- Coimbra-B-Aveiro (`comboios-regionais-coimbra-aveiro-porto`): 8:50, 11:50, 12:50 ogni giorno, 55 min. Aveiro-Porto: 1 ora, circa ogni ora.
-- Évora (`comboios-lisboa-evora-beja`): Oriente 7:02, 9:02, 17:02, 19:02 feriali; 9:02 e 19:02 ogni giorno (da rileggere).
+- Lisbona S. Apolónia (Oriente 9 min dopo)-Coimbra-B-Aveiro-Porto Campanhã (`comboios-alfa-pendular-intercidades-lisboa-norte-sul`), **ogni giorno**: AP 7:00 (Coimbra 8:46, Porto 9:59), AP 8:00 (9:50, 11:05), IC 9:30 (11:35, Aveiro 12:07, Porto 12:54), IC 11:30 (13:35, 14:08, 14:54), AP 14:00 (15:46, 16:59), IC 15:30 (17:35, Porto 18:54). L'AP delle 9:00 è solo lun-sab. **Il treno delle 8:15 va a Covilhã e Guarda, non a Coimbra.**
+- Tomar (`comboios-regionais-lisboa-tomar`), diretti ogni giorno da S. Apolónia: 7:45-9:47, 9:45-11:51, 12:45-14:42, 14:45-16:48, 16:45-18:51. Da Tomar: 8:01, 10:10, 13:13, 15:11, 16:08, 17:03, 18:11.
+- Tomar-Coimbra-B con cambio a Lamarosa, ogni giorno: 10:10-10:30 / 10:47-12:27; 8:01-8:21 / 8:47-10:26; 15:11-15:33 / 15:47-17:19.
+- Coimbra-B-Aveiro (`comboios-regionais-coimbra-aveiro-porto`), ogni giorno: 7:27, 8:50-9:45, 11:00-11:54, 13:50-14:45, 14:54-15:50, 16:40-17:35 (11:50 e 12:50 solo feriali). Aveiro-Porto: circa ogni ora al minuto 23, 1h07 a Campanhã, 1h15 a São Bento; São Bento-Aveiro ogni ora al minuto 50.
+- Évora (`comboios-lisboa-evora-beja`) da Oriente: feriali 7:02, 9:02-10:43, 13:35; sabato, domenica e festivi 9:58-11:42; ogni giorno 17:02-18:42 e 19:02-20:46. Da Évora: ogni giorno 9:12-10:57, 16:49-18:36, 19:13-20:57; feriali 6:58 e 11:28. Posto da prenotare.
+- Guimarães da São Bento, ogni giorno: 7:20, 8:20-9:39, 10:20-11:35, 12:20, 14:20; ritorno ogni giorno 9:51, 11:51-13:05, 13:51-15:05, 15:56-17:10.
 - **Douro:** Marco-Régua chiusa dal 3/11/2026 al 24/3/2027, autobus al posto del treno (`/info/en/w/douro-line`); chiusa anche nell'inverno 2025-26. Orario a linea aperta (`horarios-douro-02-04-2026`): Porto São Bento 9:25, Pinhão 11:47; ritorno Pinhão 14:07 (Campanhã 16:30) e 18:11 (São Bento 20:35), ogni giorno. L'orario dal 25/3/2027 non è ancora uscito.
 - Prezzi 2027 (stessi nomi con `-2`): Lisbona-Coimbra IC 22,80; Lisbona-Porto IC 28,75; Lisbona-Évora 14,25; Lisbona-Tomar 11,60 (R) 12,80 (IR); Porto-Pinhão 12,80.
 - 9 gennaio-7 marzo 2027: lavori di notte sulla Linha do Norte, autobus per AP 180, IC 529 e 723.
@@ -32,3 +33,5 @@ Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`
 ## Siti chiusi ai programmi
 - `publico.cp.pt` (dati GTFS di CP): il robots.txt vieta tutto. **Il file fu scaricato per errore insieme al robots, il 31 dicembre 2026; cancellato e mai usato.** Usare i PDF di www.cp.pt, che lo permette.
 - `gtfs.gis.flix.tech` (403 sul robots; file scaricato e cancellato senza aprirlo), `rede-expressos.pt` (403), `www.uc.pt` (403).
+- `busway-cira.pt` (autobus Aveiro-Costa Nova): il robots.txt vieta i programmi come questo. **Il PDF fu preso nella stessa richiesta del robots e se ne videro poche righe; cancellato, niente usato.** Costa Nova resta bozza. Da allora un lettore controlla il robots prima di aprire.
+- `cm-coimbra.pt` (403).
