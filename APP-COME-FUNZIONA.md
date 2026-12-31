@@ -365,7 +365,7 @@ Checked on 24 December 2026: rules, texts and links that come from an address or
 
 Chosen by Daniele on 24 December 2026.
 
-- **The direction and its rules: `stato/design.md`.** The sign of the app is the road of each trip, drawn from the real beds (`Cartina.strada()`, from `route.beds` and `sleep` in `sommario.json`): on the first page over the photo, on the cards, in the comparison, in the day list.
+- **The direction and its rules: `stato/design.md`.** The sign of the app is the road of each trip, drawn from the real beds (`Cartina.strada()`, from `route.beds` and `sleep` in `sommario.json`): on the first page over the photo, on the cards, in the comparison, in the day list. In the created trip it is on the photo of Programma (`stradaFatta()` in `app.js`): dotted before leaving, solid up to tonight's bed during the trip, all solid afterwards. A trip with one bed has none.
 - **Text sizes are in `rem`**, so they follow the size chosen in the browser. No `px` in `font` or `line-height`. When large text and a narrow phone meet (`@media(max-width:17em)` in `app.css`), titles, tab names and the three numbers grow less.
 - **Class names are shared by all pages** in one `app.css`: before adding a short name, search it in every `.js`. «Niente è schiacciato» in `prova-pagine.js` opens the pages and fails if a wide part becomes narrow.
 

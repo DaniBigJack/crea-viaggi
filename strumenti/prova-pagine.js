@@ -227,6 +227,10 @@ const server = http.createServer((q, r) => {
     ...['#proposte', '#mete', '#scheda-is-ring-road'].map(dove => pagina('Caratteri più grandi: ' + dove, dove, '#crea h2', { memoria: { [K]: RISPOSTE }, async poi(p, visto) {
       const misura = () => p.locator('#crea h2').first().evaluate(e => [e, document.body].map(x => parseFloat(getComputedStyle(x).fontSize))), prima = await misura(); await p.evaluate(() => { document.documentElement.style.fontSize = '130%'; }); await p.waitForTimeout(200);
       const dopo = await misura(); if (dopo.some((x, i) => x < prima[i] * 1.25)) visto.uguali = [prima, dopo]; if (await largo(p)) visto.largo = true; } })),
+    // La strada sulla foto si riempie un giorno dopo l'altro: tratteggiata prima, piena fino al letto di stanotte, tutta piena alla fine. Mai sopra il titolo
+    ...[['2027-06-20', 0, 10], ['2027-07-03', 0, 9], ['2027-07-07', 4, 5], ['2027-07-20', 9, 0]].map(([giorno, passi, poi]) => pagina(`La strada che si riempie, il ${giorno}`, '?v=islanda.is-ring-road.2027-07-03.7-11-2-0-3-5#programma', '#v-programma .via-fatta svg', { ora: giorno + 'T14:00:00Z', async poi(p, visto) {
+      const x = await p.evaluate(() => { const g = s => document.querySelector('#v-programma ' + s), a = g('.via-fatta svg').getBoundingClientRect(), t = document.createRange(); t.selectNodeContents(g('.vtx h2')); return { passi: (g('.fatta')?.getAttribute('d').match(/L/g) || []).length, poi: document.querySelectorAll('#v-programma .poi').length, sopra: [...t.getClientRects()].some(r => r.right > a.left && r.top < a.bottom && r.left < a.right) }; });
+      if (x.passi !== passi || x.poi !== (giorno === '2027-06-20' ? 0 : poi) || x.sopra) visto.strada = x; } })),
     pagina('Proposte quando niente va bene', '#proposte', '#crea h2', { memoria: { [K]: { mese: 1, giorni: 14, budget: 0, clima: 2, selvaggio: 5, fatica: 1 } } }),
     // Il cuore: dalle proposte e dalle mete all'elenco, il viaggio con il suo mese, le risposte di chi guarda che non cambiano
     pagina('Messi da parte: dal cuore all\'elenco', '#proposte', '.prop .cuore', { memoria: { [K]: RISPOSTE }, async poi(p, visto) {

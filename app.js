@@ -787,6 +787,11 @@ function aBordoHTML(i) {
   const alle = [arrivo / 60 | 0, arrivo % 60].map(n => String(n).padStart(2, '0')).join(':'), dove = DAYS[i].base;
   return `<div class="stanotte" id="bordo"><span><small>Siete ancora in viaggio?</small><b>${esc(s.n)}</b><small>È partito ieri alle ${esc(s.h)}.${dove ? ` Se è in orario siete ${prepA(dove)} ${esc(dove)} verso le ${alle}.` : ''}</small><small>${esc(s.notte)}</small>${s.avv ? `<small><strong>Attenzione:</strong> ${esc(s.avv)}</small>` : ''}</span></div>`;
 }
+// La strada del viaggio sulla foto: si riempie un giorno dopo l'altro, fino al letto di stanotte. Chi dorme sempre nello stesso posto non ce l'ha
+function stradaFatta(i) {
+  const L = DAYS.reduce((L, d, j) => { const u = L[L.length - 1]; if (d.base && u?.base === d.base) u.n++; else if (d.base && d.ll) L.push({ base: d.base, ll: d.ll, n: 1, da: j }); return L; }, []);
+  return new Set(L.map(l => l.base)).size < 2 ? '' : `<div class="traccia via-fatta">${Cartina.strada(L, 128, 86, L.filter(l => l.da <= i).length - 1)}</div>`;
+}
 function oggiHTML(i) {
   const d = DAYS[i], ora = oraDi(i), R = rifatta(i), M = minuti(i).map((m, j) => R?.o[j] ?? m), no = R?.no || [], a = aChePunto(i, ora, M, no), finite = a >= d.stops.length, dopo = DAYS[i + 1], pic = SC.find(x => d.stops.some(s => s.foto === x.k)) || SC.find(x => x.k === T.copertina) || SC[0], primo = dopo?.stops[0], casa = sosta(i), conNote = noteDi(i).length;
   // Per un volo contano anche l'ora in cui muoversi e quella in cui si è fuori dall'aeroporto; per la tappa di adesso orari e biglietti
@@ -795,7 +800,7 @@ function oggiHTML(i) {
   const riga = (s, j) => { const st = !!stamp(i, j), adesso = j === a && M[j] != null && ora >= M[j];
     if (no.includes(j) && !st) return `<li class="tolta"><a class="che" href="#programma" data-act="open-day" data-i="${i}" data-j="${j}"><span><b>${esc(s.n)}</b></span><small class="orari">Oggi la saltate</small></a></li>`;
     return `<li class="${j < a ? 'via' : j === a ? 'ora' : ''}"><a class="che" href="#programma" data-act="open-day" data-i="${i}" data-j="${j}">${j === a ? `<small class="tag">${adesso ? 'Adesso' : 'Prossima tappa' + (M[j] >= 1440 && ora < 1440 ? ', dopo mezzanotte' : '')}</small>` : ''}<span>${R?.o[j] != null || s.h ? `<time>${R?.o[j] != null ? Ritardo.ora(R.o[j]) : esc(s.h)}</time>` : ''}<b>${esc(s.n)}${st ? ' <span class="ink" aria-label="vista">✓</span>' : ''}</b></span>${j === a || j > a && volo(s) ? nota(s) : ''}${j >= a && s.tip ? '<small class="dritta">Un consiglio di Daniele</small>' : ''}</a><a class="btn sec" href="${gnav(dove(s), d)}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(s.n)}">Naviga</a></li>`; };
-  return `<div class="vcover oggi">${pic ? `<img src="${imgURL(pic.k)}" alt="${esc(pic.n)}">` : ''}<div class="vtx"><span class="hand">Oggi, giorno ${i + 1} di ${DAYS.length}</span><h2>${esc(d.t)}</h2><p>${fmtD(d.d)}</p></div></div>
+  return `<div class="vcover oggi">${pic ? `<img src="${imgURL(pic.k)}" alt="${esc(pic.n)}">` : ''}${stradaFatta(i)}<div class="vtx"><span class="hand">Oggi, giorno ${i + 1} di ${DAYS.length}</span><h2>${esc(d.t)}</h2><p>${fmtD(d.d)}</p></div></div>
   <div class="facts">${d.drive ? `<div><small>Guida</small><b>${esc(d.drive)}</b></div>` : ''}${d.km ? `<div><small>In auto</small><b>${kmFmt(d.km)} km</b></div>` : ''}${luceBox(luce(d).box.slice(0, 1))}</div>
   ${luceFrase(luce(d))}
   ${pic ? `<p class="credit">${credit(pic)}</p>` : ''}
@@ -920,7 +925,7 @@ function renderProg() {
   const conta = note().giorni, giorni = `<h2>Giorno per giorno</h2><div id="acc">${DAYS.map((d, i) => { const o = openDays.has(i); return `<div class="acc${o ? ' open' : ''}"><button type="button" data-act="acc" data-i="${i}" aria-expanded="${o}"><span class="num">${pd(d.d).getDate()}<small>${pd(d.d).toLocaleDateString('it-IT', { month: 'short' })}</small></span>${figura(i)}<span><span class="ti">${esc(d.t)}</span><br><span class="ro">${d.base ? `Notte ${prepA(d.base)} ` + esc(d.base) : d.notte ? 'Notte ' + esc(d.notte) : 'Volo di ritorno'}${d.km ? ' · ' + kmFmt(d.km) + ' km' : ''}${conta[i].length ? ` · <b>${quanteNote(conta[i].length)}</b>` : ''}</span></span><span class="chev" aria-hidden="true"></span></button><div class="body">${o ? dayHTML(d, i) : ''}</div></div>`; }).join('')}</div>`;
   // In viaggio prima oggi e i giorni, poi il resto. Prima di partire: che viaggio è, i giorni, e sotto costi, voli e attività da scegliere
   el.innerHTML = (ph === 'during' ? `${oggiHTML(dayIdx(today()))}${novita}${amicoHTML()}${giorni}<h2>Tutto il viaggio</h2>${fatti}${salvaLinkHTML()}${guai}${viaggio}${resto}`
-    : `<div class="vcover">${pic ? `<img src="${imgURL(pic.k)}" alt="${esc(pic.n)}">` : ''}<div class="vtx"><span class="hand">Il tuo viaggio</span><h2>${esc(T.titolo)}</h2><p>${esc((T.slogan || [])[0] || T.motto || '')}</p></div></div>
+    : `<div class="vcover">${pic ? `<img src="${imgURL(pic.k)}" alt="${esc(pic.n)}">` : ''}${stradaFatta(ph === 'post' ? DAYS.length : -1)}<div class="vtx"><span class="hand">Il tuo viaggio</span><h2>${esc(T.titolo)}</h2><p>${esc((T.slogan || [])[0] || T.motto || '')}</p></div></div>
   ${fatti}
   ${pic ? `<p class="credit">${credit(pic)}</p>` : ''}
   <div class="colonne tre"><div>${amicoHTML()}${novita}${contoHTML(ph)}${ph === 'pre' ? domandaHTML() : ''}
