@@ -134,7 +134,7 @@
     "08:00",
     "16:00"
    ],
-   "cost_note": "70.000 dong (pagina letta il 29 dicembre 2026). Si paga in contanti. Una guida più vecchia dice ancora 30.000.",
+   "cost_note": "70.000 dong (sito ufficiale, 31 dicembre 2026). Una guida più vecchia dice ancora 30.000.",
    "art": "vntempio",
    "photo": "tempio-letteratura",
    "chapter": "tempio-letteratura",
@@ -143,10 +143,11 @@
     "https://vietnam.travel/things-to-do/11-must-see-attractions-ha-noi/",
     "https://www.vietnamtourism.com/en/temple-of-literature-in-hanoi-tickets-dress-code-and-what-to-look-at",
     "https://www.roughguides.com/vietnam/hanoi-and-around/ba-dinh-district/",
-    "https://www.roughguides.com/vietnam/things-to-do-hanoi/"
+    "https://www.roughguides.com/vietnam/things-to-do-hanoi/",
+    "https://vanmieu.gov.vn/en/"
    ],
-   "checked_at": "2026-12-29",
-   "warning": "L'ente del turismo scrive che il lunedì è chiuso, altre guide no: di lunedì si controlla prima. Ultima entrata alle 16:30. Durante il Tet chiude per alcuni giorni. Spalle e ginocchia coperte."
+   "checked_at": "2026-12-31",
+   "warning": "Aperto tutti i giorni dalle 8 alle 17, anche il lunedì (sito ufficiale, 31 dicembre 2026). Ultima entrata alle 16:30. Nei primi giorni del Tet di solito è chiuso. Spalle e ginocchia coperte."
   },
   {
    "id": "vn-marionette",
@@ -233,7 +234,7 @@
    "car_free": true,
    "open": [
     "13:30",
-    "17:00"
+    "16:00"
    ],
    "warning": "La pagoda chiude a metà giornata, dalle 11:30 alle 13:30, e poi alle 18. All'ingresso guardano come si è vestiti: spalle e ginocchia coperte. Si parla piano: ci vivono i monaci.",
    "art": "vnpagoda",
@@ -314,16 +315,16 @@
    "duration_h": 3.5,
    "difficulty": 1,
    "wild": 3,
-   "cost_eur": 9,
+   "cost_eur": 10.8,
    "optional": false,
    "weather": true,
    "text": "Una barca, una persona che rema e acqua ferma tra monti verticali. Si entra in grotte basse, al buio, e si esce in valli chiuse dove si sente solo il remo. Ogni tanto si scende in un piccolo tempio. È patrimonio dell'umanità, e il giro dura da due ore e mezza a tre. Ci sono tre percorsi: il secondo è quello di mezzo.",
    "open": [
     "07:00",
-    "14:30"
+    "13:30"
    ],
-   "cost_note": "250.000 dong con la barca, in contanti (pagine lette il 29 dicembre 2026). La mancia a chi rema, 50-100.000 dong a barca, non è contata: vivono anche di quella.",
-   "warning": "Il giubbotto di salvataggio si tiene addosso. Tra le 9 e le 13, e nelle feste, il molo è pieno: si va presto.",
+   "cost_note": "300.000 dong con la barca, in contanti, dal 1° gennaio 2026: molte guide scrivono ancora 250.000. La mancia a chi rema, 50-100.000 dong a barca, non è contata: vivono anche di quella. Da Tam Coc sono cinque chilometri: con Grab 40-60.000 dong a corsa, o in bicicletta.",
+   "warning": "Il giubbotto di salvataggio si tiene addosso. Tra le 9 e le 13, e nelle feste, il molo è pieno: si va presto. L'ultima barca parte alle 16, ma per il giro intero con la luce si arriva entro le 14. Dopo piogge forti qualche percorso chiude, perché l'acqua sale nelle grotte.",
    "art": "vngrotta",
    "photo": "trang-an",
    "chapter": "trang-an",
@@ -333,9 +334,12 @@
     "https://www.vietnamtourism.com/en/trang-an-boat-tours-the-complete-guide-to-ninh-binh-s-karst-waterways",
     "https://wander-lush.org/ninh-binh-from-hanoi-ninh-binh-itinerary/",
     "https://www.routard.com/fr/guide/asie/vietnam/hanoi-et-le-nord/ninh-binh/hoa-lu",
-    "https://www.roughguides.com/vietnam/the-northern-coast/tam-coc/"
+    "https://www.roughguides.com/vietnam/the-northern-coast/tam-coc/",
+    "https://baovanhoa.vn/du-lich/gia-ve-tham-quan-ninh-binh-dieu-chinh-cao-nhat-toi-300000-dong-215804.html",
+    "https://junglebosstours.com/explorer/tourism-blog/trang-an-boat-tour",
+    "https://cafef.vn/tu-hom-nay-trang-an-tam-dung-tuyen-tham-quan-nay-du-khach-chu-y-188260731122241394.chn"
    ],
-   "checked_at": "2026-12-29"
+   "checked_at": "2026-12-31"
   },
   {
    "id": "vn-tam-coc",
@@ -421,7 +425,7 @@
     "16:00"
    ],
    "cost_note": "Le pagine lette non sono d'accordo: da 20.000 a 100.000 dong. Qui è contato il prezzo più alto.",
-   "warning": "Nei templi si entra con spalle e ginocchia coperte.",
+   "warning": "Nei templi si entra con spalle e ginocchia coperte. Chi ci va in taxi, senza l'auto di tutto il giorno, si mette d'accordo subito anche per il ritorno.",
    "art": "vnhoalu",
    "photo": "hoa-lu",
    "chapter": "hoa-lu",
@@ -516,10 +520,10 @@
    "alternative": "Chi non vuole salire resta tra gli stagni in basso, o gira in bicicletta tra i campi di Tam Coc.",
    "open": [
     "06:30",
-    "16:00"
+    "15:15"
    ],
-   "cost_note": "Le pagine lette non sono d'accordo: 100, 150 o 200.000 dong. Qui è contato il prezzo più alto, quello dell'ente del turismo.",
-   "warning": "Gradini alti, senza ombra e senza luci. Con il sole forte o la pietra bagnata si rinuncia.",
+   "cost_note": "150.000 dong dal 1° aprile 2026 secondo chi lo gestisce, 200.000 secondo l'ente del turismo: contato il prezzo più alto.",
+   "warning": "Gradini alti, senza ombra e senza luci: si comincia a scendere almeno mezz'ora prima del tramonto, che a novembre e dicembre è verso le 17:15. Con il sole forte o la pietra bagnata si rinuncia.",
    "walk": {
     "km": null,
     "up_m": null,
@@ -533,9 +537,10 @@
     "https://www.vietnamtourism.com/en/hang-mua-viewpoint-mua-caves-ninh-binh-history-the-climb",
     "https://vietnam.travel/things-to-do/10-must-do-activities-ninh-binh/",
     "https://wander-lush.org/ninh-binh-from-hanoi-ninh-binh-itinerary/",
-    "https://www.routard.com/fr/guide/asie/vietnam/hanoi-et-le-nord/ninh-binh/grottes-de-tam-coc-baie-d-along-terrestre"
+    "https://www.routard.com/fr/guide/asie/vietnam/hanoi-et-le-nord/ninh-binh/grottes-de-tam-coc-baie-d-along-terrestre",
+    "https://baovanhoa.vn/du-lich/gia-ve-tham-quan-ninh-binh-dieu-chinh-cao-nhat-toi-300000-dong-215804.html"
    ],
-   "checked_at": "2026-12-29"
+   "checked_at": "2026-12-31"
   },
   {
    "id": "vn-van-long",
@@ -566,7 +571,7 @@
    "text": "Un'acqua bassa e trasparente ai piedi delle rocce, dove si va in barca piatta, piano. Qui vive il langur di Delacour, una scimmia nera con i fianchi bianchi che si trova solo nel nord del Vietnam. Ci sono spatole, aironi e pochissimo rumore. Con un binocolo è un'altra cosa.",
    "open": [
     "07:00",
-    "15:00"
+    "14:30"
    ],
    "cost_note": "Circa 100.000 dong per tutta la barca, qui divisi per due: lo dice una sola guida, da verificare sul posto.",
    "warning": "Gli animali sono liberi: vederli non è sicuro, e la mattina presto è il momento migliore. Non si chiede a chi rema di avvicinarsi.",
@@ -611,7 +616,7 @@
    "text": "Una giornata in barca tra centinaia di isole di roccia, verdi in cima e ripide sui lati. È la baia accanto a Ha Long, con le stesse forme e meno navi. Si passa davanti ai villaggi galleggianti e agli allevamenti di ostriche, e ci si ferma in qualche spiaggetta. Chi vuole sale in kayak.",
    "book_ahead": true,
    "cost_note": "Da 400.000 a 1.000.000 di dong per la giornata, secondo la barca e il gruppo: contato il prezzo più alto.",
-   "warning": "Solo di giorno: il governo britannico chiede prudenza per le notti in barca. Con l'allerta vento non si esce. Si guarda che ci siano i giubbotti. L'acqua d'inverno è a 18-20 gradi, e in mare c'è plastica.",
+   "warning": "Solo di giorno: il governo britannico chiede prudenza per le notti in barca. Con onde alte o brutto tempo il porto non dà il permesso di uscire, anche all'ultimo momento: quando si prenota si chiede se rimborsano. Si guarda che ci siano i giubbotti. L'acqua d'inverno è a 18-20 gradi, e in mare c'è plastica.",
    "art": "vnbaia",
    "photo": "lan-ha",
    "chapter": "lan-ha",
@@ -621,9 +626,11 @@
     "https://www.vietnamtourism.com/en/cat-ba-island-things-to-do-the-complete-2026-travel-guide",
     "https://www.vietnamtourism.com/en/lan-ha-bay-cruise-from-cat-ba",
     "https://www.roughguides.com/vietnam/the-northern-coast/",
-    "https://wander-lush.org/halong-bay-alternative/"
+    "https://wander-lush.org/halong-bay-alternative/",
+    "https://baovanhoa.vn/doi-song/hai-phong-cam-tau-khach-xuat-ben-khi-thoi-tiet-xau-259227.html",
+    "https://dtinews.dantri.com.vn/lifestyle/halong-lan-ha-and-trang-an-suspend-tourism-services-amid-storm-20260824095236235.htm"
    ],
-   "checked_at": "2026-12-29"
+   "checked_at": "2026-12-31"
   },
   {
    "id": "vn-forte",
@@ -707,7 +714,7 @@
     "https://www.roughguides.com/vietnam/the-northern-coast/"
    ],
    "checked_at": "2026-12-29",
-   "warning": "Sul lungomare c'è un grande cantiere: nei giorni di lavoro si sente e si vede, e qualche marciapiede è chiuso."
+   "warning": "Sul lungomare c'è un grande cantiere: nei giorni di lavoro si sente e si vede, e qualche marciapiede è chiuso. Il sentiero sopra il mare si fa con la luce: d'inverno si torna in paese entro le 17."
   },
   {
    "id": "vn-parco-cat-ba",
@@ -1233,7 +1240,7 @@
     "16:00"
    ],
    "cost_note": "40.000 dong. Il taxi dal paese costa 100-200.000 dong e non è contato.",
-   "warning": "Dentro è umido e c'è poca luce: scarpe chiuse.",
+   "warning": "Dentro è umido e c'è poca luce: scarpe chiuse. Si chiede al taxi di aspettare, o ci si accorda per il ritorno.",
    "art": "vnospedale",
    "photo": "ospedale",
    "chapter": "ospedale",

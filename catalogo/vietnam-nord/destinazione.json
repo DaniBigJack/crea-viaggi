@@ -373,14 +373,15 @@
    "to": "2027-02-10",
    "avoid": true,
    "before": "Da domani comincia il Tet: si prelevano i contanti e si fa la spesa oggi, e si confermano autisti e biglietti.",
-   "text": "Il Capodanno vietnamita è il 6 febbraio 2027. Le ferie ufficiali vanno dal 4 al 10. Per tre giorni chiude quasi tutto: ristoranti di famiglia, mercati, musei, banche. Poi si riapre piano. Treni e minivan finiscono settimane prima e i prezzi salgono. È bello da vedere, ma difficile per viaggiare: meglio un'altra settimana.",
+   "text": "Il Capodanno vietnamita è il 6 febbraio 2027. Le ferie ufficiali vanno dal 4 al 10. Per tre giorni chiude quasi tutto: ristoranti di famiglia, mercati, musei, banche. Poi si riapre piano. Treni e minivan finiscono settimane prima e i prezzi salgono. A Trang An invece vanno tutti: nel 2026, il quarto giorno, hanno smesso di far entrare gente. Meglio un'altra settimana.",
    "sources": [
     "https://www.vietnamtourism.com/en/tet-dates",
     "https://www.vietnamtourism.com/en/tet-in-vietnam-the-closure-trap-that-ruins-tourist-trips",
     "https://www.routard.com/fr/guide/a/traditions/asie/vietnam",
-    "https://www.roughguides.com/vietnam/when-to-go/"
+    "https://www.roughguides.com/vietnam/when-to-go/",
+    "https://znews.vn/tam-dung-nhan-khach-tham-quan-trang-an-ngay-mung-4-tet-post1629172.html"
    ],
-   "checked_at": "2026-12-29"
+   "checked_at": "2026-12-31"
   },
   {
    "name": "Tet, il Capodanno vietnamita",
@@ -388,14 +389,15 @@
    "to": "2028-01-30",
    "avoid": true,
    "before": "Da domani comincia il Tet: si prelevano i contanti e si fa la spesa oggi, e si confermano autisti e biglietti.",
-   "text": "Il Capodanno vietnamita è il 26 gennaio 2028. Le ferie ufficiali non sono ancora uscite. Per tre giorni chiude quasi tutto: ristoranti di famiglia, mercati, musei, banche. Poi si riapre piano. Treni e minivan finiscono settimane prima e i prezzi salgono. È bello da vedere, ma difficile per viaggiare: meglio un'altra settimana.",
+   "text": "Il Capodanno vietnamita è il 26 gennaio 2028. Le ferie ufficiali non sono ancora uscite. Per tre giorni chiude quasi tutto: ristoranti di famiglia, mercati, musei, banche. Poi si riapre piano. Treni e minivan finiscono settimane prima e i prezzi salgono. A Trang An invece vanno tutti: nel 2026, il quarto giorno, hanno smesso di far entrare gente. Meglio un'altra settimana.",
    "sources": [
     "https://www.vietnamtourism.com/en/tet-dates",
     "https://www.vietnamtourism.com/en/tet-in-vietnam-the-closure-trap-that-ruins-tourist-trips",
     "https://www.routard.com/fr/guide/a/traditions/asie/vietnam",
-    "https://www.roughguides.com/vietnam/when-to-go/"
+    "https://www.roughguides.com/vietnam/when-to-go/",
+    "https://znews.vn/tam-dung-nhan-khach-tham-quan-trang-an-ngay-mung-4-tet-post1629172.html"
    ],
-   "checked_at": "2026-12-29"
+   "checked_at": "2026-12-31"
   },
   {
    "name": "I giorni prima del Tet",
@@ -409,6 +411,17 @@
    "checked_at": "2026-12-29"
   },
   {
+   "name": "I giorni prima del Tet",
+   "from": "2028-01-17",
+   "to": "2028-01-23",
+   "text": "La settimana prima del Tet tutti tornano a casa: treni, pullman e autisti sono pieni e più cari. Le città sono piene di fiori e di mercati. I biglietti si comprano molto prima.",
+   "sources": [
+    "https://www.vietnamtourism.com/en/tet-dates",
+    "https://www.vietnamtourism.com/en/tet-in-vietnam-the-closure-trap-that-ruins-tourist-trips"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
    "name": "Festa dei re Hung",
    "from": "2027-04-16",
    "to": "2027-04-18",
@@ -418,6 +431,16 @@
     "https://www.vietnamtourism.com/en/calendar"
    ],
    "checked_at": "2026-12-29"
+  },
+  {
+   "name": "Festa dei re Hung",
+   "from": "2028-04-04",
+   "to": "2028-04-04",
+   "text": "Un giorno di festa per tutto il Paese: uffici e banche chiusi, e più gente del solito a Ninh Binh. Per le barche si va all'apertura.",
+   "sources": [
+    "https://www.vietnamtourism.com/en/calendar"
+   ],
+   "checked_at": "2026-12-31"
   },
   {
    "name": "Il ponte del 30 aprile e del 1° maggio",
@@ -440,6 +463,16 @@
     "https://www.vietnamtourism.com/en/calendar"
    ],
    "checked_at": "2026-12-29"
+  },
+  {
+   "name": "Giornata della cultura vietnamita",
+   "from": "11-24",
+   "to": "11-24",
+   "text": "È una festa nuova, dal 2026: tutti a casa dal lavoro per un giorno. Uffici e banche chiusi, e può esserci più gente nei musei di Hanoi e a Ninh Binh.",
+   "sources": [
+    "https://www.vietnamtourism.com/en/calendar"
+   ],
+   "checked_at": "2026-12-31"
   }
  ],
  "good_to_know": [
@@ -509,7 +542,7 @@
     11,
     12
    ],
-   "text": "Per i taxi in città si usa l'app Grab: il prezzo si vede prima di salire. Nei mercati si tratta, con un sorriso, e per l'auto con l'autista ci si accorda prima, per scritto."
+   "text": "Per i taxi in città si usa l'app Grab: il prezzo si vede prima di salire, e si controlla che la targa sia quella scritta nell'app. In aeroporto, nelle stazioni e intorno al lago non si segue chi si offre a voce. Nei mercati si tratta, con un sorriso, e per l'auto con l'autista ci si accorda prima, per scritto."
   },
   {
    "months": [
@@ -581,7 +614,43 @@
     2,
     3
    ],
-   "text": "D'inverno a Hanoi e a Ninh Binh il cielo è spesso grigio, con una pioggia sottile. Non fa freddo, ma nelle case il riscaldamento di solito non c'è."
+   "text": "D'inverno a Hanoi e a Ninh Binh il cielo è spesso grigio, con una pioggia sottile che può durare giorni. Di solito fa solo fresco, ma quando arriva l'aria dal nord la notte si scende a 8-10 gradi (gennaio 2026), e nelle case il riscaldamento di solito non c'è: si chiede una stufa quando si prenota."
+  },
+  {
+   "months": [
+    1,
+    2,
+    11,
+    12
+   ],
+   "text": "D'inverno a Hanoi lo smog può essere molto forte: il 1° dicembre 2026 era la seconda città più inquinata del mondo. La Farnesina consiglia prudenza e mascherine anti-smog, soprattutto a chi ha problemi di respiro. La mattina si guarda la qualità dell'aria su iqair.com; nei giorni peggiori si resta fuori meno."
+  },
+  {
+   "months": [
+    1,
+    2
+   ],
+   "text": "A gennaio e febbraio la nebbia può fermare per ore gli aerei a Hanoi, soprattutto la mattina presto e la sera tardi. Il giorno del volo si guarda se è in orario prima di partire per l'aeroporto, e non si lasciano coincidenze strette."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "blocks": [
+    "vn-lan-ha"
+   ],
+   "text": "Per la baia si sceglie una barca con licenza e un giubbotto per ognuno, e si ascoltano le istruzioni prima di partire. Quando arriva una tempesta si ferma tutto insieme, anche per più giorni: ad agosto 2026 è successo a Lan Ha, a Ha Long e a Trang An."
   },
   {
    "months": [
@@ -711,8 +780,8 @@
   ],
   [
    "felpa",
-   "Una felpa pesante",
-   "La sera d'inverno in casa fa fresco, e il riscaldamento di solito non c'è",
+   "Una felpa pesante e una giacca",
+   "Quando arriva l'aria fredda a Hanoi di notte si va a 8-10 gradi, e in casa il riscaldamento di solito non c'è",
    {
     "months": [
      11,
