@@ -67,6 +67,7 @@
       "board": { "name": "Aeropuerto Tenerife Sur", "ll": [28.0486, -16.5767] },
       "board_back": { "name": "Los Cristianos, fermata 8184", "ll": [28.0553, -16.7109] },
       "sources": [
+        "https://titsa.com/index.php/tus-guaguas/novedades/2532-horarios-de-navidad-2026-horarios-de-navidad-2026",
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-040",
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-711"
       ],
@@ -104,6 +105,7 @@
       "board": { "name": "Aeropuerto Tenerife Sur", "ll": [28.0486, -16.5767] },
       "board_back": { "name": "Intercambiador di La Laguna", "ll": [28.4804, -16.3169] },
       "sources": [
+        "https://titsa.com/index.php/tus-guaguas/novedades/2532-horarios-de-navidad-2026-horarios-de-navidad-2026",
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-010",
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-015",
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-711"
@@ -472,9 +474,10 @@
       "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore.",
       "operator": "TITSA",
       "text": "Con la tessera giornaliera. Due autobus. Con la 363 si va fino a Buenavista, il capolinea, in un'ora e mezza: parte da Puerto alle 8:20 nei giorni feriali e alle 8:10 il sabato e la domenica. Alle 10:30 parte la 355, che alle 11:00 è a Masca. La stazione di Puerto è a circa 700 metri dal centro vecchio.",
-      "warning": "Meglio non perdere la corsa delle 10:30 da Buenavista: la prossima parte alle 12:25. Il 25 dicembre, l'1 e il 6 gennaio gli autobus cominciano dopo le 8:10: si controlla che questa corsa ci sia. Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
+      "warning": "Meglio non perdere la corsa delle 10:30 da Buenavista: la prossima parte alle 12:25. Il 25 dicembre, l'1 e il 6 gennaio gli autobus cominciano dopo le 8:10: si controlla che la prima 363 parta in tempo. Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
       "board": { "name": "Stazione di Puerto de la Cruz", "ll": [28.4134, -16.5548] },
       "sources": [
+        "https://titsa.com/index.php/tus-guaguas/novedades/2532-horarios-de-navidad-2026-horarios-de-navidad-2026",
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-363",
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-355"
       ],
@@ -905,9 +908,10 @@
       "cost_note": "Compreso nella tessera TITSA da 10 € per 24 ore.",
       "operator": "TITSA",
       "text": "Con la tessera giornaliera. Due autobus. La 363 va a Buenavista, il capolinea, in un'ora e mezza: parte da Puerto alle 8:20 nei giorni feriali e alle 8:10 il sabato e la domenica. Alle 10:30 parte la 355 per Masca: si scende prima, a Las Portelas. L'ora di passaggio non è scritta: contiamo circa venti minuti.",
-      "warning": "Meglio non perdere la corsa delle 10:30 da Buenavista: la prossima è alle 12:25, tardi per camminare con calma nei mesi freddi. Il 25 dicembre, l'1 e il 6 gennaio gli autobus cominciano dopo le 8:10: si controlla che questa corsa ci sia. Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
+      "warning": "Meglio non perdere la corsa delle 10:30 da Buenavista: la prossima è alle 12:25, tardi per camminare con calma nei mesi freddi. Il 25 dicembre, l'1 e il 6 gennaio gli autobus cominciano dopo le 8:10: si controlla che la prima 363 parta in tempo. Orari di dicembre 2026: prima di partire si ricontrollano su titsa.com.",
       "board": { "name": "Stazione di Puerto de la Cruz", "ll": [28.4134, -16.5548] },
       "sources": [
+        "https://titsa.com/index.php/tus-guaguas/novedades/2532-horarios-de-navidad-2026-horarios-de-navidad-2026",
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-363",
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-355",
         "https://titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-366"
