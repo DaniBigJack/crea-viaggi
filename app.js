@@ -90,7 +90,8 @@ const stesso = e => !e || e === document.body ? null : e.isConnected ? e : [...(
 // Anche i riquadri che si aprono (il costo, il piano B…) restano aperti: se si richiudono, la pagina salta
 const riquadro = d => d.id || (d.dataset.pb || '') + d.querySelector('summary')?.textContent;   // il titolo può cambiare: chi ha un nome si riconosce da quello
 const resta = fai => {
-  const a = document.activeElement, sez = '#v-' + curView + ' details', aperti = new Set([...document.querySelectorAll(sez + '[open]')].map(riquadro)); fai();
+  const a = document.activeElement, sez = '#v-' + curView + ' details', aperti = new Set([...document.querySelectorAll(sez + '[open]')].map(riquadro)), chiusi = new Set([...document.querySelectorAll(sez + '.parte:not([open])')].map(riquadro)); fai();
+  document.querySelectorAll(sez + '.parte').forEach(d => { if (chiusi.has(riquadro(d))) d.open = false; });   // le parti di Info che si aprono da sole, chiuse da chi legge, restano chiuse
   if (aperti.size) document.querySelectorAll(sez).forEach(d => { if (aperti.has(riquadro(d))) d.open = true; });
   // Un attimo dopo, quando esperimenti.js ha rimesso il libro: misurando la pagina prima, Chrome la farebbe scorrere di quel pezzo
   queueMicrotask(() => { if (a !== document.activeElement) stesso(a)?.focus({ preventScroll: true }); });
@@ -104,7 +105,7 @@ document.addEventListener('click', e => {
   toccato = e.target.closest('button,a');
   // La sezione in cui si è già, toccata di nuovo in basso, torna in cima
   if (toccato?.matches('nav.tabs [aria-current]')) { scrollTo({ top: 0, behavior: morbido() }); vaiA($(`#v-${curView} h2`)); }
-  if (RENDER[toccato?.hash?.slice(1)]) history.replaceState({ ...history.state, y: scrollY, n: toccato.dataset.act ? partenze.push(toccato.cloneNode()) - 1 : null }, '');
+  if (RENDER[toccato?.hash?.slice(1)]) history.replaceState({ ...history.state, y: scrollY, n: toccato.dataset.act ? partenze.push(toccato.cloneNode()) - 1 : null, l: toccato.closest('.luogo')?.dataset.k }, '');
 }, true);
 // Sotto un foglio aperto non si arriva: né con Tab né ascoltando
 const sotto = () => { const F = [...layer.children]; document.querySelectorAll('.salta,header,main,nav.tabs').forEach(e => { e.inert = F.length > 0; }); F.forEach((f, i) => { f.inert = i < F.length - 1; }); };
@@ -115,7 +116,7 @@ function sheet(title, html, { mount, lock, fine } = {}) {
   layer.appendChild(w); sotto();
   // Su Android il tasto indietro chiude il foglio aperto, invece di portare via dalla pagina. Dove CloseWatcher manca (iPhone) tutto come prima
   const guardia = !lock && window.CloseWatcher ? new CloseWatcher() : null;
-  const close = () => { guardia?.destroy(); w.remove(); sotto(); stesso(da)?.focus({ preventScroll: true }); fine?.(); };
+  const close = () => { guardia?.destroy(); if (w.dataset.k) layer.dataset.luogo = w.dataset.k; w.remove(); sotto(); stesso(da)?.focus({ preventScroll: true }); fine?.(); };
   if (guardia) guardia.onclose = close;
   if (!lock) { w.querySelector('.bd').onclick = close; w.querySelector('[data-x]').onclick = close; w._close = close; }
   mount && mount(w.querySelector('.bdy'), close);
@@ -485,10 +486,10 @@ const spesaHTML = x => {
 };
 function speseHTML() {
   if (!siDivide()) return '';
-  const P = persone(), L = Spese.vive(spese()).sort((a, b) => b.d < a.d ? -1 : b.d > a.d ? 1 : b.id < a.id ? -1 : 1), testa = '<h2 data-s="Spese">Spese in comune</h2>';
-  if (P.length < 2) return `${testa}<div class="box spese"><p>Chi paga la cena, chi la benzina: scrivetelo qui, e l'app dice chi deve dare quanto a chi.</p><button class="btn sec" type="button" data-act="spese-chi">Comincia</button></div>`;
+  const P = persone(), L = Spese.vive(spese()).sort((a, b) => b.d < a.d ? -1 : b.d > a.d ? 1 : b.id < a.id ? -1 : 1);
+  if (P.length < 2) return `<div class="box spese"><p>Chi paga la cena, chi la benzina: scrivetelo qui, e l'app dice chi deve dare quanto a chi.</p><button class="btn sec" type="button" data-act="spese-chi">Comincia</button></div>`;
   const { tot, di } = Spese.conti(L), R = Spese.pareggia(di), n = daMandare().length, mia = di[io()]?.parte;
-  return `${testa}<div class="box spese">${R.length ? `<ul class="dare">${R.map(r => `<li><span>${frase(Spese.daDare(r, nomeDi, io()))}</span><button class="lnk" type="button" data-act="spesa-pari" data-k="${r.join(' ')}" aria-label="Segna come pagato: ${esc(Spese.daDare(r, nomeDi, io()))}">Segna come pagato</button></li>`).join('')}</ul>` : `<p><b>${L.length ? 'Siete pari' : 'Ancora nessuna spesa'}</b></p>`}
+  return `<div class="box spese">${R.length ? `<ul class="dare">${R.map(r => `<li><span>${frase(Spese.daDare(r, nomeDi, io()))}</span><button class="lnk" type="button" data-act="spesa-pari" data-k="${r.join(' ')}" aria-label="Segna come pagato: ${esc(Spese.daDare(r, nomeDi, io()))}">Segna come pagato</button></li>`).join('')}</ul>` : `<p><b>${L.length ? 'Siete pari' : 'Ancora nessuna spesa'}</b></p>`}
   ${tot ? `<p class="small mute">${frase(`Avete speso ${Spese.soldi(tot)} in tutto.${mia ? ` La tua parte è ${Spese.soldi(mia)}.` : ''}`)}</p>` : ''}
   <div class="row"><button class="btn" type="button" data-act="spesa">Aggiungi una spesa</button><button class="btn sec" type="button" data-act="spese-manda">Manda agli altri</button></div>
   <p class="small mute">${n ? `<b>${n === 1 ? 'Una novità' : n + ' novità'} da mandare.</b> ` : ''}Ognuno scrive le sue sul suo telefono. Chi apre il messaggio le aggiunge alle proprie, e i conti diventano uguali.</p></div>
@@ -496,7 +497,7 @@ function speseHTML() {
   ${tot ? `<details class="road" id="spese-chi"><summary><span><b>Quanto ha pagato ognuno</b><small>E quanto era la sua parte</small></span></summary><div class="rbody"><ul class="spesa">${P.map(p => `<li><div><b>${esc(p.id === io() ? 'Tu' : p.n)}</b><small>La ${p.id === io() ? 'tua' : 'sua'} parte: ${Spese.soldi(di[p.id]?.parte || 0)}</small></div><span><b>${Spese.soldi(di[p.id]?.pagato || 0)}</b></span></li>`).join('')}</ul></div></details>` : ''}
   <button class="lnk scrivi" type="button" data-act="spese-chi">Cambia le persone: ${esc(Spese.insieme(P.map(p => p.id === io() ? 'tu' : p.n)))}</button>`;
 }
-const speseVai = () => setTimeout(() => { const h = $('#v-info [data-s="Spese"]'); if (!h) return; h.scrollIntoView({ behavior: morbido(), block: 'start' }); vaiA(h); }, 60);
+const speseVai = () => setTimeout(() => $('#v-info [data-s="Spese"]') && infoVai('Spese'), 60);
 const chiSei = (P, id) => `<label for="${id}">Tu chi sei?</label><select id="${id}" name="io"><option value="">Scegli il tuo nome</option>${P.map(p => `<option value="${esc(p.id)}">${esc(p.n)}</option>`).join('')}</select>`;
 // Un altro nome è un'altra persona (Spese.chiave): le sue spese la seguono, e gli altri telefoni la cambiano quando i conti arrivano. nomi: [[persona, nome nuovo]…], tutti insieme: due nomi si possono anche scambiare
 function rinomina(nomi) {
@@ -1247,30 +1248,57 @@ async function calendarExport() {
 let scTarget = null;
 const shareSVG = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const heartSVG = f => `<svg viewBox="0 0 24 24" width="14" height="14" fill="${f ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.6-9.5-9.3C1.1 8.3 3.3 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.7 0 5.9 3.8 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg>`;
-// I giorni in cima ai luoghi: un tocco porta al primo di quel giorno
-const giorniScopri = () => { const G = [...new Set(SC.map(s => s.day))]; return G.length < 3 ? '' : `<div class="chips fissi" role="group" aria-label="Vai ai luoghi di un giorno">${G.map(g => `<button type="button" data-act="sc-giorno" data-i="${g}">G${g + 1}<span class="sr">, giorno ${g + 1}: ${esc(DAYS[g].t)}</span></button>`).join('')}</div>`; };
+// I giorni che hanno un luogo, nell'ordine della pagina. In viaggio si comincia da oggi, e quelli passati vanno in fondo
+const giorniAlbum = () => { const G = [...new Set(SC.map(s => s.day))].sort((a, b) => a - b), o = phase() === 'during' ? dayIdx(today()) : -1; return { poi: G.filter(g => g >= o), passati: G.filter(g => g < o) }; };
+const giorniScopri = G => G.length < 3 ? '' : `<div class="chips fissi" role="group" aria-label="Vai ai luoghi di un giorno">${G.map(g => `<button type="button" data-act="sc-giorno" data-i="${g}">G${g + 1}<span class="sr">, giorno ${g + 1}: ${esc(DAYS[g].t)}</span></button>`).join('')}</div>`;
 // I pulsanti che restano in alto mentre si scorre (i giorni in Scopri, le parti di Info): si accende quello del pezzo che si sta leggendo, e la fila scorre fino a lì.
 // pezzi: gli elementi nell'ordine della pagina; suo: da un pezzo al suo pulsante. Vale l'ultimo pezzo già salito sopra una riga a due quinti dello schermo: l'osservatore guarda da lì in su, senza fine
 const osservatori = {};
+// Il pulsante appena toccato resta acceso finché non si scorre: l'ultimo pezzo della pagina può essere troppo basso per arrivare fin lassù
+let scelto = null; ['wheel', 'touchmove', 'keydown'].forEach(t => addEventListener(t, () => { scelto = null; }, { passive: true }));
+const accendi = b => { const fila = b.parentNode; fila.querySelector('[aria-current]')?.removeAttribute('aria-current'); b.setAttribute('aria-current', 'true'); fila.scrollLeft = b.offsetLeft - (fila.clientWidth - b.offsetWidth) / 2; };
 function segui(sez, pezzi, suo) {
   osservatori[sez]?.disconnect(); const fila = $(`#v-${sez} .fissi`); if (!fila) return;
-  const L = [...pezzi], passati = new Set(); let ora = null;
+  const L = [...pezzi], passati = new Set();
   osservatori[sez] = new IntersectionObserver(X => {
     X.forEach(x => passati[x.isIntersecting ? 'add' : 'delete'](x.target));
-    const alto = e => e.getBoundingClientRect().top, u = L.findLast(e => passati.has(e)), p = u && L.find(e => passati.has(e) && Math.abs(alto(e) - alto(u)) < 4), b = p ? suo(p) : null; if (b === ora) return;   // due luoghi sulla stessa riga (computer): il primo
-    ora?.removeAttribute('aria-current'); ora = b; if (!b) return;
-    b.setAttribute('aria-current', 'true'); fila.scrollLeft = b.offsetLeft - (fila.clientWidth - b.offsetWidth) / 2;
+    const alto = e => e.getBoundingClientRect().top, u = L.findLast(e => passati.has(e)), p = u && L.find(e => passati.has(e) && Math.abs(alto(e) - alto(u)) < 4), b = scelto && fila.contains(scelto) ? scelto : p ? suo(p) : null;   // due giorni sulla stessa riga (computer): il primo
+    if (!b) fila.querySelector('[aria-current]')?.removeAttribute('aria-current'); else if (!b.hasAttribute('aria-current')) accendi(b);
   }, { rootMargin: '99999px 0px -60% 0px' });
   L.forEach(e => osservatori[sez].observe(e));
 }
+// Scopri è un album: le foto grandi, una pagina per giorno, e del luogo solo il nome. Il resto si apre toccando la foto (luogoSheet)
+const quandoAlbum = g => { const n = phase() === 'during' ? g - dayIdx(today()) : NaN; return n === 0 ? 'Oggi' : n === 1 ? 'Domani' : `Giorno ${g + 1}`; };
+const fotoAlbum = s => { const mia = !!Store.get('attese', s.k); return `<article class="sc${mia ? ' mia' : ''}" id="sc-${s.k}"><div class="scimg"><img src="${imgURL(s.k)}" alt="" loading="lazy" width="${s.w}" height="${s.h}"></div><h4><button type="button" data-act="luogo" data-k="${s.k}">${esc(s.n)}</button></h4>${mia ? `<span class="cuoricino">${heartSVG(true)}<span class="sr">Non vedo l'ora</span></span>` : ''}</article>`; };
+const paginaAlbum = g => { const L = SC.filter(s => s.day === g), q = quandoAlbum(g); return `<section class="pagina n${Math.min(L.length, 5)}" data-g="${g}"><h3>${q} <small>${q.startsWith('Giorno') ? '' : `giorno ${g + 1}, `}${fmtD(DAYS[g].d)}</small></h3><div class="foto">${L.map(fotoAlbum).join('')}</div></section>`; };
 function renderScopri() {
-  const el = $('#v-scopri');
-  el.innerHTML = `<div class="schead"><span class="hand">scopri</span><h2>Dove andiamo</h2><p class="mute">${SC.length} luoghi in ${DAYS.length} giorni. Tocca "Non vedo l'ora" su quelli che ti piacciono di più.</p></div>${domandaHTML()}${giorniScopri()}
-  ${SC.map(s => { const mine = !!Store.get('attese', s.k), d = DAYS[s.day], j = d.stops.findIndex(x => x.foto === s.k); return `<article class="sc" id="sc-${s.k}"><div class="scimg"><img src="${imgURL(s.k)}" alt="${esc(s.n)}" loading="lazy" width="${s.w}" height="${s.h}"><div class="sctx"><small>Giorno ${s.day + 1} · ${fmtD(d.d)}</small><h3>${esc(s.n)}</h3><span class="hand">${esc(s.hook)}</span></div></div>
-  <div class="scb">${livTag(s)}<p>${esc(s.txt)}</p>${consiglio(d.stops[j]?.tip)}<div class="row"><button class="shr" type="button" data-act="story" data-k="${s.k}" aria-label="Condividi ${esc(s.n)} come storia">${shareSVG} Condividi</button><button class="wish" type="button" data-act="wish" data-k="${s.k}" aria-pressed="${mine}">${heartSVG(mine)} Non vedo l'ora</button><a class="btn ghost" href="#programma" data-act="open-day" data-i="${s.day}"${j < 0 ? '' : ` data-j="${j}"`}>Il giorno ${s.day + 1} →</a></div><p class="credit">${credit(s)}</p>${fonteHTML(d.stops[j]?.fonte, `data-i="${s.day}" data-j="${j}"`)}</div></article>`; }).join('')}
-  <p class="small mute">Autore e licenza sono indicati sotto ogni foto.</p>`;
-  segui('scopri', el.querySelectorAll('.sc'), e => el.querySelector(`.fissi [data-i="${SC.find(s => 'sc-' + s.k === e.id).day}"]`));
-  if (scTarget) { const t = $('#sc-' + scTarget); scTarget = null; t && setTimeout(() => { t.scrollIntoView({ block: 'start' }); vaiA(t.querySelector('h3')); }, 40); }
+  const el = $('#v-scopri'), { poi, passati } = giorniAlbum(), dopo = poi.length ? passati : [], G = poi.length ? poi : passati;
+  el.innerHTML = `<div class="schead"><div><h2>${phase() === 'post' ? 'I luoghi del viaggio' : 'Dove andiamo'}</h2><p class="mute">${SC.length} luoghi in ${DAYS.length} giorni. Tocca una foto per saperne di più.</p></div><button class="btn sec cerca" type="button" data-act="domanda" aria-label="Chiedi al viaggio"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>Chiedi</button></div>${giorniScopri([...poi, ...passati])}
+  <div class="album">${G.slice(0, 2).map(paginaAlbum).join('')}<div data-libro></div>${G.slice(2).map(paginaAlbum).join('')}${dopo.length ? `<h2 class="passati">I giorni passati</h2>${dopo.map(paginaAlbum).join('')}` : ''}</div>
+  <details class="road" id="crediti"><summary><span><b>Chi ha fatto le foto</b><small>Autori e licenze di tutte le ${SC.length} foto</small></span></summary><div class="rbody"><ul class="autori">${SC.map(s => `<li><b>${esc(s.n)}</b> ${credit(s)}</li>`).join('')}</ul></div></details>`;
+  segui('scopri', el.querySelectorAll('.pagina'), e => el.querySelector(`.fissi [data-i="${e.dataset.g}"]`));
+  if (scTarget) { const k = scTarget, t = $('#sc-' + k); scTarget = null; t && setTimeout(() => { if (curView !== 'scopri') return; t.scrollIntoView({ block: 'center' }); vaiA(t.querySelector('button')); luogoSheet(k); }, 40); }
+}
+// Un luogo: la foto intera, che cos'è, a che cosa stare attenti. Da qui si sfoglia al precedente e al successivo, nell'ordine del viaggio
+function luogoSheet(k) {
+  const L = [...SC].sort((a, b) => a.day - b.day), s = L.find(x => x.k === k); if (!s) return;
+  const pagina = s => {
+    const d = DAYS[s.day], j = d.stops.findIndex(x => x.foto === s.k), x = d.stops[j] || {}, n = L.indexOf(s), mia = !!Store.get('attese', s.k), vai = (y, verso) => y ? `<button type="button" class="${verso}" data-luogo="${y.k}"><small>${verso === 'prima' ? 'Prima' : 'Dopo'}</small><b>${esc(y.n)}</b></button>` : '<span></span>';
+    return `<img class="lfoto" src="${imgURL(s.k)}" alt="${esc(s.n)}" width="${s.w}" height="${s.h}"><p class="credit">${credit(s)}</p>
+    <p class="lquando"><span><b>Giorno ${s.day + 1}</b>, ${fmtD(d.d)}</span> <span class="tag fonti">${esc(s.hook)}</span>${livTag(s)}</p><p>${esc(s.txt)}</p>${x.avv ? `<p class="avv"><b>Attenzione:</b> ${esc(x.avv)}</p>` : ''}${consiglio(x.tip)}
+    <div class="row"><button class="wish" type="button" data-act="wish" data-k="${s.k}" aria-pressed="${mia}">${heartSVG(mia)} Non vedo l'ora</button><button class="shr" type="button" data-act="story" data-k="${s.k}" aria-label="Condividi ${esc(s.n)} come storia">${shareSVG} Condividi</button>${window.Saga?.(s.k) || ''}<a class="btn ghost" href="#programma" data-act="open-day" data-i="${s.day}"${j < 0 ? '' : ` data-j="${j}"`}>Il giorno ${s.day + 1} →</a></div>${fonteHTML(x.fonte, `data-i="${s.day}" data-j="${j}"`)}
+    <nav class="sfoglia" aria-label="Altri luoghi">${vai(L[n - 1], 'prima')}${vai(L[n + 1], 'dopo')}</nav>`;
+  };
+  sheet(s.n, pagina(s), { mount: (b, chiudi) => {
+    const w = b.closest('.sheet'), pn = b.closest('.pn'), h = pn.querySelector('.hd h3'); w.classList.add('luogo'); w.dataset.k = s.k;
+    b.addEventListener('click', e => {
+      const v = e.target.closest('[data-luogo]'); if (e.target.closest('[data-act="open-day"],[data-esp-saga]')) return chiudi(); if (!v) return;   // chi va al giorno o apre il libro lascia il foglio
+      const y = L.find(x => x.k === v.dataset.luogo); w.dataset.k = y.k; h.textContent = y.n; pn.setAttribute('aria-label', y.n); b.innerHTML = pagina(y); pn.scrollTop = 0; vaiA(h);
+    });
+  }, fine: () => {   // chiuso il foglio si è sulla foto dell'ultimo luogo guardato, non del primo
+    const k = layer.dataset.luogo; delete layer.dataset.luogo; const t = curView === 'scopri' && k && $(`#sc-${k} button`); if (!t || k === s.k) return;
+    t.closest('.sc').scrollIntoView({ block: 'center' }); vaiA(t);
+  } });
 }
 
 // ——— GIOCHI: tutto su questo telefono, senza classifiche ———
@@ -1380,9 +1408,9 @@ function daRicontrollare() {
 const lettiQuando = L => { const Q = new Set(L.map(x => x[3].ric.fonte?.quando).filter(Boolean)); return Q.size === 1 ? [...Q][0] : ''; };
 const notaRicontrolla = L => { const q = lettiQuando(L); return q ? `Orari e prezzi li abbiamo letti ${q} e possono essere cambiati. Sotto ogni riga c'è il sito dove guardare.` : 'Orari e prezzi possono essere cambiati da quando li abbiamo letti. Sotto ogni riga ci sono la data e il sito dove guardare.'; };
 const daAnticipo = d => Componi.con('dal', d).replace(/^./, c => c.toUpperCase()) + ', due settimane prima';
-function ricontrollaHTML(H) {
-  const { ora, dopo, dal } = daRicontrollare(), ph = phase(); if (!ora.length && !dopo.length) return '';
-  return `${H('Ricontrollare')}${ph === 'pre' ? 'Da ricontrollare prima di partire' : 'Da ricontrollare, da oggi in poi'}</h2>${dopo.length ? '' : `<p class="small mute">${esc(notaRicontrolla(ora))}</p>`}${ora.length ? listaTodo('todo', ora) : ''}${dopo.length
+function ricontrollaHTML() {
+  const { ora, dopo, dal } = daRicontrollare(); if (!ora.length && !dopo.length) return '';
+  return `${dopo.length ? '' : `<p class="small mute">${esc(notaRicontrolla(ora))}</p>`}${ora.length ? listaTodo('todo', ora) : ''}${dopo.length
     ? `<details class="road" id="piu-avanti"><summary><span><b>${esc(daAnticipo(dal))}</b><small>${dopo.length === 1 ? 'Una cosa' : dopo.length + ' cose'} da riguardare: prima possono cambiare ancora</small></span></summary><div class="rbody"><p class="small mute">${esc(notaRicontrolla(dopo))}</p>${listaTodo('todo', dopo)}</div></details>` : ''}`;
 }
 // Per il PDF, che si stampa: tutto aperto, con scritto da quando guardare
@@ -1488,35 +1516,51 @@ const salvaLinkHTML = () => chiave() && !ls('link-mio') ? `<div class="box creat
 // A che punto è l'elenco: le stesse cose che conta il riquadro in cima al programma (contoHTML). Si aggiorna a ogni spunta
 const quanteFatte = () => { const n = daFare().length, f = n - mancaTodo().length; return `<p class="small">${f === n ? '<b>Tutto fatto.</b>' : `<b>${f} su ${n}</b> ${f === 1 ? 'fatta' : 'fatte'}`}</p><div class="prog" aria-hidden="true"><i style="width:${Math.round(f / n * 100)}%"></i></div>`; };
 const fatteHTML = () => phase() === 'pre' && daFare().length ? `<div class="fatte">${quanteFatte()}</div>` : '';
+// Gli avvisi di sicurezza non si chiudono mai, e il catalogo non dice quali righe di "Buono a sapersi" lo sono. Così si chiudono solo quelle che di sicuro non lo sono: prese, telefono, mance. Nel dubbio una riga resta aperta
+const TRANQUILLA = /^(Le prese (elettriche )?sono|La mancia|Le mance|Con un operatore italiano|Le offerte per il telefono|Chi porta un drone con la fotocamera si registra|L'acqua del rubinetto (di città e paesi |in Polonia )?si beve\b(?! quasi)|L'orologio è)|\bsi entra gratis\.$/;
+// Le notti da prenotare possono essere dieci: insieme in un riquadro, che dice quante sono fatte
+const dormireQuante = (f, n) => f === n ? 'Tutti prenotati' : `${f} su ${n} ${f === 1 ? 'prenotato' : 'prenotati'}`;
+function prenotaHTML(L, g = 0) {
+  const s = ls('todo') || {}, N = L.filter(x => /^notte-/.test(x[0])), i = L.indexOf(N[0]); if (N.length < 4) return listaTodo('todo', L);
+  const prima = L.slice(0, i), dopo = L.slice(i).filter(x => !N.includes(x));
+  return `${prima.length ? listaTodo('todo', prima) : ''}<details class="road dormire" id="dormire-${g}"><summary><span><b>Dove dormire: ${N.length} posti</b><small>${dormireQuante(N.filter(x => s[x[0]]).length, N.length)}</small></span></summary><div class="rbody">${listaTodo('todo', N)}</div></details>${dopo.length ? listaTodo('todo', dopo) : ''}`;
+}
+// Info segue il momento: prima di partire è aperto quello che c'è da fare, in viaggio quello che serve lì. Il resto è una riga che si apre, e i pulsanti in cima portano a ogni parte
 function renderInfo() {
-  const H = v => `<h2 data-s="${v}">`;   // v: il nome breve, per l'indice in cima
-  const el = $('#v-info'), tm = temaGet(), inP = T.paese ? ' in ' + esc(T.paese) : '';
-  const gruppi = gruppiTodo(), lingua = LINGUE[T.lingua] ? ` lang="${LINGUE[T.lingua]}"` : '';
-  let liste = gruppi.length > 1 ? `${H('Prenotare')}Che cosa prenotare e quando</h2>${fatteHTML()}${gruppi.map(g => `<h3 class="gruppo">${g.t}</h3>${g.nota ? `<p class="small mute">${g.nota}</p>` : ''}${listaTodo('todo', g.L)}`).join('')}` : `${H('Prenotare')}Prima di partire</h2>${fatteHTML()}${listaTodo('todo', gruppi[0]?.L || [])}`;
-  if (promemoria().length) liste += `<button class="btn sec promemoria" type="button" data-act="ics">Promemoria nel calendario</button>`;
-  if (gruppi.length > 1) liste += ` <button class="btn sec promemoria" type="button" data-act="todo-manda">Manda l'elenco agli altri</button>`;
-  if (alloggi().soste.some(siManda)) liste += ` <button class="btn sec promemoria" type="button" data-act="alloggio-manda">Manda gli alloggi agli altri</button>`;
-  liste += ricontrollaHTML(H);
-  if (T.ingresso) liste += `${H('Documenti')}Entrare${inP}</h2><ul class="tips">${T.ingresso.map(([a, b]) => `<li><b>${esc(a)}.</b> ${esc(b)}</li>`).join('')}</ul>${fonteHTML(T.ingressoFonte)}`;
-  else if (T.ingresso === null) liste += `${H('Documenti')}Entrare${inP}</h2><p class="nota">Non abbiamo ancora controllato documenti, visto e regole sanitarie. Guarda la scheda del Paese su <a href="https://www.viaggiaresicuri.it" target="_blank" rel="noopener">viaggiaresicuri.it</a>, il sito del Ministero degli Esteri.</p>`;
-  const sapere = (T.sapere || []).length ? `${H('Da sapere')}Buono a sapersi</h2><ul class="tips">${T.sapere.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
-  const valigia = `${H('Valigia')}Valigia</h2>${phase() === 'pre' ? '<p class="small" id="meteo-valigia"></p>' : ''}${T.tempo ? `<p class="small mute">${esc(T.tempo)}</p>` : ''}${listaTodo('bag', T.valigia)}`;
-  let numeri = `${H('Emergenze')}Emergenze${inP}</h2><div class="grid2">${T.emergenze.map(([n, w]) => `<div class="box"><a class="sos${n.length > 6 ? ' lungo' : ''}" href="${telHref(n)}">${esc(n)}</a><b>${esc(w)}</b></div>`).join('')}</div>${ambHTML()}`;
-  if (T.guida.length) numeri += `${H('Guidare')}Guidare${inP}</h2><ul class="tips">${T.guida.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
-  if (!EURO) numeri += `${H('Cambio')}Cambio</h2><div class="box conv"><div><label for="nok">${esc((T.valuta.nome || VAL).replace(/^./, c => c.toUpperCase()))} (${VAL})</label><input id="nok" type="number" inputmode="decimal" value="1000"></div><div><label for="eur">Euro (€)</label><input id="eur" type="number" inputmode="decimal"></div><p class="small mute" style="grid-column:1/-1;margin:0">Cambio indicativo: 1 € = ${String(T.valuta.cambio).replace('.', ',')} ${esc(T.valuta.simbolo)}</p></div>`;
-  if (T.frasi.length) numeri += `${H('Frasi')}Due parole${T.lingua ? ' di ' + esc(T.lingua) : ''}</h2><ul class="phr">${T.frasi.map(([a, b, c]) => `<li><b${lingua}>${esc(a)}</b><span>${esc(b)}${c ? `<br><small class="mute">si dice: ${esc(c)}</small>` : ''}</span></li>`).join('')}</ul>`;
-  // Prima di partire si comincia da quello che c'è da fare. In viaggio e dopo, chi apre Info cerca numeri, strada e parole: le liste vanno in fondo, chiuse
-  let h = phase() === 'pre' ? liste + speseHTML() + sapere + valigia + numeri : `${phase() === 'post' ? speseHTML() + numeri : numeri + speseHTML()}${sapere}<details class="road" id="liste"><summary><span><b>Prenotazioni, documenti e valigia</b><small>Le liste di prima della partenza, con le vostre spunte</small></span></summary><div class="rbody">${liste}${valigia}</div></details>`;
+  const el = $('#v-info'), tm = temaGet(), inP = T.paese ? ' in ' + esc(T.paese) : '', ph = phase(), pre = ph === 'pre', qui = ph === 'during', vicino = pre && (pd(T.start) - pd(today())) / 864e5 <= 14;
+  // nome: quello breve, per l'indice. sotto: che cosa c'è dentro, da leggere quando è chiusa
+  const parte = (nome, titolo, sotto, html, aperta) => html ? `<details class="parte" id="p-${nome.toLowerCase().replace(/\W/g, '-')}"${aperta ? ' open' : ''}><summary><span><h2 data-s="${nome}">${titolo}</h2><small>${sotto}</small></span></summary><div class="dentro">${html}</div></details>` : '';
+  const fissa = (nome, titolo, html) => html ? `<h2 data-s="${nome}">${titolo}</h2>${html}` : '', righe = L => `<ul class="tips">${L.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`, cose = n => n === 1 ? 'Una cosa' : n + ' cose';
+  const gruppi = gruppiTodo(), lingua = LINGUE[T.lingua] ? ` lang="${LINGUE[T.lingua]}"` : '', manca = mancaTodo().length, R = daRicontrollare(), nR = R.ora.length + R.dopo.length, fatte = ls('todo') || {};
+  const manda = [promemoria().length && '<button class="btn sec" type="button" data-act="ics">Promemoria nel calendario</button>', gruppi.length > 1 && '<button class="btn sec" type="button" data-act="todo-manda">Manda l\'elenco agli altri</button>', alloggi().soste.some(siManda) && '<button class="btn sec" type="button" data-act="alloggio-manda">Manda gli alloggi agli altri</button>'].filter(Boolean).join('');
+  const prenotare = parte('Prenotare', gruppi.length > 1 ? 'Che cosa prenotare e quando' : 'Prima di partire', pre ? manca ? 'Voli, alloggi, biglietti' : 'Tutto fatto' : 'L\'elenco di prima, con le vostre spunte',
+    `${fatteHTML()}${gruppi.length > 1 ? gruppi.map((g, i) => `<h3 class="gruppo">${g.t}</h3>${g.nota ? `<p class="small mute">${g.nota}</p>` : ''}${prenotaHTML(g.L, i)}`).join('') : prenotaHTML(gruppi[0]?.L || [])}${manda ? `<div class="row invia">${manda}</div>` : ''}`, pre && manca);
+  const ricontrollare = parte('Ricontrollare', pre ? 'Da ricontrollare prima di partire' : 'Da ricontrollare, da oggi in poi', !nR ? '' : R.ora.length ? `${cose(R.ora.length)}: prezzi e orari possono cambiare` : `${cose(nR)}, ${esc(daAnticipo(R.dal).replace('D', 'd'))}`, ricontrollaHTML(), pre && R.ora.some(x => !fatte[x[0]]));
+  const ingresso = T.ingresso?.filter(([a]) => a !== 'Sicurezza');
+  const documenti = parte('Documenti', `Entrare${inP}`, 'Documenti, visto, salute', ingresso ? `<ul class="tips">${ingresso.map(([a, b]) => `<li><b>${esc(a)}.</b> ${esc(b)}</li>`).join('')}</ul>${fonteHTML(T.ingressoFonte)}`
+    : T.ingresso === null ? '<p class="nota">Non abbiamo ancora controllato documenti, visto e regole sanitarie. Guarda la scheda del Paese su <a href="https://www.viaggiaresicuri.it" target="_blank" rel="noopener">viaggiaresicuri.it</a>, il sito del Ministero degli Esteri.</p>' : '', pre);
+  const valigia = parte('Valigia', 'Valigia', `${cose(T.valigia.length)} da portare`, `${pre ? '<p class="small" id="meteo-valigia"></p>' : ''}${T.tempo ? `<p class="small mute">${esc(T.tempo)}</p>` : ''}${listaTodo('bag', T.valigia)}`, vicino);
+  const emergenze = fissa('Emergenze', `Emergenze${inP}`, `<div class="grid2 numeri">${T.emergenze.map(([n, w]) => `<div class="box"><a class="sos${n.length > 6 ? ' lungo' : ''}" href="${telHref(n)}">${esc(n)}</a><b>${esc(w)}</b></div>`).join('')}</div>${ambHTML()}`);
+  const sicurezza = fissa('Sicurezza', 'Sicurezza', (T.ingresso || []).filter(([a]) => a === 'Sicurezza').map(([, b]) => `<p class="avviso">${esc(b)}</p>${fonteHTML(T.ingressoFonte)}`).join(''));
+  // Regole e avvisi: aperti prima e durante. Dopo il viaggio non servono più, e si chiudono
+  const avvisi = (nome, titolo, sotto, html) => ph === 'post' ? parte(nome, titolo, sotto, html) : fissa(nome, titolo, html);
+  const guidare = avvisi('Guidare', `Guidare${inP}`, 'Limiti, strade, regole', T.guida.length ? righe(T.guida) : '');
+  const S = T.sapere || [], tranquille = S.filter(x => TRANQUILLA.test(x)), altre = S.filter(x => !TRANQUILLA.test(x));
+  const sapere = avvisi('Da sapere', 'Buono a sapersi', `${cose(S.length)} utili sul posto`, `${altre.length ? righe(altre) : ''}${tranquille.length ? altre.length ? `<details class="road" id="pratiche"><summary><span><b>Prese, telefono, mance e simili</b><small>${cose(tranquille.length)}</small></span></summary><div class="rbody">${righe(tranquille)}</div></details>` : righe(tranquille) : ''}`);
+  const cambio = parte('Cambio', 'Cambio', `Da ${esc(T.valuta.nome || VAL)} a euro`, EURO ? '' : `<div class="box conv"><div><label for="nok">${esc((T.valuta.nome || VAL).replace(/^./, c => c.toUpperCase()))} (${VAL})</label><input id="nok" type="number" inputmode="decimal" value="1000"></div><div><label for="eur">Euro (€)</label><input id="eur" type="number" inputmode="decimal"></div><p class="small mute" style="grid-column:1/-1;margin:0">Cambio indicativo: 1 € = ${String(T.valuta.cambio).replace('.', ',')} ${esc(T.valuta.simbolo)}</p></div>`, qui);
+  const frasi = parte('Frasi', `Due parole${T.lingua ? ' di ' + esc(T.lingua) : ''}`, 'Salutare, ringraziare, chiedere', T.frasi.length ? `<ul class="phr">${T.frasi.map(([a, b, c]) => `<li><b${lingua}>${esc(a)}</b><span>${esc(b)}${c ? `<br><small class="mute">si dice: ${esc(c)}</small>` : ''}</span></li>`).join('')}</ul>` : '', qui);
+  const spese = parte('Spese', 'Spese in comune', 'Chi ha pagato, chi deve dare', speseHTML(), !pre);
+  let h = pre ? prenotare + ricontrollare + documenti + valigia + emergenze + sicurezza + guidare + sapere + cambio + frasi + spese
+    : qui ? emergenze + cambio + spese + frasi + sicurezza + guidare + sapere + ricontrollare + prenotare + documenti + valigia
+      : spese + emergenze + sicurezza + guidare + cambio + frasi + sapere + prenotare + documenti + valigia;
+  if (T.creato) h += parte('Il link', 'Questo viaggio', chiave() ? 'I tuoi link, i dettagli, cancellarlo' : 'Il link, toglierlo da questo telefono', linkHTML());
+  h += parte('App e dati', 'App e dati', 'Aspetto, senza rete, privacy', `<h3>Aspetto</h3><div class="seg tema" role="group" aria-label="Tema dell'app">${[['auto', 'Automatico'], ['chiaro', 'Chiaro'], ['scuro', 'Scuro']].map(([k, n]) => `<button type="button" data-act="tema" data-k="${k}" aria-pressed="${k === tm}">${n}</button>`).join('')}</div><p class="small mute" style="margin:4px 0 0">Automatico segue l'impostazione del telefono.</p>
+    <h3>Senza rete</h3><div class="box" id="rete">${reteHTML()}</div>${installHTML()}
+    <h3>I tuoi dati</h3><p class="small mute">Spunte, giochi, timbri, note, spese e alloggi salvati restano solo su questo telefono, finché non li mandi tu. Non servono nome, email o numero. <a href="?privacy">Privacy: che cosa si salva e dove</a></p>`);
   h += chiediHTML();
-  h += `${H('App e dati')}Aspetto</h2><div class="seg tema" role="group" aria-label="Tema dell'app">${[['auto', 'Automatico'], ['chiaro', 'Chiaro'], ['scuro', 'Scuro']].map(([k, n]) => `<button type="button" data-act="tema" data-k="${k}" aria-pressed="${k === tm}">${n}</button>`).join('')}</div><p class="small mute" style="margin:4px 0 0">Automatico segue l'impostazione del telefono.</p>`;
-  h += `<h2>Senza rete</h2><div class="box" id="rete">${reteHTML()}</div>`;
-  h += installHTML();
-  h += `<h2>I tuoi dati</h2><p class="small mute">Spunte, giochi, timbri, note, spese e alloggi salvati restano solo su questo telefono, finché non li mandi tu. Non servono nome, email o numero. <a href="?privacy">Privacy: che cosa si salva e dove</a></p>`;
-  if (T.creato) h += linkHTML();
   h += `<p class="ver">${T.creato ? '' : 'Prezzi e orari vanno ricontrollati prima di partire. '}Previsioni meteo: <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>, licenza CC BY 4.0.</p><p class="ver" style="margin-top:8px">App <span data-appver>—</span> · <button type="button" class="lnk" data-agg>Controlla aggiornamenti</button></p>`;
-  // Le sezioni sono tante: in cima un pulsante per ognuna, nell'ordine della pagina
   const voci = [...h.matchAll(/<h2 data-s="([^"]+)"/g)].map(x => x[1]);
-  el.innerHTML = `${domandaHTML()}<nav class="chips fissi indice" aria-label="Le parti di Info">${voci.map(v => `<button type="button" data-act="info-vai" data-k="${v}">${v}</button>`).join('')}</nav>${h}`; if (phase() === 'pre') meteoValigia();
+  el.innerHTML = `${domandaHTML()}<nav class="chips fissi indice" aria-label="Le parti di Info">${voci.map(v => `<button type="button" data-act="info-vai" data-k="${v}">${v}</button>`).join('')}</nav>${h}`; if (pre) meteoValigia();
   segui('info', el.querySelectorAll('h2[data-s]'), e => el.querySelector(`.indice [data-k="${CSS.escape(e.dataset.s)}"]`));
   if (!rete.manca && !rete.ferma) reteGuarda();
   const nok = $('#nok'), eur = $('#eur');
@@ -1551,7 +1595,7 @@ const standalone = () => matchMedia('(display-mode: standalone)').matches || nav
 const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 function installHTML() {
   if (standalone()) return '';
-  return `<h2>Mettilo sul telefono</h2><div class="box"><p style="margin:0 0 10px">Aggiungi il viaggio alla schermata Home: si apre come un'app e funziona anche senza rete.</p>${installEvt ? `<button class="btn" type="button" data-act="install">Aggiungi al telefono</button>` : isIOS() ? `<p class="small mute" style="margin:0">Su iPhone: apri questa pagina con <b>Safari</b>, tocca <b>Condividi</b> (il quadrato con la freccia), poi <b>Aggiungi alla schermata Home</b>. Fallo presto: nell'icona spunte, timbri, giochi, spese e alloggi salvati ripartono da zero, ma restano. In Safari si possono cancellare dopo sette giorni senza aprire il viaggio.</p>` : `<p class="small mute" style="margin:0">Su Android: menu del browser (i tre puntini), poi <b>Installa app</b> o <b>Aggiungi a schermata Home</b>.</p>`}</div>`;
+  return `<h3>Mettilo sul telefono</h3><div class="box"><p style="margin:0 0 10px">Aggiungi il viaggio alla schermata Home: si apre come un'app e funziona anche senza rete.</p>${installEvt ? `<button class="btn" type="button" data-act="install">Aggiungi al telefono</button>` : isIOS() ? `<p class="small mute" style="margin:0">Su iPhone: apri questa pagina con <b>Safari</b>, tocca <b>Condividi</b> (il quadrato con la freccia), poi <b>Aggiungi alla schermata Home</b>. Fallo presto: nell'icona spunte, timbri, giochi, spese e alloggi salvati ripartono da zero, ma restano. In Safari si possono cancellare dopo sette giorni senza aprire il viaggio.</p>` : `<p class="small mute" style="margin:0">Su Android: menu del browser (i tre puntini), poi <b>Installa app</b> o <b>Aggiungi a schermata Home</b>.</p>`}</div>`;
 }
 
 // ——— Senza rete: foto e previsioni si salvano sul telefono, e in Info si legge a che punto siamo ———
@@ -1633,8 +1677,9 @@ document.addEventListener('click', async e => {
     case 'g-mis': misSheet(); break;
     case 'g-bingo': bingoSheet(); break;
     case 'scopri-go': scTarget = a.dataset.k; if (curView === 'scopri') { e.preventDefault(); renderScopri(); } break;
-    case 'sc-giorno': { const t = $('#sc-' + SC.find(s => s.day === i).k); t.scrollIntoView({ behavior: morbido(), block: 'start' }); vaiA(t.querySelector('h3')); break; }
-    case 'wish': Store.get('attese', a.dataset.k) ? Store.del('attese', a.dataset.k) : Store.put('attese', a.dataset.k, { t: Date.now() }); break;
+    case 'sc-giorno': { accendi(scelto = a); const t = $('#sc-' + SC.find(s => s.day === i).k); t.closest('.pagina').scrollIntoView({ behavior: morbido(), block: 'start' }); vaiA(t.querySelector('button')); break; }
+    case 'luogo': luogoSheet(a.dataset.k); break;
+    case 'wish': Store.get('attese', a.dataset.k) ? Store.del('attese', a.dataset.k) : Store.put('attese', a.dataset.k, { t: Date.now() }); { const si = !!Store.get('attese', a.dataset.k); a.setAttribute('aria-pressed', si); a.querySelector('svg').outerHTML = heartSVG(si); } break;
     case 'fonte': fonteSheet(DAYS[i].stops[+a.dataset.j]); break;
     case 'costo-fonti': costoSheet(); break;
     case 'ritardo': ritardoSheet(i); break;
@@ -1657,7 +1702,7 @@ document.addEventListener('click', async e => {
     case 'msel': msel = a.dataset.i === '' ? null : i; if (location.hash !== '#mappa') location.hash = '#mappa'; resta(renderMap); break;
     case 'mapmode': if (mapLive() && gmState === 'fail') { gmState = 'idle'; $('#gmnote').hidden = true; renderMap(); break; } ls('mapmode', mapLive() ? 'svg' : 'live'); if (!mapLive() && gm) { gm.remove(); gm = null; gmState = 'idle'; gmBaseMk = []; } if (mapLive()) gmState = 'idle'; renderMap(); break;
     case 'story': storyPlace(a.dataset.k); break;
-    case 'info-vai': infoVai(a.dataset.k); break;
+    case 'info-vai': accendi(scelto = a); infoVai(a.dataset.k); break;
     case 'info-apri': setTimeout(() => infoVai(a.dataset.k), 60); break;
     case 'domanda': domandaSheet(); break;
     case 'ics': calendarExport(); break;
@@ -1681,7 +1726,7 @@ document.addEventListener('click', async e => {
     case 'spese-vai': speseVai(); break;
     case 'condividi': manda(new URL('?v=' + T.id, location.href).href, 'Link copiato: incollalo in un messaggio', `${T.titolo}, ${dayRange()}`); break;
     case 'link-mio': manda(new URL(`?v=${T.id}#creatore=${chiave()}`, location.href).href, 'Il tuo link è copiato: incollalo in una nota, solo per te').then(ok => { if (ok) { ls('link-mio', 1); $('#salvalink')?.remove(); } }); break;
-    case 'link-dopo': ls('link-mio', 1); $('#salvalink')?.remove(); toast('Va bene: lo trovi in fondo a Info'); break;
+    case 'link-dopo': ls('link-mio', 1); $('#salvalink')?.remove(); toast('Va bene: lo trovi in Info, in «Questo viaggio»'); break;
     case 'amico-ok': ls('amico', 1); $('#amico')?.remove(); break;
     case 'scelte': mandaTesto(scelteTesto(), 'Le tue scelte sono copiate: incollale nel gruppo'); break;
     case 'todo-manda': mandaTesto(todoTesto(), 'L\'elenco è copiato: incollalo nel gruppo'); break;
@@ -1701,6 +1746,7 @@ document.addEventListener('change', e => {
   const a = e.target.closest('[data-lista]'); if (!a) return;
   const s = ls(a.dataset.lista) || {}; s[a.dataset.k] = a.checked; ls(a.dataset.lista, s); a.closest('li').classList.toggle('done', a.checked);
   const f = $('.fatte'); if (f && a.dataset.lista === 'todo') f.innerHTML = quanteFatte();
+  const d = a.closest('.dormire'); if (d) d.querySelector('summary small').textContent = dormireQuante(d.querySelectorAll(':checked').length, d.querySelectorAll('input').length);
 });
 
 // ——— navigazione e ridisegno ———
@@ -1712,9 +1758,10 @@ function route() {
   document.querySelectorAll('nav.tabs a').forEach(a => a.hash === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   RENDER[v](); renderHeader();
   if (!changed) return;
+  layer.querySelector('.luogo')?._close();   // con "indietro" il foglio di un luogo non resta sopra un'altra sezione
   scrollTo(0, 0); if (prima) return;
   const da = history.state;   // c'è solo tornando indietro. Un attimo dopo, come in resta()
-  vaiA(stesso(partenze[da?.n]) || $(`#v-${v} h2`)); if (da?.y) queueMicrotask(() => scrollTo(0, da.y));   // se no, cambiata sezione si riparte dal suo titolo
+  vaiA(stesso(partenze[da?.n]) || da?.l && $(`#sc-${da.l} button`) || $(`#v-${v} h2`)); if (da?.y) queueMicrotask(() => scrollTo(0, da.y));   // se no, cambiata sezione si riparte dal suo titolo
 }
 let pend = false;
 function schedule() { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; resta(RENDER[curView]); }); }

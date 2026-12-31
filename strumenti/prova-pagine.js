@@ -84,6 +84,8 @@ const server = http.createServer((q, r) => {
     await p.goto(base + indirizzo);
     return { p, errori, chiudi: () => cx.close() };
   }
+  // In Info le parti che non servono adesso sono chiuse: il pulsante in cima le apre. Le notti da prenotare, quando sono tante, stanno insieme in un riquadro
+  const parte = (p, nome) => p.locator(`#v-info .indice [data-k="${nome}"]`).click(), notti = async p => { await p.locator('#v-info .todo').first().waitFor({ state: 'attached' }); await p.locator('#v-info .dormire:not([open]) summary').evaluateAll(L => L.forEach(e => e.click())); };
   const largo = p => p.evaluate(() => document.documentElement.scrollWidth > innerWidth);
   // Prima di lasciare una pagina si aspetta che abbia finito di scaricare: il motore di Safari segna un errore per ogni file interrotto
   const quieta = async p => { if (SAFARI) await p.waitForLoadState('networkidle'); };
@@ -461,7 +463,7 @@ const server = http.createServer((q, r) => {
       pagina('Un viaggio con i giorni cambiati: chi l\'ha creato ne cambia i dettagli, e i giorni restano', '?v=' + CODICE + '#creatore=' + CHIAVE, '#v-programma .acc', {
         database: { ...DOC, fields: campi({ ...v, impronta: require('crypto').createHash('sha256').update(CHIAVE).digest('hex') }) }, async poi(p, visto) {
           await p.locator('nav.tabs a[href="#info"]').click(); await p.locator('#v-info p', { hasText: 'con i giorni che avete cambiato' }).waitFor({ state: 'attached' });   // Info si disegna un attimo dopo il tocco
-          await p.locator('#v-info .box.creatore [data-act="dettagli"]').click(); await p.locator('.sheet [data-conta="1"]').click(); const scritta = p.waitForRequest(r => r.url().includes(':commit') && r.postData().includes('/prove/')), riaperta = p.waitForEvent('load'); await p.locator('.sheet [type=submit]').click();
+          await parte(p, 'Il link'); await p.locator('#v-info .box.creatore [data-act="dettagli"]').click(); await p.locator('.sheet [data-conta="1"]').click(); const scritta = p.waitForRequest(r => r.url().includes(':commit') && r.postData().includes('/prove/')), riaperta = p.waitForEvent('load'); await p.locator('.sheet [type=submit]').click();
           const w = (await scritta).postDataJSON().writes[1]; await riaperta; await p.locator('#v-programma .acc').first().waitFor();
           if (w.updateMask.fieldPaths.join() !== 'start,voli,persone,citta,variante' || w.update.fields.start.stringValue !== v.start || await p.evaluate(() => window.TRIP.days.length) !== x.days.length + 1) visto.scritta = w;
         }
@@ -674,20 +676,21 @@ const server = http.createServer((q, r) => {
       const V = '?v=islanda.is-ring-road.2027-07-03.7-11-2-0-3-5'; await p.goto(U + V); await p.locator('#acc .acc').first().waitFor(); while (await p.locator('#acc .acc:not(.open)').count()) await p.locator('#acc .acc:not(.open)>button').first().click();
       const n = await p.evaluate(() => TRIP.days.flatMap(d => d.stops).filter(s => s.liv === 'visited').length), giorni = p.locator('.stops .consiglio'), L = await giorni.locator('p').allInnerTexts();
       if (!visitati || !n || L.length !== n || L.some(t => t !== FINTO)) visto.giorni = { visitati, n, L: L.slice(0, 2) };
-      await p.goto(U + V + '#scopri'); await p.locator('#v-scopri.on .sc').first().waitFor(); const posti = p.locator('.sc', { hasText: 'Visitato da Daniele' }), s = await posti.count(); if (!s || await p.locator('.sc .consiglio').count() !== s || await posti.locator('.consiglio').count() !== s) visto.scopri = s;
-      if ((await p.locator('main').innerHTML()).includes('NON VISITATO')) visto.inventato = true;
+      await p.goto(U + V + '#scopri'); await p.locator('#v-scopri.on .sc').first().waitFor(); let s = 0; const L2 = p.locator('.luogo'); await p.locator('.sc button').first().click();
+      for (let k = await p.locator('.sc').count(); k; k--) { const suo = await L2.locator('.tag', { hasText: 'Visitato da Daniele' }).count(); s += suo; if (await L2.locator('.consiglio').count() !== suo) (visto.scopri ||= []).push(await L2.locator('h3').innerText()); if ((await L2.innerHTML()).includes('NON VISITATO')) visto.inventato = true; if (k > 1) await L2.locator('.sfoglia .dopo').click(); }
+      if (!s || await L2.locator('.sfoglia .dopo').count()) visto.scopri = s;
       // In viaggio, il 4 luglio alle 9:30: la riga di Kirkjufell dice che lì c'è un consiglio, e porta lì
       await p.clock.setFixedTime(new Date('2027-07-04T09:30:00Z')); await p.goto(U + '?privacy'); await p.goto(U + V); const riga = p.locator('.adesso .che', { has: p.locator('.dritta') }); await riga.first().waitFor(); if (await riga.count() !== 1) visto.adesso = await riga.count();
       await riga.first().click(); const li = p.locator('.stops>li:focus'); await li.waitFor(); if (!await li.locator('.consiglio').isVisible()) visto.arrivo = await li.innerText();
     } }),
     // Da un luogo di Scopri al suo punto del giorno, non in cima; e con "indietro" dove si era, nei due sensi. Lo scorrimento è quello morbido, come su un telefono
     ...[['islanda.is-ring-road.2027-07-03.7-11-2-0-3-5', 'v'], ['albania-sud', 't']].map(([id, q]) => pagina('Da Scopri al giorno: ' + id, `?${q}=${id}#scopri`, '#v-scopri.on .sc', { altro: { reducedMotion: 'no-preference' }, async poi(p, visto) {
-      const ferma = () => p.waitForFunction(() => { const y = scrollY, f = window.fermo === y; window.fermo = y; return f; }, null, { polling: 250 }), y = () => p.evaluate(() => Math.round(scrollY)), n = await p.locator('.sc').count();
+      const ferma = async () => { await p.evaluate(() => { window.fermo = null; }); await p.waitForFunction(() => { const y = scrollY, f = window.fermo === y; window.fermo = y; return f; }, null, { polling: 250 }); }, y = () => p.evaluate(() => Math.round(scrollY)), n = await p.locator('.sc').count();
       for (const k of [0, n >> 1, n - 1]) {
-        const s = p.locator('.sc').nth(k), nome = await s.locator('h3').innerText(), link = s.locator('[data-act=open-day]'); await link.scrollIntoViewIfNeeded(); await ferma(); const prima = await y();
-        await link.click(); const li = p.locator('#v-programma.on .stops>li:focus'); await li.waitFor(); await ferma();
+        const s = p.locator('.sc').nth(k), foglio = p.locator('.luogo'), nome = await s.locator('h4').innerText(), link = foglio.locator('[data-act=open-day]'); await s.locator('button').scrollIntoViewIfNeeded(); await ferma(); const prima = await y(); await s.locator('button').click(); if (await foglio.locator('h3').first().innerText() !== nome) visto[nome + ', foglio'] = await foglio.innerText();
+        await link.click(); if (await foglio.count()) visto[nome + ', foglio aperto'] = true; const li = p.locator('#v-programma.on .stops>li:focus'); await li.waitFor(); await ferma();
         const [foto, b] = [await li.locator('.sthumb').getAttribute('data-k'), await li.boundingBox()]; if ('sc-' + foto !== await s.getAttribute('id') || b.y < 40 || b.y > 400) visto[nome] = { foto, y: b.y };
-        const giorno = await y(); await li.locator('.sthumb').click(); await p.locator('#sc-' + foto + ' h3:focus').waitFor(); await ferma(); await p.goBack(); await p.locator('#v-programma.on').waitFor(); await ferma(); if (Math.abs(await y() - giorno) > 30) visto[nome + ', dalla foto e indietro'] = [giorno, await y()];
+        const giorno = await y(); await li.locator('.sthumb').click(); await p.locator('#v-scopri.on').waitFor(); await foglio.waitFor(); if (await foglio.locator('h3').first().innerText() !== nome) visto[nome + ', dalla foto'] = await foglio.innerText(); await ferma(); await p.goBack(); await p.locator('#v-programma.on').waitFor(); if (await foglio.count()) visto[nome + ', foglio sul giorno'] = true; await ferma(); if (Math.abs(await y() - giorno) > 30) visto[nome + ', dalla foto e indietro'] = [giorno, await y()];
         await p.goBack(); await p.locator('#v-scopri.on').waitFor(); await ferma(); if (Math.abs(await y() - prima) > 30) visto[nome + ', indietro'] = [prima, await y()];
       }
     } })),
@@ -715,7 +718,7 @@ const server = http.createServer((q, r) => {
       await p.evaluate(() => { document.getElementById('ttl').textContent = 'Un titolo di viaggio lungo come nessuno ne ha mai scritti 2027'; });
       const [t, n, b, h] = await Promise.all(['#ttl', 'nav.tabs', '#temabtn', 'header'].map(x => p.locator(x).boundingBox()));
       if (n.y < h.y || n.y + n.height > h.y + h.height + 1 || t.x + t.width > n.x || n.x + n.width > b.x) visto.testata = { t, n, b, h };
-      await p.locator('nav.tabs a[href="#scopri"]').click(); for (const g of await p.locator('.fissi button').evaluateAll(L => L.slice(0, 3).map(b => b.dataset.i))) { await p.locator(`.fissi [data-i="${g}"]`).click(); await p.waitForTimeout(300); const x = await p.evaluate(() => [document.activeElement.closest('.sc').querySelector('small').textContent, document.querySelector('.fissi [aria-current]')?.dataset.i, document.activeElement.closest('.sc').offsetLeft === document.querySelector('.sc').offsetLeft]); if (!x[0].startsWith(`Giorno ${+g + 1} `) || x[2] && x[1] !== g) (visto.giorni ||= []).push([g, x]); }
+      await p.locator('nav.tabs a[href="#scopri"]').click(); for (const g of await p.locator('.fissi button').evaluateAll(L => L.slice(0, 3).map(b => b.dataset.i))) { await p.locator(`.fissi [data-i="${g}"]`).click(); await p.waitForTimeout(300); const x = await p.evaluate(() => [document.activeElement.closest('.pagina').querySelector('h3').textContent, document.querySelector('.fissi [aria-current]')?.dataset.i, document.activeElement.closest('.pagina').offsetLeft === document.querySelector('.pagina').offsetLeft]); if (!x[0].startsWith(`Giorno ${+g + 1} `) || x[2] && x[1] !== g) (visto.giorni ||= []).push([g, x]); }
     } }),
     // «Scegli la data» resta in basso mentre si leggono i giorni: non si vede quando c'è già il pulsante in alto o il modulo in fondo, e porta al modulo
     pagina('La data sempre a portata', '#viaggio-hr-laghi-canyon', '[data-parti]', { memoria: { [K]: RISPOSTE }, async poi(p, visto) {
@@ -744,8 +747,14 @@ const server = http.createServer((q, r) => {
     } }),
     pagina('Scopri: i giorni in cima', '?t=albania-sud#scopri', '.fissi', { async poi(p, visto) {
       const g = await p.locator('.fissi button').last().getAttribute('data-i'); await p.locator('.fissi button').last().click(); await p.waitForTimeout(300);
-      const x = await p.evaluate(() => { const s = document.activeElement.closest('.sc'), c = document.querySelector('.fissi'), q = c.querySelector('[aria-current]'); return { giorno: q?.dataset.i, sotto: s && s.getBoundingClientRect().top >= c.getBoundingClientRect().bottom - 2, vista: q && q.getBoundingClientRect().right <= innerWidth }; });
+      const x = await p.evaluate(() => { const s = document.activeElement.closest('.pagina'), c = document.querySelector('.fissi'), q = c.querySelector('[aria-current]'); return { giorno: q?.dataset.i, sotto: s && s.getBoundingClientRect().top >= c.getBoundingClientRect().bottom - 2, vista: q && q.getBoundingClientRect().right <= innerWidth }; });
       if (x.giorno !== g || !x.sotto || !x.vista) visto.giorno = { g, ...x };
+    } }),
+    // In viaggio l'album comincia da oggi, i giorni passati vanno in fondo e nessun luogo si perde. Un cuore messo nel foglio si vede sulla foto, e c'è ancora riaprendo
+    pagina('Scopri in viaggio: si comincia da oggi', '?v=islanda.is-ring-road.2027-07-03.7-11-2-0-3-5#scopri', '.album', { ora: '2027-07-06T10:00:00Z', async poi(p, visto) {
+      const x = await p.evaluate(() => ({ g: [...document.querySelectorAll('.pagina')].map(e => +e.dataset.g), t: document.querySelector('.pagina h3').textContent, n: document.querySelectorAll('.sc').length - TRIP.scopri.length, sotto: document.querySelector('.passati').compareDocumentPosition(document.querySelector('.pagina[data-g="0"]')) & 4 }));
+      if (x.g[0] !== 3 || x.g.at(-1) !== 2 || !/^Oggi/.test(x.t) || x.n || !x.sotto) visto.ordine = x;
+      await p.locator('.sc button').first().click(); await p.locator('.luogo .wish').click(); if (await p.locator('.luogo .wish').getAttribute('aria-pressed') !== 'true') visto.cuore = 'nel foglio'; await p.keyboard.press('Escape'); await p.reload(); await p.locator('.sc.mia .cuoricino').waitFor();
     } }),
     pagina('Info: l\'indice segue la pagina, e si vede quante cose sono fatte', '?t=albania-sud#info', '#v-info .fissi', { async poi(p, visto) {
       const ora = () => p.evaluate(() => document.querySelector('#v-info .fissi [aria-current]')?.dataset.k), voci = await p.locator('.indice button').evaluateAll(L => L.map(b => b.dataset.k));
@@ -785,7 +794,7 @@ const server = http.createServer((q, r) => {
         await p.locator('nav.tabs a[href="#mappa"]').click(); await p.locator('#mchips [data-i="2"]').click(); await p.locator('#mlist .day').waitFor();
         const segna = () => p.locator('#mlist .day').evaluate(e => { e.segnato = 1; }), resta = async (w, h) => { await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(150); return p.locator('#mlist .day').evaluate(e => !!e.segnato); };
         await segna(); if (!await resta(390, 760)) visto.barra = 'ridisegna'; if (await resta(700, 390)) visto.girato = 'non ridisegna';
-        await p.setViewportSize({ width: 390, height: 844 }); await p.locator('nav.tabs a[href="#info"]').click(); await p.locator('#nok').fill('5000'); const euro = await p.locator('#eur').inputValue();
+        await p.setViewportSize({ width: 390, height: 844 }); await p.locator('nav.tabs a[href="#info"]').click(); await parte(p, 'Cambio'); await p.locator('#nok').fill('5000'); const euro = await p.locator('#eur').inputValue();
         await p.locator('header [data-act="tema-flip"]').click(); const dopo = [await p.locator('#nok').inputValue(), await p.locator('#eur').inputValue(), await p.locator('[data-act="tema"][aria-pressed="true"]').getAttribute('data-k')];
         if (dopo.join() !== ['5000', euro, 'scuro'].join()) visto.cambio = dopo;
       }
@@ -810,7 +819,7 @@ const server = http.createServer((q, r) => {
     // Chi ha creato il viaggio ne cambia i dettagli: parte la prova con la chiave, insieme ai soli campi che si possono cambiare
     pagina('Chi ha creato il viaggio ne cambia i dettagli', '?v=' + CODICE + '#creatore=' + CHIAVE, '#v-programma .acc', {
       database: { ...DOC, fields: { ...DOC.fields, ...campi({ impronta: require('crypto').createHash('sha256').update(CHIAVE).digest('hex') }) } }, async poi(p, visto) {
-        await p.locator('nav.tabs a[href="#info"]').click(); await p.locator('#v-info .box.creatore [data-act="dettagli"]').click(); await p.locator('.sheet [data-conta="1"]').click();
+        await p.locator('nav.tabs a[href="#info"]').click(); await parte(p, 'Il link'); await p.locator('#v-info .box.creatore [data-act="dettagli"]').click(); await p.locator('.sheet [data-conta="1"]').click();
         const scritta = p.waitForRequest(r => r.url().includes(':commit') && r.postData().includes('/prove/')), riaperta = p.waitForEvent('load'); await p.locator('.sheet [type=submit]').click();
         const [prova, v] = (await scritta).postDataJSON().writes; await riaperta; await p.locator('#v-programma .acc').first().waitFor();
         if (!prova.update.name.endsWith('/prove/' + CODICE) || prova.update.fields.chiave.stringValue !== CHIAVE || v.updateMask.fieldPaths.join() !== 'start,voli,persone,citta,variante' || v.update.fields.persone.integerValue !== '4' || 'r' in v.update.fields) visto.scritta = [prova, v];
@@ -829,7 +838,7 @@ const server = http.createServer((q, r) => {
       if (durante) return;
       // Il conto della prima pagina non chiede adesso quello che ha senso guardare dopo. La spunta resta dopo aver riaperto
       const conta = async () => { await p.locator('nav.tabs a[href="#programma"]').click(); return +(await p.locator('.conto[href="#info"]').innerText()).match(/controllare: (\d+)/)[1]; }, c = await conta(), adesso = await p.evaluate(() => TRIP.todo.filter(x => !/^[rv]-/.test(x[0])).length); if (c !== adesso + (lontano ? 0 : n)) visto.conto = [c, adesso, n];
-      await p.locator('nav.tabs a[href="#info"]').click(); if (lontano) await p.locator('#piu-avanti summary').click(); const id = await R.first().getAttribute('id'); await R.first().check(); await p.reload(); await p.locator('#v-info .todo').first().waitFor(); if (!await p.locator('#' + id).isChecked() || await p.locator('#v-info :checked').count() !== 1) visto.spunta = id;
+      await p.locator('nav.tabs a[href="#info"]').click(); if (lontano) { await parte(p, 'Ricontrollare'); await p.locator('#piu-avanti summary').click(); } const id = await R.first().getAttribute('id'); await R.first().check(); await p.reload(); await p.locator('#v-info .todo').first().waitFor(); if (!await p.locator('#' + id).isChecked() || await p.locator('#v-info :checked').count() !== 1) visto.spunta = id;
     } })),
     // Una copia salvata prima di questa novità, senza rete: niente fonti, l'elenco è quello di allora e le spunte ci sono
     pagina('Da ricontrollare: una copia di prima, senza fonti', '?v=islanda.is-ring-road.2027-07-03.7-11-2-0-3-5#info', '#v-info .todo', { memoria: { 'trip:islanda.is-ring-road.2027-07-03.7-11-2-0-3-5:ui:todo': { verifica: true } }, async poi(p, visto) {
@@ -845,12 +854,15 @@ const server = http.createServer((q, r) => {
       await p.locator('#costo summary').click(); await p.locator('[data-act="costo-fonti"]').click(); const c = await foglio(); if (!/Auto a noleggio/.test(c) || !/Letti/.test(c)) visto.costo = c;
       await p.locator('.acc > button').nth(1).click(); const L = p.locator('.day .letto'), n = await p.evaluate(() => TRIP.days[1].stops.filter(s => s.fonte).length); if (!n || await L.count() !== n) visto.giorno = [n, await L.count()];
       await L.first().click(); if (!/Da allora può essere cambiato/.test(await foglio())) visto.foglio = true;
-      await p.locator('nav.tabs a[href="#scopri"]').click(); await p.locator('#v-scopri.on .sc').first().waitFor(); if (await p.locator('.sc').count() !== await p.locator('.sc .credit', { hasText: /^Letto ad? / }).count()) visto.scopri = true;
+      await p.locator('nav.tabs a[href="#scopri"]').click(); await p.locator('#v-scopri.on .sc').first().waitFor(); const F = p.locator('.luogo'); await p.locator('.sc button').first().click();
+      for (let k = await p.locator('.sc').count(); k; k--) { if (await F.locator('.credit', { hasText: /^Letto ad? / }).count() !== 1 || !await F.locator('.credit', { hasText: /^Foto: / }).locator('a').count()) (visto.scopri ||= []).push(await F.locator('h3').innerText()); if (k > 1) await F.locator('.sfoglia .dopo').click(); }
+      // Gli autori anche tutti insieme, in fondo alla pagina
+      await p.keyboard.press('Escape'); await p.locator('#crediti summary').click(); if (await p.locator('#crediti li:has(a)').count() !== await p.locator('.sc').count()) visto.autori = true;
     } }),
     pagina('Un alloggio salvato', '?v=' + CODICE + '#info', '#v-info .todo', {
       database: DOC, async poi(p, visto) {
         const mandato = [], K2 = `trip:${CODICE}:alloggi`, tieni = () => p.evaluate(k => Object.values(JSON.parse(localStorage.getItem(k) || '{}')), K2), V1 = p.locator('#v-info li:has(#todo-notte-0)'), segnata = () => p.locator('#todo-notte-0').isChecked(); p.on('request', r => { if (/Casa|ZX81/.test(decodeURIComponent(r.url()) + (r.postData() || ''))) mandato.push(r.url()); });
-        await V1.locator('[data-act="alloggio"]').click(); await p.locator('.sheet [type=submit]').click(); if ((await tieni()).length) visto.vuoto = 'salvato senza nome';
+        await notti(p); await V1.locator('[data-act="alloggio"]').click(); await p.locator('.sheet [type=submit]').click(); if ((await tieni()).length) visto.vuoto = 'salvato senza nome';
         await p.locator('#al-nome').fill('   '); await p.locator('.sheet [type=submit]').click(); if ((await tieni()).length) visto.vuoto = 'salvati gli spazi';
         await p.locator('#al-nome').fill('Casa "Blu" <b>'); await p.locator('#al-indirizzo').fill('Hverfisgata 5, 101 Reykjavík'); await p.locator('#al-codice').fill('ZX81'); if (await largo(p)) visto.largo = 'foglio'; await p.locator('.sheet [type=submit]').click(); await p.locator('.sheet').waitFor({ state: 'detached' });
         await V1.locator('.gia', { hasText: "Casa 'Blu' b" }).waitFor(); if (!await segnata() || !/ZX81/.test(await V1.innerText())) visto.info = await V1.innerText();
@@ -897,7 +909,7 @@ const server = http.createServer((q, r) => {
           await F2.waitFor(); if ((await tiene(P2)).length || !/ZX81/.test(await F2.innerText()) || await largo(P2)) visto.arrivo = await F2.innerText(); await F2.locator('[data-no]').click(); if ((await tiene(P2)).length || new URL(P2.url()).hash) visto.no = P2.url();
           await P2.evaluate(k => localStorage.setItem(k, JSON.stringify({ a: { id: 'a', testo: 'Mia', d: TRIP.days[2].d, t: TRIP.days[2].t } })), K2); await P2.reload(); await P2.locator('#acc .acc').first().waitFor(); await va(link); await F2.locator('[type=submit]').click(); await F2.waitFor({ state: 'detached' }); if ((await tiene(P2)).join() !== "Mia,Cena ‹3 'da Marco'\nZX81" || new URL(P2.url()).hash) visto.ricevuta = await tiene(P2);
           await va(link); await P2.locator('.toast', { hasText: 'già su questo telefono' }).waitFor(); await va(link.slice(0, -9)); await P2.locator('.toast', { hasText: 'non è intero' }).waitFor(); if (await F2.count() || (await tiene(P2)).length !== 2) visto.dueVolte = await tiene(P2);
-          await P2.evaluate(k => localStorage.removeItem(k), K2); await P2.reload(); await P2.locator('nav.tabs a[href="#info"]').click(); await P2.locator('#v-info [data-act="alloggio"]').first().click(); await P2.locator('#al-nome').evaluate((e, t) => { const d = new DataTransfer(); d.setData('text', t); e.dispatchEvent(new ClipboardEvent('paste', { clipboardData: d, bubbles: true, cancelable: true })); }, T1); await F2.locator('text=Nota ricevuta').waitFor(); await F2.locator('[type=submit]').click(); if ((await tiene(P2)).length !== 1) visto.incollata = await tiene(P2); if (q.errori.length) visto.errori = q.errori;
+          await P2.evaluate(k => localStorage.removeItem(k), K2); await P2.reload(); await P2.locator('nav.tabs a[href="#info"]').click(); await notti(P2); await P2.locator('#v-info [data-act="alloggio"]').first().click(); await P2.locator('#al-nome').evaluate((e, t) => { const d = new DataTransfer(); d.setData('text', t); e.dispatchEvent(new ClipboardEvent('paste', { clipboardData: d, bubbles: true, cancelable: true })); }, T1); await F2.locator('text=Nota ricevuta').waitFor(); await F2.locator('[type=submit]').click(); if ((await tiene(P2)).length !== 1) visto.incollata = await tiene(P2); if (q.errori.length) visto.errori = q.errori;
         } finally { await q.chiudi(); }
         if (mandato.length) visto.mandato = mandato;
       }
@@ -994,7 +1006,7 @@ const server = http.createServer((q, r) => {
           await va(link); await foglio.waitFor(); if (!/Prende il posto di «Mia»/.test(await foglio.innerText()) || await foglio.locator('input:checked').count()) visto.posto = await foglio.innerText(); await foglio.locator('[type=submit]').click(); if (!/Mia/.test(JSON.stringify(await tiene()))) visto.posto = await tiene(); await foglio.locator('input').check(); await foglio.locator('[type=submit]').click(); await foglio.waitFor({ state: 'detached' }); if (!/Casa 1/.test(JSON.stringify(await tiene()))) visto.posto = await tiene();
           await va(link.slice(0, -9)); await P2.locator('.toast', { hasText: 'non è intero' }).waitFor(); if (await foglio.count() || (await tiene()).length !== 2) visto.tagliato = await tiene();
           // Il messaggio intero incollato nel modulo: serve a chi usa l'icona sulla schermata Home
-          await P2.evaluate(k => localStorage.removeItem(k), K2); await P2.goto(U + '?privacy'); await P2.goto(U + '?v=' + CODICE + '#info'); await P2.locator('#v-info [data-act="alloggio"]').first().click();
+          await P2.evaluate(k => localStorage.removeItem(k), K2); await P2.goto(U + '?privacy'); await P2.goto(U + '?v=' + CODICE + '#info'); await notti(P2); await P2.locator('#v-info [data-act="alloggio"]').first().click();
           await P2.locator('#al-nome').evaluate((e, t) => { const d = new DataTransfer(); d.setData('text', t); e.dispatchEvent(new ClipboardEvent('paste', { clipboardData: d, bubbles: true, cancelable: true })); }, T1); await foglio.locator('text=Alloggi ricevuti').waitFor(); await foglio.locator('[type=submit]').click(); if ((await tiene()).length !== 2) visto.incollato = await tiene();
           if (q.errori.length) visto.errori2 = q.errori;
         } finally { await q.chiudi(); }
@@ -1089,7 +1101,7 @@ const server = http.createServer((q, r) => {
         if (partite.length || await p.evaluate(() => /parcheggia|abracadabra/.test(JSON.stringify({ ...localStorage })))) visto.esce = partite;
         await chiedi('quanto dura latrabjarg'); await R.locator('[data-act="open-day"]').first().click(); await p.waitForFunction(() => /Látrabjarg/.test(document.activeElement.innerText)); if (await p.locator('.sheet').count()) visto.foglio = 'resta aperto';
         await p.locator('nav.tabs a[href="#info"]').click(); await p.locator('#v-info .alviaggio').click(); if (await q.inputValue() !== 'quanto dura latrabjarg') visto.ritrova = await q.inputValue();
-        await chiedi('serve il passaporto?'); await R.locator('[data-act="info-apri"]').first().click(); await p.waitForFunction(() => /^Entrare in/.test(document.activeElement.innerText)); if (!await p.locator('#liste[open]').count()) visto.info = 'la lista è chiusa';
+        await chiedi('serve il passaporto?'); await R.locator('[data-act="info-apri"]').first().click(); await p.waitForFunction(() => /^Entrare in/.test(document.activeElement.innerText)); if (!await p.locator('#p-documenti[open]').count()) visto.info = 'la lista è chiusa';
       }
     }),
     // In viaggio: il cambiamento si scrive alla tappa, resta sul telefono, e in WhatsApp c'è già scritto. Le tappe di domani non lo chiedono
@@ -1163,11 +1175,11 @@ const server = http.createServer((q, r) => {
         await p.locator('.rifai').click(); const a = p.locator('.esito a.btn'); await a.waitFor(); const u = new URL(await a.getAttribute('href')); if (!/non la prendete più/.test(await p.locator('.esito .guaio').innerText()) || u.host !== 'www.google.com' || u.searchParams.get('travelmode') !== 'transit' || !/^[\d.]+,[\d.]+$/.test(u.searchParams.get('origin')) || await p.locator('[data-usa], .esito .adesso').count()) visto.corsa = [u.href, await p.locator('.esito').innerText()];
       }
     }),
-    pagina('In viaggio, Info comincia dalle emergenze', '?v=' + CODICE + '#info', '#liste', {
+    pagina('In viaggio, Info comincia dalle emergenze', '?v=' + CODICE + '#info', '#p-prenotare', {
       database: DOC, ora: `${anno}-07-05T08:00:00Z`, async poi(p, visto) {
-        const primo = await p.locator('#v-info h2').first().innerText(), chiuse = !await p.locator('#liste[open]').count();
-        await p.locator('#liste summary').click(); await p.locator('header [data-act="tema-flip"]').click();
-        if (!/^emergenze/i.test(primo) || !chiuse || !await p.locator('#liste[open] #todo-volo').count()) visto.info = [primo, chiuse];
+        const primo = await p.locator('#v-info h2').first().innerText(), chiuse = !await p.locator('#p-prenotare[open], #p-documenti[open], #p-valigia[open]').count(), avvisi = await p.locator('#v-info h2[data-s=Sicurezza], #v-info h2[data-s=Guidare], #v-info h2[data-s="Da sapere"]').evaluateAll(L => L.length === 3 && L.every(h => !h.closest('details') && h.getClientRects().length));   // gli avvisi non stanno mai in una parte chiusa
+        await parte(p, 'Prenotare'); await p.locator('header [data-act="tema-flip"]').click();
+        if (!/^emergenze/i.test(primo) || !chiuse || !avvisi || !await p.locator('#p-prenotare[open] #todo-volo').count()) visto.info = [primo, chiuse, avvisi];
       }
     }),
     pagina('Valigia con le previsioni, tre giorni prima','?v=' + CODICE + '#info', '#meteo-valigia', {
@@ -1196,7 +1208,7 @@ const server = http.createServer((q, r) => {
       const base = `http://127.0.0.1:${solo.address().port}/`, { p, errori, chiudi } = await apri('?v=' + VIAGGI[0].id, { altro: { serviceWorkers: 'allow' }, base }), visto = {};
       try {
         await p.locator('#v-programma .acc').first().waitFor();
-        await p.locator('nav.tabs a[href="#info"]').click(); await p.locator('#rete', { hasText: 'Pronto senza rete' }).waitFor({ timeout: 25000 });
+        await p.locator('nav.tabs a[href="#info"]').click(); await parte(p, 'App e dati'); await p.locator('#rete', { hasText: 'Pronto senza rete' }).waitFor({ timeout: 25000 });
         if (SAFARI) { giu = true; errori.length = 0; solo.closeAllConnections(); await new Promise(fatto => solo.close(fatto)); } else await p.context().setOffline(true); await p.reload(); await p.locator('nav.tabs a[href="#scopri"]').click();
         const foto = p.locator('.scimg img'); await foto.first().waitFor(); const n = await foto.count();
         for (let i = 0; i < n; i++) { await foto.nth(i).scrollIntoViewIfNeeded(); await p.waitForFunction(i => document.querySelectorAll('.scimg img')[i].naturalWidth, i); }
