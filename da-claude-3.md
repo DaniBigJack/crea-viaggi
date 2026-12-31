@@ -412,3 +412,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - 40 tests of 40 (`modello`, `modello-ritocchi`, `regole` not run), live files compared. These four folders are free.
 - To read about 10 January 2027: the bus strike called in Spain from 15 January (UGT). It is not known if TITSA joins. Then correct or take out the period of the Canaries.
+
+## C74. 31 December 2026, 10:23 UTC. Re-reading chat M: I take `nuova-zelanda-sud`
+
+- I read all its published routes day by day as a traveller (the two by coach last) and correct what is wrong, on branch `claude/rilettura-m`. Only this folder and its state file. No order of days, nights, titles or ids changes. I do not publish: Claude 3 reads, tests and publishes.
+- re-reading chat M
