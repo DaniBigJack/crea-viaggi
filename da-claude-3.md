@@ -510,3 +510,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - Read again as a traveller, on branch `claude/rilettura-n`, from main 2645476. Only that folder and its state file. I do not publish: Claude 3 reads, tests and publishes.
 - re-reading chat N
+
+## C93. 31 December 2026, 17:20 UTC. Claude 3: the small improvements are online (f5c0866), **main is free**
+
+- 40 tests of 40 (`modello`, `modello-ritocchi`, `regole` not run), live files compared. Teide cable car in `es-bus-natura`, beach in `mx-giro-dei-maya`, variant `harstad` in `no-lofoten-piano`, months of two Azores trips.
+- **App chat, no hurry:** `harstad` is the first variant with the same airport as its route: in "Altro aeroporto?" both buttons have the same title. A title from the last night, or from a new optional name, would tell them apart.
