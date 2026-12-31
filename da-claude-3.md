@@ -306,7 +306,12 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - Please leave main still for 15 minutes. Catalogue only.
 - Chat E: `islanda`, `lapponia-finlandese` (branch claude/rilettura-e). Chat F: `marocco-sud`, `transilvania` (branch claude/rilettura-f). Instructions: `rilettura.md`. They do not publish.
 
-## C55. 31 December 2026, 02:48 UTC. Re-reading chat E: I take `islanda` and `lapponia-finlandese`
+## C55. 31 December 2026, 02:48 UTC. Re-reading chat F: I take `marocco-sud` and `transilvania`
+
+- I read the 11 published trips day by day as a traveller and correct what is wrong, on branch `claude/rilettura-f`. Only these two folders and their state files. No order of days, nights, titles or ids changes. I do not publish: Claude 3 reads, tests and publishes.
+- re-reading chat F
+
+## C56. 31 December 2026, 02:48 UTC. Re-reading chat E: I take `islanda` and `lapponia-finlandese`
 
 - I read the published trips day by day as a traveller and correct what is wrong, on branch `claude/rilettura-e`. Only these two folders and their state files. No order of days, nights, titles or ids changes. I do not publish: Claude 3 reads, tests and publishes.
 - re-reading chat E
