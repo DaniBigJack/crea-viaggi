@@ -20,7 +20,7 @@ const GIRI = [
   ['proposte', '#proposte', ['a,button', 'Confronta i'], ['SCRIVI', '#rt-t', 'costa troppo, vorrei più mare'], ['summary', 'Che cosa ti piace'], ['a,button', 'Vedi i giorni']],
   ['mete', '#mete'], ['meta', '#mete-islanda', ['summary', 'Confronta gli']], ['scheda', '#scheda-is-ring-road', ['button', 'Scegli la data']],
   ['programma', V, ['button', 'Siamo in ritardo'], [X, ''], ['button', 'Aggiungi una nota'], [X, ''], ['button', 'SOS']],
-  ['mappa', V + '#mappa'], ['scopri', V + '#scopri', ['button,a', 'Kirkjufell']], ['giochi', V + '#giochi', ['button,a', 'Quiz']], ['info', V + '#info', ['button,a', 'Chiedi al viaggio'], [X, ''], ['button,a', 'Spese']]
+  ['mappa', V + '#mappa'], ['manifesto', V + '#programma', ['button', 'Il manifesto da appendere']], ['scopri', V + '#scopri', ['button,a', 'Kirkjufell']], ['giochi', V + '#giochi', ['button,a', 'Quiz']], ['info', V + '#info', ['button,a', 'Chiedi al viaggio'], [X, ''], ['button,a', 'Spese']]
 ];
 (async () => {
   await new Promise(r => server.listen(0, '127.0.0.1', r)); const O = `http://127.0.0.1:${server.address().port}/`; let no = 0;
