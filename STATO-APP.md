@@ -94,6 +94,7 @@ The steps are in `LAVORO.md`. For this app:
 - **See it:** any static server in the folder (`python3 -m http.server 8766`, or `strumenti/server.ps1`), then `http://localhost:8766/`. The example is `?t=albania-sud`. A trip without the database: `?v=islanda.is-ring-road.2027-07-03.7-11-2-0-3-5` (destination, route, date, answers).
 - **Tests:** `node strumenti/prove.js` runs them all, and prints only what fails. While working, only the ones of the table above: `node strumenti/prove.js abbina pagine`. One alone, with every line: `node strumenti/prova-abbina.js`. `prova-pagine.js alloggio` opens only the pages with that word in the title, `prova-voli.js '^is-'` and `prova-componi.js '^is-'` only those routes: for working, not for publishing. `pagine`, `google`, `trasloco` and `privacy` need Playwright. `trasloco` sees only files that git knows: `git add` a new one first. `regole` is not in `prove.js`: only when the database rules change (chapter 9).
 - `MOTORE=webkit node strumenti/prova-pagine.js` runs the same pages in Safari's engine: worth it after a change of look or of the way files load (`APP-COME-FUNZIONA.md`, chapter 14).
+- In a cloud chat Playwright cannot download its WebKit. There `strumenti/giro-webkit.js` walks through the app in Safari's engine with WebKitGTK (half a minute; the first lines of the file say how).
 - `prova-componi` and `prova-voli` have a speed check. It counts the processor's time, so it holds with all tests at once: a failure is real.
 - Look at what you changed at 390 x 844, 320 and 1440 px, light and dark.
 

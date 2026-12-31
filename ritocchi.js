@@ -131,7 +131,7 @@
     // Due cose contrarie sulla stessa domanda: si chiede
     for (const k of new Set(x.cambi.map(c => c.k))) { const L = x.cambi.filter(c => c.k === k); if (new Set(L.map(c => 'a' in c ? 'a' + c.a : Math.sign(c.v))).size > 1) { x.cambi = x.cambi.filter(c => c.k !== k); x.forse.push(...L.filter(c => c.v).map(c => ({ k, verso: Math.sign(c.v), per: c.per }))); } else x.cambi = x.cambi.filter(c => c.k !== k || c === L[0]); }
     x.gia = x.cambi.filter(c => c.a !== undefined && c.a === r[c.k]); x.cambi = x.cambi.filter(c => !x.gia.includes(c));
-    const uniche = L => L.filter((y, i) => L.findIndex(w => w.k === y.k) === i); x.voglieNo = uniche(x.voglieNo); x.voglie = uniche(x.voglie).filter(y => !x.voglieNo.some(w => w.k === y.k)); x.via = x.via.filter((y, i) => x.via.findIndex(w => w.id === y.id) === i);
+    const uniche = L => L.filter((y, i) => L.findIndex(w => w.k === y.k) === i); x.voglieNo = uniche(x.voglieNo.flatMap(y => { const L = R.precisa([y.k], y.per).filter(k => (r?.voglie || []).includes(k)); return (L.length ? L : [y.k]).map(k => ({ ...y, k })); })); x.voglie = uniche(x.voglie.flatMap(y => R.precisa([y.k], y.per).map(k => ({ ...y, k })))).filter(y => !x.voglieNo.some(w => w.k === y.k)); x.via = x.via.filter((y, i) => x.via.findIndex(w => w.id === y.id) === i);
     return x;
   }
 
@@ -159,7 +159,7 @@
   function chiedere(x, { cat, r, frase: vera = '' }) {
     if (x.domanda || !x.dubbi.length) return null; const capito = !!(x.cambi.length || x.voglie.length || x.voglieNo.length || x.via.length || x.altri || x.senza || x.forse.length || x.mete.length || x.altro.length || x.persone || x.citta);
     const L = capito ? x.dubbi.filter(d => DICE(d) > 2) : x.dubbi; if (!L.length || !capito && DICE(L.join(' ')) < 2) return null;
-    const detti = new Set([...x.cambi, ...x.gia, ...x.forse, ...x.voglie, ...x.voglieNo].map(y => y.k)), mancano = [...CODICI.filter(k => !detti.has(k)), ...GUSTI.filter(k => !detti.has(k) && !(r.voglie || []).includes(k)), ...(x.senza || r.senza ? [] : ['senza']), ...(x.altri || x.via.length ? [] : ['altri'])], P_ = [...new Set(L.flatMap(d => d.split(', ')).filter(d => DICE(d)))], righe = String(vera).split(/[.;:!?,\n]+|\s(?:ma|per\u00f2|pero)\s/i).map(c => c.trim()).filter(c => P_.some(d => c.includes(d))), frase = R.nascondi((righe.length ? righe : L).join(', '), cat).slice(0, 200);
+    const detti = new Set([...x.cambi, ...x.gia, ...x.forse, ...x.voglie, ...x.voglieNo].flatMap(y => [y.k, R.larga(y.k)])), mancano = [...CODICI.filter(k => !detti.has(k)), ...GUSTI.filter(k => !detti.has(k) && !(r.voglie || []).some(y => R.larga(y) === k)), ...(x.senza || r.senza ? [] : ['senza']), ...(x.altri || x.via.length ? [] : ['altri'])], P_ = [...new Set(L.flatMap(d => d.split(', ')).filter(d => DICE(d)))], righe = String(vera).split(/[.;:!?,\n]+|\s(?:ma|per\u00f2|pero)\s/i).map(c => c.trim()).filter(c => P_.some(d => c.includes(d))), frase = R.nascondi((righe.length ? righe : L).join(', '), cat).slice(0, 200);
     return DICE(frase) ? { frase, mancano } : null;
   }
   // La risposta, ricontrollata: solo cambi chiesti, con parole che nella frase ci sono. Al massimo due

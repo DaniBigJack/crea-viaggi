@@ -37,7 +37,7 @@
 ["viaggio on the road con macchina a noleggio, 14 giorni, luglio",{"mese":7,"giorni":14}],
 ["in Grecia a settembre",{"mese":9,"mete":"creta"}],
 ["Santorini a settembre",{"mese":9,"fuori":"Santorini"}],
-["aurora boreale, 5 giorni a gennaio",{"mese":1,"giorni":5,"resta":true}],
+["aurora boreale, 5 giorni a gennaio",{"mese":1,"giorni":5,"clima":[null,0],"mete":"norvegia-nord"}],
 ["cerchiamo avventura, no turisti",{"selvaggio":[null,4,5]}],
 ["5/6 giorni a fine marzo da Bologna",{"mese":3,"citta":"bologna"}],
 ["vacanza al mare",{"voglie":"mare"}],

@@ -15,8 +15,8 @@ function guarda(f, a) {
     const tra = x.aperte[k]?.tra, si = buone.filter(y => y !== null); if (c === null && tra?.length && si.length && !si.some(y => tra.includes(y))) sbagliate.push(`${k} aperta fra ${JSON.stringify(tra)}, giusto ${JSON.stringify(a[k])}`);
   }
   const voglie = new Set(x.altro.flatMap(y => y.voglie || [])), si = a.voglie || [];
-  for (const w of voglie) if (!si.includes(w) && !(a.forse || []).includes(w)) sbagliate.push('desiderio di troppo: ' + w);
-  for (const w of si) if (!voglie.has(w)) aperte.push('desiderio non visto: ' + w);
+  for (const w of voglie) if (![w, R.larga(w)].some(y => si.includes(y) || (a.forse || []).includes(y))) sbagliate.push('desiderio di troppo: ' + w);
+  for (const w of si) if (![...voglie].some(y => [y, R.larga(y)].includes(w))) aperte.push('desiderio non visto: ' + w);
   return { sbagliate, aperte };
 }
 
