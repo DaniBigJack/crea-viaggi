@@ -303,25 +303,27 @@
  "periods": [
   {
    "name": "Natale",
+   "before": "La spesa si fa oggi: da domani, vigilia di Natale, fino al 26 quasi tutti i negozi sono chiusi.",
    "from": "12-24",
    "to": "12-26",
    "avoid": true,
-   "text": "Tra il 24 e il 26 dicembre molto è chiuso, e la vigilia molti posti possono chiudere prima. Il 25 la miniera di Wieliczka è chiusa e i bus Szwagropol tra Cracovia e Zakopane non viaggiano; il 24 e il 25 sono chiuse anche le mostre del castello. Zakopane si riempie: il letto si prenota molto prima.",
+   "text": "Dal 24 al 26 dicembre sono tre giorni di festa, perché dal 2025 lo è anche la vigilia: quasi tutti i negozi sono chiusi. Il 24 e il 25 è chiusa la miniera di Wieliczka. Il 25 i bus Szwagropol tra Cracovia e Zakopane non viaggiano. Il 24 e il 25 sono chiuse anche le mostre del castello. Zakopane si riempie: il letto si prenota molto prima.",
    "sources": [
+    "https://www.pit.pl/aktualnosci/wigilia-w-2025-roku-po-raz-pierwszy-dniem-wolnym-od-pracy-za-zlamanie-zakazu-nawet-100-tys-zl-grzywny-1011879",
     "https://www.szwagropol.pl/pl/linie-autobusowe/aktualnosci/aktualizacja-rozkladu-jazdy-2026/",
     "https://wawel.krakow.pl/en/zwiedzanie",
     "https://www.wieliczka-saltmine.com/individual-tourist/tourist-route",
     "https://www.roughguides.com/poland/travel-advice/",
     "https://en.wikivoyage.org/wiki/Zakopane"
    ],
-   "checked_at": "2026-12-25"
+   "checked_at": "2026-12-31"
   },
   {
    "name": "Capodanno",
    "from": "12-31",
    "to": "01-01",
    "avoid": true,
-   "text": "Zakopane è una delle mete preferite dei polacchi per la fine dell'anno: è piena e più cara. Il 1° gennaio è festivo: molti musei sono chiusi, la Vecchia Sinagoga anche il 31, e i bus per Zakopane sono meno. Nel 2027 il primo parte alle 7:40.",
+   "text": "Zakopane è una delle mete preferite dei polacchi per la fine dell'anno: è piena e più cara. Il 1° gennaio è festivo: la miniera di Wieliczka e molti musei sono chiusi, la Vecchia Sinagoga anche il 31, e i bus per Zakopane sono meno. Nel 2027 il primo parte alle 7:40.",
    "sources": [
     "https://www.szwagropol.pl/pl/linie-autobusowe/aktualnosci/aktualizacja-rozkladu-jazdy-2026/",
     "https://wawel.krakow.pl/en/zwiedzanie",
@@ -348,7 +350,7 @@
    "from": "2027-03-28",
    "to": "2027-03-29",
    "avoid": true,
-   "text": "Domenica e lunedì di Pasqua quasi tutto si ferma: chiese piene, negozi chiusi, musei e miniera da controllare. La domenica i bus Szwagropol tra Cracovia e Zakopane non viaggiano, in nessuna direzione: ci si sposta il sabato o si cerca un treno su intercity.pl.",
+   "text": "Domenica e lunedì di Pasqua quasi tutto si ferma: chiese piene, negozi chiusi, musei da controllare. La domenica la miniera di Wieliczka è chiusa e i bus Szwagropol tra Cracovia e Zakopane non viaggiano, in nessuna direzione: ci si sposta il sabato o si cerca un treno su intercity.pl.",
    "sources": [
     "https://www.szwagropol.pl/pl/linie-autobusowe/rozklad-jazdy/?rozklad=1&kierunek=2",
     "https://www.roughguides.com/poland/travel-advice/",
@@ -359,10 +361,23 @@
   },
   {
    "name": "Ponte di maggio",
+   "before": "La spesa si fa oggi: domani è festa e i negozi sono chiusi.",
    "from": "05-01",
    "to": "05-03",
    "avoid": true,
-   "text": "Il 1° e il 3 maggio sono festivi e molti fanno il ponte: Cracovia e Zakopane sono affollate, alcuni bus non viaggiano e i negozi chiudono.",
+   "text": "Il 1° e il 3 maggio sono festivi e molti fanno il ponte: Cracovia e Zakopane sono affollate, alcuni bus non viaggiano e i negozi chiudono. Nel 2027 il 2 è domenica: i negozi restano chiusi tre giorni di fila.",
+   "sources": [
+    "https://www.roughguides.com/poland/travel-advice/",
+    "https://www.routard.com/fr/guide/a/transports/europe/pologne"
+   ],
+   "checked_at": "2026-12-25"
+  },
+  {
+   "name": "Corpus Domini",
+   "before": "La spesa si fa oggi: domani è festa e i negozi sono chiusi.",
+   "from": "2027-05-27",
+   "to": "2027-05-27",
+   "text": "È festa nazionale, sempre di giovedì: processioni nelle strade, negozi chiusi, e molti fanno il ponte fino a domenica. Le zattere del Dunajec non viaggiano. Gli orari di bus, chiese e musei si controllano il giorno prima.",
    "sources": [
     "https://www.roughguides.com/poland/travel-advice/",
     "https://www.routard.com/fr/guide/a/transports/europe/pologne"
@@ -383,7 +398,7 @@
    "name": "Ognissanti",
    "from": "11-01",
    "to": "11-01",
-   "text": "Le famiglie vanno nei cimiteri ad accendere le candele. È un giorno di raccoglimento: negozi chiusi e orari ridotti.",
+   "text": "Le famiglie vanno nei cimiteri ad accendere le candele. È un giorno di raccoglimento: negozi e miniera di Wieliczka chiusi, orari ridotti.",
    "sources": [
     "https://www.roughguides.com/poland/travel-advice/"
    ],

@@ -259,7 +259,7 @@
    "difficulty": 1,
    "wild": 1,
    "cost_eur": 0,
-   "cost_note": "Da fuori è gratis. Il camminamento si visita con il biglietto del Barbacane, 18 złoty, da aprile a ottobre.",
+   "cost_note": "Da fuori è gratis. Il camminamento si visita con il biglietto del Barbacane, 22 złoty, da aprile a ottobre.",
    "optional": false,
    "weather": false,
    "open": "light",
@@ -839,6 +839,7 @@
    "chapter": "wieliczka",
    "level": "researched",
    "sources": [
+    "https://api.kopalnia.pl/storage/2026/18/regulamin-zwiedzania-kopalni-soli-wieliczka-podziemnej-ekspozycji-muzeum-zup-krakowskich-wieliczka-2026-en-plik-pdf-177-kb.pdf",
     "https://www.wieliczka-saltmine.com/individual-tourist/useful-information/important-information/tourist-route",
     "https://www.wieliczka-saltmine.com/individual-tourist/tourist-route",
     "https://whc.unesco.org/en/list/32/",
@@ -846,9 +847,13 @@
     "https://www.wieliczka-saltmine.com/individual-tourist/useful-information/ticket-prices-and-visiting-hours",
     "https://goplanready.com/wieliczka-salt-mine-ticket-price/"
    ],
-   "checked_at": "2026-12-25",
+   "checked_at": "2026-12-31",
    "open": ["09:00", "14:00"],
    "closed_dates": [
+    "01-01",
+    "2027-03-28",
+    "11-01",
+    "12-24",
     "12-25"
    ]
   },
@@ -1142,7 +1147,7 @@
    "weather": true,
    "open": [
     "09:00",
-    "13:00"
+    "11:00"
    ],
    "walk": {
     "km": 4.6,
@@ -1531,13 +1536,14 @@
     "up_m": null,
     "hours": 1.25
    },
-   "warning": "Si passa il confine: serve un documento valido, e si paga in euro. Il soccorso in montagna può essere a pagamento: si fa prima un'assicurazione. Con temporale o vento forte non si sale. La funicolare va dalle 7 alle 19, da settembre dalle 7:30 alle 18: orari del 2026. Sulle rocce bagnate accanto alle cascate non ci si avvicina.",
+   "warning": "Si passa il confine: serve un documento valido, e si paga in euro. Il soccorso in montagna può essere a pagamento: si fa prima un'assicurazione. Con temporale o vento forte non si sale. La funicolare va dalle 8 alle 18:30 a giugno, dalle 7 alle 19 in luglio e agosto, dalle 7:30 alle 18 a settembre: orari del 2026. Sulle rocce bagnate accanto alle cascate non ci si avvicina.",
    "text": "L'altro lato dei Tatra: un paese di villeggiatura, con una chiesetta di legno e muratura. Da qui una funicolare sale a Hrebienok. Lì comincia un anello facile di quattro chilometri, un'ora e un quarto di cammino: porta alle cascate del torrente Studený e alla Rainerova chata, il rifugio più antico degli Alti Tatra, del 1863. Poi si scende in paese per il pranzo.",
    "photo": "stary-smokovec",
    "art": "cascata",
    "chapter": "stary-smokovec",
    "level": "researched",
    "sources": [
+    "https://www.vt.sk/fileadmin/resort_upload/vt/cestovny_poriadok_.pdf",
     "https://kolejemalopolskie.com.pl/brepo/panel_repo/2026/12/21/z4jqs2/a15-od-1i2027.pdf",
     "https://www.vt.sk/en/info/info/cableways-opening-hours",
     "https://gopass.travel/EN/resort/stary-smokovec",
@@ -1546,7 +1552,7 @@
     "https://tatry.sk/en/naucny-chodnik-hrebienok-2",
     "https://tatry.sk/en/mountain-rescue-insurance"
    ],
-   "checked_at": "2026-12-26"
+   "checked_at": "2026-12-31"
   },
   {
    "id": "pl-tyniec",
