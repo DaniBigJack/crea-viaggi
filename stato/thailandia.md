@@ -134,3 +134,5 @@ All 9 routes, day by day, with the hours the app shows, on every start date it o
 **Only proposals**
 - "Bangkok e Ayutthaya" and "Bangkok e il fiume Kwai" have no real second chance for the Grand Palace if they fall on 1 to 5 February 2027. If the closure is announced (none found on 31 December), put `closed_dates` on `th-grande-palazzo`.
 - From mid November to January the two Andaman routes could offer Hua Hin as a written variant for when the southern line is cut.
+
+**Tests, 31 December 2026:** `prove.js` 40 of 40 on 1c1811c (`modello`, `modello-ritocchi`, `regole` not run). Nine trips of the two destinations opened at 390x844, every day and section: no page error, nothing wider than the screen.

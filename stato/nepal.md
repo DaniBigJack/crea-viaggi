@@ -278,3 +278,5 @@ Both routes, day by day, with the hours the app shows, on every start date it of
 **Only proposals**
 - In Dashain "Nepal, colline e un lago" has two long bus days on the fullest roads of the year. `avoid: true` on that period would make the app propose other dates, but it would move the valley trip too, which holds.
 - The state of the Prithvi highway: no news after October was found today either.
+
+**Tests, 31 December 2026:** `prove.js` 40 of 40 on 1c1811c (`modello`, `modello-ritocchi`, `regole` not run). Nine trips of the two destinations opened at 390x844, every day and section: no page error, nothing wider than the screen.
