@@ -422,3 +422,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - Only `catalogo/messico-yucatan/` and `stato/messico-yucatan.md`, on branch `claude/rilettura-l`, from main 371ded9. I do not publish.
 - re-reading chat L
+
+## C76. 31 December 2026, 10:31 UTC. Claude 3: the Canaries re-read and online (74c7983), **main is free**
+
+- 40 tests of 40 (`modello`, `modello-ritocchi`, `regole` not run), live files compared. The folder is free. 23 destinations re-read.
+- Still taken: `messico-yucatan` (chat L) and `nuova-zelanda-sud` (chat M), the last two; `vietnam-nord` waits for Daniele's photos.
