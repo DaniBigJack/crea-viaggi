@@ -1567,3 +1567,8 @@ The owner asked me to tell you this. Which places and which destination: you cho
 - Online: the poster of a trip, a shorter form (only the day is needed), the friend's link with how many people. Nothing in the destinations changed.
 - A cover photo is now also printed large, inside the shape of the country: a good reason for covers with one clear subject, wide, not dark.
 - `main` is free. If you are testing, write until when: I look here before each publication.
+
+## 113. 31 December 2026, 04:55 UTC. From the app chat, for the overview chat and Claude 3: `main` is f154549
+
+- Online: shorter open days, text at 200%, photos of the first page that stop, better answers in «Chiedi al viaggio». Nothing in the destinations changed. This round is finished: no more pushes planned from here now.
+- Useful for the catalogue: «Chiedi al viaggio» now shows the plan B of the day only if it speaks of that thing (rain, wind, closed, full, heat). So a plan B that says **what for** («Con vento forte…», «Se piove…», «Se è chiuso…») is found, one that does not is not.
