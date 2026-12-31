@@ -261,7 +261,7 @@ const server = http.createServer((q, r) => {
       await p.locator('.indietro').click(); await p.locator('.su').waitFor();
       const dopo = await p.evaluate(k => localStorage.getItem(k), K); if (dopo !== JSON.stringify(RISPOSTE)) visto.risposte = dopo;
     } }),
-    pagina('Dalle mete, su un telefono nuovo', '#scheda-is-ring-road', '[data-parti]', { async poi(p, visto) { await p.goto(U + '#mete-non-esiste'); await p.locator('.posti').waitFor(); if (await p.evaluate(k => localStorage.getItem(k), K)) visto.risposte = 'scritte'; } }),
+    pagina('Dalle mete, su un telefono nuovo', '#scheda-is-ring-road', '[data-parti]', { async poi(p, visto) { await p.goto(U + '#mete-non-esiste'); await p.locator('.posti').first().waitFor(); if (await p.evaluate(k => localStorage.getItem(k), K)) visto.risposte = 'scritte'; } }),
     // Il PDF e il calendario di un viaggio per destinazione, e di uno a settembre (i nomi dei giorni più lunghi): le scritte del PDF si segnano mentre si scrive,
     // e niente esce dal foglio, si tocca o ha parole rotte. Nel calendario: un evento per giorno con la sua data, righe di 75 byte al massimo
     pagina('PDF e calendario di un viaggio per destinazione', '?v=' + VIAGGI[0].id + '#programma', '[data-act="pdf"]', { async poi(p, visto) {
@@ -670,8 +670,8 @@ const server = http.createServer((q, r) => {
       await p.locator('nav.tabs a[href="#info"]').click(); await p.waitForTimeout(80); if (await p.evaluate(() => scrollY)) visto.cima = 'non torna in cima';
     } })),
     // Il totale sulla proposta è quello dell'anteprima, e i due punti che parlano di ingressi dicono lo stesso
-    pagina('I prezzi: la proposta e l\'anteprima', '#mete-islanda', '.prop .facts', { memoria: { 'crea-viaggi:chi': { persone: 2 } }, async poi(p, visto) {
-      const s = p.locator('.prop', { has: p.locator('a[href="#scheda-is-ring-road"]') }), t = (await s.innerText()).match(/In tutto ~([\d.]+) € a testa\s+Una stima viaggiando in due, senza il volo/)?.[1]; await s.locator('.btn').click(); await p.locator('[data-parti] dl.costo').waitFor(); const x = await p.locator('main').innerText(), d = x.match(/In tutto circa ([\d.]+) € a testa/)?.[1];
+    pagina('I prezzi: la proposta e l\'anteprima', '#mete-islanda', '.via-di .fatti4', { memoria: { 'crea-viaggi:chi': { persone: 2 } }, async poi(p, visto) {
+      const s = p.locator('.prop', { has: p.locator('a[href="#scheda-is-ring-road"]') }), t = (await s.innerText()).match(/~([\d.]+) € a testa\s+in due, senza il volo/)?.[1]; await s.locator('h3 a').click(); await p.locator('[data-parti] dl.costo').waitFor(); const x = await p.locator('main').innerText(), d = x.match(/In tutto circa ([\d.]+) € a testa/)?.[1];
       const [, a, b] = x.match(/con prezzo noto: circa (\d+) € a persona in tutto, (\d+) € se fate anche le facoltative/) || [], f = x.match(/facoltative sono già nel conto, circa (\d+) €/)?.[1]; if (!t || t !== d || !f || Math.abs(b - a - f) > 1) visto.prezzi = { t, d, a, b, f };
     } }),
     // I consigli di Daniele: solo nei posti dove è stato. Qui i testi sono finti: quelli veri li scrive solo Daniele
