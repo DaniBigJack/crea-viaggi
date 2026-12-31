@@ -1121,6 +1121,15 @@ const server = http.createServer((q, r) => {
       await p.context().route('**/voli.js', r => r.abort()); await p.goto(U + '#mete'); await p.locator('#mete-l a').first().click(); const carta = p.locator('#crea a[href^="#scheda-"]:visible').first(); await carta.waitFor(); await p.waitForTimeout(400);
       if (await p.getByText('Non riesco').count()) visto.presto = 'lo dice prima che serva'; await carta.click(); await p.getByText('Non riesco ad aprire la pagina').waitFor(); if (!await p.locator('[data-riprova]').isVisible()) visto.riprova = 'manca';
     } }),
+    // Il libro arriva dopo i giorni: il suo posto c'è già. Se non arriva il viaggio si apre lo stesso, e il posto si chiude
+    pagina('Due parti: in un viaggio il libro arriva dopo e i giorni non si spostano', '?privacy', 'main h2', { async poi(p, visto) {
+      const V = '?v=islanda.is-ring-road.2027-07-03.7-11-2-0-3-5#programma', y = () => p.evaluate(() => document.getElementById('acc').getBoundingClientRect().top + scrollY); let apri; const via = new Promise(f => { apri = f; }); await p.context().route('**/esperimenti.js', async r => { await via; await r.continue(); });
+      await p.goto(U + V, { waitUntil: 'commit' }); await p.locator('#acc .acc').first().waitFor(); await p.waitForTimeout(500); if (await p.locator('[data-esp-book]').count()) visto.presto = 'il libro c\'è già'; const era = await y(); apri(); await p.locator('#v-programma [data-esp-book]').waitFor(); await p.waitForTimeout(400); if (Math.abs(await y() - era) > 2) visto.salta = [era, await y()];
+    } }),
+    pagina('Due parti: senza il libro il viaggio si apre lo stesso', '?privacy', 'main h2', { async poi(p, visto) {
+      await p.context().route('**/esperimenti.js', r => r.abort()); await p.goto(U + '?v=islanda.is-ring-road.2027-07-03.7-11-2-0-3-5#programma'); await p.locator('#acc .acc').first().waitFor(); await p.waitForFunction(() => document.documentElement.classList.contains('senzalibro')); if (await p.locator('.postolibro').isVisible()) visto.buco = true;
+      await p.locator('nav.tabs a[href="#scopri"]').click(); await p.locator('.album').waitFor(); await p.locator('.album button').first().click(); await p.locator('.luogo').waitFor(); if (await p.locator('[data-esp-saga]').count()) visto.saga = 'un pulsante che non apre niente';
+    } }),
     // Un viaggio ritirato (percorsi.json, "retired") non è più nell'elenco: chi apre il link di un amico, o la sua scheda, lo legge in cima a tutte le mete, una volta sola
     ...['#apri-is-ritirato.9-10-1-2-3-2.p2', '#scheda-is-ritirato'].map(h => pagina('Un link a un viaggio che non c\'è più lo dice: ' + h.slice(0, 8), h, '#mete-l a', { async poi(p, visto) {
       const n = p.locator('main .nota'), t = await n.innerText().catch(() => ''); if (!/non si propone più\. Qui ci sono tutti gli altri/.test(t) || !p.url().endsWith('#mete') || await largo(p)) visto.nota = [t, p.url()];

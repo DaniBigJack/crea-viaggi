@@ -83,11 +83,11 @@
   const TARDI = 22 * 60, PRESTO = 8 * 60;   // in camera dopo le 22, o in aeroporto prima delle 8: si dorme nella zona accanto all'aeroporto, non nella base più vicina
 
   // Ore di differenza da UTC a mezzogiorno di quel giorno. utc_h vince sul telefono, che può avere fusi vecchi
-  const scarti = {};
+  const scarti = {}, orologi = {}, N = 'numeric';
   function scartoUTC(dest, giorno) {
     if (dest.utc_h != null) return dest.utc_h;
     const t = new Date(giorno + 'T12:00Z');
-    return scarti[dest.timezone + giorno] ??= (Date.parse(t.toLocaleString('sv-SE', { timeZone: dest.timezone }).replace(' ', 'T') + 'Z') - t) / 36e5;
+    return scarti[dest.timezone + giorno] ??= (Date.parse((orologi[dest.timezone] ||= new Intl.DateTimeFormat('sv-SE', { timeZone: dest.timezone, year: N, month: N, day: N, hour: N, minute: N, second: N })).format(t).replace(' ', 'T') + 'Z') - t) / 36e5;
   }
   // Un Paese può avere due fusi (Messico): timezone su una base, solo dove è diverso da quello della destinazione. Una tappa ha il fuso della sua base, un aeroporto o un molo quello della base più vicina, se non hanno il loro.
   // undefined = quello della destinazione

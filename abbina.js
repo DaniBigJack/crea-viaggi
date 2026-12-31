@@ -4,7 +4,8 @@
   const Costi = typeof module === 'object' ? require('./costi.js') : root.Costi;
   // Tre pezzi di italiano e di calendario che servono già alla prima pagina, quando componi.js e voli.js non sono ancora arrivati (crea.js)
   const piu = (s, n) => new Date(Date.parse(s + 'T00:00Z') + n * 864e5).toISOString().slice(0, 10);
-  const data = (s, o = { day: 'numeric', month: 'long' }) => new Date(s + 'T00:00Z').toLocaleDateString('it-IT', { ...o, timeZone: 'UTC' });
+  // Preparare un formato di data costa più che usarlo: ognuno si prepara una volta sola
+  const formati = {}, data = (s, o = { day: 'numeric', month: 'long' }) => (formati[JSON.stringify(o)] ||= new Intl.DateTimeFormat('it-IT', { ...o, timeZone: 'UTC' })).format(new Date(s + 'T00:00Z'));
   // "il 12 giugno", ma "l'8 giugno" e "dall'11 giugno"
   const con = (prep, s, o) => { const t = data(s, o).replace(/^1 /, '1° '); return /^(8|11)\b/.test(t) ? { il: 'l\'', al: 'all\'', dal: 'dall\'' }[prep] + t : prep + ' ' + t; };
   const elenco = L => L.length > 1 ? L.slice(0, -1).join(', ') + ' e ' + L[L.length - 1] : L.join('');   // i nomi possono avere una virgola dentro

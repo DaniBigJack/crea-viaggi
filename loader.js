@@ -134,14 +134,19 @@ window.pronta = (function apri() {
   const tieni = L => { if (window.caches) caches.open('creaviaggi-dati').then(c => Promise.all(L.map(async u => await c.match(u) || c.add(u)))).catch(() => {}); };
   const oggi = () => new Date().toLocaleDateString('sv-SE');
   const SCHERMATE = FILE.schermate, presto = window.presto;
+  // Il libro delle saghe e gli sfondi: dopo i giorni e dopo la prima foto. Se non arrivano il viaggio si apre lo stesso, senza libro
+  const libro = async () => {
+    const f = [...document.querySelectorAll('main img')].find(x => !x.complete && x.getClientRects().length && x.getBoundingClientRect().top < innerHeight);
+    if (f) await Promise.race([new Promise(ok => { f.addEventListener('load', ok); f.addEventListener('error', ok); }), new Promise(ok => setTimeout(ok, 1500))]);
+    stileLibro(); await carica('esperimenti.js', true).catch(e => { console.warn(e); document.documentElement.classList.add('senzalibro'); });
+  };
 
   if (t) {
     if (!Object.hasOwn(ESEMPI, t)) return nonTrovato();
     const dir = ESEMPI[t];
     window.VIAGGIO = { id: t, dir };
-    stileLibro();
     const file = [dir + '/disegni.js', dir + '/viaggio.js', dir + '/mappa.js'];
-    return inFila(['abbina.js', ...file, ...SCHERMATE]).then(() => tieni(file)).catch(errore);
+    return inFila(['abbina.js', ...file, ...SCHERMATE]).then(libro).then(() => tieni(file)).catch(errore);
   }
   if (q.has('daniele')) {
     const F = 'vendor/firebase-13.5.1/firebase-';
@@ -166,7 +171,7 @@ window.pronta = (function apri() {
   if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.querySelector('link[rel=manifest]')?.remove();
   return (async () => {
 // Con i primi file si chiede già il viaggio al database, mentre arrivano gli altri
-const resto = () => { const p = inFila(FILE.componi); p.catch(() => {}); stileLibro(); presto(['chiedi.js', ...SCHERMATE.slice(0, -1)]); presto(SCHERMATE.slice(-1), true); return p; };   // l'errore si vede più sotto, quando servono
+const resto = () => { const p = inFila(FILE.componi); p.catch(() => {}); presto(['chiedi.js', ...SCHERMATE]); return p; };   // l'errore si vede più sotto, quando servono
     const primi = inFila(FILE.viaggio); let altri = !/^\w{22}$/.test(v) && resto();   // un viaggio del database si chiede per primo: il resto si scarica mentre risponde
     await primi;
     const segreto = Database.eCodice(v), noto = segreto && Viaggi.mio(v);
@@ -245,6 +250,7 @@ const resto = () => { const p = inFila(FILE.componi); p.catch(() => {}); stileLi
     if (dati.disegni) { await carica(dir + '/disegni.js'); TRIP.disegni = window.DISEGNI; }
     Viaggi.ricorda(v, TRIP.titolo, segreto ? { v: rec, ...(vale ? { k } : {}) } : {});
     await inFila([dir + '/mappa.js', 'chiedi.js', ...SCHERMATE]);
+    await libro();
     tieni([dir + '/mappa.js', ...(dati.disegni ? [dir + '/disegni.js'] : [])]);
   })().catch(errore);
 })();

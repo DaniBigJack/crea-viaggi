@@ -31,7 +31,7 @@ html.esp-book #espbg canvas{display:none}
 .carve{display:block;overflow:visible;margin:0 auto}
 /* scheda d'ingresso (Oggi e Scopri) */
 .esp-bookcard{display:flex;gap:14px;align-items:center;width:100%;text-align:left;margin:18px 0 6px;padding:14px 16px;border:0;border-radius:20px;cursor:pointer;color:#f3dfae;font:inherit;
-  background:var(--esp-leather) center/220px,radial-gradient(120% 140% at 0 0,#6b3f22 0,#43261a 55%,#2a1810 100%);box-shadow:inset 0 0 0 2px rgba(214,170,92,.35),inset 0 0 0 6px rgba(0,0,0,.18),0 6px 18px rgba(42,24,16,.35)}
+  background:var(--esp-leather,none) center/220px,radial-gradient(120% 140% at 0 0,#6b3f22 0,#43261a 55%,#2a1810 100%);box-shadow:inset 0 0 0 2px rgba(214,170,92,.35),inset 0 0 0 6px rgba(0,0,0,.18),0 6px 18px rgba(42,24,16,.35)}
 .esp-bookcard .ic{flex:none;width:50px;height:64px;border-radius:3px 7px 7px 3px;background:linear-gradient(90deg,#2a1810 0 7px,#7a4a28 7px);box-shadow:inset 0 0 0 1.5px rgba(214,170,92,.6),3px 3px 0 #e9d8b4,4px 4px 0 #b89a68;display:flex;align-items:center;justify-content:center;padding-left:6px;transform:rotate(-4deg)}
 .esp-bookcard .ic svg{width:38px;height:38px}
 .esp-bookcard .tt{display:block;width:100%;max-width:210px}
