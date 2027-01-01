@@ -881,6 +881,28 @@ const server = http.createServer((q, r) => {
       if (x.g[0] !== 3 || x.g.at(-1) !== 2 || !/^Oggi/.test(x.t) || x.n || !x.sotto) visto.ordine = x;
       await p.locator('.sc button').first().click(); await p.locator('.luogo .wish').click(); if (await p.locator('.luogo .wish').getAttribute('aria-pressed') !== 'true') visto.cuore = 'nel foglio'; await p.keyboard.press('Escape'); await p.reload(); await p.locator('.sc.mia .cuoricino').waitFor();
     } }),
+    // Prima di partire, sull'orologio di casa: il riquadro in cima dice che cosa viene prima, e dove si parte un giorno prima dell'arrivo lo scrive. La sera prima, a Bangkok è già domani ma il viaggio non è cominciato
+    ...[['due mesi prima', '2026-11-16T18:00:00Z', 'Mancano 60 giorni alla partenza'], ['la sera prima di partire', '2027-01-14T19:30:00Z', 'Si parte domani'], ['la sera della partenza, a Bangkok è già domani', '2027-01-15T19:30:00Z', 'Si parte oggi'], ['tutto prenotato', '2027-01-08T10:00:00Z', 'Mancano 7 giorni alla partenza'], ['arrivati a Bangkok', '2027-01-16T05:00:00Z', null]].map(([nome, ora, titolo], n) => pagina('Prima di partire: ' + nome, '?v=' + CODICE + '#creatore=' + CHIAVE, '#v-programma .acc', {
+      ora, altro: { timezoneId: n === 4 ? 'Asia/Bangkok' : 'Europe/Rome', viewport: { width: 320, height: 640 } }, memoria: { [`trip:${CODICE}:ui:link-mio`]: 1 },
+      database: { ...DOC, fields: campi({ dest: 'thailandia', route: 'th-capitali-del-siam', start: '2027-01-16', persone: 2, r: { mese: 1, giorni: 12, budget: 1, clima: 2, selvaggio: 3, fatica: 2 }, impronta: require('crypto').createHash('sha256').update(CHIAVE).digest('hex') }) }, async poi(p, visto) {
+        const c = p.locator('.conto[href="#info"]'); if (!titolo) { if (await c.count() || !/Oggi, giorno 1/.test(await p.locator('.vcover').innerText())) visto.oggi = true; return; }
+        if (n === 3) { await p.evaluate(k => localStorage.setItem(k, JSON.stringify(Object.fromEntries(TRIP.todo.filter(x => x[3].q !== 'fine').map(x => [x[0], true])))), `trip:${CODICE}:ui:todo`); await p.reload(); await c.waitFor(); }
+        const t = (await c.innerText()).replace(/\s+/g, ' ').trim(); if (!t.startsWith(titolo + ' ') || /15 gennaio/.test(t) !== [true, false, false, true][n] || !(n === 3 ? /Avete prenotato tutto\. Da controllare prima di partire: \d+ cose$/ : /Da prenotare: \d+ cose\. Per prima cosa: i voli/).test(t)) visto.conto = t;
+        if (await p.locator('.acc.open').count() !== +(n === 2)) visto.primo = 'il primo giorno, la vigilia, è aperto';
+        await p.locator('nav.tabs a[href="#info"]').click(); await p.locator('#p-prenotare').waitFor(); if (await largo(p)) visto.largo = true;
+        const voci = await p.locator('.indice button').allTextContents(); if (voci[1] !== (n === 1 || n === 2 ? 'Valigia' : 'Ricontrollare')) visto.voci = voci;
+        if (n === 3) { if (!/^Tutto prenotato/.test(await p.locator('.fatte').innerText())) visto.fatte = await p.locator('.fatte').innerText(); return; }
+        // I voli vengono per primi: da lì si sceglie la città e si scrivono gli orari, senza cercare dove
+        const b = p.locator('#p-prenotare li', { has: p.locator('#todo-volo') }).locator('[data-act="dettagli"]'), q = await b.boundingBox(); if (!q || q.width < 120 || q.x + q.width > 320) visto.bottone = q; await b.click(); await p.locator('.sheet').waitFor();
+      }
+    })),
+    // Nel calendario anche il giorno in cui si parte dall'Italia, e nei promemoria nessuna data consigliata di mesi prima
+    pagina('Il calendario prima di partire', '?v=thailandia.th-capitali-del-siam.2027-01-16.1-12-1-2-3-2', '[data-act="ics"]', { ora: '2026-11-16T18:00:00Z', async poi(p, visto) {
+      const leggi = async () => { const s = p.waitForEvent('download'); await p.locator('[data-act="ics"]').first().click(); return fs.readFileSync(await (await s).path(), 'utf8').replace(/\r\n /g, ''); };
+      let t = await leggi(); if (!/DTSTART;VALUE=DATE:20270115\r\nDTEND;VALUE=DATE:20270116\r\nSUMMARY:[^\r]*Partenza dall'Italia\r/.test(t)) visto.partenza = t.slice(0, 300);
+      await p.goto(p.url().replace(/\?.*/, '?v=islanda.is-ring-road.2027-07-03.7-11-2-0-3-5')); await p.locator('[data-act="ics"]').first().waitFor();
+      t = await leggi(); const settimana = t.split('BEGIN:VEVENT').find(e => /manca una settimana/.test(e)); if (/Partenza dall'Italia/.test(t) || !/Dormire a Mývatn\\, dall'8 luglio/.test(settimana) || /gennaio/.test(settimana)) visto.settimana = settimana;
+    } }),
     // La sera prima: niente date passate da mesi, e le cose in ordine di quando servono. Con le date ancora davanti l'ordine è quello di sempre
     ...[['la sera prima', '2027-07-02T19:00:00Z'], ['un consiglio già passato', '2027-02-20T10:00:00Z'], ['date ancora davanti', '2026-12-31T10:00:00Z']].map(([nome, ora], n) => pagina('Che cosa prenotare: ' + nome, '?v=islanda.is-ring-road.2027-07-03.7-11-2-0-3-5#info', '#p-prenotare', { ora, async poi(p, visto) {
       const t = await p.locator('#p-prenotare').textContent(), L = await p.locator('#p-prenotare .todo input').evaluateAll(L => L.map(e => e.dataset.k)), notti = L.filter(k => /^notte-/.test(k)).map(k => +k.slice(6)), fuori = await p.locator('#p-prenotare .todo input[id^="todo-notte-"]').evaluateAll(L => L.filter(e => !e.closest('.dormire')).map(e => e.dataset.k));
@@ -896,7 +918,7 @@ const server = http.createServer((q, r) => {
     pagina('Info: l\'indice segue la pagina, e si vede quante cose sono fatte', '?t=albania-sud#info', '#v-info .fissi', { async poi(p, visto) {
       const ora = () => p.evaluate(() => document.querySelector('#v-info .fissi [aria-current]')?.dataset.k), voci = await p.locator('.indice button').evaluateAll(L => L.map(b => b.dataset.k));
       for (const k of [voci.at(-1), voci[1]]) { await p.locator(`.indice [data-k="${k}"]`).click(); await p.waitForTimeout(250); const y = await p.evaluate(k => document.querySelector(`#v-info [data-s="${k}"]`).getBoundingClientRect().top - document.querySelector('.indice').getBoundingClientRect().bottom, k); if (await ora() !== k || y < 0) (visto.indice ||= []).push([k, await ora(), y]); }
-      const f = p.locator('.fatte'), prima = await f.innerText(); await p.locator('#v-info [data-lista="todo"]').first().check(); if (!/^0 su \d+/.test(prima) || !/^1 su \d+ fatta/.test(await f.innerText())) visto.fatte = [prima, await f.innerText()];
+      const f = p.locator('.fatte'), prima = await f.innerText(); await p.locator('#v-info [data-lista="todo"]').first().check(); if (!/^0 su \d+/.test(prima) || !/^1 su \d+ prenotata/.test(await f.innerText())) visto.fatte = [prima, await f.innerText()];
     } }),
     pagina('Privacy', '?privacy', 'main h2'),
     // iPhone fermi a iOS 16 o prima: non conoscono light-dark() e loader.js riscrive i fogli di stile. Qui si finge uno di quelli: i colori devono essere gli stessi, chiari e scuri
@@ -974,7 +996,7 @@ const server = http.createServer((q, r) => {
       const male = await p.locator('.fonte a, .voci a, .credit a[href*="viaggiaresicuri"]').evaluateAll(L => L.filter(a => a.target !== '_blank' || !/noopener/.test(a.rel) || !/noreferrer/.test(a.rel) || !/^https?:/.test(a.href)).map(a => a.outerHTML)); if (male.length) visto.link = male;
       if (durante) return;
       // Il conto della prima pagina non chiede adesso quello che ha senso guardare dopo. La spunta resta dopo aver riaperto
-      const conta = async () => { await p.locator('nav.tabs a[href="#programma"]').click(); return +(await p.locator('.conto[href="#info"]').innerText()).match(/controllare: (\d+)/)[1]; }, c = await conta(), adesso = await p.evaluate(() => TRIP.todo.filter(x => !/^[rv]-/.test(x[0])).length); if (c !== adesso + (lontano ? 0 : n)) visto.conto = [c, adesso, n];
+      const conta = async () => { await p.locator('nav.tabs a[href="#programma"]').click(); return +(await p.locator('.conto[href="#info"]').innerText()).match(/prenotare: (\d+)/)[1]; }, c = await conta(), adesso = await p.evaluate(() => TRIP.todo.filter(x => x[3].q !== 'fine').length); if (c !== adesso) visto.conto = [c, adesso];
       await p.locator('nav.tabs a[href="#info"]').click(); if (lontano) { await parte(p, 'Ricontrollare'); await p.locator('#piu-avanti summary').click(); } const id = await R.first().getAttribute('id'); await R.first().check(); await p.reload(); await p.locator('#v-info .todo').first().waitFor(); if (!await p.locator('#' + id).isChecked() || await p.locator('#v-info :checked').count() !== 1) visto.spunta = id;
     } })),
     // Una copia salvata prima di questa novità, senza rete: niente fonti, l'elenco è quello di allora e le spunte ci sono

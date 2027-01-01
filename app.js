@@ -33,7 +33,11 @@ const corsaMaps = s => `https://www.google.com/maps/dir/?api=1&origin=${dove(s).
 const calendari = {};
 const giornoIn = (t, tz) => T.utc == null || tz ? (calendari[tz || T.tz] ||= new Intl.DateTimeFormat('sv-SE', { timeZone: tz || T.tz, year: 'numeric', month: '2-digit', day: '2-digit' })).format(t) : new Date(t.getTime() + T.utc * 36e5).toISOString().slice(0, 10);
 const giornoLi = t => { const g = giornoIn(t), tz = DAYS.find(d => d.d === g)?.tz; return tz ? giornoIn(t, tz) : g; };
-const realToday = () => giornoLi(new Date());
+// La sera prima di arrivare, da casa: in Giappone è già domani, ma il viaggio non è cominciato. Finché il telefono è a ieri conta il suo giorno, fino all'ora della prima tappa (chi è là con il telefono fermo sull'ora italiana)
+const realToday = () => {
+  const t = new Date(), g = giornoLi(t), qui = iso(t); if (g !== DAYS[0].d || qui >= g) return g;
+  return oraLi(DAYS[0].tz) < (minuti(0).find(m => m != null) ?? 1440) ? qui : g;
+};
 const dayIdx = s => DAYS.findIndex(d => d.d === s);
 // I minuti dalla mezzanotte di adesso, sull'orologio del posto
 const oraLi = tz => { const t = Date.now(); if (T.utc != null && !tz) { const d = new Date(t + T.utc * 36e5); return d.getUTCHours() * 60 + d.getUTCMinutes(); } const [h, m] = new Intl.DateTimeFormat('en-GB', { timeZone: tz || T.tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(t).split(':'); return h * 60 + +m; };
@@ -898,8 +902,20 @@ const andataSheet = conAndata(() => {
 // Prima di partire: quanto manca e quanto resta da prenotare. Dopo: i luoghi visti
 const conto = (href, a, b, act) => `<a class="conto" href="${href}"${act ? ` data-act="${act}"` : ''}><span><b>${a}</b><small>${b}</small></span></a>`;
 const ricordoHTML = () => conto('#programma', 'Il ricordo del viaggio', 'Un\'immagine da tenere o da mandare, con il percorso e i luoghi che avete visto', 'ricordo');
+// Quanto manca, sul calendario di chi è a casa. T.via: quando si parte dall'Italia, se non è il giorno dell'arrivo. Con due date possibili si conta l'arrivo
+const mancanoGiorni = d => Math.round((pd(d) - pd(ls('sim') || iso(new Date()))) / 864e5);
+function quantoManca() {
+  const parte = T.via ? T.via.date.length === 1 && T.via.date[0] : T.start, n = parte ? mancanoGiorni(parte) : -1, a = mancanoGiorni(T.start);
+  return n > 1 ? `Mancano ${n} giorni alla partenza` : n >= 0 ? n ? 'Si parte domani' : 'Si parte oggi' : a > 1 ? `Mancano ${a} giorni all'arrivo` : a > 0 ? 'Si arriva domani' : 'Si arriva oggi';
+}
 function contoHTML(ph) {
-  if (ph === 'pre') { const n = Math.round((pd(T.start) - pd(today())) / 864e5), L = mancaTodo(), m = L.length, x = scade(L)[0]; return T.todo.length ? conto('#info', n === 1 ? 'Si arriva domani' : `Mancano ${n} giorni all'arrivo`, m ? `Da prenotare o controllare: ${m === 1 ? 'una cosa' : m + ' cose'}${m < daFare().length ? ` su ${daFare().length}` : ''}${x ? `. ${x.subito ? 'Subito' : x.apre ? 'Si prenota da circa ' + il(x.d) : 'Entro ' + il(x.d)}: ${esc(cosa(x.x))}` : ''}` : 'Avete segnato tutto come fatto') : ''; }
+  if (ph === 'pre') {
+    if (!T.todo.length) return '';
+    // Prima quello che si prenota, e da che cosa si comincia. I controlli vengono dopo, quando non c'è più niente da prenotare
+    const L = mancaTodo(), P = L.filter(siPrenota), C = L.filter(x => !siPrenota(x)), quante = n => n === 1 ? 'una cosa' : n + ' cose', voli = P.some(x => x[0] === 'volo'), x = mancanoGiorni(T.start) > 7 ? scade(P)[0] : null;
+    const primo = [voli ? 'Per prima cosa: i voli' : !x && P.length > 1 && 'Per prima cosa: ' + cosa(P[0]), x && `${x.subito ? voli ? 'Poi' : x.tardi ? 'Subito' : 'Si può già prenotare' : x.apre ? 'Si prenota da circa ' + il(x.d) : 'Entro ' + il(x.d)}: ${cosa(x.x)}`, !x && P.length === 1 && !voli && cosa(P[0])].filter(Boolean);
+    return conto('#info', quantoManca(), [T.via && (T.via.date.length > 1 || mancanoGiorni(T.via.date[0]) > 1) && `Dall'Italia si parte ${T.via.detto}`, P.length ? `Da prenotare: ${quante(P.length)}` : C.length ? `${daFare().some(siPrenota) ? 'Avete prenotato tutto. ' : ''}Da controllare prima di partire: ${quante(C.length)}` : 'Avete segnato tutto come fatto', ...primo].filter(Boolean).map(esc).join('. '));
+  }
   // Dopo il viaggio i conti vengono prima dei ricordi
   const R = Spese.pareggia(Spese.conti(spese()).di), conti = R.length ? conto('#info', 'I conti del viaggio', R.length > 1 ? `Per essere pari mancano ${R.length} pagamenti` : frase(Spese.daDare(R[0], nomeDi, io())), 'spese-vai') : '';
   const { all, seen } = passport(), visti = seen.length ? `Avete segnato ${seen.length === 1 ? 'un luogo' : seen.length + ' luoghi'} su ${all.length}` : '';
@@ -1263,7 +1279,7 @@ function zoned(ds, hm, tz) {
 // Il codice del viaggio apre il viaggio: nel file, che finisce in calendari di altri, va solo la sua impronta. È sempre la stessa, così importarlo due volte non raddoppia i giorni
 // I promemoria per il calendario, solo di quello che non è ancora segnato: una settimana prima di ogni data scritta (tre giorni prima di quella in cui si comincia a prenotare, che è circa), un mese prima del viaggio quello che resta, una settimana prima tutto
 function promemoria() {
-  const sposta = (ds, n) => { const p = pd(ds); p.setDate(p.getDate() + n); return iso(p); }, oggi = today(), domani = sposta(oggi, 1), M = mancaTodo(true), notti = x => x[0].startsWith('notte-') ? `, ${x[2].split(',')[0].replace(/^D/, 'd')}` : '', righe = (L, d) => L.map(x => `- ${x[1]}${notti(x)}${x[3]?.apre > d ? ` (da circa ${il(x[3].apre)})` : ''}`).join('\n'), P = [];
+  const sposta = (ds, n) => { const p = pd(ds); p.setDate(p.getDate() + n); return iso(p); }, oggi = today(), domani = sposta(oggi, 1), M = mancaTodo(true), notti = x => x[0].startsWith('notte-') ? x[2].replace(/^.*?(Dal(?:l'| )[^,]*).*$/, (_, d) => ', ' + d.replace('D', 'd')) : '', righe = (L, d) => L.map(x => `- ${x[1]}${notti(x)}${x[3]?.apre > d ? ` (da circa ${il(x[3].apre)})` : ''}`).join('\n'), P = [];
   if (phase() !== 'pre') return P;
   for (const { x, d, apre } of scade(M)) if (d) { const prima = sposta(d, apre ? -3 : -7); P.push({ k: 'e-' + x[0], d: prima > oggi ? prima : domani, t: `${apre ? 'Si prenota da circa' : 'Da prenotare entro'} ${il(d)}: ${cosa(x)}`, p: x[2] }); }
   const resto = M.filter(x => x[3]?.q !== 'fine'), mese = sposta(T.start, -30), settimana = sposta(T.start, -7);
@@ -1288,6 +1304,8 @@ async function calendarExport() {
     const r = d.rit;
     if (r && r.h) { const st = zoned(d.d, r.h, d.tz); L.push('BEGIN:VEVENT', `UID:${uid}-r${i}@viaggi`, 'DTSTAMP:' + now, 'DTSTART:' + utc(st), 'DTEND:' + utc(st + 15 * 6e4), 'SUMMARY:' + txt('Partenza: ' + d.t), 'DESCRIPTION:' + txt(r.dove || ''), 'BEGIN:VALARM', 'TRIGGER:-PT30M', 'ACTION:DISPLAY', 'DESCRIPTION:' + txt('Partenza tra 30 minuti'), 'END:VALARM', 'END:VEVENT'); }
   });
+  // Chi parte dall'Italia un giorno prima, o due, ha impegnato anche quelli
+  if (T.via) L.push('BEGIN:VEVENT', `UID:${uid}-via@viaggi`, 'DTSTAMP:' + now, 'DTSTART;VALUE=DATE:' + d8(T.via.date[0]), 'DTEND;VALUE=DATE:' + d8(next(T.via.date[T.via.date.length - 1])), 'SUMMARY:' + txt(`${T.titolo} · Partenza dall'Italia${T.via.date.length > 1 ? ' ' + T.via.detto : ''}`), 'TRANSP:TRANSPARENT', 'END:VEVENT');
   for (const p of promemoria()) L.push('BEGIN:VEVENT', `UID:${uid}-${p.k}@viaggi`, 'DTSTAMP:' + now, 'DTSTART;VALUE=DATE:' + d8(p.d), 'DTEND;VALUE=DATE:' + d8(next(p.d)), 'SUMMARY:' + txt(p.t), 'DESCRIPTION:' + txt(p.p), 'TRANSP:TRANSPARENT', 'BEGIN:VALARM', 'TRIGGER:PT9H', 'ACTION:DISPLAY', 'DESCRIPTION:' + txt(p.t), 'END:VALARM', 'END:VEVENT');
   L.push('END:VCALENDAR');
   const blob = new Blob([L.map(fold).join('\r\n')], { type: 'text/calendar;charset=utf-8' }), u = URL.createObjectURL(blob), a = document.createElement('a');
@@ -1483,8 +1501,10 @@ const scade = L => L.map(x => ({ x, ...(x[3]?.q === 'data' && Componi.scadenza(x
 const cosa = x => x[1].replace(/^Prenotare:? /, '');
 // Le cose da fare adesso. tutte: anche quelle che ha senso guardare solo più avanti
 const daFare = tutte => { const R = daRicontrollare(); return [...gruppiTodo().flatMap(g => g.L), ...R.ora, ...(tutte ? R.dopo : [])]; };
+// Quello che si prenota, e non quello che si controlla o si fa prima di uscire di casa
+const siPrenota = x => x[3]?.q !== 'fine';
 const mancaTodo = tutte => { const s = ls('todo') || {}; return daFare(tutte).filter(x => !s[x[0]]); };
-const listaTodo = (id, L) => { const s = ls(id) || {}; return `<ul class="todo">${L.map(([k, a, b, c]) => `<li class="${s[k] ? 'done' : ''}"><input type="checkbox" data-lista="${id}" data-k="${esc(k)}" id="${id}-${esc(k)}" ${s[k] ? 'checked' : ''}><label for="${id}-${esc(k)}"><b>${esc(a)}</b>${b && !c?.ric?.voci && !c?.ric?.fonte ? `<small>${esc(b)}</small>` : ''}</label>${cercaHTML('volo', c?.volo)}${id === 'todo' ? fonteTodo(c, b) + casaTodo(k) : ''}</li>`).join('')}</ul>`; };
+const listaTodo = (id, L) => { const s = ls(id) || {}; return `<ul class="todo">${L.map(([k, a, b, c]) => `<li class="${s[k] ? 'done' : ''}"><input type="checkbox" data-lista="${id}" data-k="${esc(k)}" id="${id}-${esc(k)}" ${s[k] ? 'checked' : ''}><label for="${id}-${esc(k)}"><b>${esc(a)}</b>${b && !c?.ric?.voci && !c?.ric?.fonte ? `<small>${esc(b)}</small>` : ''}</label>${c?.volo ? voloHTML(c.volo) : ''}${id === 'todo' ? fonteTodo(c, b) + casaTodo(k) : ''}</li>`).join('')}</ul>`; };
 // Sotto "Dormire a …": l'alloggio salvato, o il pulsante per salvarlo
 const casaTodo = k => { const s = /^notte-/.test(k) && sosta(+k.slice(6)); return s ? `<div class="gia">${s.x ? `<span>${esc(s.x.nome)}</span>${s.x.codice ? `<small>${codiceHTML(s.x)}</small>` : ''}` : ''}${salvaCasa(s, 'Già prenotato? Salva l\'alloggio')}</div>` : ''; };
 const telHref = n => 'tel:' + String(n).replace(/[^\d+]/g, '');
@@ -1566,7 +1586,7 @@ function todoTesto() {
   return [`${T.titolo}, ${dayRange()}`, ...(manca.length ? ['Da fare:', ...manca] : []), ...(fatto.length ? ['Già fatto:', ...fatto] : []), linkViaggio()].join('\n');
 }
 // Chi apre il link di un altro, la prima volta: che cos'è questa pagina, e che cosa vedono gli altri
-const amicoHTML = () => segreto() && !chiave() && !ls('amico') && phase() !== 'post' ? `<div class="box creatore" id="amico"><b>Questo è il vostro viaggio</b><p class="small">Un programma giorno per giorno, fatto con l'app I Viaggi di Daniele. L'app non prenota niente: in Info c'è che cosa prenotare e quando. Le tue scelte e le tue spunte restano su questo telefono.</p><div class="row"><button class="btn sec" type="button" data-act="amico-ok">Ho capito</button><a class="btn ghost" href="./">Crea un viaggio tuo</a></div></div>` : '';
+const amicoHTML = () => segreto() && !chiave() && !ls('amico') && phase() !== 'post' ? `<div class="box creatore" id="amico"><b>Questo è il vostro viaggio</b><p class="small">Un programma giorno per giorno, fatto con l'app I Viaggi di Daniele. L'app non prenota niente: in Info c'è che cosa prenotare e quando. Qui non si vede che cosa hanno già prenotato gli altri: chiedilo a chi ti ha mandato il link.</p><div class="row"><button class="btn sec" type="button" data-act="amico-ok">Ho capito</button><a class="btn ghost" href="./">Crea un viaggio tuo</a></div></div>` : '';
 // Safari cancella quello che un sito tiene sul telefono dopo sette giorni d'uso senza toccare il sito (webkit.org/tracking-prevention), se non è nella schermata Home.
 // Chi ha creato il viaggio perderebbe la chiave: glielo si dice in cima, finché non salva il link o tocca "Non ora"
 // Appena creato si dice prima di tutto che cosa si ha in mano: il viaggio è il suo link. Prima si manda agli altri, poi si tiene il proprio, che è un altro e non va mandato
@@ -1574,8 +1594,8 @@ const salvaLinkHTML = () => { if (!chiave() || ls('link-mio')) return '';
   const altri = Viaggi.mio(T.id)?.v?.persone !== 1 && !ls('mandato'), nuovo = phase() === 'pre';
   return `<div class="box creatore" id="salvalink"><b>${nuovo ? 'Il viaggio è pronto' : 'Salva il tuo link'}</b>${altri && nuovo ? `<p class="small">Sta tutto in un link: chi lo riceve apre queste stesse pagine, senza iscriversi.</p><button class="btn wide" type="button" data-act="condividi">Manda il viaggio</button><p class="tuo"><b>Poi tieni il tuo link</b></p>` : ''}<p class="small">Serve solo a te: con quello ritrovi il viaggio e puoi ${window.CAMBIA ? 'cambiarlo o ' : ''}cancellarlo per tutti, quindi non mandarlo agli altri. Alcuni browser, come Safari su iPhone, dimenticano i viaggi se non li apri per sette giorni.</p><div class="row"><button class="btn sec" type="button" data-act="link-mio">Salva il mio link</button><button class="btn ghost" type="button" data-act="link-dopo">Non ora</button></div></div>`; };
 // A che punto è l'elenco: le stesse cose che conta il riquadro in cima al programma (contoHTML). Si aggiorna a ogni spunta
-const quanteFatte = () => { const n = daFare().length, f = n - mancaTodo().length; return `<p class="small">${f === n ? '<b>Tutto fatto.</b>' : `<b>${f} su ${n}</b> ${f === 1 ? 'fatta' : 'fatte'}`}</p><div class="prog" aria-hidden="true"><i style="width:${Math.round(f / n * 100)}%"></i></div>`; };
-const fatteHTML = () => phase() === 'pre' && daFare().length ? `<div class="fatte">${quanteFatte()}</div>` : '';
+const quanteFatte = () => { const n = daFare().filter(siPrenota).length, f = n - mancaTodo().filter(siPrenota).length; return `<p class="small">${f === n ? '<b>Tutto prenotato.</b>' : `<b>${f} su ${n}</b> ${f === 1 ? 'prenotata' : 'prenotate'}`}</p><div class="prog" aria-hidden="true"><i style="width:${Math.round(f / n * 100)}%"></i></div>`; };
+const fatteHTML = () => phase() === 'pre' && daFare().some(siPrenota) ? `<div class="fatte">${quanteFatte()}</div>` : '';
 // Gli avvisi di sicurezza non si chiudono mai, e il catalogo non dice quali righe di "Buono a sapersi" lo sono. Così si chiudono solo quelle che di sicuro non lo sono: prese, telefono, mance. Nel dubbio una riga resta aperta
 const TRANQUILLA = /^(Le prese (elettriche )?sono|La mancia|Le mance|Con un operatore italiano|Le offerte per il telefono|Chi porta un drone con la fotocamera si registra|L'acqua del rubinetto (di città e paesi |in Polonia )?si beve\b(?! quasi)|L'orologio è)|\bsi entra gratis\.$/;
 // Le notti da prenotare possono essere dieci: insieme in un riquadro, che dice quante sono fatte. Quelle da qui a dopodomani restano fuori, in vista
@@ -1587,11 +1607,11 @@ function prenotaHTML(L, g = 0) {
 }
 // Info segue il momento: prima di partire è aperto quello che c'è da fare, in viaggio quello che serve lì. Il resto è una riga che si apre, e i pulsanti in cima portano a ogni parte
 function renderInfo() {
-  const el = $('#v-info'), tm = temaGet(), inP = T.paese ? ' in ' + esc(T.paese) : '', ph = phase(), pre = ph === 'pre', qui = ph === 'during', vicino = pre && (pd(T.start) - pd(today())) / 864e5 <= 14;
+  const el = $('#v-info'), tm = temaGet(), inP = T.paese ? ' in ' + esc(T.paese) : '', ph = phase(), pre = ph === 'pre', qui = ph === 'during', giorni = mancanoGiorni(T.start), vicino = pre && giorni <= 14;
   // nome: quello breve, per l'indice. sotto: che cosa c'è dentro, da leggere quando è chiusa
   const parte = (nome, titolo, sotto, html, aperta) => html ? `<details class="voceinfo" id="p-${nome.toLowerCase().replace(/\W/g, '-')}"${aperta ? ' open' : ''}><summary><span><h2 data-s="${nome}">${titolo}</h2><small>${sotto}</small></span></summary><div class="dentro">${html}</div></details>` : '';
   const fissa = (nome, titolo, html) => html ? `<h2 data-s="${nome}">${titolo}</h2>${html}` : '', righe = L => `<ul class="tips">${L.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`, cose = n => n === 1 ? 'Una cosa' : n + ' cose';
-  const gruppi = gruppiTodo(), lingua = LINGUE[T.lingua] ? ` lang="${LINGUE[T.lingua]}"` : '', manca = mancaTodo().length, R = daRicontrollare(), nR = R.ora.length + R.dopo.length, fatte = ls('todo') || {};
+  const gruppi = gruppiTodo(), lingua = LINGUE[T.lingua] ? ` lang="${LINGUE[T.lingua]}"` : '', manca = mancaTodo().some(x => !x[3]?.ric), R = daRicontrollare(), nR = R.ora.length + R.dopo.length, fatte = ls('todo') || {};
   const manda = [promemoria().length && '<button class="btn sec" type="button" data-act="ics">Promemoria nel calendario</button>', gruppi.length > 1 && '<button class="btn sec" type="button" data-act="todo-manda">Manda l\'elenco agli altri</button>', alloggi().soste.some(siManda) && '<button class="btn sec" type="button" data-act="alloggio-manda">Manda gli alloggi agli altri</button>'].filter(Boolean).join('');
   const prenotare = parte('Prenotare', gruppi.length > 1 ? 'Che cosa prenotare e quando' : 'Prima di partire', pre ? manca ? 'Voli, alloggi, biglietti' : 'Tutto fatto' : 'L\'elenco di prima, con le vostre spunte',
     `${fatteHTML()}${gruppi.length > 1 ? gruppi.map((g, i) => `<h3 class="gruppo">${g.t}</h3>${g.nota ? `<p class="small mute">${g.nota}</p>` : ''}${prenotaHTML(g.L, i)}`).join('') : prenotaHTML(gruppi[0]?.L || [])}${manda ? `<div class="row invia">${manda}</div>` : ''}`, pre && manca);
@@ -1610,7 +1630,7 @@ function renderInfo() {
   const cambio = parte('Cambio', 'Cambio', `Da ${esc(T.valuta.nome || VAL)} a euro`, EURO ? '' : `<div class="box conv"><div><label for="nok">${esc((T.valuta.nome || VAL).replace(/^./, c => c.toUpperCase()))} (${VAL})</label><input id="nok" type="number" inputmode="decimal" value="1000"></div><div><label for="eur">Euro (€)</label><input id="eur" type="number" inputmode="decimal"></div><p class="small mute" style="grid-column:1/-1;margin:0">Cambio indicativo: 1 € = ${String(T.valuta.cambio).replace('.', ',')} ${esc(T.valuta.simbolo)}</p></div>`, qui);
   const frasi = parte('Frasi', `Due parole${T.lingua ? ' di ' + esc(T.lingua) : ''}`, 'Salutare, ringraziare, chiedere', T.frasi.length ? `<ul class="phr">${T.frasi.map(([a, b, c]) => `<li><b${lingua}>${esc(a)}</b><span>${esc(b)}${c ? `<br><small class="mute">si dice: ${esc(c)}</small>` : ''}</span></li>`).join('')}</ul>` : '', qui);
   const spese = parte('Spese', 'Spese in comune', 'Chi ha pagato, chi deve dare', speseHTML(), !pre);
-  let h = pre ? prenotare + ricontrollare + documenti + valigia + emergenze + sicurezza + guidare + sapere + cambio + frasi + spese
+  let h = pre ? prenotare + (giorni <= 2 ? valigia + documenti + ricontrollare : ricontrollare + documenti + valigia) + emergenze + sicurezza + guidare + sapere + cambio + frasi + spese
     : qui ? emergenze + cambio + spese + frasi + sicurezza + guidare + sapere + ricontrollare + prenotare + documenti + valigia
       : spese + emergenze + sicurezza + guidare + cambio + frasi + sapere + prenotare + documenti + valigia;
   if (T.creato) h += parte('Il link', 'Questo viaggio', chiave() ? 'I tuoi link, i dettagli, cancellarlo' : 'Il link, toglierlo da questo telefono', linkHTML());
@@ -1834,6 +1854,7 @@ let largo = innerWidth;
 addEventListener('resize', () => { if (innerWidth === largo) return; largo = innerWidth; if (curView === 'mappa') resta(renderMap); });
 
 if (phase() === 'during') openDays.add(dayIdx(today()));   // in viaggio si apre già il giorno di oggi
+else if (phase() === 'pre' && mancanoGiorni(T.start) <= 1) openDays.add(0);   // la sera prima, il primo
 // L'app resta aperta in tasca: quando si riprende in mano, "Adesso" e il giorno sono quelli giusti
 let visto = Date.now(), giornoVisto = today();
 document.addEventListener('visibilitychange', () => {
