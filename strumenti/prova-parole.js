@@ -107,6 +107,8 @@ const male = FRASI.map(([f, v, t = '', d = 0]) => [f, P.capisci(f, dati), v, t, 
 prova(`${FRASI.length} frasi si capiscono, e il resto si dice`, !male.length, male);
 const nomi = Object.keys(M.VOGLIE).filter(k => ord(P.capisci(M.VOGLIE[k][0], dati).voglie) !== k); prova('il nome di ogni desiderio, scritto a mano, è quel desiderio', !nomi.length, nomi);
 prova('quello che non si capisce torna com\'era scritto', P.capisci('Più MARE, e un Hotel più bello è meglio', dati).dubbi.join() === 'un Hotel più bello è meglio', P.capisci('Più MARE, e un Hotel più bello è meglio', dati));
+{ const D = { giorni: 5, luoghi: [{ id: 'bran', name: 'Il castello di Bran' }, { id: 'via', name: 'La via della Corda' }], altri: [{ id: 'peles', name: 'Il castello di Peleș' }] }, v = f => { const x = P.capisci(f, D); return `${x.via}|${x.voglie}|${x.tieni}`; };
+  const B = [['non voglio andare a Bran', 'bran||'], ['togliete Bran e più natura', 'bran|natura|'], ['senza Bran', 'bran||'], ['non mi interessa Bran', 'bran||'], ['non togliete Bran', '||bran'], ['non voglio un castello', '||'], ['niente barca, soffro il mal di mare', '||'], ['un giorno in meno', '|meno|']].filter(([f, x]) => v(f) !== x); prova('un posto del viaggio si toglie per nome, e il mal di mare non chiede il mare', !B.length, B.map(([f]) => [f, v(f)])); }
 prova('un giorno alla volta', P.capisci('tre giorni in più', dati).molti && !P.capisci('un giorno in più', dati).molti);
 prova('in più e in meno insieme: si chiede', !P.capisci('un giorno in più e un giorno in meno', dati).voglie.length && P.capisci('un giorno in più e un giorno in meno', dati).dubbi.length === 1);
 
