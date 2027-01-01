@@ -33,7 +33,7 @@
    "by": "bus",
    "from": "bishkek",
    "to": "karakol",
-   "both_ways": true,
+   "both_ways": false,
    "hours": 7,
    "months": [
     5,
@@ -46,13 +46,39 @@
    "weather": false,
    "cost_eur": 10.8,
    "cost_note": "Fino a 1.000 som il posto sul pullman grande nel 2026; altri lo trovano a 750.",
-   "text": "Il pullman grande GoBus da Bishkek parte verso le 10 e arriva verso le 17, sempre con la luce. L'ora del ritorno da Karakol si legge nell'app, dove si compra il posto qualche giorno prima. Si passa lungo tutta la riva nord del lago Issyk-Kul: per vedere l'acqua ci si siede a destra all'andata, a sinistra al ritorno. In mancanza c'è il taxi diviso con altri, 1.200-1.500 som a testa.",
+   "text": "Il pullman grande GoBus parte dal centro verso le 10 e arriva verso le 17, sempre con la luce: il posto si compra con l'app, qualche giorno prima. Si passa lungo tutta la riva nord del lago Issyk-Kul: per vedere l'acqua ci si siede a destra. In mancanza c'è il taxi diviso con altri, 1.200-1.500 som a testa.",
    "book_ahead": true,
-   "warning": "Mai di notte: le strade sono buie e gli incidenti tanti. I minibus dalla stazione nuova costano meno, ma il governo britannico consiglia di evitarli. Ora e fermata si ricontrollano il giorno prima, anche per il ritorno.",
+   "warning": "Mai di notte: le strade sono buie e gli incidenti tanti. I minibus dalla stazione nuova costano meno, ma il governo britannico consiglia di evitarli. Ora e fermata si ricontrollano il giorno prima.",
    "sources": [
     "https://destinationkarakol.com/plan-your-trip/transportation/",
     "https://www.asiaodysseytravel.com/kyrgyzstan/bishkek-to-karakol.html",
     "https://localtickets.kg/routes/bishkek-karakol"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "id": "kg-taxi-karakol-bishkek",
+   "by": "transfer",
+   "from": "karakol",
+   "to": "bishkek",
+   "both_ways": false,
+   "hours": 6,
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "weather": false,
+   "cost_eur": 16.2,
+   "cost_note": "Fino a 1.500 som il posto nel taxi diviso con altri; il più basso trovato è 1.000. Il pullman grande costa meno.",
+   "text": "Un posto in un taxi diviso con altri: parte quando è pieno e ci mette cinque o sei ore. Lo chiama chi ospita, la sera prima. Chi vuole spendere meno cerca nell'app GoBus l'ora del pullman grande per Bishkek: noi non l'abbiamo trovata scritta.",
+   "warning": "Si parte entro le 9, per arrivare con la luce. Ci si siede dietro e si allaccia la cintura. L'autista va troppo forte? Si dice «piano» e, se serve, si scende al primo paese.",
+   "sources": [
+    "https://destinationkarakol.com/plan-your-trip/transportation/",
+    "https://www.journalofnomads.com/cost-travel-kyrgyzstan/"
    ],
    "checked_at": "2026-12-31"
   },

@@ -76,7 +76,7 @@
    ],
    "a": 0,
    "x": "Si chiama così perché non gela mai, neanche d'inverno.",
-   "block": "kg-tosor"
+   "block": null
   },
   {
    "q": "Quante stanze ha Tash Rabat?",
@@ -98,7 +98,7 @@
    ],
    "a": 1,
    "x": "Fa uscire il fumo e fa entrare la luce. È anche sulla bandiera.",
-   "block": "kg-yurta"
+   "block": null
   },
   {
    "q": "A che altezza si dorme al Song-Kul?",
@@ -143,6 +143,28 @@
    "a": 0,
    "x": "Dal 2025 le auto a benzina restano fuori dal cancello.",
    "block": "kg-ala-archa"
+  },
+  {
+   "q": "Che albero è archa, in kirghiso?",
+   "o": [
+    "Il ginepro",
+    "Il melo",
+    "La palma"
+   ],
+   "a": 0,
+   "x": "Ala Archa prende il nome da lui.",
+   "block": "kg-ala-archa"
+  },
+  {
+   "q": "A che altezza è il lago Ala-Kul, sopra la valle di Karakol?",
+   "o": [
+    "1.533 metri",
+    "2.533 metri",
+    "3.533 metri"
+   ],
+   "a": 2,
+   "x": "Ci si arriva con un cammino di più giorni. Noi restiamo più in basso.",
+   "block": "kg-valle-karakol"
   },
   {
    "q": "Quanto si paga il bagno più bello del viaggio, nella casetta fuori dalla yurta?",
