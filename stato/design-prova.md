@@ -27,7 +27,7 @@ On 2 July 2027: «Subito: il consiglio è di farlo entro il 9 gennaio», and the
 January. Mývatn (8 July) is first; tomorrow night's bed (Eldborg) is fifth. The car, needed
 tomorrow, is near the bottom under «Quando avete i voli».
 Proposal: when an advised date is past, drop it and order by the day needed: flights, car,
-tonight, tomorrow. Say «è tardi: fatelo oggi».
+tonight, tomorrow. Say «il momento consigliato è passato: meglio farlo presto».
 
 **2. The total for the whole group is far down.** (Results and trip page; 2)
 No question asks how many travel. Cards and the top of the trip say «a testa», «in due». The

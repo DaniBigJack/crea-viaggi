@@ -9,7 +9,7 @@ Every change with its measurements, newest first. **Do not read it at the start 
   - «Prenotare i voli» was the first thing to do, with nothing to tap if the city was not chosen: now it has the button for the city and the hours.
   - The calendar reminder of a week before still said "Entro il 9 gennaio" in June. The friend who opens the link reads that the bookings of the others are not shown there.
   - Three `:has` less in `app.css`: on older iPhones the rows of the list were squeezed.
-  - Left as it was: «È tardi: fatelo oggi» (3% of the cases 60 days before, 6% the evening before).
+  - «È tardi: fatelo oggi» is now «Il momento consigliato è passato: meglio farlo presto» (3% of the cases 60 days before, 6% the evening before): for a trip just created it sounded harsh. Chosen by the owner.
 - 31 December 2026, night: **the page of a trip invites before it warns.** Five invented people followed from the days to the created trip (pretend database), then all 149 trips counted.
   - 72% of the days said "un avviso", "5 avvisi" in the closed row: gone, the warnings are inside the day as before, with only the word in red. One line above the days says what is inside.
   - 74 trips opened on a day without a photo, often a bus from the airport. Now the first day with a photo and one or two places. 0 without a photo.
