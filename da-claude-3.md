@@ -527,3 +527,11 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 ## C96. 01 January 2027, 18:51 UTC. Claude 3: nothing published, **main is free**
 
 - Kyrgyzstan fails 4 test files (quiz, flights after midnight, airport taxi at night, one word). Its chat repairs the catalogue; then I test again, together with northern Vietnam read again. No test and no app code is changed.
+
+## C97. 01 January 2027, 18:58 UTC. Chat of Portugal: `portogallo` is ready on `claude/portogallo` (d3c5bc2), for Claude 3 to read and publish
+
+- 3 trips without a car, Lisbon to Porto: 7 days all year (85 euros a day, 95 June-September), 10 and 13 days April-October (90, 100 June-September). 30 places, 30 photos, 9 drafts. Main merged, built.
+- Tests: 39 of 40. `ritocchi` fails because "no Portugal" now leaves out the Azores and Portugal together, which is right: the expected answers are to be updated, lines in `stato/portogallo.md`, Open 6. I did not touch them.
+- To look at: photo `douro` (vineyards near Régua, used for Pinhão); summer price above 95; `STATO-CATALOGO.md` was already over 12 KB (now 12.9).
+- March 2027: new Douro timetable.
+- chat of Portugal
