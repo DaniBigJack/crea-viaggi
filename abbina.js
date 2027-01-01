@@ -185,7 +185,7 @@
   }
   // Le ore di volo, almeno: in linea d'aria, a 850 km all'ora, più mezz'ora per salire e scendere. Gli scali non si sanno
   const oreVolo = D => km(D) ? Math.round(km(D) / 85 + 5) / 10 : 0;
-  // Dieci ore di aereo per quattro giorni sono tante, per due settimane no. Conta solo per l'ordine: un viaggio lontano non sparisce. Chi ha nominato quel posto lo sa già
+  // Dieci ore di aereo per quattro giorni sono tante, per due settimane no. Conta solo per l'ordine: un viaggio lontano non sparisce. Chi ha nominato quel posto lo sa già, e a chi ha un desiderio (gli animali, le terme) questi punti tornano, per quanto il viaggio ce l'ha (volo)
   const troppoVolo = (route, D, r) => r.detti?.includes?.(D.id) ? 0 : Math.min(25, Math.max(0, oreVolo(D) - 5) * Math.max(0, 9 - route.days.length));
   // Chi vuole caldo è più contento con 23 gradi che con 17, anche se sono "miti" tutti e due: oltre i 3 gradi di distanza ogni grado conta. Anche questo solo per l'ordine
   const lontanoDalClima = (t, clima, R) => { const [a, b] = R.tmax_c, g = clima === 2 ? b - t : clima === 0 ? t - a : Math.max(a - t, t - b); return Math.min(12, Math.max(0, g - 3) * 1.5); };
@@ -193,7 +193,7 @@
     if (!route.months.includes(r.mese) || r.senza && giorniAuto(route)) return null;
     const scarto = route.days.length - r.giorni;
     if (!scelta && Math.abs(scarto) > R.days_shift) return null;
-    const { tmax_c, tmin_c } = clima(route, D), tmax = tmax_c[r.mese - 1], tmin = tmin_c[r.mese - 1];
+    const volo = troppoVolo(route, D, r), { tmax_c, tmin_c } = clima(route, D), tmax = tmax_c[r.mese - 1], tmin = tmin_c[r.mese - 1];
     const dClima = Math.abs(fasciaClima(tmax, R) - r.clima);
     if (dClima === 2) return null;
     const a = adatta(route, D, r, R);
@@ -218,7 +218,7 @@
     // Un costo che non si sa ancora vale un po' meno di uno vero appena oltre il budget. Conta per l'ordine: da solo non toglie un viaggio
     if (!scelta && punti + (dBudget == null ? P.budget * .25 : Math.max(0, quanto(largo) - quanto(dBudget))) < R.points_min) return null;
     return {
-      id: route.id, route, D, mese: r.mese, punti: punti - troppoVolo(route, D, r) - lontanoDalClima(tmax, r.clima, R), scarto, tmax, tmin, dClima, clima: fasciaClima(tmax, R), moltoCaldo: tmax >= R.very_hot_c, dBudget, alGiorno, costo, spese, ...a,
+      id: route.id, route, D, mese: r.mese, volo, punti: punti - volo - lontanoDalClima(tmax, r.clima, R), scarto, tmax, tmin, dClima, clima: fasciaClima(tmax, R), moltoCaldo: tmax >= R.very_hot_c, dBudget, alGiorno, costo, spese, ...a,
       facoltative: tappe.filter(t => t.b.optional).map(t => t.b),
       oltre: a.days.filter(d => d.over_limit).length,
       ingressi: eur(tappe.filter(t => !t.b.optional)),
@@ -235,7 +235,7 @@
     if (!tutti.length) return null;
     let [o] = [...tutti].sort((a, b) => b.punti - a.punti || a.tolte.length - b.tolte.length || attesa(a) - attesa(b));
     // Con un desiderio può essere migliore un altro mese: d'inverno una spiaggia può essere chiusa. Mai uno in cui costa di più
-    const V = voglie(r); if (V.length) { const W = R.points.wish, primo = o, vale = x => x.punti + W * quantoPiace(x, V); o = tutti.filter(x => nonPeggio(x, primo)).reduce((a, b) => vale(b) > vale(a) ? b : a, primo); }
+    const V = voglie(r); if (V.length) { const W = R.points.wish, primo = o, vale = x => x.punti + (W + x.volo) * quantoPiace(x, V); o = tutti.filter(x => nonPeggio(x, primo)).reduce((a, b) => vale(b) > vale(a) ? b : a, primo); }
     return { ...o, mesi: tutti.map(x => x.mese).sort((a, b) => a - b) };
   }
 
@@ -259,7 +259,7 @@
       const peso = L.reduce((s, k) => s * pesa(k, x[k]), 1); for (const o of proponi(cat, { ...q, ...x }, dal)) conta.set(o.id, { o, n: (conta.get(o.id)?.n || 0) + peso });
     }
     const P = [...conta.values()].sort((a, b) => b.n - a.n || b.o.punti - a.o.punti).slice(0, cat.regole.matching.options_max).map(({ o }) => uno(o.route, o.D, r, cat.regole.matching, dal)).filter(Boolean);
-    const V = voglie(r), W = cat.regole.matching.points.wish; return V.length ? inOrdine(P.map(o => ({ ...o, voto: o.punti + W * quantoPiace(o, V) })), V, q, cat.regole.matching) : P;
+    const V = voglie(r), W = cat.regole.matching.points.wish; return V.length ? inOrdine(P.map(o => ({ ...o, voto: o.punti + (W + o.volo) * quantoPiace(o, V) })), V, q, cat.regole.matching) : P;
   }
 
   // Con i desideri le stesse proposte si mettono in fila: chi chiede il mare vede per primo un viaggio con il mare, anche di un giorno più corto. Budget e clima no: quelli li ha scelti lui, e chi li rispetta meno del primo resta dietro.
@@ -288,7 +288,7 @@
     const tutti = [...L]; while (L.length && scelti.length < R.options_max) scelti.push(...L.splice(L.reduce((m, o, i) => vale(o) > vale(L[m]) ? i : m, 0), 1));
     const V = voglie(r); if (!V.length) return scelti;
     // Con i desideri si parte dalle proposte di sempre (posti). A ogni posto può andare un altro viaggio, se piace di più e non rispetta meno budget e giorni di quello che c'era: così ognuno che entra prende il posto di uno solo
-    const posti = scelti.splice(0), W = R.points.wish, voto = new Map(tutti.map(o => [o, W * quantoPiace(o, V)]));
+    const posti = scelti.splice(0), W = R.points.wish, voto = new Map(tutti.map(o => [o, (W + o.volo) * quantoPiace(o, V)]));
     while (posti.length) {
       const p = posti[0], o = tutti.filter(x => !scelti.includes(x) && nonPeggio(x, p)).reduce((a, b) => vale(b) + voto.get(b) > vale(a) + voto.get(a) ? b : a, p);
       scelti.push(o); posti.splice(Math.max(0, posti.indexOf(o)), 1);
