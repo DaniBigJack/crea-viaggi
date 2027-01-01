@@ -10,6 +10,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 |---|---|---|---|---|
 | Albania del Sud | `albania-sud` | 15 | 6 | 3 (0) |
 | Azzorre | `azzorre` | 19 | 11 | 7 (2) |
+| Bosnia e Montenegro | `bosnia-montenegro` | 28 | 4 | 3 (3) |
 | Canarie: Tenerife e La Gomera | `canarie-tenerife-gomera` | 43 | 11 | 18 (11) |
 | Costa Rica | `costa-rica` | 29 | 12 | 5 (3) |
 | Creta | `creta` | 21 | 12 | 6 (6) |
@@ -85,6 +86,8 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | What | When |
 |---|---|
 | Kirghizistan: coach hours, park tickets, 4x4 price, road to Song-Kul, both advice pages | May 2027 |
+| Bosnia and Montenegro: coach hours and prices (Mostar-Trebinje 07:30 first), tickets, both advice pages, demining plan | April 2027 |
+| Bosnia and Montenegro: trains Podgorica-Bar from 12 June, works on the bridge of the Tara | June 2027 |
 | **News in the app that expires.** Mexico: flights near Cuba (EASA bulletin until 4 January) | 5 January 2027 |
 | Tenerife: bus strike called from 15 January, is TITSA in it? | 10 January 2027 |
 | Nepal: date of the local elections. Sri Lanka: Ella train, "Piogge forti" (ends 31 January). New Zealand: fires near Christchurch (ends 31 January), night works on the Milford road | mid January 2027 |
