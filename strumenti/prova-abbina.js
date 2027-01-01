@@ -134,6 +134,10 @@ A.carica(leggi).then(async cat => {
   }
   prova(`${provate} risposte a metà: l'app sa dire se può ancora uscire un viaggio (${chiuse} volte no, sui percorsi fissi)`, !bugie.length && chiuse > 20, bugie.slice(0, 3));
   prova(`${n} combinazioni: mese, durata, clima e fatica sempre rispettati`, !guai.size, [...guai]);
+  // Un viaggio corto non comincia da dieci ore di aereo: fra i primi sono pochi, e chi nomina quel posto lo trova lo stesso. Nessun viaggio sparisce: cambia solo l'ordine
+  { let corti = 0, lontani = 0; for (const giorni of [4, 5]) for (let mese = 1; mese <= 12; mese++) for (const clima of [1, 2]) for (const budget of [0, 1]) { const P = A.proponi(cat, { mese, giorni, budget, clima, selvaggio: 2, fatica: 2 }); if (P.length) { corti++; if (A.oreVolo(P[0].D) > 8) lontani++; } }
+    const T = cat.destinazioni.find(D => D.id === 'thailandia'), q = { mese: 1, giorni: 5, budget: 0, clima: 2, selvaggio: 2, fatica: 2 }, x = T.routes.find(x => x.days.length === 5 && A.valuta(x, T, q, R)), p = r => x && A.valuta(x, T, r, R).punti;
+    prova(`viaggi corti: il primo è oltre otto ore di volo ${lontani} volte su ${corti}`, corti > 80 && lontani / corti < .12 && x && p({ ...q, detti: ['thailandia'] }) > p(q) + 5, [lontani, corti, x?.id, p(q)]); }
   prova('il sommario dà le stesse proposte del catalogo intero', !diverse, diverse);
   prova(`quando non c'è niente, un viaggio vicino si trova sempre, e il cambio proposto lo fa uscire (${lista} altri cambi, ${coppie} volte due cambi piccoli)`, !mute && !storte.length && lista > 0 && coppie > 0, [mute, storte.length, ...storte.slice(0, 4)]);
   // Due risposte lasciate aperte (r.libere): i viaggi che escono più spesso provandole tutte. Il numero scritto in r non deve contare

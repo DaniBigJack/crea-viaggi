@@ -167,6 +167,7 @@ const oltre = o => { const x = Math.round(o.alGiorno - R().budget_day_eur[r.budg
 function avvisi(o) {
   const L = [], n = o.route.days.length;
   if (o.scarto) L.push(`${Math.abs(o.scarto) === 1 ? 'Un giorno' : `${['', '', 'Due', 'Tre'][Math.abs(o.scarto)] || Math.abs(o.scarto)} giorni`} ${o.scarto > 0 ? 'in più' : 'in meno'} di quanto hai chiesto.`);
+  const ore = Math.floor(A.oreVolo(o.D)); if (ore >= 6) L.push(`Almeno ${ore} ore di volo, scali esclusi${o.costo?.persona <= 600 ? ': può costare più del viaggio' : ''}.`);
   if (o.dClima) L.push(`Il clima è ${CLIMA[o.clima].toLowerCase()}, non ${CLIMA[r.clima].toLowerCase()}: ${A.aMese(o.mese)} la massima media è ${gradi(o.tmax)}.`);
   else if (o.moltoCaldo) L.push(`${maiu(A.aMese(o.mese))} fa molto caldo.`);
   // "Circa 80 €" con un budget fino a 80 €: è il resto, senza prezzo, che lo porta oltre
@@ -453,8 +454,7 @@ function cercaMete() {
 const inPosti = n => n === 1 ? 'un posto' : n + ' posti';
 const daA = L => { const a = Math.min(...L), b = Math.max(...L); return a === b ? `${a} giorni` : `da ${a} a ${b} giorni`; };
 const mesiDi = L => [...new Set(L.flatMap(x => x.months))].sort((a, b) => a - b);
-// Quanto è lontano un posto: da Roma al letto più vicino, in linea d'aria, in chilometri. Viene dalle coordinate del catalogo, così una meta nuova va da sola nel suo gruppo
-const kmDi = {}, km = D => kmDi[D.id] ||= Math.min(...Object.values(D.sleep).map(([, a, b]) => { const g = Math.PI / 180, x = Math.sin((a - 41.9) * g / 2) ** 2 + Math.cos(a * g) * Math.cos(41.9 * g) * Math.sin((b - 12.5) * g / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); }));
+const km = A.km;
 const GRUPPI = [['Vicino', 'meno di 2.000 km da Roma', 2000], ['Più in là', 'da 2.000 a 5.000 km', 5000], ['Lontano', 'più di 5.000 km', Infinity]];
 const inElenco = () => cat.destinazioni.map(D => ({ D, L: D.routes.filter(x => !quando || x.months.includes(quando)) })).filter(x => x.L.length).sort((a, b) => km(a.D) - km(b.D));
 const altroPosto = () => Chiedi.box('Il posto che cerchi non c\'è?', 'Scrivi a Daniele dove vorresti andare: le destinazioni nuove si preparano su richiesta.', 'Ciao Daniele! Nella tua app non ho trovato il posto che cerco.\n\nMi piacerebbe andare a: ');

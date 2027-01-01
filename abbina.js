@@ -175,6 +175,20 @@
   // r = { mese 1-12 (0 = flessibile, solo per flessibile() e proponi()), giorni, budget 0-2, clima 0-2, selvaggio 1-5, fatica 1-5 }
   // e senza: true, se si vogliono solo viaggi in cui non serve guidare. Non è una delle sei risposte: serve a scegliere, e nel viaggio creato non c'è
   // scelta: la variante l'ha voluta chi viaggia, quindi durata e punti non la escludono (la durata diversa si dice)
+  // Quanto è lontano un posto: da Roma al letto più vicino, in linea d'aria. Viene dalle coordinate del catalogo, così una meta nuova va da sola nel suo gruppo
+  const chilometri = new WeakMap();
+  // Nel catalogo intero ci sono anche letti che nessun viaggio usa: valgono quelli usati, arrotondati come nel sommario (build.ps1)
+  const dormiti = D => [...new Set((D.routes || []).filter(x => !x.retired).flatMap(x => x.days || []).map(d => d.base))].map(b => D.bases?.[b]?.ll).filter(Boolean).map(L => L.map(n => Math.round(n * 1000) / 1000));
+  function km(D) {
+    if (!chilometri.has(D)) { const g = Math.PI / 180, L = D.sleep ? Object.values(D.sleep).map(x => [x[1], x[2]]) : dormiti(D); chilometri.set(D, L.length ? Math.min(...L.map(([a, b]) => 12742 * Math.asin(Math.sqrt(Math.sin((a - 41.9) * g / 2) ** 2 + Math.cos(a * g) * Math.cos(41.9 * g) * Math.sin((b - 12.5) * g / 2) ** 2)))) : 0); }
+    return chilometri.get(D);
+  }
+  // Le ore di volo, almeno: in linea d'aria, a 850 km all'ora, più mezz'ora per salire e scendere. Gli scali non si sanno
+  const oreVolo = D => km(D) ? Math.round(km(D) / 85 + 5) / 10 : 0;
+  // Dieci ore di aereo per quattro giorni sono tante, per due settimane no. Conta solo per l'ordine: un viaggio lontano non sparisce. Chi ha nominato quel posto lo sa già
+  const troppoVolo = (route, D, r) => r.detti?.includes?.(D.id) ? 0 : Math.min(25, Math.max(0, oreVolo(D) - 5) * Math.max(0, 9 - route.days.length));
+  // Chi vuole caldo è più contento con 23 gradi che con 17, anche se sono "miti" tutti e due: oltre i 3 gradi di distanza ogni grado conta. Anche questo solo per l'ordine
+  const lontanoDalClima = (t, clima, R) => { const [a, b] = R.tmax_c, g = clima === 2 ? b - t : clima === 0 ? t - a : Math.max(a - t, t - b); return Math.min(12, Math.max(0, g - 3) * 1.5); };
   function valuta(route, D, r, R, scelta) {
     if (!route.months.includes(r.mese) || r.senza && giorniAuto(route)) return null;
     const scarto = route.days.length - r.giorni;
@@ -204,7 +218,7 @@
     // Un costo che non si sa ancora vale un po' meno di uno vero appena oltre il budget. Conta per l'ordine: da solo non toglie un viaggio
     if (!scelta && punti + (dBudget == null ? P.budget * .25 : Math.max(0, quanto(largo) - quanto(dBudget))) < R.points_min) return null;
     return {
-      id: route.id, route, D, mese: r.mese, punti, scarto, tmax, tmin, dClima, clima: fasciaClima(tmax, R), moltoCaldo: tmax >= R.very_hot_c, dBudget, alGiorno, costo, spese, ...a,
+      id: route.id, route, D, mese: r.mese, punti: punti - troppoVolo(route, D, r) - lontanoDalClima(tmax, r.clima, R), scarto, tmax, tmin, dClima, clima: fasciaClima(tmax, R), moltoCaldo: tmax >= R.very_hot_c, dBudget, alGiorno, costo, spese, ...a,
       facoltative: tappe.filter(t => t.b.optional).map(t => t.b),
       oltre: a.days.filter(d => d.over_limit).length,
       ingressi: eur(tappe.filter(t => !t.b.optional)),
@@ -388,6 +402,6 @@
       places: Object.fromEntries(luoghi.map(p => [p.id, p.name])), ll: Object.fromEntries(luoghi.map(p => [p.id, p.ll])) };
   }
 
-  const api = { piu, data, con, elenco, MESI, aMese, prepA, clima, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, visitato, conosciuti, variante, giorniAuto, VOGLIE, GENERI, NESSUNO, ANCHE, voglie, voglia, senzaVoglia, valuta, riga, adatta, flessibile, uno, libere, chiudi, lascia, proponi, risposte, esce, quasi, cambi, carica, completa, nomePassaggio, conRitorno, tieni, figure };
+  const api = { km, oreVolo, piu, data, con, elenco, MESI, aMese, prepA, clima, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, visitato, conosciuti, variante, giorniAuto, VOGLIE, GENERI, NESSUNO, ANCHE, voglie, voglia, senzaVoglia, valuta, riga, adatta, flessibile, uno, libere, chiudi, lascia, proponi, risposte, esce, quasi, cambi, carica, completa, nomePassaggio, conRitorno, tieni, figure };
   if (typeof module === 'object') module.exports = api; else root.Abbina = api;
 })(this);

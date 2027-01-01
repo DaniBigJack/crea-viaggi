@@ -147,6 +147,7 @@ The full history, with the measurements, is in `stato/app-storia.md`: search it,
 
 - 31 December 2026: a new look on every page, with the road of the trip drawn from its real places; the rules are in `stato/design.md`. A shorter form (only the day is needed), a poster to send or print, a link that says how many people.
 - 31 December 2026: **each page asks first for what it needs** (`avvio.js`): title of the first page after 0.6 s, first question 1.9 (was 2.8). In a trip the book comes after the days: a trip after 2.9 (was 3.6), a friend's link 3.1 (was 5.1).
+- 1 January 2027: short trips no longer start from a ten-hour flight, and the cards say how long it is.
 - 1 January 2027: cards of the proposals, lighter photos and shorter words.
 - 1 January 2027: before leaving, what to book first and the day one leaves Italy; the evening before is not day 1 yet.
 - 1 January 2027: «Cambia qualcosa» offers only what works, and a place can be taken out.
