@@ -417,7 +417,7 @@
     11,
     12
    ],
-   "text": "Si viaggia solo di giorno, sempre. Le strade sono rotte e buie, e molti guidano male: la Farnesina consiglia di farsi portare da autisti del posto. Per questo tutti i trasferimenti di questi viaggi partono la mattina."
+   "text": "Si viaggia solo di giorno, sempre. Le strade sono rotte e buie, e molti guidano male: la Farnesina consiglia di farsi portare da autisti del posto. Per questo tutti i trasferimenti lunghi di questi viaggi arrivano con la luce."
   },
   {
    "months": [
@@ -570,7 +570,7 @@
     11,
     12
    ],
-   "text": "Il passaporto si porta sempre con sé, con una copia in un'altra borsa: la polizia può chiederlo."
+   "text": "La polizia può chiedere i documenti a chiunque, e una fotocopia semplice non basta: serve il passaporto, o una copia autenticata da un notaio. La Farnesina consiglia di girare con la copia autenticata e di tenere l'originale al sicuro: si fa prima di partire. Chi non ce l'ha porta il passaporto, ben nascosto."
   },
   {
    "months": [
@@ -691,7 +691,7 @@
   ],
   [
    "copie",
-   "Copia del passaporto e numero dell'assicurazione",
+   "Copia autenticata del passaporto e numero dell'assicurazione",
    "Da tenere lontano dai documenti veri"
   ],
   [
@@ -783,7 +783,7 @@
   ]
  ],
  "entry": {
-  "documents": "Serve il passaporto, valido ancora almeno sei mesi e con una pagina libera. All'arrivo si dichiarano i contanti se sono tanti. Si gira sempre con il passaporto e con una copia.",
+  "documents": "Serve il passaporto, valido ancora almeno sei mesi e con una pagina libera. All'arrivo si dichiarano i contanti se sono tanti. In giro serve il passaporto, o una sua copia autenticata da un notaio.",
   "visa": "Dal 31 dicembre 2025 gli italiani entrano senza visto fino a 30 giorni, in un periodo di 60. Sono viaggi molto più corti: non si deve fare niente.",
   "health": "Nessuna vaccinazione è obbligatoria; la Farnesina consiglia di parlare con il medico di epatite A e B, tifo, tetano, encefalite da zecca e, per i paesi di campagna, rabbia. L'acqua del rubinetto non si beve. Fuori da Bishkek gli ospedali sono poveri: serve un'assicurazione con soccorso in montagna, elicottero e rientro.",
   "safety": "Questi luoghi non sono sconsigliati. La Farnesina chiede cautela nel sud, a Batken, Osh e Jalal-Abad, e ai confini con Tagikistan e Uzbekistan: nessun viaggio ci passa. I pericoli veri sono la strada, il buio, la montagna e i borseggiatori nei mercati. Sopra i 4.000 metri il soccorso non c'è.",

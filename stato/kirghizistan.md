@@ -46,3 +46,5 @@ Corrected: the lake point was in the water, now it is a real camp of OpenStreetM
 ## To read again
 
 May 2027: coach hours, park tickets, 4x4 price, opening of the Song-Kul road, both advice pages.
+
+**Checked by Claude 3 before publishing, 1 January 2027:** visa (30 days in 60), areas of caution and roads on the ministry's sheet; minibuses on gov.uk; coach and 4x4 price on their pages. Corrected: the passport. The ministry says certified copies and not the original, gov.uk says the passport or a notarised copy: a plain photocopy is not enough, and the text now says so.
