@@ -164,20 +164,27 @@ function renderHeader() {
 // ——— passaporto, badge, alloggi, diario ———
 const BADGES = [
   { k: 'cascate', n: 'Cacciatore di cascate', cats: ['cascata'], c: '#3d7fa6', g: 'M12 3c0 6-4 7-4 12a4 4 0 0 0 8 0c0-5-4-6-4-12z' },
-  { k: 'ghiacci', n: 'Ghiaccio blu', cats: ['ghiacciaio'], c: '#4fa3c4', g: 'M4 18l5-12 3 6 2-3 6 9z' },
-  { k: 'mare', n: 'Lupo di mare', cats: ['traghetto'], c: '#1c4a66', g: 'M3 15h18l-3 5H6zM8 15V9h8v6M12 9V5' },
-  { k: 'strade', n: 'Re delle strade', cats: ['strada', 'pista'], c: '#b84a14', g: 'M6 21l3-6-3-4 4-4-2-4M14 21l2-6 4-4-3-4 2-4' },
-  { k: 'vette', n: 'Sopra le nuvole', cats: ['funivia', 'panorama'], c: '#6b5fa8', g: 'M2 19l7-11 4 6 3-4 6 9z' },
-  { k: 'pulpito', n: 'Gambe forti', cats: ['trekking'], c: '#2f8f83', g: 'M4 20V10h9l3 3v7M13 10V4' },
-  { k: 'natura', n: 'Spirito selvaggio', cats: ['natura', 'fauna'], c: '#5f7a3a', g: 'M12 3l4 7h-2l4 6h-5v5h-2v-5H6l4-6H8z' },
+  { k: 'ghiacci', n: 'Ghiaccio blu', cats: ['ghiacciaio', 'neve'], c: '#4fa3c4', g: 'M4 18l5-12 3 6 2-3 6 9z' },
+  { k: 'mare', n: 'Lupo di mare', cats: ['traghetto', 'battello', 'dunajec', 'fiordo'], c: '#1c4a66', g: 'M3 15h18l-3 5H6zM8 15V9h8v6M12 9V5' },
+  { k: 'strade', n: 'Re delle strade', cats: ['strada', 'pista', 'passo'], c: '#b84a14', g: 'M6 21l3-6-3-4 4-4-2-4M14 21l2-6 4-4-3-4 2-4' },
+  { k: 'vette', n: 'Sopra le nuvole', cats: ['funivia', 'panorama', 'montagna'], c: '#6b5fa8', g: 'M2 19l7-11 4 6 3-4 6 9z' },
+  { k: 'pulpito', n: 'Gambe forti', cats: ['trekking', 'cammino', 'escursione', 'passeggiate'], c: '#2f8f83', g: 'M8 4v8l-2 4h13c0-2-1-3-3-3.500L14 12V4zM6 16v3h13v-3M11 7h3M11 9.500h3' },
+  { k: 'natura', n: 'Spirito selvaggio', cats: ['natura', 'giardino', 'deserto', 'oasi'], c: '#5f7a3a', g: 'M12 3l4 7h-2l4 6h-5v5h-2v-5H6l4-6H8z' },
   { k: 'sauna', n: 'Vichingo della sauna', cats: ['sauna'], c: '#8a5a3a', g: 'M5 20h14M7 20v-7h10v7M9 10c0-2 2-2 2-4M13 10c0-2 2-2 2-4' },
   { k: 'laghi', n: 'Occhi di smeraldo', cats: ['lago', 'fiume'], c: '#1f8a7a', g: 'M3 15c3-2 6 2 9 0s6 2 9 0M3 19c3-2 6 2 9 0s6 2 9 0M12 4l3 6H9z' },
-  { k: 'grotte', n: 'Esploratore di grotte', cats: ['grotta'], c: '#5a4a6e', g: 'M4 20c0-8 4-14 8-14s8 6 8 14M9 20v-4M15 20v-3M12 6v4' },
-  { k: 'canyon', n: 'Re dei canyon', cats: ['canyon'], c: '#7a5230', g: 'M4 4l4 16M20 4l-4 16M10 20c1-3 3-3 4 0' },
+  { k: 'grotte', n: 'Esploratore di grotte', cats: ['grotta', 'cenote', 'miniera'], c: '#5a4a6e', g: 'M4 20c0-8 4-14 8-14s8 6 8 14M9 20v-4M15 20v-3M12 6v4' },
+  { k: 'canyon', n: 'Re dei canyon', cats: ['canyon', 'gola'], c: '#7a5230', g: 'M4 4l4 16M20 4l-4 16M10 20c1-3 3-3 4 0' },
   { k: 'vulcani', n: 'Cuore di fuoco', cats: ['vulcano', 'geotermia'], c: '#b8452a', g: 'M3 20l6-11 2 3 2-5 2 5 2-3 4 11zM11 6c0-2 2-2 2-4' },
   { k: 'bagni', n: 'Re delle pozze calde', cats: ['bagno', 'terme', 'sorgente'], c: '#3d8fa6', g: 'M4 16c2-1 4 1 6 0s4 1 6 0 4 1 4 0M4 20h16M9 12c0-2 1-2 1-4M13 12c0-2 1-2 1-4' },
-  { k: 'coste', n: 'Lupo di costa', cats: ['scogliera', 'spiaggia', 'faro'], c: '#2b5d7a', g: 'M3 20h18M5 20V9l4-3v14M14 20v-6h5v6M16 14V9' },
-  { k: 'storia', n: 'Custode della storia', cats: ['fortezza', 'castello', 'citta', 'storia'], c: '#9a6b2f', g: 'M4 20h16M6 20v-8M10 20v-8M14 20v-8M18 20v-8M3 11l9-6 9 6z' }
+  { k: 'coste', n: 'Lupo di costa', cats: ['mare', 'costa', 'scogliera', 'spiaggia', 'faro'], c: '#2b5d7a', g: 'M10 7h4l1.500 9h-7zM10 7V4h4v3M9.500 11h5M3 20c3-2 6 1 9 0s6 1 9 0M5 5l2 .500M19 5l-2 .500' },
+  { k: 'storia', n: 'Custode della storia', cats: ['fortezza', 'castello', 'citta', 'storia', 'mura', 'monumento', 'palazzo', 'kasbah', 'kazimierz'], c: '#9a6b2f', g: 'M4 20h16M6 20v-8M10 20v-8M14 20v-8M18 20v-8M3 11l9-6 9 6z' },
+  { k: 'sacri', n: 'Passo silenzioso', cats: ['tempio', 'templi', 'chiesa', 'abbazia', 'sinagoga', 'legno'], c: '#a3483f', g: 'M12 2v4M12 6l5 5H7zM8 11v9M16 11v9M5 20h14M10.500 20v-4a1.500 1.500 0 0 1 3 0v4' },
+  { k: 'rovine', n: 'Archeologo sul campo', cats: ['rovine', 'maya', 'tombe'], c: '#8c6a3c', g: 'M3 20h18M5 20v-4h14v4M7.500 16v-4h9v4M10 12V8h4v4' },
+  { k: 'paesi', n: 'Uno del posto', cats: ['villaggio', 'paese', 'mercato', 'tradizione', 'sami'], c: '#a85a1e', g: 'M3 20V12l4.500-4 4.500 4v8M12 20v-6l4.500-4 4.500 4v6zM6 20v-4h3v4' },
+  { k: 'musei', n: 'Occhio curioso', cats: ['museo', 'musei', 'arte', 'cinema'], c: '#4f5f9e', g: 'M4 4h16v13H4zM7 14l3-4 3 3 2-2 3 3M9 21l3-4 3 4' },
+  { k: 'animali', n: 'Amico degli animali', cats: ['animali', 'fauna'], c: '#4d7d46', g: 'M12 12c-3 0-5 3-5 5s2 3 5 2c3 1 5 0 5-2s-2-5-5-5zM6 9.500v1M10 5.500v1.500M14 5.500v1.500M18 9.500v1' },
+  { k: 'cielo', n: 'Cacciatore di stelle', cats: ['stelle', 'cielo', 'aurora'], c: '#3b4a86', g: 'M12 3l2.500 6 6.500.500-5 4.200 1.600 6.300-5.600-3.500L6.400 20 8 13.700 3 9.500 9.500 9z' },
+  { k: 'treni', n: 'Capotreno', cats: ['treno'], c: '#6a5148', g: 'M7 3h10a2 2 0 0 1 2 2v9a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V5a2 2 0 0 1 2-2zM5 10h14M8 17l-2 4M16 17l2 4M9 13.500h.100M15 13.500h.100' }
 ];
 // I timbri seguono il luogo, non la sua posizione: se nel catalogo l'ordine cambia, restano al posto giusto
 const stopKey = (i, j) => DAYS[i].stops[j].id || i + '-' + j;

@@ -495,6 +495,11 @@ const prova = (nome, bene, visto) => { bene ? ok++ : ko++; console.log((bene ? '
       if (!new RegExp(`(?:function\\*?|const|let|var)\\s+${N}(?![\\w$])|(?<![\\w$.])${N}\\s*(?:=(?!=)|,|\\)|\\}|=>)|\\b${N}\\([^()]*\\)\\s*\\{`).test(x)) orfane.push(f + ': ' + n);
     }
   }
+  // Ogni viaggio ha almeno un badge da prendere, e ogni genere di luogo del catalogo conta per uno: un genere nuovo si aggiunge a BADGES in app.js
+  { const B = Function(testo('app.js').match(/const BADGES = \[[\s\S]*?\n\];/)[0] + 'return BADGES')(), di = new Map(B.flatMap(b => b.cats.map(c => [c, b.k]))), niente = [], nuovi = new Set(), cat = path.join(radice, 'catalogo'), leggi = f => JSON.parse(fs.readFileSync(path.join(cat, f), 'utf8')); let n = 0;
+    for (const d of fs.readdirSync(cat).filter(x => fs.existsSync(path.join(cat, x, 'percorsi.json')))) { const c = new Map(leggi(d + '/blocchi.json').blocks.map(b => [b.id, b.category])); for (const x of leggi(d + '/percorsi.json').routes.filter(x => x.days && !x.retired)) { n++; const K = x.days.flatMap(g => g.stops).filter(s => s.block).map(s => c.get(s.block)); if (!K.some(k => di.has(k))) niente.push(x.id); for (const k of K) if (!di.has(k)) nuovi.add(k); } }
+    if (nuovi.size) console.log('      generi di luogo che non contano per nessun badge: ' + [...nuovi].join(', '));
+    prova(`${n} viaggi: ognuno ha almeno un badge, e nessun genere conta per due`, n && !niente.length && di.size === B.flatMap(b => b.cats).length, niente); }
   prova('ogni funzione chiamata esiste nel suo file, o è del browser', !orfane.length, [...new Set(orfane)]);
 
   // Safari prima di 16.4 (iPhone fermi a iOS 15 e primi 16) non apre nemmeno il file se un'espressione regolare "guarda indietro": l'app restava vuota (26 dicembre 2026)
