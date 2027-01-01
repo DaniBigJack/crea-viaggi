@@ -1,0 +1,142 @@
+{
+ "format": 2,
+ "drafts": [
+  {
+   "id": "kg-altyn-arashan",
+   "destination": "kirghizistan",
+   "base": "karakol",
+   "name": "Altyn Arashan, la valle delle acque calde",
+   "category": "escursione",
+   "ll": [
+    42.3728,
+    78.6117
+   ],
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "duration_h": 6,
+   "difficulty": 4,
+   "wild": 5,
+   "cost_eur": null,
+   "optional": false,
+   "weather": true,
+   "text": "Una valle con prati, torrente e vasche di acqua calda, a circa mille metri sopra la strada. Si sale a piedi in quattro o sette ore, quindici chilometri, o con un 4x4 che salta sui sassi. Meglio dormirci una notte che fare tutto in un giorno.",
+   "open": "light",
+   "car_free": false,
+   "art": "kgvalle",
+   "cost_note": "Da 20 a 40 dollari a testa il 4x4, solo andata; vasche da 2 a 6 dollari. Manca una foto con licenza libera.",
+   "chapter": "altyn-arashan",
+   "level": "researched",
+   "sources": [
+    "https://visitkyrgyzstan.org/altyn-arashan/"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "id": "kg-moschea",
+   "destination": "kirghizistan",
+   "base": "karakol",
+   "name": "La moschea dei Dungani",
+   "category": "tempio",
+   "ll": [
+    42.4973,
+    78.3907
+   ],
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "duration_h": 0.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0.2,
+   "optional": false,
+   "weather": false,
+   "text": "Una moschea che sembra un tempio cinese, tutta di legno colorato, fatta senza chiodi. È dei Dungani, i musulmani arrivati dalla Cina.",
+   "open": "light",
+   "car_free": false,
+   "art": "kgchiesa",
+   "cost_note": "20 som. Manca una foto con licenza libera.",
+   "chapter": "moschea",
+   "level": "researched",
+   "sources": [
+    "https://destinationkarakol.com/what-to-do/attractions-museums/",
+    "https://visitkyrgyzstan.org/things-to-do-karakol/"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "id": "kg-kochkor",
+   "destination": "kirghizistan",
+   "base": "kochkor",
+   "name": "I tappeti di feltro di Kochkor",
+   "category": "paese",
+   "ll": [
+    42.2177,
+    75.7587
+   ],
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": null,
+   "optional": false,
+   "weather": false,
+   "text": "Nei laboratori delle donne di Kochkor la lana diventa tappeti: shyrdak, cuciti a mosaico, e ala-kiyiz, pressati con i piedi.",
+   "open": "light",
+   "car_free": false,
+   "art": "kgfeltro",
+   "cost_note": "La visita spesso è gratis se si compra. Manca una foto con licenza libera.",
+   "chapter": "kochkor",
+   "level": "researched",
+   "sources": [
+    "https://visitkyrgyzstan.org/things-to-do-kochkor/"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "id": "kg-lago-salato",
+   "destination": "kirghizistan",
+   "base": "tosor",
+   "name": "Tuz-Kol, il piccolo lago salato",
+   "category": "lago",
+   "ll": [
+    42.207,
+    76.69
+   ],
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": 1.1,
+   "optional": false,
+   "weather": false,
+   "text": "Un laghetto così salato che si galleggia senza far niente, a quattrocento metri dal lago grande.",
+   "open": "light",
+   "car_free": false,
+   "art": "kgriva",
+   "cost_note": "Circa 100 som a testa e 150 l'auto, prezzi vecchi. Mancano un prezzo recente e un modo sicuro di arrivarci senza auto.",
+   "chapter": "lago-salato",
+   "level": "researched",
+   "sources": [
+    "https://too.kg/en/salt-lake-tuz-kol/"
+   ],
+   "checked_at": "2026-12-31"
+  }
+ ]
+}

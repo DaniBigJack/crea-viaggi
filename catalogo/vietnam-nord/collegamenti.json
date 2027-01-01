@@ -75,15 +75,16 @@
    },
    "operator": "Ferrovie del Vietnam",
    "book_ahead": true,
-   "warning": "Nei fine settimana, nelle feste e intorno al Tet i posti finiscono: si prenota qualche giorno prima. Gli orari si rileggono sul biglietto.",
+   "warning": "Nei fine settimana, nelle feste e intorno al Tet i posti finiscono: si prenota qualche giorno prima. I treni delle 14:15 e delle 11:29 li dà una sola delle pagine lette: se non sono in vendita c'è il minivan, da albergo ad albergo in circa due ore, da 200.000 dong. Fuori dalle stazioni non si sale con chi si offre a voce.",
    "sources": [
     "https://www.seat61.com/Vietnam.htm",
     "https://www.vietnamtourism.com/en/transport/hanoi-ninh-binh",
     "https://www.vietnamtourism.com/en/where-to-stay-in-ninh-binh-tam-coc-versus-trang-an",
     "https://wander-lush.org/tam-coc-hotels/",
-    "https://wander-lush.org/ninh-binh-from-hanoi-ninh-binh-itinerary/"
+    "https://wander-lush.org/ninh-binh-from-hanoi-ninh-binh-itinerary/",
+    "https://www.vietnamtourism.com/en/taxis-in-vietnam-mai-linh-vinasun-xanh-sm-and-how-to-spot-a-fake-taxi"
    ],
-   "checked_at": "2026-12-29"
+   "checked_at": "2026-12-31"
   },
   {
    "id": "vn-auto-van-long",

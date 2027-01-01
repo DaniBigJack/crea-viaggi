@@ -1,0 +1,948 @@
+{
+ "format": 2,
+ "id": "portogallo",
+ "name": "Portogallo",
+ "country": "Portogallo",
+ "continent": "europa",
+ "language": "portoghese",
+ "thanks": "Obrigado, obrigada!",
+ "timezone": "Europe/Lisbon",
+ "currency": {
+  "code": "EUR",
+  "symbol": "€",
+  "name": "euro",
+  "per_eur": 1,
+  "checked_at": "2026-12-31"
+ },
+ "text": "Da Lisbona a Porto senza auto: un treno, un caffè, un altro treno. In mezzo ci sono palazzi colorati tra i boschi, studenti con il mantello nero, un castello dei Templari e un fiume tra le vigne. E sempre, da qualche parte, il blu degli azulejos e quello dell'oceano.",
+ "cover": "ribeira",
+ "categories": {
+  "citta": "Città",
+  "chiesa": "Chiese",
+  "castello": "Castelli e palazzi",
+  "monumento": "Monumenti",
+  "panorama": "Panorami",
+  "mare": "Mare",
+  "giardino": "Giardini",
+  "natura": "Natura",
+  "rovine": "Rovine",
+  "museo": "Musei"
+ },
+ "counters": [
+  [
+   "città e quartieri",
+   [
+    "citta"
+   ]
+  ],
+  [
+   "monumenti e chiese",
+   [
+    "monumento",
+    "chiesa"
+   ]
+  ],
+  [
+   "castelli e palazzi",
+   [
+    "castello"
+   ]
+  ]
+ ],
+ "labels": [
+  [
+   "Lisbona",
+   38.7139,
+   -9.1394,
+   "c"
+  ],
+  [
+   "Porto",
+   41.1496,
+   -8.611,
+   "c"
+  ],
+  [
+   "Coimbra",
+   40.2098,
+   -8.4239,
+   "c"
+  ],
+  [
+   "Tomar",
+   39.6038,
+   -8.4153,
+   "c"
+  ]
+ ],
+ "airports": [
+  {
+   "code": "LIS",
+   "name": "Lisbona",
+   "ll": [
+    38.77944,
+    -9.13611
+   ],
+   "before_min": null,
+   "to_town": "La metro parte dall'aeroporto: 20 minuti fino a Saldanha, poi si cambia per il centro. Va dalle 6:30 all'una di notte, ogni giorno. Una corsa costa 1,90 euro, più 0,50 la tessera. Di notte si prende un taxi.",
+   "sleep": null,
+   "sources": [
+    "https://www.metrolisboa.pt/en/travel/timetables-and-frequency/",
+    "https://1001traveltips.com/lisbon/"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "code": "OPO",
+   "name": "Porto",
+   "ll": [
+    41.23524,
+    -8.66968
+   ],
+   "before_min": null,
+   "to_town": "La linea E della metro, viola, va in centro ogni 20 o 30 minuti. Una corsa costa 2,30 euro, più 0,50 la tessera. Di notte si ferma: per un volo all'alba il taxi si prenota la sera prima.",
+   "sleep": null,
+   "sources": [
+    "https://www.portoairport.pt/en/opo/access-parking/getting-to-and-from-the-airport/public-transportation",
+    "https://porto-north-portugal.com/porto-guide/porto-cost-how-expensive-budget-spending-money.html"
+   ],
+   "checked_at": "2026-12-31"
+  }
+ ],
+ "bases": [
+  {
+   "id": "lisbona",
+   "name": "Lisbona",
+   "ll": [
+    38.7139,
+    -9.1394
+   ],
+   "sleep": {
+    "area": "Tra la Baixa, il Chiado e il Rossio, o alla Mouraria",
+    "why": "Si va a piedi quasi dappertutto, la metro arriva dall'aeroporto e il treno per Sintra parte dal Rossio.",
+    "avoid": "Alfama con le valigie pesanti: è tutta scale. Il Bairro Alto se si ha il sonno leggero, perché la sera è pieno di gente.",
+    "parking": null,
+    "busy": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "search": "Lisbona, Portogallo",
+    "sources": [
+     "https://1001traveltips.com/lisbon/",
+     "https://secret-portugal.com/how-much-does-a-trip-to-portugal-cost-in-2026-a-real-budget-by-a-local-agency/"
+    ],
+    "checked_at": "2026-12-31"
+   },
+   "bed": {
+    "eur": [
+     90,
+     120
+    ],
+    "sources": [
+     "https://1001traveltips.com/lisbon/",
+     "https://secret-portugal.com/how-much-does-a-trip-to-portugal-cost-in-2026-a-real-budget-by-a-local-agency/"
+    ],
+    "checked_at": "2026-12-31"
+   }
+  },
+  {
+   "id": "tomar",
+   "name": "Tomar",
+   "ll": [
+    39.6038,
+    -8.4153
+   ],
+   "sleep": {
+    "area": "Nel centro storico, intorno a Praça da República",
+    "why": "La piazza, i ristoranti e la salita al castello sono lì, e la stazione è a pochi minuti a piedi.",
+    "avoid": "Gli alberghi fuori dal centro: senza auto sono scomodi.",
+    "parking": null,
+    "busy": [
+     6,
+     7,
+     8
+    ],
+    "search": "Tomar, Portogallo",
+    "sources": [
+     "https://1001traveltips.com/tomar/"
+    ],
+    "checked_at": "2026-12-31"
+   },
+   "bed": {
+    "eur": [
+     60,
+     70
+    ],
+    "sources": [
+     "https://1001traveltips.com/tomar/"
+    ],
+    "checked_at": "2026-12-31"
+   }
+  },
+  {
+   "id": "coimbra",
+   "name": "Coimbra",
+   "ll": [
+    40.2085,
+    -8.4295
+   ],
+   "sleep": {
+    "area": "Nella città bassa, tra Rua Ferreira Borges e Praça 8 de Maio",
+    "why": "È in piano, vicino ai ristoranti e al metrobus che va in stazione. L'università è a dieci minuti, in salita.",
+    "avoid": "La parte alta con le valigie: le strade sono ripide.",
+    "parking": null,
+    "busy": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "search": "Coimbra, Portogallo",
+    "sources": [
+     "https://1001traveltips.com/coimbra/"
+    ],
+    "checked_at": "2026-12-31"
+   },
+   "bed": {
+    "eur": [
+     70,
+     80
+    ],
+    "sources": [
+     "https://1001traveltips.com/coimbra/"
+    ],
+    "checked_at": "2026-12-31"
+   }
+  },
+  {
+   "id": "porto",
+   "name": "Porto",
+   "ll": [
+    41.1465,
+    -8.611
+   ],
+   "sleep": {
+    "area": "Tra la stazione di São Bento, l'Avenida dos Aliados e la Trindade",
+    "why": "Si va a piedi alla Ribeira e al ponte, i treni partono da São Bento e la metro per l'aeroporto da Trindade.",
+    "avoid": "Le case in fondo alla Ribeira con le valigie pesanti: si scende bene, si risale male.",
+    "parking": null,
+    "busy": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "search": "Porto, Portogallo",
+    "sources": [
+     "https://porto-north-portugal.com/porto-guide/porto-cost-how-expensive-budget-spending-money.html",
+     "https://www.lonelyplanet.com/articles/porto-on-a-budget"
+    ],
+    "checked_at": "2026-12-31"
+   },
+   "bed": {
+    "eur": [
+     75,
+     100
+    ],
+    "sources": [
+     "https://porto-north-portugal.com/porto-guide/porto-cost-how-expensive-budget-spending-money.html",
+     "https://www.lonelyplanet.com/articles/porto-on-a-budget"
+    ],
+    "checked_at": "2026-12-31"
+   }
+  }
+ ],
+ "climate": {
+  "base": "lisbona",
+  "tmax_c": [
+   15.1,
+   16.4,
+   18.9,
+   20.4,
+   23.1,
+   26.1,
+   28.2,
+   28.8,
+   26.6,
+   22.8,
+   18.1,
+   15.4
+  ],
+  "tmin_c": [
+   8.6,
+   9.1,
+   11.0,
+   12.3,
+   14.4,
+   16.8,
+   18.2,
+   18.8,
+   17.6,
+   15.3,
+   11.8,
+   9.4
+  ],
+  "years": "1991–2020, Istituto Geofisico di Lisbona",
+  "sources": [
+   "https://www.ipma.pt/opencms/bin/file.data/climate-normal/cn_91-20_LISBOA_GEOFISICO.pdf"
+  ],
+  "checked_at": "2026-12-31"
+ },
+ "prices": {
+  "high": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "food": {
+   "eur": 30,
+   "sources": [
+    "https://porto-north-portugal.com/porto-guide/porto-cost-how-expensive-budget-spending-money.html",
+    "https://www.lonelyplanet.com/articles/porto-on-a-budget",
+    "https://1001traveltips.com/lisbon/"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  "local": {
+   "eur": 4,
+   "sources": [
+    "https://www.metrolisboa.pt/en/buy/",
+    "https://metromondego.pt/pt/viajar",
+    "https://andante.pt/"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  "bed": {
+   "eur": [
+    80,
+    105
+   ],
+   "sources": [
+    "https://1001traveltips.com/lisbon/",
+    "https://porto-north-portugal.com/porto-guide/porto-cost-how-expensive-budget-spending-money.html",
+    "https://1001traveltips.com/coimbra/"
+   ],
+   "checked_at": "2026-12-31"
+  }
+ },
+ "periods": [
+  {
+   "name": "Capodanno",
+   "before": "I biglietti e la cena si prenotano oggi: domani quasi tutto è chiuso.",
+   "from": "01-01",
+   "to": "01-01",
+   "text": "Quasi tutti i musei, i castelli e i palazzi sono chiusi. Restano le passeggiate, i belvedere e il mare. I treni hanno l'orario dei giorni di festa.",
+   "sources": [
+    "https://www.ema.europa.eu/system/files/documents/other/european-union-member-state-public-holidays-recorded-ctis-2027_en.pdf"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "name": "Pasqua",
+   "before": "La spesa si fa oggi: domani molti negozi chiudono o aprono meno ore.",
+   "from": "2027-03-26",
+   "to": "2027-03-28",
+   "text": "Il venerdì santo è festa nazionale. La domenica di Pasqua sono chiusi il monastero dos Jerónimos, il convento di Tomar e il castello di Guimarães. Lisbona, Sintra e Porto sono piene: alberghi e treni si prenotano prima.",
+   "sources": [
+    "https://www.ema.europa.eu/system/files/documents/other/european-union-member-state-public-holidays-recorded-ctis-2027_en.pdf",
+    "https://www.museusemonumentos.pt/pt/museus-e-monumentos/mosteiro-dos-jeronimos"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "name": "La festa della Libertà",
+   "before": "La spesa si fa oggi: domani molti negozi chiudono o aprono meno ore.",
+   "from": "04-25",
+   "to": "04-25",
+   "text": "È il giorno della Rivoluzione dei garofani, del 1974. In città ci sono cortei e garofani rossi, e molti negozi restano chiusi.",
+   "sources": [
+    "https://www.ema.europa.eu/system/files/documents/other/european-union-member-state-public-holidays-recorded-ctis-2027_en.pdf"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "name": "Primo maggio",
+   "before": "La spesa si fa oggi: domani molti negozi chiudono o aprono meno ore.",
+   "from": "05-01",
+   "to": "05-01",
+   "text": "Sono chiusi il monastero dos Jerónimos, i castelli di Lisbona e Guimarães e il convento di Tomar. Restano le città, i giardini e il mare.",
+   "sources": [
+    "https://www.ema.europa.eu/system/files/documents/other/european-union-member-state-public-holidays-recorded-ctis-2027_en.pdf",
+    "https://www.museusemonumentos.pt/pt/museus-e-monumentos/mosteiro-dos-jeronimos"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "name": "Il giorno del Portogallo",
+   "before": "La spesa si fa oggi: domani molti negozi chiudono o aprono meno ore.",
+   "from": "06-10",
+   "to": "06-10",
+   "text": "È la festa nazionale, nel giorno del poeta Camões. Molti negozi chiudono, i luoghi più famosi di solito no.",
+   "sources": [
+    "https://www.ema.europa.eu/system/files/documents/other/european-union-member-state-public-holidays-recorded-ctis-2027_en.pdf"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "name": "Sant'Antonio a Lisbona",
+   "before": "Chi dorme in Alfama stanotte dorme poco: tappi per le orecchie, o si va alla festa.",
+   "from": "06-12",
+   "to": "06-13",
+   "bases": [
+    "lisbona"
+   ],
+   "text": "È la festa della città: la notte del 12 si balla per strada, tra le sardine alla griglia, e Alfama è piena fino al mattino. Il 13 il monastero dos Jerónimos è chiuso. Gli alberghi si prenotano molto prima.",
+   "sources": [
+    "https://www.ema.europa.eu/system/files/documents/other/european-union-member-state-public-holidays-recorded-ctis-2027_en.pdf",
+    "https://www.officeholidays.com/countries/portugal/lisbon/2027"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "name": "San Giovanni a Porto",
+   "before": "Domani sera le strade sono piene: si cena presto e si va a piedi.",
+   "from": "06-23",
+   "to": "06-24",
+   "bases": [
+    "porto"
+   ],
+   "text": "La notte del 23 è la festa più grande di Porto, per strada e sul fiume. Il 24 in città è festa e molti negozi sono chiusi. Gli alberghi si prenotano molto prima.",
+   "sources": [
+    "https://www.officeholidays.com/countries/portugal/porto/2027"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "name": "La festa dei Tabuleiros a Tomar",
+   "from": "2027-07-03",
+   "to": "2027-07-12",
+   "bases": [
+    "tomar"
+   ],
+   "text": "Si fa solo ogni quattro anni: le ragazze sfilano con torri di pane e fiori sulla testa. Tomar è piena e bellissima. Il letto si prenota mesi prima, o si dorme a Coimbra.",
+   "sources": [
+    "https://www.centerofportugal.com/article/trays-feast-in-tomar"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "name": "L'Assunta",
+   "from": "08-15",
+   "to": "08-15",
+   "text": "È festa nazionale, nel mese in cui anche i portoghesi vanno al mare. Spiagge, treni e Sintra sono pieni: si parte presto.",
+   "sources": [
+    "https://www.ema.europa.eu/system/files/documents/other/european-union-member-state-public-holidays-recorded-ctis-2027_en.pdf"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "name": "La festa della Repubblica",
+   "from": "10-05",
+   "to": "10-05",
+   "text": "È festa nazionale: molti negozi e uffici sono chiusi, i luoghi più famosi di solito no.",
+   "sources": [
+    "https://www.ema.europa.eu/system/files/documents/other/european-union-member-state-public-holidays-recorded-ctis-2027_en.pdf"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "name": "Ognissanti",
+   "before": "La spesa si fa oggi: domani molti negozi chiudono o aprono meno ore.",
+   "from": "11-01",
+   "to": "11-01",
+   "text": "È festa nazionale, e molti negozi sono chiusi. È anche il giorno in cui, nel 1755, il terremoto distrusse Lisbona.",
+   "sources": [
+    "https://www.ema.europa.eu/system/files/documents/other/european-union-member-state-public-holidays-recorded-ctis-2027_en.pdf"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "name": "Le feste di inizio dicembre",
+   "from": "12-01",
+   "to": "12-01",
+   "text": "Il 1° dicembre si ricorda la fine del dominio spagnolo, nel 1640. È festa nazionale: molti negozi sono chiusi.",
+   "sources": [
+    "https://www.ema.europa.eu/system/files/documents/other/european-union-member-state-public-holidays-recorded-ctis-2027_en.pdf"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "name": "L'Immacolata",
+   "from": "12-08",
+   "to": "12-08",
+   "text": "È festa nazionale. Molti negozi sono chiusi.",
+   "sources": [
+    "https://www.ema.europa.eu/system/files/documents/other/european-union-member-state-public-holidays-recorded-ctis-2027_en.pdf"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "name": "Natale",
+   "before": "La spesa si fa oggi, e la cena del 24 e del 25 si prenota.",
+   "from": "12-24",
+   "to": "12-25",
+   "avoid": true,
+   "text": "Il 24 dal pomeriggio e il 25 quasi tutto si ferma: palazzi, castelli, molti ristoranti e molti negozi. Gli orari dei treni si controllano su cp.pt. Si cammina e si guarda il mare.",
+   "sources": [
+    "https://www.ema.europa.eu/system/files/documents/other/european-union-member-state-public-holidays-recorded-ctis-2027_en.pdf",
+    "https://www.regaleira.pt/pt/visitas"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "name": "La notte di San Silvestro",
+   "from": "12-31",
+   "to": "12-31",
+   "text": "Il castello di Lisbona e la Regaleira sono chiusi già il 31. La cena si prenota per tempo.",
+   "sources": [
+    "https://castelodesaojorge.pt/",
+    "https://www.regaleira.pt/pt/visitas"
+   ],
+   "checked_at": "2026-12-31"
+  }
+ ],
+ "packing": [
+  [
+   "scarpe",
+   "Scarpe comode con la suola che tiene",
+   "I marciapiedi sono di pietra liscia, e tutto è in salita"
+  ],
+  [
+   "giacca",
+   "Giacca a vento",
+   "Sull'oceano e a Sintra c'è vento anche d'estate"
+  ],
+  [
+   "tessera",
+   "Tessera sanitaria europea",
+   "Vale negli ospedali pubblici"
+  ],
+  [
+   "documento",
+   "Carta d'identità o passaporto",
+   "Serve per il volo e per l'albergo"
+  ],
+  [
+   "borsa",
+   "Una borsa che si chiude bene",
+   "Sui tram e nelle piazze ci sono i borseggiatori"
+  ],
+  [
+   "borraccia",
+   "Borraccia",
+   "L'acqua del rubinetto si può bere"
+  ],
+  [
+   "valigia",
+   "Una valigia leggera",
+   "Si sale sui treni e si cammina sulle pietre: due ruote grandi aiutano"
+  ],
+  [
+   "ombrello",
+   "Ombrello e scarpe che non temono l'acqua",
+   "Da ottobre ad aprile piove spesso, soprattutto a Porto",
+   {
+    "months": [
+     10,
+     11,
+     12,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  ],
+  [
+   "maglione",
+   "Un maglione pesante",
+   "Di giorno è mite, ma la sera scende verso i 7 gradi",
+   {
+    "months": [
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  [
+   "sole",
+   "Cappello e crema solare",
+   "A Belém e lungo il Douro c'è poca ombra",
+   {
+    "months": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   }
+  ],
+  [
+   "costume",
+   "Costume e asciugamano",
+   "A Cascais la spiaggia è vicino alla stazione. L'acqua è fredda",
+   {
+    "months": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "blocks": [
+     "pt-boca-inferno"
+    ]
+   }
+  ],
+  [
+   "torcia",
+   "Una piccola torcia",
+   "Per le gallerie della Regaleira",
+   {
+    "blocks": [
+     "pt-regaleira"
+    ]
+   }
+  ]
+ ],
+ "good_to_know": [
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "In Portogallo è sempre un'ora prima che in Italia, e si paga in euro."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "I borseggiatori lavorano dove c'è folla: a Lisbona sui tram 28 e 15, a Belém, nella Baixa e in Alfama; a Porto sul ponte, alla Ribeira e nella metro Trindade. C'è una polizia per i turisti: Lisbona +351 21 342 16 23, Porto +351 222 092 006."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Gli scioperi dei treni capitano. Pochi giorni prima si controlla su cp.pt, e la sera prima di ogni spostamento si guarda di nuovo. I treni con il posto prenotato si comprano sullo stesso sito."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "L'oceano non è una piscina: onde alte all'improvviso, correnti, acqua fredda. Si fa il bagno solo dove c'è il bagnino, non si sale sugli scogli bagnati e non si voltano le spalle al mare."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "La tassa di soggiorno non è nel conto: 4 euro a notte a testa a Lisbona e 3 a Porto, per chi ha più di 13 anni e per sette notti al massimo. Si paga in albergo."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Il pane, le olive e il formaggio che arrivano prima di ordinare si pagano, se si mangiano. Chi non li vuole li lascia lì, o dice «não, obrigado»."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Il servizio di solito è già compreso. Se si è contenti si lascia qualche moneta, o il 5-10% in un buon ristorante."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Le carte si usano quasi dappertutto, e i bancomat si chiamano Multibanco. Nei caffè piccoli e ai mercati servono monete."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "L'acqua del rubinetto si può bere, in città e in campagna."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Le prese elettriche sono quelle europee, a 230 volt. Le spine italiane a due poli entrano; per quelle con tre poli in fila serve un adattatore."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Con un operatore italiano il telefono qui costa come a casa: chiamate, messaggi e internet. L'operatore può mettere un limite ai giga: si controlla prima di partire."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Chi porta un drone con la fotocamera si registra una volta sola, nel proprio Paese e prima di partire: la registrazione vale anche in Portogallo. Sul posto si guarda dove il volo è vietato."
+  },
+  {
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "text": "In estate a Lisbona, a Tomar e nella valle del Douro può fare molto caldo: si visita la mattina, a mezzogiorno si sta all'ombra. Nei boschi c'è pericolo di incendio, e parchi come quello di Sintra possono chiudere: si controlla la mattina stessa. Per un incendio si chiama il 112."
+  },
+  {
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "text": "Da ottobre ad aprile piove spesso: a Porto circa un giorno su tre. Il tempo è mite, tra 6 e 18 gradi, e nella stessa giornata si vedono sole e pioggia. Tra febbraio e aprile possono arrivare piogge forti e vento: si guarda il sito ipma.pt."
+  },
+  {
+   "months": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "text": "D'inverno fa buio poco dopo le cinque e mezza. I belvedere e il mare si guardano prima, le chiese e i musei dopo."
+  },
+  {
+   "months": [
+    4,
+    5,
+    10,
+    11
+   ],
+   "blocks": [
+    "pt-coimbra-universita"
+   ],
+   "text": "A Coimbra gli studenti fanno due grandi feste, una in maggio e una in autunno. La città è bellissima e piena, e nel giorno del corteo l'università e il giardino botanico sono chiusi: si controlla su visit.uc.pt."
+  }
+ ],
+ "phrases": [
+  [
+   "Bom dia",
+   "Buongiorno"
+  ],
+  [
+   "Boa tarde",
+   "Buon pomeriggio"
+  ],
+  [
+   "Boa noite",
+   "Buonasera, buonanotte"
+  ],
+  [
+   "Por favor",
+   "Per favore"
+  ],
+  [
+   "Obrigado / Obrigada",
+   "Grazie (lo dice un uomo / lo dice una donna)"
+  ],
+  [
+   "Desculpe",
+   "Scusi"
+  ],
+  [
+   "Um café, por favor",
+   "Un caffè, per favore"
+  ],
+  [
+   "A conta, por favor",
+   "Il conto, per favore"
+  ],
+  [
+   "Quanto custa?",
+   "Quanto costa?"
+  ],
+  [
+   "Onde fica a estação?",
+   "Dov'è la stazione?"
+  ],
+  [
+   "Não percebo",
+   "Non capisco"
+  ],
+  [
+   "Saúde!",
+   "Cin cin!"
+  ]
+ ],
+ "entry": {
+  "documents": "Passaporto o carta d'identità valida per l'espatrio, in corso di validità.",
+  "visa": "Non serve: il Portogallo è nell'Unione europea e nello spazio Schengen.",
+  "health": "Nessuna vaccinazione obbligatoria. Con la tessera sanitaria europea ci si cura negli ospedali pubblici. Il Ministero consiglia anche un'assicurazione che paghi le cure e il ritorno.",
+  "safety": "Il Paese è tranquillo. Attenzione ai borseggi a Lisbona e a Porto, sui tram e nelle zone affollate. D'estate ci sono incendi nei boschi; sull'oceano le onde e le correnti sono pericolose; tra febbraio e aprile possono esserci piogge molto forti.",
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/PRT.pdf"
+  ],
+  "checked_at": "2026-12-31",
+  "border": false
+ },
+ "driving": null,
+ "emergency": {
+  "numbers": [
+   [
+    "112",
+    "Tutte le emergenze: polizia, ambulanza, pompieri"
+   ]
+  ],
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/PRT.pdf"
+  ],
+  "checked_at": "2026-12-31"
+ },
+ "embassy": {
+  "name": "Ambasciata d'Italia a Lisbona",
+  "address": "Largo Conde Pombeiro 6, Lisbona. Emergenze +351 919523500. A Porto c'è un console onorario: +351 226006546.",
+  "phone": "+351 213515320",
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/PRT.pdf"
+  ],
+  "checked_at": "2026-12-31"
+ }
+}

@@ -16,7 +16,7 @@ import sys,re,urllib.request,os,concurrent.futures as cf
 A,DIR=sys.argv[1:3];N={'train':500,'index':100}[A]
 B='https://s3.amazonaws.com/google-landmark/%s/images_%03d.tar'
 def rng(u,a,b):
-    r=urllib.request.Request(u,headers={'Range':f'bytes={a}-{b}','User-Agent':'crea-viaggi photo picker'});return urllib.request.urlopen(r,timeout=40).read()
+    r=urllib.request.Request(u,headers={'Range':f'bytes={a}-{b}','User-Agent':'photo-picker/1.0'});return urllib.request.urlopen(r,timeout=40).read()
 H=re.compile(rb'([0-9a-f]/[0-9a-f]/[0-9a-f]/[0-9a-f]{16}\.jpg)\0{60,}')
 def head(u,pos,end):
     d=b'';p=pos
@@ -36,7 +36,7 @@ def due(i):
     t0=int(i[:3],16)*N//4096
     for t in (t0,t0-1,t0+1):
         if not 0<=t<N:continue
-        u=B%(A,t);q=urllib.request.Request(u,method='HEAD',headers={'User-Agent':'crea-viaggi photo picker'});n=int(urllib.request.urlopen(q,timeout=40).headers['Content-Length']);lo,hi=0,n
+        u=B%(A,t);q=urllib.request.Request(u,method='HEAD',headers={'User-Agent':'photo-picker/1.0'});n=int(urllib.request.urlopen(q,timeout=40).headers['Content-Length']);lo,hi=0,n
         f=head(u,0,n)
         if f[0]>i:continue
         while lo<hi:

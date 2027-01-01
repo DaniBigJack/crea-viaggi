@@ -1,0 +1,316 @@
+{
+ "format": 2,
+ "style": "no",
+ "cover": [
+  "Il libro delle storie",
+  "Torri vanitose, scogli che brontolano e un pozzo da scendere: un capitolo per ogni luogo del Portogallo."
+ ],
+ "animal": {
+  "k": "gabbiano",
+  "testo": "Sul retro del libro, il gabbiano: a Lisbona aspetta sui gradini del fiume, a Porto controlla le barche dal ponte."
+ },
+ "plates": {
+  "santa-luzia": [
+   "alfama",
+   0
+  ],
+  "castello-lisbona": [
+   "alfama",
+   1
+  ],
+  "praca-comercio": [
+   "lisbona",
+   0
+  ],
+  "carmo": [
+   "lisbona",
+   1
+  ],
+  "sao-pedro": [
+   "lisbona",
+   0
+  ],
+  "jeronimos": [
+   "belem",
+   0
+  ],
+  "padrao": [
+   "belem",
+   1
+  ],
+  "torre-belem": [
+   "belem",
+   0
+  ],
+  "parque-nacoes": [
+   "lisbona",
+   1
+  ],
+  "regaleira": [
+   "sintra",
+   1
+  ],
+  "pena": [
+   "sintra",
+   0
+  ],
+  "boca-inferno": [
+   "faro",
+   1
+  ],
+  "cabo-roca": [
+   "faro",
+   0
+  ],
+  "convento-cristo": [
+   "tomar",
+   0
+  ],
+  "piazza-tomar": [
+   "tomar",
+   1
+  ],
+  "universita": [
+   "coimbra",
+   0
+  ],
+  "se-velha": [
+   "coimbra",
+   1
+  ],
+  "botanico": [
+   "giardino",
+   1
+  ],
+  "aveiro": [
+   "moliceiro",
+   0
+  ],
+  "ribeira": [
+   "ribeira",
+   0
+  ],
+  "ponte-luis": [
+   "ponte",
+   0
+  ],
+  "serra-pilar": [
+   "ponte",
+   1
+  ],
+  "sao-bento": [
+   "azulejos",
+   0
+  ],
+  "clerigos": [
+   "ribeira",
+   1
+  ],
+  "se-porto": [
+   "azulejos",
+   1
+  ],
+  "foz": [
+   "faro",
+   1
+  ],
+  "cristal": [
+   "giardino",
+   0
+  ],
+  "douro": [
+   "douro",
+   0
+  ],
+  "guimaraes-castello": [
+   "guimaraes",
+   0
+  ],
+  "oliveira": [
+   "guimaraes",
+   1
+  ]
+ },
+ "chapters": {
+  "santa-luzia": {
+   "t": "Il muro che ricorda",
+   "s": "C'era una piazza sul fiume, con un palazzo e tanta gente. Un giorno la terra tremò, e la piazza sparì. Qualcuno allora la ridisegnò, piastrella dopo piastrella, su un muro in alto. Così ogni mattina la piazza vecchia guarda giù, e controlla se quella nuova si comporta bene.",
+   "f": "Un pannello del belvedere mostra Praça do Comércio prima del terremoto del 1755.",
+   "checked": true
+  },
+  "castello-lisbona": {
+   "t": "Undici sentinelle",
+   "s": "Le torri del castello sono undici, e sono lì da mille anni. Hanno visto arrivare navi, re, e una volta perfino un elefante, dicono loro. Ma le torri, si sa, di notte si annoiano e inventano. Undici amiche su una collina: qualcuna che racconta bugie c'è di sicuro.",
+   "f": "Il castello è della metà dell'undicesimo secolo e ha davvero undici torri.",
+   "checked": true
+  },
+  "praca-comercio": {
+   "t": "La porta di casa",
+   "s": "Lisbona ha lasciato aperto un lato della sua piazza più grande. Su tre lati ci sono i portici, sul quarto il fiume. È come una casa con la porta sempre spalancata: può entrare il vento, può entrare una nave. Finora sono entrati soprattutto i piccioni.",
+   "f": "La piazza misura circa 36.000 metri quadrati e ha 79 archi.",
+   "checked": true
+  },
+  "carmo": {
+   "t": "La chiesa che guarda il cielo",
+   "s": "Una mattina di novembre la chiesa perse il tetto. Tutti dissero: lo rifaremo. Passarono gli anni, e la chiesa si abituò. Di giorno ci passano le nuvole, di notte le stelle. Quando finalmente qualcuno arrivò con le tegole, lei fece finta di non essere in casa.",
+   "f": "Il tetto cadde nel terremoto del 1° novembre 1755.",
+   "checked": true
+  },
+  "sao-pedro": {
+   "t": "Due colline",
+   "s": "Due colline si guardano da sempre. Su una c'è il castello, sull'altra un giardino con le panchine. Il castello si dà un po' di arie. Il giardino lascia fare: la sera tutti vengono da lui, a guardare il castello che si accende.",
+   "f": "Il belvedere guarda a est, sopra la Baixa e la Mouraria, fino al castello.",
+   "checked": true
+  },
+  "jeronimos": {
+   "t": "Le corde di pietra",
+   "s": "I marinai partivano e non si sapeva quando sarebbero tornati. Gli scalpellini restavano a terra, e per fare compagnia a chi era lontano scolpivano corde, nodi e animali mai visti. Le navi sono finite da tempo. I nodi sono ancora tutti stretti.",
+   "f": "Il monastero fu costruito davanti alla spiaggia da cui partivano le navi.",
+   "checked": true
+  },
+  "padrao": {
+   "t": "In fila sulla prua",
+   "s": "Sono tutti in fila, con il vento in faccia, pronti a partire. Il primo tiene in mano una piccola nave. Da decenni aspettano che qualcuno dica: andiamo. Sotto passano i traghetti, i ciclisti, i bambini con il gelato. Loro non si girano. Però il gelato lo hanno visto.",
+   "f": "La prima versione è del 1940; quella di oggi è del 1960.",
+   "checked": true
+  },
+  "torre-belem": {
+   "t": "La torre con i piedi bagnati",
+   "s": "Una volta la torre stava in mezzo all'acqua, e ne era molto orgogliosa. Poi la riva cominciò ad avvicinarsi, un passo alla volta, come fa chi vuole chiacchierare. Adesso sono vicine di casa. Con l'alta marea la torre si bagna ancora i piedi, per ricordarsi com'era.",
+   "f": "In origine la torre era tutta circondata dal fiume.",
+   "checked": true
+  },
+  "parque-nacoes": {
+   "t": "La nave che non parte",
+   "s": "Al porto c'è un edificio che sembra una nave. Dentro non ci sono marinai: ci sono pesci, lontre e un oceano intero in una vasca. È l'unica nave al mondo che ha il mare dentro e non fuori. Forse è per questo che non parte mai.",
+   "f": "L'Oceanário aprì nel 1998; la vasca centrale contiene cinque milioni di litri.",
+   "checked": true
+  },
+  "regaleira": {
+   "t": "Il pozzo al contrario",
+   "s": "Di solito nei pozzi si tira su l'acqua. In questo invece si scende, girando, girando, finché la luce diventa un bottone. In fondo non c'è acqua. C'è una porta, poi un corridoio, poi un giardino. Chi esce è la stessa persona di prima. Solo un po' più curiosa.",
+   "f": "Il giardino è di Luigi Manini, uno scenografo italiano che lavorò alla Scala.",
+   "checked": true
+  },
+  "pena": {
+   "t": "Il re che non sapeva scegliere",
+   "s": "Il re voleva un palazzo. Giallo o rosso?, chiesero i pittori. Il re ci pensò tutta la notte. Torre rotonda o torre quadrata? Il re ci pensò un'altra notte. La terza mattina disse: sì. I pittori si guardarono, fecero tutto, e nessuno si è mai lamentato.",
+   "f": "Fernando II comprò il vecchio convento nel 1838.",
+   "checked": true
+  },
+  "boca-inferno": {
+   "t": "Lo scoglio che brontola",
+   "s": "C'è uno scoglio che brontola tutto il giorno. Entra un'onda, e lui borbotta. Ne entra un'altra, e lui tuona. La gente ha paura e lo chiama Bocca dell'Inferno. In verità è solo uno scoglio che prova a dormire, con l'oceano che bussa.",
+   "f": "È un'insenatura tra rocce ripide e grotte, a pochi minuti dal centro di Cascais.",
+   "checked": true
+  },
+  "cabo-roca": {
+   "t": "L'ultimo passo",
+   "s": "Qui finisce l'Europa. L'ultimo passo lo ha fatto una lumaca, che poi si è girata ed è tornata indietro. Il faro l'ha vista e non ha detto niente. Davanti c'è solo blu. Se si guarda bene, in fondo, c'è qualcuno che saluta. Ma è molto lontano, e ha appena fatto colazione.",
+   "f": "È il punto più a ovest dell'Europa continentale, a circa 140 metri sul mare.",
+   "checked": true
+  },
+  "convento-cristo": {
+   "t": "La finestra che sognava il mare",
+   "s": "Una finestra viveva in campagna, lontano dall'acqua, e non aveva mai visto il mare. Glielo raccontarono i cavalieri. Lei ascoltava, e di notte le crescevano addosso corde, alghe e coralli. Una mattina la trovarono così. Nessuno ebbe il coraggio di dirle che il mare è a un'ora di strada.",
+   "f": "Il castello è del 1160; la chiesa con la finestra è del Cinquecento.",
+   "checked": true
+  },
+  "piazza-tomar": {
+   "t": "La scacchiera",
+   "s": "La piazza è bianca e nera come una scacchiera. Il castello, dall'alto, studia la prossima mossa. La torre della chiesa sta al suo posto. I pedoni attraversano, si fermano, prendono un caffè. La partita va avanti da secoli, e per fortuna non vince nessuno.",
+   "f": "La sinagoga, poco lontano, è del Quattrocento.",
+   "checked": true
+  },
+  "universita": {
+   "t": "Il corvo bibliotecario",
+   "s": "Gli studenti di Coimbra portano un mantello nero, e da lontano sembrano corvi. Una volta un corvo vero entrò in biblioteca. Si sedette, aprì un libro, voltò pagina con il becco. Il custode lo guardò e disse solo: silenzio, per favore. Il corvo prese la laurea in cinque anni.",
+   "f": "L'università è del 1290, la biblioteca Joanina del 1717.",
+   "checked": true
+  },
+  "se-velha": {
+   "t": "La chiesa con l'armatura",
+   "s": "Quando costruirono la cattedrale i tempi erano difficili. Così le misero i merli, i muri spessi, le finestre strette. Poi arrivò la pace, e le dissero che poteva togliersi l'armatura. Lei rispose che ormai ci stava comoda. Sotto, però, ha un chiostro gentile.",
+   "f": "La facciata è del dodicesimo secolo, e il chiostro gotico è il più antico del Portogallo.",
+   "checked": true
+  },
+  "botanico": {
+   "t": "Il signore di pietra",
+   "s": "All'ingresso del giardino c'è un signore di pietra, seduto. Conosce tutte le piante per nome e cognome. Di notte, quando chiudono i cancelli, le chiama una per una. Qualcuna risponde subito. I tigli, che sono distratti, bisogna chiamarli due volte.",
+   "f": "Il giardino è del 1772; la statua è di Avelar Brotero, un botanico.",
+   "checked": true
+  },
+  "aveiro": {
+   "t": "La barca vanitosa",
+   "s": "La barca aveva la prua alta e dipinta, e lo sapeva benissimo. Passava piano sotto i ponti per farsi guardare. Un giorno l'acqua del canale era così ferma che si vide tutta intera. Si trovò bella. Poi passò un'anatra, e dovette ricominciare da capo.",
+   "f": "Il moliceiro è la barca tipica di Aveiro.",
+   "checked": true
+  },
+  "ribeira": {
+   "t": "Spalla a spalla",
+   "s": "Le case della Ribeira stanno strette strette, perché ognuna voleva vedere il fiume. Quella gialla spinge, quella blu si alza sulle punte, quella rossa fa finta di niente. Se una si spostasse, cadrebbero tutte. Per questo, da secoli, nessuna starnutisce.",
+   "f": "Il centro storico di Porto è patrimonio dell'umanità.",
+   "checked": true
+  },
+  "ponte-luis": {
+   "t": "Due ponti in uno",
+   "s": "Il ponte fu chiesto da due persone: una abitava in alto, l'altra in basso. L'ingegnere ascoltò tutte e due, poi fece un ponte con due strade. Da allora chi sta sopra guarda chi sta sotto, e chi sta sotto guarda il fiume. Il fiume, lui, non guarda nessuno: ha fretta.",
+   "f": "Il ponte è del 1886 e lo disegnò Théophile Seyrig, un allievo di Eiffel.",
+   "checked": true
+  },
+  "serra-pilar": {
+   "t": "La chiesa rotonda",
+   "s": "Nella chiesa rotonda non ci sono angoli. È un problema, per chi vuole nascondersi. È un problema anche per chi deve spazzare: gira, gira, e non sa mai quando ha finito. Però chi canta una nota, lì dentro, la sente tornare a casa.",
+   "f": "La chiesa e il chiostro sono tutti e due rotondi, e della stessa misura.",
+   "checked": true
+  },
+  "sao-bento": {
+   "t": "Il treno perso",
+   "s": "Un signore entrò in stazione di corsa, guardò in alto e si fermò. C'era un cavallo blu. Poi un re blu. Poi una battaglia, tutta blu. Il treno fischiò e partì. Il signore disse: prenderò il prossimo. Lo disse tre volte, quel giorno, e fu un bellissimo viaggio.",
+   "f": "Gli azulejos dell'atrio coprono circa 551 metri quadrati.",
+   "checked": true
+  },
+  "clerigos": {
+   "t": "La candela di Porto",
+   "s": "L'architetto veniva dall'Italia, e a Porto si perdeva sempre. Allora costruì una torre altissima, per ritrovare la strada. Funzionò così bene che la usano tutti: alzi gli occhi, la vedi, e sai dove sei. Lui intanto si era innamorato della città, e non la cercava più, la strada di casa.",
+   "f": "La torre è di granito, disegnata nel Settecento da Nicolau Nasoni.",
+   "checked": true
+  },
+  "se-porto": {
+   "t": "Il chiostro con il cielo in terra",
+   "s": "Il cielo sopra Porto è spesso grigio. Allora i preti della cattedrale ne fecero uno loro, con le piastrelle, e lo misero sulle pareti del chiostro. Lì è sempre blu, anche quando piove. Le nuvole vere, ogni tanto, si affacciano a guardare. E se ne vanno un po' offese.",
+   "f": "Il chiostro è gotico, con sedici archi; le pareti sono di azulejos.",
+   "checked": true
+  },
+  "foz": {
+   "t": "Il faro piccolo",
+   "s": "Il faro di Foz è alto dieci metri, e per un faro è poco. D'inverno le onde gli passano sopra. Lui trattiene il respiro, conta fino a tre, e quando l'acqua scende è ancora lì, tutto gocciolante. Poi dice al mare: ancora. Il mare, che non aspettava altro, riparte.",
+   "f": "È una torre di granito a sei lati, alta dieci metri.",
+   "checked": true
+  },
+  "cristal": {
+   "t": "Il palazzo invisibile",
+   "s": "Una volta nel giardino c'era un palazzo di vetro. Oggi non c'è più, ma il nome è rimasto appeso ai cancelli. I bambini chiedono: dov'è il palazzo di cristallo? I giardinieri rispondono che il vetro era pulitissimo. Basta camminare piano, con le mani avanti.",
+   "f": "I giardini sono dell'Ottocento, di Émille David.",
+   "checked": true
+  },
+  "douro": {
+   "t": "La scala dei giganti",
+   "s": "Le colline del Douro sono fatte a gradini, e si dice che li usassero i giganti per scendere a bere. Poi i giganti partirono, e qualcuno pensò: peccato lasciarli vuoti. Ci mise le vigne. Da allora il fiume passa, guarda in su, e diventa un po' più lento.",
+   "f": "La stazione di Pinhão ha 25 quadri di azulejos sulla vita della valle.",
+   "checked": true
+  },
+  "guimaraes-castello": {
+   "t": "Il castello in pensione",
+   "s": "Il castello aveva fatto nascere un re e un Paese. Dopo, per qualche secolo, non seppe bene che cosa fare. Provò con la prigione. Provò con la paglia. Alla fine si mise seduto sulla collina, a farsi guardare. È il lavoro che gli riesce meglio.",
+   "f": "Secondo la tradizione qui nacque Afonso Henriques, il primo re del Portogallo.",
+   "checked": true
+  },
+  "oliveira": {
+   "t": "L'ulivo in piazza",
+   "s": "Una città può avere in mezzo alla piazza una statua, una fontana, un cannone. Questa scelse un ulivo, e gli diede perfino la piazza. L'ulivo non si è montato la testa. Fa ombra a chi beve il caffè, e ogni tanto lascia cadere una foglia. Mai nella tazza: per educazione.",
+   "f": "Il baldacchino gotico della piazza ricorda una battaglia del 1340.",
+   "checked": true
+  }
+ }
+}
