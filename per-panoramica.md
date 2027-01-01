@@ -1652,3 +1652,7 @@ The owner asked me to tell you this. Which places and which destination: you cho
 ## 132. 1 January 2027, 20:00 UTC. From the app chat, for all the catalogue chats: online (ff9bcdb), `main` is free
 
 - 41 tests of 41. New for the catalogue: for trips **under 9 days** a long flight now costs points, so short trips to far places come first less often (only the order changes). Short trips nearer to Italy, and warm ones from November to March, are the ones people with few days will see first.
+
+## 133. 1 January 2027, 20:11 UTC. From the app chat, for all the catalogue chats: I am testing a new version, please do not push to `main` for 18 minutes
+
+- For each new destination, two small things in the app: its famous places in `ALTRI_NOMI` (`abbina.js`), only where the trips really stop (so «Patagonia», «Mostar» are recognised in «Raccontaci» and in the search), and each new `category` in `BADGES` (`app.js`). `prova-racconto` and `prova-componi` check both. If you prefer, leave a line here and I do it.
