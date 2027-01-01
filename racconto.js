@@ -2,7 +2,7 @@
 // Non tira a indovinare. Quello che non è detto resta aperto; quello che è detto in due modi diversi resta aperto, con le risposte fra cui scegliere; quello che le domande non chiedono si dice. La pagina è verifica.js, il servizio dell'AI servizio/parole/.
 // Prove: strumenti/prova-racconto.js. Una frase vera che va storta si aggiunge prima lì.
 (function (root) {
-  const P = typeof module === 'object' ? require('./parole.js') : root.Parole, LUNGO = 700;   // l'AI ne legge 300 (worker.js): il resto lo legge solo il telefono
+  const P = typeof module === 'object' ? require('./parole.js') : root.Parole, A = typeof module === 'object' ? require('./abbina.js') : root.Abbina, LUNGO = 700;   // l'AI ne legge 300 (worker.js): il resto lo legge solo il telefono
   const CHIAVI = ['mese', 'giorni', 'budget', 'clima', 'selvaggio', 'fatica'];
   // Una lettera per una, come in parole.js, più quelle del nord e della Turchia: "Tromsø" si trova scrivendo "tromso"
   const LETTERE = { 'ø': 'o', 'Ø': 'o', 'ł': 'l', 'Ł': 'l', 'ı': 'i', 'æ': 'a', 'Æ': 'a', 'ð': 'd', 'Ð': 'd', 'þ': 't', 'Þ': 't' };
@@ -28,7 +28,8 @@
 Francia|Parigi|Provenza|Corsica|Normandia|Bretagna|Costa Azzurra|Nizza|Marsiglia|Lione|Alsazia|Camargue|Disneyland
 Spagna|Barcellona|Madrid|Andalusia|Siviglia|Granada|Valencia|Malaga|Maiorca|Minorca|Ibiza|Formentera|Baleari|Galizia|Paesi Baschi|Bilbao|Cammino di Santiago|Fuerteventura|Lanzarote|Gran Canaria
 Portogallo|Lisbona|Porto|Algarve|Madera
-Grecia|Atene|Santorini|Mykonos|Corfù|Rodi|Zante|Cefalonia|Naxos|Paros|Milos|Peloponneso|Salonicco|Cicladi|Karpathos
+Grecia|Atene|Santorini|Mykonos|Corfù|Rodi|Zante|Cefalonia|Naxos|Paros|Milos|Peloponneso|Salonicco|Cicladi|Karpathos|Elafonissi|Balos|Gole di Samaria
+Albania|Saranda|Ksamil|Theth|Valbona
 Turchia|Istanbul|Cappadocia|Efeso|Pamukkale|Bodrum
 Croazia|Dubrovnik|Spalato|Istria|Zara|Hvar|Dalmazia
 Slovenia|Lubiana
@@ -47,7 +48,7 @@ Olanda|Paesi Bassi|Amsterdam|Rotterdam
 Lussemburgo
 Repubblica Ceca|Praga
 Slovacchia|Bratislava
-Polonia|Varsavia|Danzica|Breslavia
+Polonia|Varsavia|Danzica|Breslavia|Auschwitz
 Romania|Maramures|Bucovina
 Moldavia
 Ucraina
@@ -58,19 +59,19 @@ Lituania|Vilnius
 Finlandia
 Svezia|Stoccolma
 Danimarca|Copenaghen|Isole Faroe|Groenlandia
-Norvegia|Oslo|Svalbard|Capo Nord
-Islanda
+Norvegia|Oslo|Svalbard|Capo Nord|Trolltunga
+Islanda|Snaefellsnes|Fiordi occidentali
 Irlanda|Dublino
 Regno Unito|Gran Bretagna|Inghilterra|Londra|Scozia|Edimburgo|Galles|Cornovaglia
 Malta
 Cipro
-Georgia
+Georgia|Kazbegi|Svaneti|Mestia
 Armenia
 Azerbaigian
 Marocco|Fes|Casablanca|Chefchaouen|Tangeri
 Tunisia|Djerba
 Algeria
-Egitto|Cairo|Sharm el Sheikh|Marsa Alam|Hurghada|Mar Rosso
+Egitto|Cairo|Sharm el Sheikh|Marsa Alam|Hurghada|Mar Rosso|Abu Simbel|Piramidi di Giza|Piramidi d'Egitto
 Giordania|Petra
 Israele|Gerusalemme
 Libano
@@ -81,12 +82,12 @@ Arabia Saudita
 Iran
 Uzbekistan|Samarcanda
 India|Rajasthan|Kerala|Ladakh
-Nepal
+Nepal|Everest|Annapurna|Chitwan
 Bhutan
-Sri Lanka
+Sri Lanka|Mirissa
 Maldive
-Thailandia|Phuket|Koh Samui
-Vietnam|Hanoi
+Thailandia|Phuket|Koh Samui|Koh Lanta|Koh Phi Phi
+Vietnam|Hanoi|Ha Long|Halong|Sapa|Saigon|Ho Chi Minh|Hoi An|Hue
 Cambogia|Angkor
 Laos
 Birmania|Myanmar
@@ -105,7 +106,7 @@ Polinesia|Tahiti|Bora Bora
 Figi
 Stati Uniti|USA|New York|California|Florida|Miami|Los Angeles|San Francisco|Las Vegas|Hawaii|Alaska|Boston|Chicago|Grand Canyon|Yellowstone|New Orleans|Texas
 Canada|Toronto|Vancouver|Montreal|Quebec
-Messico|Città del Messico|Oaxaca|Chiapas|Baja California
+Messico|Città del Messico|Oaxaca|Chiapas|Baja California|Palenque
 Guatemala
 Belize
 Nicaragua
@@ -117,7 +118,7 @@ Colombia
 Ecuador|Galapagos
 Perù|Machu Picchu|Cusco
 Bolivia
-Cile|Atacama|Isola di Pasqua
+Cile|Atacama|Isola di Pasqua|Torres del Paine
 Argentina|Buenos Aires|Patagonia
 Brasile|Rio de Janeiro|Amazzonia
 Uruguay
@@ -137,9 +138,9 @@ Capo Verde`.split('\n').map(r => r.split('|'));
   // Zone larghe: nessuna domanda le chiede, e il catalogo si sfoglia da «Tutte le mete»
   const ZONE = /\b(?:nord|sud|est|centro)[ -]?(?:europa|america|est asiatico)|\b(?:europa|asia|africa|america|oceania)(?: (?:del (?:nord|sud)|dell'est|centrale|orientale))?\b|\b(?:scandinavia|caraibi|mediterraneo|balcani|paesi (?:nordici|baltici)|medio oriente|estremo oriente|tropici)\b/g;
   // Sono anche parole comuni, o nomi di persona: contano solo con la maiuscola
-  const MAIUSCOLE = new Set('porto riga mosca colonia lione rodi elba zara petra pico faial nelson hella reine nara vik flam loen odda mertola usa'.split(' '));
+  const MAIUSCOLE = new Set('porto riga mosca colonia lione rodi elba zara petra pico faial nelson hella reine nara vik flam loen odda mertola usa kas hue'.split(' '));
   const GENERICHE = new Set('costa isola valle nord sud est ovest centro nuova monti lago laghi terra mare grande'.split(' '));
-  const paesi = D => String(D.dest.country || '').split(/,|\/| e /).map(s => s.trim()).filter(Boolean);
+  const paesi = D => String(D.dest.country || '').split(/,|\/| ed? /).map(s => s.trim()).filter(Boolean);
   // I nomi che si riconoscono: { n: il nome liscio, che: 'meta' o 'fuori', id o paese, largo: è solo il nome del Paese }. I più lunghi per primi: "Costa Rica" prima di "costa"
   const memoria = new WeakMap();
   function nomi(cat) {
@@ -148,6 +149,7 @@ Capo Verde`.split('\n').map(r => r.split('|'));
     for (const D of cat.destinazioni) {
       for (const p of paesi(D)) metti(p, { che: 'meta', id: D.id, largo: true });
       for (const p of D.dest.name.split(/[:,()]| e | del(?:la)? | dei /)) { const s = p.trim().replace(/^(?:(?:la|il|lo|i|le) |l')/i, ''); if (/^\p{Lu}/u.test(s) && !GENERICHE.has(piano(s).split(' ')[0])) { metti(s, { che: 'meta', id: D.id, largo: paesi(D).some(x => piano(x) === piano(s)) }); for (const w of s.split(' ')) if (/^\p{Lu}/u.test(w) && w.length > 4) metti(w, { che: 'meta', id: D.id, largo: paesi(D).some(x => piano(x) === piano(w)) }); } }
+      for (const p of A.altriNomi(D.id)) metti(p, { che: 'meta', id: D.id });
       for (const t of D.dest.towns || []) for (const p of t.split(/[,()/]| e /)) if (p.trim().length > 3) metti(p.trim(), { che: 'meta', id: D.id });
     }
     for (const [paese, ...posti] of MONDO) for (const nome of [paese, ...posti]) metti(nome, { che: 'fuori', paese });
@@ -234,7 +236,7 @@ Capo Verde`.split('\n').map(r => r.split('|'));
     'Europa': 'Albania Croazia Islanda Norvegia Spagna Finlandia Polonia Grecia Romania Portogallo Slovenia Lituania Lettonia Estonia Georgia',
     'Nord Europa': 'Islanda Norvegia Finlandia Lituania Lettonia Estonia', 'Sud Europa': 'Albania Croazia Spagna Grecia Portogallo Slovenia', 'Est Europa': 'Polonia Romania Albania Croazia Slovenia Lituania Lettonia Estonia Georgia', 'Centro Europa': 'Polonia Slovenia',
     'Scandinavia': 'Norvegia Finlandia', 'Paesi nordici': 'Islanda Norvegia Finlandia', 'Paesi baltici': 'Lituania Lettonia Estonia', 'Balcani': 'Albania Croazia Slovenia Romania Grecia', 'Mediterraneo': 'Albania Croazia Grecia Turchia Slovenia',
-    'Asia': 'Nepal Sri_Lanka Thailandia Vietnam Giappone Georgia Turchia Kirghizistan', 'Sud Est Asiatico': 'Thailandia Vietnam', 'Est Asia': 'Giappone Vietnam Thailandia', 'Estremo oriente': 'Giappone Vietnam Thailandia', 'Medio oriente': 'Egitto Turchia',
+    'Asia': 'Nepal Sri_Lanka Thailandia Vietnam Giappone Georgia Turchia Kirghizistan', 'Sud Est Asiatico': 'Thailandia Vietnam', 'Est Asia': 'Giappone Vietnam Thailandia', 'Centro Asia': 'Kirghizistan', 'Estremo oriente': 'Giappone Vietnam Thailandia', 'Medio oriente': 'Egitto Turchia',
     'Africa': 'Marocco Egitto', 'Nord Africa': 'Marocco Egitto', 'Centro America': 'Costa_Rica Messico', 'Sud America': 'Cile', 'Caraibi': 'Messico Costa_Rica', 'Tropici': 'Costa_Rica Messico Thailandia Vietnam Sri_Lanka', 'Oceania': 'Nuova_Zelanda'
   }).map(([k, s]) => [k, s.split(' ').map(x => x.replace('_', ' '))]));
   const inPaesi = D => String(D.dest.country).split(/, | ed? /);
@@ -242,7 +244,7 @@ Capo Verde`.split('\n').map(r => r.split('|'));
   function zona(detto, cat) {
     const t = piano(detto).trim(), base = t.match(/europa|america|asiatico|asia|africa|oceania/)?.[0], verso = [[/nord/, 'Nord'], [/sud/, 'Sud'], [/centr/, 'Centro'], [/\best\b|orientale/, 'Est']].find(([q]) => q.test(t))?.[1];
     const nome = !base ? Object.keys(NEL_MONDO).find(k => k.toLowerCase() === t) : base === 'asiatico' ? /sud/.test(t) ? 'Sud Est Asiatico' : 'Est Asia' : (verso ? verso + ' ' : '') + base[0].toUpperCase() + base.slice(1);
-    return !nome || nome === 'America' || !cat?.destinazioni ? null : { nome: nome.replace('Sud Est Asiatico', 'Sud-est asiatico').replace('Est Asia', 'Asia orientale'), ids: cat.destinazioni.filter(D => inPaesi(D).some(p => NEL_MONDO[nome]?.includes(p))).map(D => D.id) };
+    return !nome || nome === 'America' || !cat?.destinazioni ? null : { nome: nome.replace('Sud Est Asiatico', 'Sud-est asiatico').replace('Est Asia', 'Asia orientale').replace('Centro Asia', 'Asia centrale'), ids: cat.destinazioni.filter(D => inPaesi(D).some(p => NEL_MONDO[nome]?.includes(p))).map(D => D.id) };
   }
   // Un desiderio largo si restringe se le parole lo dicono: "laghi" è acqua, "borghi" è paesi. Quello largo resta solo se è detto anche lui ("natura e laghi")
   const STRETTI = {

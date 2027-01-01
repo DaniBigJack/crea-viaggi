@@ -436,7 +436,7 @@ let quando = 0;   // il mese toccato in cima alle mete. 0 = tutti
 let cercata = '';   // quello che si è scritto in cima alle mete: resta mentre si guarda un viaggio e si torna
 const liscio = t => ' ' + t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ');   // ogni parola ha uno spazio davanti: si cerca dall'inizio della parola
 // Le parole con cui si trova una meta: il posto, i suoi viaggi e i luoghi che ci sono dentro
-const paroleDi = {}, parole = D => paroleDi[D.id] ||= liscio([D.dest.name, D.dest.country, ...D.routes.map(x => x.name), ...Object.values(D.blocks).map(b => b.name), ...Object.values(D.bases || {}).map(b => b.name)].filter(Boolean).join(' '));
+const paroleDi = {}, parole = D => paroleDi[D.id] ||= liscio([D.dest.name, D.dest.country, ...A.altriNomi(D.id), ...D.routes.map(x => x.name), ...Object.values(D.blocks).map(b => b.name), ...Object.values(D.bases || {}).map(b => b.name)].filter(Boolean).join(' '));
 // Un posto trovato per un suo luogo dice quale: chi scrive «Plitvice» legge perché esce la Croazia
 function cercaMete() {
   const W = liscio(cercata).split(' ').filter(Boolean), si = t => W.every(w => t.includes(' ' + w)), tutte = inElenco(), T = tutte.filter(x => si(parole(x.D)));
