@@ -87,10 +87,10 @@
       },
       {
        "block": "vn-hang-mua",
-       "at": "15:30"
+       "at": "15:00"
       }
      ],
-     "plan_b": "Con il temporale le barche aspettano: si scambia con il giorno dopo, o si va quando smette. La scala del drago si fa solo con la pietra asciutta: se no, bicicletta tra i campi."
+     "plan_b": "Con il temporale le barche aspettano: si scambia con il giorno dopo, o si va quando smette, ma entro le 14. La scala del drago si fa solo con la pietra asciutta: se no, bicicletta tra i campi."
     },
     {
      "title": "La laguna e l'antica capitale",
@@ -131,7 +131,7 @@
        "at": "15:00"
       }
      ],
-     "plan_b": "Se la barca non esce si resta a Tam Coc, tra i caffè e i campi, fino al treno; ce n'è un altro alle 13:59. Il tempio ha molti portici."
+     "plan_b": "Se la barca non esce si resta a Tam Coc, tra i caffè e i campi, fino al treno. Se quello delle 11:29 non è in vendita si prende un minivan, circa due ore da albergo ad albergo. Con il treno delle 13:59 si arriva alle 16:20 e il tempio sta chiudendo: lo si vede la mattina dopo alle 8, se il volo è la sera. Con la pioggia va bene: ha molti portici."
     },
     {
      "title": "Il volo",
@@ -219,7 +219,7 @@
       },
       {
        "block": "vn-cat-co",
-       "at": "15:00"
+       "at": "14:30"
       }
      ],
      "plan_b": "Se il mare è grosso i traghetti si fermano: si resta una notte in più a Hanoi, e si usa il giorno libero sull'isola per recuperare."
@@ -234,7 +234,7 @@
        "at": "08:30"
       }
      ],
-     "plan_b": "Con vento o pioggia le barche restano in porto: si scambia con uno dei due giorni dopo."
+     "plan_b": "Con vento o pioggia forte le barche restano in porto: si scambia con uno dei due giorni dopo. Se annunciano una tempesta di più giorni non si aspetta sull'isola: si torna a terra prima che si fermino anche i traghetti, e si allunga a Ninh Binh."
     },
     {
      "title": "Un cannone al tramonto",
@@ -279,7 +279,7 @@
        "at": "15:30"
       }
      ],
-     "plan_b": "Se i traghetti sono fermi si aspetta un giorno sull'isola, e a Ninh Binh si resta una notte in meno."
+     "plan_b": "Se i traghetti sono fermi si aspetta un giorno sull'isola, e a Ninh Binh si resta una notte in meno. Non si aspetta l'ultimo momento: con una tempesta in arrivo si parte il giorno prima."
     },
     {
      "title": "Le grotte e l'antica capitale",
@@ -295,7 +295,7 @@
        "at": "14:30"
       }
      ],
-     "plan_b": "Con il temporale le barche aspettano: prima i templi di Hoa Lu, poi il fiume quando smette."
+     "plan_b": "Con il temporale le barche aspettano: prima i templi di Hoa Lu, poi il fiume, se smette entro le 14: più tardi il giro finirebbe quasi al buio."
     },
     {
      "title": "Tre grotte e un treno",
@@ -316,7 +316,7 @@
        "at": "15:00"
       }
      ],
-     "plan_b": "Se la barca non esce resta la bicicletta tra i campi. Ci sono treni anche alle 13:59 e alle 16:55."
+     "plan_b": "Se la barca non esce resta la bicicletta tra i campi. Se il treno delle 11:29 non è in vendita si prende un minivan, circa due ore da albergo ad albergo. Con i treni delle 13:59 e delle 16:55 si arriva a tempio chiuso, o quasi: lo si vede la mattina dopo alle 8, se il volo è la sera."
     },
     {
      "title": "Il volo",

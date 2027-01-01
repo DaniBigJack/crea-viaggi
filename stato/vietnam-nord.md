@@ -117,3 +117,29 @@ Expected answers with fewer than three proposals: 1,012 -> 813 with all 27 (with
 **The taxi between Ninh Binh and Tam Coc is not a ride of its own:** station and village are 7 minutes apart, and the app's "add a place" then built days with a useless ride (prova-modifiche failed). Price and text are inside the train.
 
 **Tests on the joined version, placeholder photos, 29 Dec 03:45 UTC:** all pass (also vecchi, trasloco, pagine 151, voli complete). With a new destination run `foto-leggere.py` before `prova-google.js`, or it fails for missing small photos. To repeat when the real photos are in.
+
+## Read again as a traveller, 31 December 2026
+
+All three routes, every start date from January 2027 to April 2028, with the hours the app gives and the sunset of the place (17:11 to 17:16 at its earliest, in the second half of November). No day, night, title or id moved.
+
+**Corrected**
+- **Two walks ended in the dark in November and December.** The stairs of Hang Mua (`vn-barche-e-templi`, day 4) ended up to 14 minutes after sunset, and the guides say there are no lights: now 15:00, not 15:30. The path above the sea at Cat Co (`vn-isola`, day 3) up to 19 minutes after: now 14:30, not 15:00. The last sensible start (`open`) is earlier also for Trang An 13:30, Van Long 14:30, Hang Mua 15:15, Tran Quoc 16:00.
+- **Train of 11:29 to Hanoi** (day 6 of the short trip, day 9 of the island trip): only vietnamtourism.com lists it (SE18), and also the 14:15 from Hanoi. seat61.com does not. With the 13:59 people arrive at 16:20 and the Temple of Literature is closing. Both `plan_b` now give the minivan (about two hours, from 200,000 dong) or the temple the next morning at 8.
+- **A storm on the island:** in August 2026 Lan Ha, Ha Long and Trang An stopped together (dtinews.dantri.com.vn, 24 August 2026; Lan Ha from the 22nd). The plan said only "swap the day". Now: go back to the mainland before the ferries stop too.
+- **After rain, the boat of Trang An "when it stops":** the last one leaves at 16:00 and the tour is up to 3 and a half hours. Now "within 14:00".
+- **Boats of Lan Ha:** the port gives no permission in bad weather or high waves (baovanhoa.vn, 25 August 2026). In the warning, and a new line in "Buono a sapersi".
+- **Trang An ticket:** 300,000 dong from 1 January 2026 (baovanhoa.vn, cafef.vn, junglebosstours.com), not 250,000. Hang Mua: 150,000 from 1 April 2026 for its operator, 200,000 for the tourist board: the highest is still counted.
+- **Temple of Literature:** open every day 8:00-17:00, Mondays too, 70,000 dong (vanmieu.gov.vn, read today). The warning said it may be closed on Mondays.
+- **Tet:** in 2026 Trang An stopped letting people in on the fourth day, with waits of two or three hours (znews.vn): said in both Tet periods. New: the week before Tet 2028, Hung Kings 2028 (4 April), and 24 November, a new public holiday every year. The official days of Tet 2027, 4 to 10 February, are right.
+- **New in "Buono a sapersi":** smog in Hanoi from November to February (euronews.com, 1 December 2026; viaggiaresicuri.it), fog that stops planes in January and February (dtinews, 10 February 2026), cold nights of 8-10 degrees (vtcnews.vn, 8 January 2026; the old text said "it is not cold"), number plate of the taxi, no touts at airport and stations.
+- **How to get back** from Hoa Lu, from the Hospital Cave and to Trang An without a car. Book page of Lan Ha: 367 islands are more than the days of a year, not fewer.
+
+**Looked at, nothing to change:** arrival evening and last morning, last night in Hanoi before the flight, Mondays at the museum of Ha Giang (the app swaps two days; only when Monday is 1 May 2028 it says closed), midday closing of Tran Quoc, hours of the fort at sunset, the whole mountain trip with its border permit and landslides, visa and health for Italians.
+
+**Not found:** a rule for boats in fog, with numbers (only "bad weather" and the height of the waves); a source on the lights of the Cat Co path; the days the water puppets stop at Tet; if trains SE17, SE18, SE23 and SE24 run every day.
+
+**Only proposals**
+- `vn-altopiano`: nothing says if the families of Thon Tha and Nam Dam take guests during Tet. The period already has `avoid`.
+- `vn-isola`, day 9: if the 11:29 train disappears from the 2027 timetable, put the Temple of Literature on day 2, or the train of 13:59 without a visit.
+
+**To read again:** trains on dsvn.vn or seat61.com before October 2027; official days of Tet 2028 (they come out in autumn 2027); price of Van Long (one guide only).
