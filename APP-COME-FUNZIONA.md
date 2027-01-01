@@ -168,7 +168,8 @@ The details, one chapter for each part. Open only the chapter you need: `STATO-A
 `app.js`: Programma, Mappa, Scopri, Giochi, Info. `archivio.js`: what the person does, only on their phone. `art.js`: drawings.
 
 - **Order of Programma before leaving:** countdown, map, book, the days, then costs, flights and optional visits. Problems (a closed place, flights that no longer fit: `guai` in `renderProg()`) stay above the days.
-- **"3 su 15 fatte"** at the top of the list in Info (`quanteFatte()`) counts the same things as the countdown box.
+- **The countdown box** (`contoHTML()`, `quantoManca()`) counts to the day one leaves, on the clock of home. `T.via` (`componi.js`) is the day one leaves Italy when it is not the day of arrival; with two possible days it counts to the arrival. It says what to book and where to start; the checks come when everything is booked. **"3 su 9 prenotate"** in Info (`quanteFatte()`) counts the same things: whatever is not `q: 'fine'` (`siPrenota()`).
+- **The evening before, at home,** it may already be tomorrow in Bangkok: the trip starts when it is day 1 on the phone too, or when the hour of the first stop has passed there (`realToday()`). That evening day 1 is open, and from two days before the suitcase and the documents come before the things to check.
 
 - `loader.js` decides from the address: nothing = questions; `?v=<code>` = a created trip; `?t=albania-sud` = the example; `?privacy`; `?daniele`. `body.viaggio` = inside a trip.
 - Buttons: `data-act` and one listener. Drawing again: `resta()` keeps the focus and the open `<details>`, so nothing closes and the page does not jump: call it instead of the bare `render…()`. It gives the focus back one microtask later, after `esperimenti.js` has put the book back. A change of height only (the browser bar) does not draw the map again. Sheets: `sheet()`; on Android the back button closes the top one (`CloseWatcher`; iPhone has none, nothing changes there).
