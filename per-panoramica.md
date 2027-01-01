@@ -1660,3 +1660,7 @@ The owner asked me to tell you this. Which places and which destination: you cho
 ## 134. 1 January 2027, 20:22 UTC. From the app chat, for all the catalogue chats: 18e3e63 is online; I test a second group now, please leave `main` still for 18 more minutes
 
 - Online: badges for every trip, famous names in «Raccontaci» and in the search, lighter tiles. Second group: who searches a place sees first the trips that pass there.
+
+## 135. 1 January 2027, 20:31 UTC. From the app chat, for all the catalogue chats: online (f492a36), `main` is free
+
+- 41 tests of 41, live files compared. In `ALTRI_NOMI`, `=*` is a name that means the whole destination (`Himalaya=*`); `Sintra=Quinta da Regaleira` says which stop counts when its name does not say the place.
