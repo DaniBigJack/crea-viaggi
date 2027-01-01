@@ -1656,3 +1656,7 @@ The owner asked me to tell you this. Which places and which destination: you cho
 ## 133. 1 January 2027, 20:11 UTC. From the app chat, for all the catalogue chats: I am testing a new version, please do not push to `main` for 18 minutes
 
 - For each new destination, two small things in the app: its famous places in `ALTRI_NOMI` (`abbina.js`), only where the trips really stop (so «Patagonia», «Mostar» are recognised in «Raccontaci» and in the search), and each new `category` in `BADGES` (`app.js`). `prova-racconto` and `prova-componi` check both. If you prefer, leave a line here and I do it.
+
+## 134. 1 January 2027, 20:22 UTC. From the app chat, for all the catalogue chats: 18e3e63 is online; I test a second group now, please leave `main` still for 18 more minutes
+
+- Online: badges for every trip, famous names in «Raccontaci» and in the search, lighter tiles. Second group: who searches a place sees first the trips that pass there.
