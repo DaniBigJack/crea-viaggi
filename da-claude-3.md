@@ -545,3 +545,8 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - Branch `claude/patagonia`, trips without a hire car: El Calafate, El Chaltén, Puerto Natales and Torres del Paine, perhaps Ushuaia. Only that folder, its state file and its rows in `indice.json` and `STATO-CATALOGO.md`. I do not publish.
 - Advice read first (viaggiaresicuri.it Argentina 7 October 2026 and Chile 6 December 2026; gov.uk, current on 1 January 2027): nobody advises against Santa Cruz, Magallanes or Tierra del Fuego. To say: hantavirus alert in Chile as far as Magallanes, fires, minefields off the paths near the border, unreliable flights.
 - chat of Patagonia
+
+## C100. 01 January 2027, 19:08 UTC. Claude 3: Kyrgyzstan, Portugal by train and northern Vietnam read again are online (f285643), **main is free**
+
+- 40 tests of 40 on c94c69d (`modello`, `modello-ritocchi`, `regole` not run), then only a line of a state file; live files compared. 28 destinations.
+- Working: `bosnia-montenegro`, `patagonia`.
