@@ -1,0 +1,351 @@
+{
+ "format": 2,
+ "links": [
+  {
+   "id": "kg-taxi-aeroporto",
+   "by": "transfer",
+   "from": "BSZ",
+   "to": "bishkek",
+   "both_ways": true,
+   "hours": 0.8,
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "weather": false,
+   "cost_eur": 4.3,
+   "cost_note": "800 som il taxi del banco ufficiale, di giorno e di notte, diviso per due. Con l'app Yandex Go da 600 a 1.000.",
+   "text": "Nella sala degli arrivi c'è il banco dei taxi con il prezzo fisso: si paga lì. In alternativa si chiama l'auto con l'app Yandex Go. In città ci vogliono da mezz'ora a tre quarti d'ora.",
+   "warning": "Chi si avvicina in sala offrendo un passaggio chiede molto di più: si dice no, con un sorriso.",
+   "sources": [
+    "https://appsavvytraveller.com/bishkek-airport-transfers/",
+    "https://www.cestee.com/airport/bishkek-bsz/transport",
+    "https://destinationkarakol.com/plan-your-trip/transportation/"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "id": "kg-bus-karakol",
+   "by": "bus",
+   "from": "bishkek",
+   "to": "karakol",
+   "both_ways": true,
+   "hours": 7,
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "weather": false,
+   "cost_eur": 10.8,
+   "cost_note": "Fino a 1.000 som il posto sul pullman grande nel 2026; altri lo trovano a 750.",
+   "text": "Il pullman grande GoBus da Bishkek parte verso le 10 e arriva verso le 17, sempre con la luce. L'ora del ritorno da Karakol si legge nell'app, dove si compra il posto qualche giorno prima. Si passa lungo tutta la riva nord del lago Issyk-Kul: per vedere l'acqua ci si siede a destra all'andata, a sinistra al ritorno. In mancanza c'è il taxi diviso con altri, 1.200-1.500 som a testa.",
+   "book_ahead": true,
+   "warning": "Mai di notte: le strade sono buie e gli incidenti tanti. I minibus dalla stazione nuova costano meno, ma il governo britannico consiglia di evitarli. Ora e fermata si ricontrollano il giorno prima, anche per il ritorno.",
+   "sources": [
+    "https://destinationkarakol.com/plan-your-trip/transportation/",
+    "https://www.asiaodysseytravel.com/kyrgyzstan/bishkek-to-karakol.html",
+    "https://localtickets.kg/routes/bishkek-karakol"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "id": "kg-taxi-jeti-oguz",
+   "by": "transfer",
+   "from": "karakol",
+   "to": "kg-jeti-oguz",
+   "both_ways": true,
+   "hours": 0.8,
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "weather": false,
+   "cost_eur": 10.8,
+   "cost_note": "2.000 som a tratta il taxi, il prezzo più alto trovato, diviso per due. Il minibus 355 costa da 100 a 150 som, ma non ha un orario fisso.",
+   "text": "Un taxi per mezza giornata: si chiede all'albergo o all'ufficio del turismo in via Lenin 150, si decide il prezzo per andata, attesa e ritorno, e si paga alla fine.",
+   "warning": "Se si va con il minibus, gli ultimi tornano a metà pomeriggio: alle 16 bisogna essere già alla fermata.",
+   "sources": [
+    "https://destinationkarakol.com/what-to-do/day-trips/",
+    "https://visitkyrgyzstan.org/jeti-oguz/"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "id": "kg-auto-skazka",
+   "by": "transfer",
+   "from": "karakol",
+   "to": "kg-skazka",
+   "both_ways": false,
+   "hours": 2,
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "weather": false,
+   "cost_eur": 21.6,
+   "cost_note": "Circa 4.000 som l'auto con l'autista fino a Skazka, divisi per due. Attesa e ultimi chilometri fino a Tosor si decidono prima di partire.",
+   "text": "L'autista segue la riva sud, lascia al canyon, aspetta con le valigie e poi porta al letto di Tosor, un quarto d'ora più in là. La sera prima si scrive su un foglio: Skazka, attesa, Tosor, prezzo.",
+   "book_ahead": true,
+   "sources": [
+    "https://destinationkarakol.com/what-to-do/day-trips/",
+    "https://visitkyrgyzstan.org/skazka-canyon/"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "id": "kg-auto-kochkor",
+   "by": "transfer",
+   "from": "tosor",
+   "to": "kochkor",
+   "both_ways": false,
+   "hours": 3,
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "weather": false,
+   "cost_eur": 41.5,
+   "cost_note": "Circa 7.700 som per l'auto, 50 som a chilometro per 154 chilometri, divisi per due. È un conto nostro: il prezzo vero si chiede prima. Il pullman costa molto meno.",
+   "text": "Un'auto con l'autista, chiesta a chi ospita: si lascia il lago grande e si sale verso Kochkor. Chi vuole spendere poco prende il pullman Karakol-Naryn della riva sud, che parte da Karakol alle 9:10 e passa da qui: il posto si chiede il giorno prima alla stazione di Karakol.",
+   "book_ahead": true,
+   "warning": "Il pullman può passare già pieno: chi lo sceglie tiene il numero di un autista.",
+   "sources": [
+    "https://www.journalofnomads.com/cost-travel-kyrgyzstan/",
+    "https://destinationkarakol.com/plan-your-trip/transportation/"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "id": "kg-4x4-song-kul",
+   "by": "transfer",
+   "from": "kochkor",
+   "to": "song-kul",
+   "both_ways": true,
+   "hours": 3,
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "weather": true,
+   "cost_eur": 28,
+   "cost_note": "5.200 som il fuoristrada con l'autista, divisi per due. Non è chiaro se il prezzo vale per una tratta o due: contiamo il più caro, una tratta. In quattro costa la metà.",
+   "text": "Non ci sono bus. Il fuoristrada si prenota all'ufficio del turismo di comunità di Kochkor (CBT, +996 776 467565), insieme alle notti nella yurta. La strada bianca passa a zig zag dal passo Kalmak-Ashuu, a 3.447 metri: lassù ci si ferma cinque minuti per le foto.",
+   "book_ahead": true,
+   "closed_dates": [
+    "06-01/06-14",
+    "09-17/09-30"
+   ],
+   "warning": "Solo con un fuoristrada e solo di mattina: il pomeriggio arrivano i temporali e la strada diventa fango. Con pioggia forte o neve sul passo si aspetta un giorno a Kochkor.",
+   "sources": [
+    "https://visitkyrgyzstan.org/bishkek-to-song-kul/",
+    "https://visitkyrgyzstan.org/where-to-stay-song-kul",
+    "https://cbtkochkor.com/"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "id": "kg-taxi-kochkor-bishkek",
+   "by": "transfer",
+   "from": "kochkor",
+   "to": "bishkek",
+   "both_ways": false,
+   "hours": 3.5,
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "weather": false,
+   "cost_eur": 7.5,
+   "cost_note": "Fino a 700 som il posto nel taxi diviso con altri. Il minibus costa 350 som.",
+   "text": "I taxi per Bishkek partono dalla piazza della stazione quando sono pieni: di solito si aspetta poco. L'ufficio CBT può chiamarne uno per l'ora giusta.",
+   "warning": "L'autista va troppo forte? Si dice «piano» e, se serve, si scende al primo paese.",
+   "sources": [
+    "https://www.journalofnomads.com/cost-travel-kyrgyzstan/",
+    "https://visitkyrgyzstan.org/things-to-do-kochkor/"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "id": "kg-auto-burana",
+   "by": "transfer",
+   "from": "bishkek",
+   "to": "kg-burana",
+   "both_ways": false,
+   "hours": 1.5,
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "weather": false,
+   "cost_eur": 42.4,
+   "cost_note": "90 dollari l'auto con l'autista da Bishkek a Kochkor, il prezzo più alto trovato, divisi per due: vale per tutta la giornata, con la sosta a Burana.",
+   "text": "Un'auto con l'autista, prenotata dall'albergo o dall'ufficio CBT, che parte da Bishkek e arriva a Kochkor fermandosi alla torre. Le valigie restano a bordo.",
+   "book_ahead": true,
+   "sources": [
+    "https://visitkyrgyzstan.org/destinations/kochkor/",
+    "https://visitkyrgyzstan.org/burana-tower/"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "id": "kg-auto-burana-kochkor",
+   "by": "transfer",
+   "from": "kg-burana",
+   "to": "kochkor",
+   "both_ways": false,
+   "hours": 2.5,
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "weather": false,
+   "cost_eur": 0,
+   "cost_note": "Già pagata con il pezzo Bishkek-Burana: è la stessa auto.",
+   "text": "La stessa auto riparte per Kochkor. Si passa nella gola di Boom, tra pareti di roccia, e poi accanto al lago artificiale di Orto-Tokoy.",
+   "sources": [
+    "https://visitkyrgyzstan.org/destinations/kochkor/"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "id": "kg-bus-ala-archa",
+   "by": "bus",
+   "from": "bishkek",
+   "to": "kg-ala-archa",
+   "both_ways": true,
+   "hours": 1.3,
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "weather": false,
+   "cost_eur": 0.5,
+   "cost_note": "50 som il bus numero 1, solo con carta o telefono. Il taxi con l'app costa da 800 a 1.200 som l'auto.",
+   "text": "Il bus numero 1 arriva fino al cancello del parco, più o meno ogni venti minuti. Dentro si cambia con la navetta elettrica gratis, che sale fino all'Alplager.",
+   "every_min": 20,
+   "warning": "Per il ritorno si scende al cancello con calma, a metà pomeriggio: la domenica d'estate c'è molta gente.",
+   "sources": [
+    "https://www.thetraveler.org/how-to-visit-ala-archa-national-park-independently-from-bishkek/",
+    "https://24.kg/a/1032130"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "id": "kg-auto-naryn",
+   "by": "transfer",
+   "from": "kochkor",
+   "to": "naryn",
+   "both_ways": false,
+   "hours": 2,
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "weather": false,
+   "cost_eur": 32.3,
+   "cost_note": "Circa 6.000 som per l'auto, 50 som a chilometro per 120 chilometri, divisi per due. È un conto nostro. Il posto in un taxi diviso con altri costa molto meno.",
+   "text": "Lo stesso autista che scende dal lago può continuare fino a Naryn, con una sosta a Kochkor per mangiare: si chiede quando si prenota il fuoristrada.",
+   "book_ahead": true,
+   "sources": [
+    "https://www.journalofnomads.com/cost-travel-kyrgyzstan/",
+    "https://visitkyrgyzstan.org/things-to-do-naryn/"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "id": "kg-auto-tash-rabat",
+   "by": "transfer",
+   "from": "naryn",
+   "to": "kg-tash-rabat",
+   "both_ways": true,
+   "hours": 2.5,
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "weather": true,
+   "cost_eur": 28.3,
+   "cost_note": "120 dollari l'auto con l'autista per la giornata, il prezzo più alto trovato, divisi per due persone e per due tratte.",
+   "text": "L'auto si prenota all'ufficio CBT di Naryn. L'asfalto finisce poco prima della valle, poi c'è una strada bianca. Si parte la mattina e si torna con la luce.",
+   "book_ahead": true,
+   "warning": "Si fa il pieno d'acqua e si porta il pranzo: dopo At-Bashy non ci sono negozi.",
+   "sources": [
+    "https://visitkyrgyzstan.org/things-to-do-naryn/",
+    "https://visitkyrgyzstan.org/destinations/tash-rabat/"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "id": "kg-taxi-naryn-bishkek",
+   "by": "transfer",
+   "from": "naryn",
+   "to": "bishkek",
+   "both_ways": false,
+   "hours": 6.5,
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "weather": false,
+   "cost_eur": 14,
+   "cost_note": "Fino a 1.300 som il posto nel taxi diviso con altri. Il minibus costa 600 som.",
+   "text": "Si torna sulla strada grande, con due passi e molti cavalli. I taxi partono la mattina dalla stazione quando sono pieni: dopo mezzogiorno è più difficile.",
+   "warning": "Si parte entro le 9, per arrivare con la luce. Se piove forte si aspetta: c'è ancora la notte a Bishkek prima del volo.",
+   "sources": [
+    "https://www.journalofnomads.com/cost-travel-kyrgyzstan/",
+    "https://visitkyrgyzstan.org/things-to-do-naryn/"
+   ],
+   "checked_at": "2026-12-31"
+  }
+ ]
+}
