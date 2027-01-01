@@ -2,6 +2,11 @@
 
 Every change with its measurements, newest first. **Do not read it at the start of a chat.** Search it when you need the reason for something: `grep -n -i 'word' stato/app-storia.md | cut -c1-300`. What is true today: `STATO-APP.md` and `APP-COME-FUNZIONA.md`.
 
+- 1 January 2027: **the app during the trip.** The clock of a phone moved to eight moments of three trips (morning, on a bus, evening, after midnight on a night train, last day, two days after), and the network really switched off.
+  - Without network it reopens in under 0.2 s (on this computer) with photos, drawn map, numbers, late sheet and questions. Nothing to change.
+  - "Adesso" for a ride was a narrow column of text beside «Naviga»: now the text is under it, full width, first how long and how much, then the warning. Without a car the top card also says where you sleep.
+  - In the evening "Domani" comes before notes and expenses. On the last day the example no longer asks about tomorrow.
+  - «Chiedi al viaggio», 76 sentences of somebody in trouble: "mi sono fatto male", "non respira", "aiuto", "ci siamo persi", "abbiamo bucato" got "Il viaggio non lo dice"; "la valigia non è arrivata" got the packing list. Now `guaio()` in `domande.js` looks at them first.
 - 31 December 2026, night: **the page of a trip invites before it warns.** Five invented people followed from the days to the created trip (pretend database), then all 149 trips counted.
   - 72% of the days said "un avviso", "5 avvisi" in the closed row: gone, the warnings are inside the day as before, with only the word in red. One line above the days says what is inside.
   - 74 trips opened on a day without a photo, often a bus from the airport. Now the first day with a photo and one or two places. 0 without a photo.

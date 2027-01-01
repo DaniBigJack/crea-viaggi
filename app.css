@@ -407,8 +407,8 @@ header h1{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .adesso .che{flex:1;min-width:0;min-height:44px;display:flex;flex-direction:column;justify-content:center;gap:4px;color:inherit;text-decoration:none}
 .adesso .che>span{display:flex;align-items:baseline;gap:10px}.adesso .che b{min-width:0;overflow-wrap:anywhere}.adesso time{flex:none;min-width:44px;color:var(--mute);font-weight:700;font-size:.9375rem}.tardi,.pianob{margin:12px 0 4px}.domani .pianob{background:var(--bg)}#meteo-valigia:empty{display:none}.adesso .orari,.domani a .orari{margin-top:4px;font-size:.875rem;line-height:1.45;color:var(--mute)}
 .adesso .via .che{color:var(--mute)}.adesso .via b{font-weight:600}
-.adesso .ora{margin:6px 0;padding:12px 12px 12px 14px;border:0;border-left:4px solid var(--or);border-radius:16px;background:var(--card)}.adesso .ora b{font:800 1.125rem/1.25 Montserrat,sans-serif}
-.adesso .tag{align-self:flex-start;margin:0;color:var(--or2);background:none;padding:0;font:800 .8125rem Montserrat,sans-serif}
+.adesso .ora{flex-wrap:wrap;margin:6px 0;padding:12px 12px 12px 14px;border:0;border-left:4px solid var(--or);border-radius:16px;background:var(--card)}.adesso .ora b{font:800 1.125rem/1.25 Montserrat,sans-serif}
+.adesso .dice{flex:0 0 100%;display:flex;flex-direction:column;gap:6px;margin-top:-6px}.adesso .dice .orari{margin:0}.adesso .dice .orari:first-child{color:var(--ink)}.adesso .ora .che{flex-basis:0}.adesso .tag{align-self:flex-start;margin:0;color:var(--or2);background:none;padding:0;font:800 .8125rem Montserrat,sans-serif}
 .adesso .btn,.stanotte .btn{flex:none;font-size:.875rem;padding:0 14px}
 .adesso .tolta b{font-weight:600;color:var(--mute);text-decoration:line-through}.rifai{margin:14px 0 0}.rifai+details{margin-top:14px}#rifatte{margin:16px 0 0}#rifatte .lnk{min-height:44px;font-weight:700;font-size:.9375rem;color:var(--fjord2)}
 .rifai+.avanza{margin-top:10px}.vicini{list-style:none;margin:6px 0 18px;padding:0}.vicini li{padding:14px 0;border-bottom:1px solid var(--line)}.vicini h4{margin:0 0 6px;font:800 1.125rem/1.25 Montserrat,sans-serif;overflow-wrap:anywhere}.vicini p{margin:0 0 8px}.vicini .btn{min-height:44px}
