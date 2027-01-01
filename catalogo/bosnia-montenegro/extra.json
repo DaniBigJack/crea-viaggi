@@ -1,0 +1,513 @@
+{
+ "format": 2,
+ "quiz": [
+  {
+   "q": "In quale strada di Sarajevo si sente battere il rame?",
+   "o": [
+    "Kazandžiluk",
+    "Ferhadija",
+    "Vrelo"
+   ],
+   "a": 0,
+   "x": "È la via dei calderai: i kazani sono le pentole di rame.",
+   "block": "bm-bascarsija"
+  },
+  {
+   "q": "Che cosa cominciò un mese dopo lo sparo al Ponte Latino?",
+   "o": [
+    "Le Olimpiadi",
+    "La prima guerra mondiale",
+    "Un festival"
+   ],
+   "a": 1,
+   "x": "Era il 28 giugno 1914.",
+   "block": "bm-ponte-latino"
+  },
+  {
+   "q": "Che cosa c'era dentro la Vijećnica prima dell'incendio?",
+   "o": [
+    "Una fabbrica",
+    "La biblioteca nazionale",
+    "Uno zoo"
+   ],
+   "a": 1,
+   "x": "Bruciarono quasi tutti i libri. Oggi il palazzo è rinato.",
+   "block": "bm-vijecnica"
+  },
+  {
+   "q": "Sotto che cosa passava il Tunnel della Speranza?",
+   "o": [
+    "L'aeroporto",
+    "Il fiume",
+    "Il municipio"
+   ],
+   "a": 0,
+   "x": "Era l'unica via per far entrare cibo e medicine.",
+   "block": "bm-tunnel"
+  },
+  {
+   "q": "Che cosa nasce a Vrelo Bosne?",
+   "o": [
+    "Il vento",
+    "Il fiume Bosna",
+    "Una strada"
+   ],
+   "a": 1,
+   "x": "E il fiume ha dato il nome al Paese.",
+   "block": "bm-vrelo-bosne"
+  },
+  {
+   "q": "Che sport si faceva sulla pista dipinta del Trebević?",
+   "o": [
+    "Bob",
+    "Nuoto",
+    "Tennis"
+   ],
+   "a": 0,
+   "x": "Alle Olimpiadi invernali del 1984.",
+   "block": "bm-trebevic"
+  },
+  {
+   "q": "In che anno fu finito il primo Stari Most?",
+   "o": [
+    "1566",
+    "1866",
+    "1966"
+   ],
+   "a": 0,
+   "x": "Ha resistito più di quattro secoli. Quello di oggi è del 2004.",
+   "block": "bm-stari-most"
+  },
+  {
+   "q": "Che cosa si dice del Ponte Storto di Mostar?",
+   "o": [
+    "Che è stregato",
+    "Che era la prova del ponte grande",
+    "Che si muove"
+   ],
+   "a": 1,
+   "x": "È più vecchio di qualche anno, e molto più piccolo.",
+   "block": "bm-ponte-storto"
+  },
+  {
+   "q": "Che cosa esce dalla grotta di Blagaj?",
+   "o": [
+    "Un fiume intero",
+    "Il fumo",
+    "Un treno"
+   ],
+   "a": 0,
+   "x": "Si chiama Buna, ed è gelido anche ad agosto.",
+   "block": "bm-blagaj"
+  },
+  {
+   "q": "Da quanti metri cade la cascata di Kravica?",
+   "o": [
+    "8",
+    "28",
+    "128"
+   ],
+   "a": 1,
+   "x": "Non è altissima, ma è larga più di cento metri.",
+   "block": "bm-kravica"
+  },
+  {
+   "q": "Com'è arrivato il ponte Arslanagić dove sta adesso?",
+   "o": [
+    "Galleggiando",
+    "Spostato pietra per pietra",
+    "È nato lì"
+   ],
+   "a": 1,
+   "x": "Dove stava prima oggi c'è l'acqua di una diga.",
+   "block": "bm-trebinje"
+  },
+  {
+   "q": "Quali animali sono i padroni di Cattaro?",
+   "o": [
+    "I gatti",
+    "I pavoni",
+    "Le capre"
+   ],
+   "a": 0,
+   "x": "Hanno anche un museo tutto per loro.",
+   "block": "bm-kotor"
+  },
+  {
+   "q": "Quanti scalini ci sono fino alla fortezza di Cattaro?",
+   "o": [
+    "135",
+    "1.350",
+    "13.500"
+   ],
+   "a": 1,
+   "x": "E a contarli si perde sempre il conto a metà.",
+   "block": "bm-mura-kotor"
+  },
+  {
+   "q": "Con che cosa è fatta l'isola della Madonna dello Scarpello?",
+   "o": [
+    "Con i sassi dei marinai",
+    "Con la sabbia",
+    "Con il corallo"
+   ],
+   "a": 0,
+   "x": "E con qualche vecchia nave affondata apposta.",
+   "block": "bm-isola"
+  },
+  {
+   "q": "Che cos'era Grmožur, l'isola del lago di Scutari?",
+   "o": [
+    "Una prigione",
+    "Un mercato",
+    "Un faro"
+   ],
+   "a": 0,
+   "x": "Oggi ci abitano solo gli uccelli.",
+   "block": "bm-skadar"
+  },
+  {
+   "q": "Di che colore è il Lago Nero?",
+   "o": [
+    "Nero",
+    "Verde e blu",
+    "Rosso"
+   ],
+   "a": 1,
+   "x": "Nero è il bosco che ci si specchia dentro.",
+   "block": "bm-lago-nero"
+  },
+  {
+   "q": "Che cosa vuol dire Crvena Greda?",
+   "o": [
+    "Roccia rossa",
+    "Orso grande",
+    "Neve vecchia"
+   ],
+   "a": 0,
+   "x": "La parete è color ruggine, soprattutto la sera.",
+   "block": "bm-crvena-greda"
+  },
+  {
+   "q": "Che cos'ha di speciale il fiume Ljutica?",
+   "o": [
+    "È salato",
+    "È cortissimo",
+    "Va in salita"
+   ],
+   "a": 1,
+   "x": "Nasce e dopo pochi metri è già dentro il Tara.",
+   "block": "bm-rafting"
+  }
+ ],
+ "facts": [
+  {
+   "block": "bm-bascarsija",
+   "text": "La fontana di legno è del 1891: quella di prima, del 1753, stava qualche metro più in là."
+  },
+  {
+   "block": "bm-bascarsija",
+   "text": "La moschea di Gazi Husrev-beg fu tra le prime al mondo con la luce elettrica, nel 1898."
+  },
+  {
+   "block": "bm-ponte-latino",
+   "text": "Sotto la Jugoslavia il ponte portava il nome di Gavrilo Princip, il ragazzo che sparò."
+  },
+  {
+   "block": "bm-vijecnica",
+   "text": "È stata riaperta il 9 maggio 2014, ventidue anni dopo l'incendio."
+  },
+  {
+   "block": "bm-tunnel",
+   "text": "Del tunnel originale si visitano ancora venticinque metri."
+  },
+  {
+   "block": "bm-vrelo-bosne",
+   "text": "Il viale per arrivarci è lungo tre chilometri e mezzo, tutto dritto."
+  },
+  {
+   "block": "bm-fortezza",
+   "text": "Durante il Ramadan, dal Bastione Giallo un cannone dice a tutta la città che si può cenare."
+  },
+  {
+   "block": "bm-trebevic",
+   "text": "Una delle vecchie cabine rosse è ancora qui, in mostra."
+  },
+  {
+   "block": "bm-stari-most",
+   "text": "L'arco è largo 28 metri, ed è fatto di una pietra chiara del posto, la tenelija."
+  },
+  {
+   "block": "bm-koski",
+   "text": "Koski Mehmed era lo storico del gran visir: morì prima di vedere la sua moschea finita."
+  },
+  {
+   "block": "bm-ponte-storto",
+   "text": "È del 1558: otto anni più vecchio di quello famoso."
+  },
+  {
+   "block": "bm-blagaj",
+   "text": "La parete sopra la casa è alta duecento metri."
+  },
+  {
+   "block": "bm-pocitelj",
+   "text": "Accanto alle case ci sono una scuola, un bagno turco e una torre con l'orologio."
+  },
+  {
+   "block": "bm-kravica",
+   "text": "Il fiume della cascata si chiama Trebižat."
+  },
+  {
+   "block": "bm-trebinje",
+   "text": "Trebinje è a 275 metri, e a trenta chilometri da Dubrovnik."
+  },
+  {
+   "block": "bm-gracanica",
+   "text": "Sembra antica, ma è stata finita nel 2000."
+  },
+  {
+   "block": "bm-kotor",
+   "text": "Le mura di Cattaro sono nel patrimonio dell'umanità con altre cinque città murate da Venezia."
+  },
+  {
+   "block": "bm-mura-kotor",
+   "text": "La salita è di 254 metri: come un palazzo di ottanta piani."
+  },
+  {
+   "block": "bm-perast",
+   "text": "Il campanile di Perast è alto 55 metri, in un paese di una strada sola."
+  },
+  {
+   "block": "bm-isola",
+   "text": "Ogni 22 luglio gli abitanti di Perast escono in barca e buttano ancora sassi attorno all'isola."
+  },
+  {
+   "block": "bm-skadar",
+   "text": "Qui fa il nido il pellicano riccio, uno degli uccelli più grandi d'Europa."
+  },
+  {
+   "block": "bm-skaline",
+   "text": "Skaline vuol dire scalini: si scende e la città sparisce."
+  },
+  {
+   "block": "bm-ponte-millennio",
+   "text": "È lungo 173 metri e ha 36 cavi: dodici da una parte, ventiquattro dall'altra."
+  },
+  {
+   "block": "bm-lago-nero",
+   "text": "D'estate sono due laghi vicini, quello grande e quello piccolo."
+  },
+  {
+   "block": "bm-zminje",
+   "text": "Sta a circa 1.500 metri, in mezzo agli abeti."
+  },
+  {
+   "block": "bm-crvena-greda",
+   "text": "Dal lago Jablan alla cima mancano meno di quattrocento metri di salita."
+  },
+  {
+   "block": "bm-bobotov",
+   "text": "Con i suoi 2.523 metri è la cima più alta del Durmitor."
+  },
+  {
+   "block": "bm-curevac",
+   "text": "Il canyon del Tara è patrimonio dell'umanità dal 1980, con tutto il Durmitor."
+  },
+  {
+   "block": "bm-rafting",
+   "text": "Il Tara scende di 1.300 metri dalla sorgente alla fine."
+  },
+  {
+   "block": null,
+   "text": "Trebinje e Mostar sono più vicine al mare che a Sarajevo, e si sente dalle piante."
+  }
+ ],
+ "missions": [
+  {
+   "block": null,
+   "team": "La prima foto di gruppo, senza nessuno che guarda il telefono."
+  },
+  {
+   "block": null,
+   "solo": "Di' «hvala» tre volte oggi, e guarda chi sorride."
+  },
+  {
+   "block": null,
+   "team": "Assaggiate gli stessi ćevapi e date un voto da uno a dieci."
+  },
+  {
+   "block": null,
+   "solo": "Ordina un caffè bosniaco e bevilo in mezz'ora, non in un minuto."
+  },
+  {
+   "block": "bm-bascarsija",
+   "solo": "Trova un artigiano che batte il rame e chiedigli che cosa sta facendo."
+  },
+  {
+   "block": "bm-ponte-latino",
+   "team": "Trovate la targa e leggetela piano, tutti insieme."
+  },
+  {
+   "block": "bm-vijecnica",
+   "solo": "Sdraia lo sguardo sulla cupola di vetro e conta i colori."
+  },
+  {
+   "block": "bm-tunnel",
+   "solo": "Scrivi una parola sola per dire che cosa ti è rimasto."
+  },
+  {
+   "block": "bm-vrelo-bosne",
+   "team": "Contate i cigni. Chi sbaglia paga il gelato."
+  },
+  {
+   "block": "bm-fortezza",
+   "team": "Scegliete un tetto a testa e inventate chi ci abita."
+  },
+  {
+   "block": "bm-trebevic",
+   "solo": "Fotografa il disegno più bello della pista di bob."
+  },
+  {
+   "block": "bm-stari-most",
+   "team": "Foto sul ponte: nessuno deve scivolare."
+  },
+  {
+   "block": "bm-koski",
+   "solo": "Trova nel giardino il punto da cui il ponte entra tutto nella foto."
+  },
+  {
+   "block": "bm-ponte-storto",
+   "team": "Passatelo in fila, piano, come in un film muto."
+  },
+  {
+   "block": "bm-blagaj",
+   "solo": "Metti una mano nella Buna e conta fino a venti."
+  },
+  {
+   "block": "bm-pocitelj",
+   "team": "Chi arriva in cima senza fermarsi sceglie dove si cena."
+  },
+  {
+   "block": "bm-kravica",
+   "team": "Contate le cascate: chi ne trova di più?"
+  },
+  {
+   "block": "bm-trebinje",
+   "solo": "Trova il platano più grosso e abbraccialo."
+  },
+  {
+   "block": "bm-gracanica",
+   "solo": "Da lassù trova il ponte, il fiume e la tua stanza."
+  },
+  {
+   "block": "bm-kotor",
+   "team": "Dieci gatti diversi in dieci foto."
+  },
+  {
+   "block": "bm-mura-kotor",
+   "team": "Contate gli scalini: vince chi si avvicina di più a 1.350."
+  },
+  {
+   "block": "bm-perast",
+   "solo": "Scegli il palazzo che compreresti, e di che colore lo faresti."
+  },
+  {
+   "block": "bm-isola",
+   "solo": "Cerca tra le targhette d'argento la nave più piccola."
+  },
+  {
+   "block": "bm-skadar",
+   "team": "Il primo che vede un pellicano sceglie la musica."
+  },
+  {
+   "block": "bm-skaline",
+   "team": "Foto sul ponticello, con il fiume dietro."
+  },
+  {
+   "block": "bm-ponte-millennio",
+   "solo": "Attraversalo guardando solo i cavi: sembra un'arpa."
+  },
+  {
+   "block": "bm-lago-nero",
+   "team": "Un minuto senza parlare davanti al lago. Uno vero."
+  },
+  {
+   "block": "bm-zminje",
+   "solo": "Trova un nome migliore di lago del serpente."
+  },
+  {
+   "block": "bm-crvena-greda",
+   "team": "In cima si divide l'ultimo pezzo di cioccolata."
+  },
+  {
+   "block": "bm-bobotov",
+   "team": "Una foto in cima, seduti e lontani dall'orlo."
+  },
+  {
+   "block": "bm-curevac",
+   "solo": "Ascolta: dal fondo del canyon arriva il rumore del fiume?"
+  },
+  {
+   "block": "bm-rafting",
+   "team": "Inventate il grido della barca e usatelo alla prima onda."
+  },
+  {
+   "block": null,
+   "team": "L'ultima foto prima del volo, con la stessa posa della prima."
+  }
+ ],
+ "bingo": [
+  {
+   "text": "Un treno che entra in galleria",
+   "blocks": [
+    "bm-stari-most"
+   ]
+  },
+  {
+   "text": "Un tuffatore sul ponte",
+   "blocks": [
+    "bm-stari-most"
+   ]
+  },
+  {
+   "text": "Un timbro su un documento",
+   "blocks": [
+    "bm-trebinje"
+   ]
+  },
+  {
+   "text": "Un gommone che urla",
+   "blocks": [
+    "bm-rafting"
+   ]
+  },
+  {
+   "text": "Una ninfea",
+   "blocks": [
+    "bm-skadar"
+   ]
+  },
+  {
+   "text": "Un sentiero segnato in rosso e bianco",
+   "blocks": [
+    "bm-lago-nero"
+   ]
+  },
+  "Un gatto che dorme su un'auto",
+  "Un minareto e un campanile nella stessa foto",
+  "Un caffè servito in un pentolino di rame",
+  "Un pane tondo con dieci ćevapi",
+  "Una fontana da cui si può bere",
+  "Un vecchio che gioca a scacchi",
+  "Un melograno",
+  "Una vecchia auto jugoslava",
+  "Panni stesi sopra un vicolo",
+  "Un prosciutto appeso",
+  "Una bandiera del Montenegro",
+  "Un cane che segue il gruppo",
+  "Un piatto troppo grande",
+  "Una mucca sulla strada",
+  "Un cartello in due alfabeti",
+  "Una partita a carte al bar"
+ ]
+}

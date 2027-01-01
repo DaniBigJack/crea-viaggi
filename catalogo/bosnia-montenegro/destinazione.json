@@ -1,0 +1,1069 @@
+{
+ "format": 2,
+ "id": "bosnia-montenegro",
+ "name": "Bosnia e Montenegro",
+ "country": "Bosnia-Erzegovina e Montenegro",
+ "continent": "europa",
+ "language": "bosniaco, serbo, croato e montenegrino: tra loro si capiscono tutti",
+ "thanks": "Hvala (hvà-la)",
+ "timezone": "Europe/Sarajevo",
+ "currency": {
+  "code": "BAM",
+  "symbol": "KM",
+  "name": "marco convertibile",
+  "per_eur": 1.95583,
+  "checked_at": "2027-01-01",
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/BIH.pdf"
+  ]
+ },
+ "text": "Minareti e campanili nella stessa strada, un treno che segue un fiume verde, un ponte abbattuto e rifatto pietra per pietra. Poi il mare dentro le montagne di Cattaro, e i laghi e i canyon del Durmitor. Si spende poco e non si guida: treno, pullman e pulmini. In Bosnia si cammina solo nei paesi e sulle strade, perché la guerra ha lasciato mine; le camminate vere sono in Montenegro.",
+ "cover": "stari-most",
+ "categories": {
+  "citta": "Piazze e bazar",
+  "storia": "Ponti e memoria",
+  "tempio": "Moschee e dervisci",
+  "chiesa": "Chiese",
+  "palazzo": "Palazzi",
+  "paese": "Paesi",
+  "mura": "Mura",
+  "fortezza": "Tramonti",
+  "cascata": "Cascate",
+  "sorgente": "Sorgenti",
+  "lago": "Laghi",
+  "fiume": "Fiumi",
+  "canyon": "Canyon",
+  "cammino": "A piedi",
+  "escursione": "Salite",
+  "funivia": "Funivia"
+ },
+ "counters": [
+  [
+   "bazar, ponti e paesi",
+   [
+    "citta",
+    "storia",
+    "paese",
+    "palazzo"
+   ]
+  ],
+  [
+   "moschee, chiese e mura",
+   [
+    "tempio",
+    "chiesa",
+    "mura",
+    "fortezza"
+   ]
+  ],
+  [
+   "laghi, fiumi e cascate",
+   [
+    "lago",
+    "fiume",
+    "cascata",
+    "sorgente",
+    "canyon"
+   ]
+  ],
+  [
+   "camminate e salite",
+   [
+    "cammino",
+    "escursione",
+    "funivia"
+   ]
+  ]
+ ],
+ "labels": [
+  [
+   "Sarajevo",
+   43.8563,
+   18.4131,
+   "c"
+  ],
+  [
+   "Mostar",
+   43.3438,
+   17.8078,
+   "c"
+  ],
+  [
+   "Trebinje",
+   42.7115,
+   18.3448,
+   "c"
+  ],
+  [
+   "Cattaro",
+   42.4241,
+   18.7719,
+   "c"
+  ],
+  [
+   "Podgorica",
+   42.4414,
+   19.2628,
+   "c"
+  ],
+  [
+   "Žabljak",
+   43.1551,
+   19.1209,
+   "c"
+  ],
+  [
+   "Adriatico",
+   42.3,
+   17.9,
+   "w"
+  ]
+ ],
+ "airports": [
+  {
+   "code": "SJJ",
+   "name": "Sarajevo",
+   "ll": [
+    43.8254,
+    18.3331
+   ],
+   "before_min": null,
+   "to_town": "È a una decina di chilometri dal bazar. Il taxi costa circa 20 KM: prezzo deciso prima o tassametro acceso. Il bus 200E arriva fino alla Vijećnica con 5 KM, pagati all'autista, dalle 6:10 alle 22:30, ma passa di rado. Agli arrivi c'è un bancomat per i primi marchi. Dall'Italia si vola diretti da Bergamo e da Roma.",
+   "sleep": null,
+   "sources": [
+    "https://getbybus.com/en/blog/airport-sarajevo/",
+    "https://gotripzi.com/destinations/sarajevo-ba/cost",
+    "https://www.viaggiaresicuri.it/schede_paese/pdf/BIH.pdf"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "code": "TGD",
+   "name": "Podgorica",
+   "ll": [
+    42.3594,
+    19.2519
+   ],
+   "before_min": null,
+   "to_town": "È a undici chilometri dalla città. Solo taxi autorizzati, in fila fuori dagli arrivi, con i prezzi scritti su un cartello: fino a 22 euro per il centro. Per i pullman e i treni si va in città, alla stazione, che è una sola per tutti e due.",
+   "sleep": null,
+   "sources": [
+    "https://blictaxi.app/guides/taxi-prices-in-montenegro-2026",
+    "https://www.thebalkanguide.com/practical/podgorica-airport-transfer/"
+   ],
+   "checked_at": "2027-01-01"
+  }
+ ],
+ "prices": {
+  "high": [
+   7,
+   8
+  ],
+  "bed": {
+   "eur": [
+    55,
+    70
+   ],
+   "sources": [
+    "https://www.neverendingfootsteps.com/cost-of-travel-bosnia-budget/",
+    "https://montenegrounlock.com/montenegro-budget-per-day/"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  "food": {
+   "eur": 24,
+   "sources": [
+    "https://www.neverendingfootsteps.com/cost-of-travel-bosnia-budget/",
+    "https://montenegrounlock.com/montenegro-budget-per-day/",
+    "https://www.montenegro-spirit.com/guides/montenegro-budget/"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  "local": {
+   "eur": 2,
+   "sources": [
+    "https://gotripzi.com/destinations/sarajevo-ba/cost"
+   ],
+   "checked_at": "2027-01-01"
+  }
+ },
+ "bases": [
+  {
+   "id": "sarajevo",
+   "name": "Sarajevo",
+   "ll": [
+    43.8585,
+    18.4255
+   ],
+   "bed": {
+    "eur": [
+     62,
+     80
+    ],
+    "sources": [
+     "https://gotripzi.com/destinations/sarajevo-ba/cost",
+     "https://viatravelers.com/budget/bosnia-and-herzegovina/"
+    ],
+    "checked_at": "2027-01-01"
+   },
+   "sleep": {
+    "area": "Tra il bazar e la via Ferhadija, in basso vicino al fiume",
+    "why": "Si esce e si è già tra le botteghe, la sera si torna a piedi, e il tram che va alla stazione passa lì davanti.",
+    "avoid": "Le strade sopra il bazar se si hanno valigie pesanti: sono salite vere.",
+    "parking": null,
+    "busy": [
+     5,
+     7,
+     8,
+     9
+    ],
+    "search": "Baščaršija, Sarajevo",
+    "sources": [
+     "https://easybalkantransfers.com/blog/sarajevo-walking-tour-bascarsija/",
+     "https://gotripzi.com/destinations/sarajevo-ba/cost"
+    ],
+    "checked_at": "2027-01-01"
+   }
+  },
+  {
+   "id": "mostar",
+   "name": "Mostar",
+   "ll": [
+    43.3413,
+    17.8125
+   ],
+   "bed": {
+    "eur": [
+     50,
+     65
+    ],
+    "sources": [
+     "https://www.neverendingfootsteps.com/cost-of-travel-bosnia-budget/"
+    ],
+    "checked_at": "2027-01-01"
+   },
+   "sleep": {
+    "area": "Sulla riva est, tra la stazione e il ponte, un po' fuori dai vicoli più pieni",
+    "why": "Dieci minuti dai treni e dieci dal ponte, che si vede vuoto la sera e all'alba, quando le gite sono andate via.",
+    "avoid": "Le stanze senza aria condizionata in luglio e agosto: si superano spesso i 35 gradi.",
+    "parking": null,
+    "busy": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "search": "Mostar centro",
+    "sources": [
+     "https://eurocityguide.com/bosnia-and-herzegovina/mostar-old-town-guide"
+    ],
+    "checked_at": "2027-01-01"
+   }
+  },
+  {
+   "id": "trebinje",
+   "name": "Trebinje",
+   "ll": [
+    42.7115,
+    18.3448
+   ],
+   "sleep": {
+    "area": "Vicino alla piazza dei platani",
+    "why": "Tutto è a pochi passi: mercato, città vecchia, fiume e la stazione dei pullman.",
+    "avoid": "Le case lungo la strada per Dubrovnik: lontane e senza marciapiede.",
+    "parking": null,
+    "busy": [
+     7,
+     8
+    ],
+    "search": "Trebinje centro",
+    "sources": [
+     "https://bosniaguidebook.com/cities/trebinje/"
+    ],
+    "checked_at": "2027-01-01"
+   }
+  },
+  {
+   "id": "kotor",
+   "name": "Cattaro",
+   "ll": [
+    42.4265,
+    18.7705
+   ],
+   "bed": {
+    "eur": [
+     55,
+     80
+    ],
+    "sources": [
+     "https://montenegrounlock.com/montenegro-budget-per-day/"
+    ],
+    "checked_at": "2027-01-01"
+   },
+   "sleep": {
+    "area": "Appena fuori dalle mura, verso la stazione dei pullman o a Dobrota",
+    "why": "Si dorme senza la musica dei locali, si paga meno, e la porta della città è a dieci minuti.",
+    "avoid": "Le stanze sopra i bar della città vecchia: d'estate fanno rumore fino a tardi.",
+    "parking": null,
+    "busy": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "search": "Kotor, Montenegro",
+    "sources": [
+     "https://en.wikivoyage.org/wiki/Kotor",
+     "https://montenegrounlock.com/montenegro-budget-per-day/"
+    ],
+    "checked_at": "2027-01-01"
+   }
+  },
+  {
+   "id": "podgorica",
+   "name": "Podgorica",
+   "ll": [
+    42.4385,
+    19.2655
+   ],
+   "sleep": {
+    "area": "Tra la stazione e la piazza dell'Indipendenza",
+    "why": "È una notte di passaggio: si arriva a piedi dal pullman, si cena in centro e il taxi per l'aeroporto costa poco.",
+    "avoid": "Le periferie oltre la Morača: belle no, e scomode.",
+    "parking": null,
+    "busy": [
+     7,
+     8
+    ],
+    "search": "Podgorica centro",
+    "sources": [
+     "https://cherylhoward.com/visit-podgorica/",
+     "https://montenegrounlock.com/montenegro-budget-per-day/"
+    ],
+    "checked_at": "2027-01-01"
+   }
+  },
+  {
+   "id": "zabljak",
+   "name": "Žabljak",
+   "ll": [
+    43.1551,
+    19.1209
+   ],
+   "bed": {
+    "eur": [
+     50,
+     60
+    ],
+    "sources": [
+     "https://montenegrounlock.com/montenegro-budget-per-day/"
+    ],
+    "checked_at": "2027-01-01"
+   },
+   "sleep": {
+    "area": "In paese o lungo la strada per il Lago Nero",
+    "why": "Case per ospiti con il camino, colazioni grandi e il bosco dietro. Negozi, taxi e pullman a piedi.",
+    "avoid": "Le casette isolate nei campi: senza auto la sera si resta lì.",
+    "parking": null,
+    "busy": [
+     7,
+     8
+    ],
+    "search": "Žabljak, Montenegro",
+    "sources": [
+     "https://thesandyfeet.com/crvena-greda-durmitor-hike/",
+     "https://montenegrounlock.com/montenegro-budget-per-day/"
+    ],
+    "checked_at": "2027-01-01"
+   }
+  }
+ ],
+ "climate": {
+  "base": "sarajevo",
+  "tmax_c": [
+   4.1,
+   6.6,
+   11.5,
+   16.5,
+   21.4,
+   25.4,
+   27.8,
+   28.3,
+   22.5,
+   17.3,
+   10.6,
+   4.3
+  ],
+  "tmin_c": [
+   -2.9,
+   -1.9,
+   1.4,
+   5.1,
+   9.0,
+   12.6,
+   14.2,
+   14.3,
+   10.4,
+   6.5,
+   2.8,
+   -1.7
+  ],
+  "years": "1991-2020",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Sarajevo"
+  ],
+  "checked_at": "2027-01-01"
+ },
+ "periods": [
+  {
+   "name": "Primo maggio e Pasqua ortodossa",
+   "from": "2027-04-30",
+   "to": "2027-05-03",
+   "before": "Domani cominciano le feste: oggi si fa la spesa e si prelevano i contanti.",
+   "text": "Nel 2027 la festa del lavoro e la Pasqua ortodossa cadono insieme. Uffici, banche e molti negozi chiudono in tutti e due i Paesi, e chi può va in gita: pullman e cascate pieni. A Trebinje e in Montenegro la notte di sabato le chiese sono illuminate fino a tardi.",
+   "sources": [
+    "https://www.qppstudio.net/public-holidays/bosnia_and_herzegovina.htm",
+    "https://www.timeanddate.com/holidays/montenegro/2027"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "name": "Kurban Bajram, la festa del sacrificio",
+   "from": "2027-05-16",
+   "to": "2027-05-19",
+   "bases": [
+    "sarajevo",
+    "mostar"
+   ],
+   "before": "Domani è Bajram: oggi si compra da mangiare e si chiede all'albergo che cosa resta aperto.",
+   "text": "È una delle due grandi feste musulmane: famiglie a tavola, visite ai cimiteri, moschee piene al mattino. Molte botteghe del bazar chiudono per uno o due giorni e i pullman sono meno. Le date possono spostarsi di un giorno, secondo la luna.",
+   "sources": [
+    "https://www.timeanddate.com/holidays/montenegro/2027",
+    "https://www.publicholidays.org/Bosnia-and-Herzegovina/2027/"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "name": "Le feste nazionali del Montenegro, in maggio",
+   "from": "05-21",
+   "to": "05-22",
+   "bases": [
+    "kotor",
+    "podgorica",
+    "zabljak"
+   ],
+   "before": "Domani è festa nazionale: oggi si fa la spesa.",
+   "text": "Il 21 maggio si ricorda il voto del 2006, quando il Montenegro è tornato indipendente. Negozi, banche e uffici chiusi per due giorni, concerti nelle piazze, strade verso il mare piene.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Public_holidays_in_Montenegro"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "name": "Le feste nazionali del Montenegro, in luglio",
+   "from": "07-13",
+   "to": "07-14",
+   "bases": [
+    "kotor",
+    "podgorica",
+    "zabljak"
+   ],
+   "before": "Domani è festa nazionale: oggi si fa la spesa.",
+   "text": "Il 13 luglio si festeggia lo Stato, riconosciuto in quel giorno del 1878. Negozi e banche chiusi per due giorni; pullman, parchi e spiagge pieni di famiglie del posto.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Public_holidays_in_Montenegro"
+   ],
+   "checked_at": "2027-01-01"
+  }
+ ],
+ "good_to_know": [
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "La prima regola in Bosnia: la guerra ha lasciato mine, e non tutte sono sulle mappe. Si cammina solo su asfalto, strade e luoghi molto frequentati. Niente prati, boschi, scorciatoie, case abbandonate; niente cartelli rossi con il teschio. Per questo qui le camminate in montagna sono tutte in Montenegro.",
+   "blocks": [
+    "bm-bascarsija",
+    "bm-stari-most",
+    "bm-trebinje",
+    "bm-tunnel"
+   ]
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "La guerra dal 1992 al 1995 è vicina: chi ha più di quarant'anni se la ricorda. Se qualcuno racconta, si ascolta. Non si chiede a uno sconosciuto da che parte stava, e non si scherza davanti a un muro bucato.",
+   "blocks": [
+    "bm-bascarsija",
+    "bm-stari-most",
+    "bm-trebinje"
+   ]
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Due Paesi, due soldi. In Bosnia si paga in marchi, KM: un euro vale sempre 1,96 marchi, e fuori dagli alberghi servono contanti. Conviene prelevare 100 o 200 KM al primo bancomat. In Montenegro si paga in euro. I marchi avanzati si spendono prima della frontiera: fuori non li vuole nessuno.",
+   "blocks": [
+    "bm-trebinje"
+   ]
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "In Bosnia si paga in marchi, KM: un euro vale sempre 1,96 marchi. Alberghi e ristoranti grandi prendono la carta; bazar, musei, taxi e pullman vogliono contanti. Conviene prelevare 100 o 200 KM al primo bancomat.",
+   "blocks": [
+    "bm-bascarsija"
+   ]
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "In Montenegro si paga in euro. La carta va bene quasi dappertutto, ma per taxi, barche, parchi e pullman servono monete e banconote piccole. I bancomat possono chiedere diversi euro a prelievo: meglio arrivare con i contanti dall'Italia.",
+   "blocks": [
+    "bm-skadar",
+    "bm-lago-nero"
+   ]
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Il telefono: questi Paesi sono fuori dall'Unione Europea e il piano italiano di solito non vale. Prima di partire si spengono i dati, o si controlla che cosa costa. Una scheda del posto si compra in edicola o all'aeroporto, da 5 a 20 euro."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "La tessera sanitaria italiana non basta: serve un'assicurazione che paghi le cure e il rientro. Gli ospedali migliori sono a Sarajevo, Mostar e Podgorica; da Žabljak sono più di due ore di strada. Spesso si paga subito, in contanti."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "La mancia non è un obbligo: si arrotonda, o si lascia il 10% se si è mangiato bene. In Montenegro qualche ristorante la mette già nel conto: si guarda in fondo."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "L'acqua del rubinetto si beve quasi dappertutto, e nelle città ci sono fontane. Nei paesi piccoli si chiede prima."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Le prese sono di tipo C e F, a 230 volt: le spine italiane sottili entrano, quelle con tre poli in fila no."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "I droni: in Montenegro servono permessi prima ancora di portarli dentro, e nei parchi un altro. In Bosnia non si vola sopra la folla, i ponti storici, le caserme e i confini. Il drone resta a casa."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Di domenica in Montenegro supermercati e negozi sono chiusi per legge; restano aperti forni, caffè e ristoranti. La spesa si fa il sabato.",
+   "blocks": [
+    "bm-skadar",
+    "bm-lago-nero",
+    "bm-kotor"
+   ]
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Dopo il buio non si viaggia su strada: curve, animali, auto senza luci. I pullman di questi viaggi partono tutti di giorno."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "In Bosnia chi dorme in albergo viene registrato dall'albergo, entro 48 ore; in Montenegro anche, con una piccola tassa al giorno. In una casa privata si chiede al padrone di farlo, e si tiene il foglietto fino alla frontiera."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Non si fotografano militari, polizia e frontiere. E si gira sempre con il documento."
+  },
+  {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "text": "Al ritorno in Italia il controllo dei documenti può essere lungo: in aeroporto si arriva tre ore prima."
+  },
+  {
+   "months": [
+    7,
+    8
+   ],
+   "text": "In luglio e agosto a Mostar e a Podgorica ci sono spesso più di 35 gradi, e qualche volta 40. Si esce la mattina presto e la sera; dalle 12 alle 17 ombra, fiume o stanza fresca. In quei mesi possono esserci incendi: si seguono gli avvisi.",
+   "blocks": [
+    "bm-stari-most",
+    "bm-skadar"
+   ]
+  },
+  {
+   "months": [
+    4,
+    10
+   ],
+   "text": "In aprile e in ottobre le giornate sono miti ma piove spesso, e a Sarajevo la notte si scende a 5 gradi. Con piogge forti i fiumi salgono in fretta: cascate e gole si rimandano."
+  },
+  {
+   "months": [
+    8
+   ],
+   "text": "Ad agosto Sarajevo ha il festival del cinema: le stanze costano molto di più e si prenotano mesi prima.",
+   "blocks": [
+    "bm-bascarsija"
+   ]
+  },
+  {
+   "months": [
+    10
+   ],
+   "text": "D'inverno questi viaggi non si fanno: Sarajevo sta sotto una cappa di smog e nebbia che chiude anche l'aeroporto, e sul Durmitor ci sono metri di neve. In ottobre, nelle mattine senza vento, lo smog può già cominciare.",
+   "blocks": [
+    "bm-bascarsija"
+   ]
+  },
+  {
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "text": "Sul Durmitor il tempo gira in mezz'ora: sole alle dieci, grandine alle due. Le camminate si finiscono entro l'una. Si resta sui sentieri segnati in rosso e bianco, si dice in albergo dove si va, e con il primo tuono si scende. Il soccorso in montagna risponde al 112.",
+   "blocks": [
+    "bm-lago-nero"
+   ]
+  },
+  {
+   "months": [
+    6,
+    7
+   ],
+   "text": "Sulle cime del Durmitor la neve può restare fino all'inizio di luglio, e qualche macchia fino ad agosto. Prima di salire si chiede al centro visitatori del parco, vicino al Lago Nero.",
+   "blocks": [
+    "bm-lago-nero"
+   ]
+  }
+ ],
+ "packing": [
+  [
+   "scarpe",
+   "Scarpe con la suola di gomma",
+   "Le pietre dei ponti e delle città vecchie sono lisce come sapone"
+  ],
+  [
+   "documento",
+   "Passaporto o carta d'identità elettronica, e una copia",
+   "Le frontiere sono vere: la carta di cartone può non bastare"
+  ],
+  [
+   "contanti",
+   "Euro in banconote piccole",
+   "In Montenegro si paga in euro, in Bosnia si preleva"
+  ],
+  [
+   "foulard",
+   "Un foulard e qualcosa che copra ginocchia e spalle",
+   "Per moschee, chiese e per la casa dei dervisci"
+  ],
+  [
+   "pioggia",
+   "Una giacca da pioggia leggera",
+   "In primavera e in autunno piove spesso"
+  ],
+  [
+   "sole",
+   "Cappello, occhiali e crema",
+   "D'estate l'Erzegovina è un forno"
+  ],
+  [
+   "borraccia",
+   "Una borraccia",
+   "L'acqua del rubinetto quasi dappertutto è buona"
+  ],
+  [
+   "farmaci",
+   "Medicine personali, cerotti e repellente",
+   "Le zecche ci sono, nell'erba e nel bosco"
+  ],
+  [
+   "batteria",
+   "Una batteria per il telefono",
+   "Per i giorni di treno e di pullman"
+  ],
+  [
+   "copie",
+   "Numero dell'assicurazione e indirizzi degli alberghi",
+   "Da mostrare alla frontiera e all'ospedale"
+  ],
+  [
+   "costume",
+   "Costume e scarpette da scoglio",
+   "Per le pozze sotto la cascata",
+   {
+    "blocks": [
+     "bm-kravica"
+    ],
+    "months": [
+     6,
+     7,
+     8,
+     9
+    ]
+   }
+  ],
+  [
+   "scarponi",
+   "Scarponi già usati e calze di ricambio",
+   "Radici, ghiaia e sassi tutti i giorni",
+   {
+    "blocks": [
+     "bm-crvena-greda"
+    ]
+   }
+  ],
+  [
+   "caldo",
+   "Un pile e un berretto",
+   "A 1.450 metri la sera si gela anche d'estate",
+   {
+    "blocks": [
+     "bm-lago-nero"
+    ]
+   }
+  ],
+  [
+   "torcia",
+   "Una torcia da testa",
+   "Se si scende tardi dal bosco",
+   {
+    "blocks": [
+     "bm-lago-nero"
+    ]
+   }
+  ],
+  [
+   "ricambio",
+   "Un cambio asciutto in un sacchetto",
+   "Dal gommone si torna bagnati",
+   {
+    "blocks": [
+     "bm-rafting"
+    ]
+   }
+  ],
+  [
+   "marchi",
+   "Una bustina per i marchi avanzati",
+   "Oltre la frontiera non li prende nessuno",
+   {
+    "blocks": [
+     "bm-trebinje"
+    ]
+   }
+  ]
+ ],
+ "phrases": [
+  [
+   "Dobar dan",
+   "Buongiorno",
+   "dò-bar dàn"
+  ],
+  [
+   "Hvala",
+   "Grazie",
+   "hvà-la"
+  ],
+  [
+   "Molim",
+   "Prego, per favore",
+   "mò-lim"
+  ],
+  [
+   "Koliko košta?",
+   "Quanto costa?",
+   "kò-li-ko kò-sta"
+  ],
+  [
+   "Da / Ne",
+   "Sì / No",
+   "da / ne"
+  ],
+  [
+   "Gdje je stanica?",
+   "Dov'è la stazione?",
+   "ghdiè ie stà-ni-za"
+  ],
+  [
+   "Polako",
+   "Piano, con calma",
+   "pò-la-ko"
+  ],
+  [
+   "Doviđenja",
+   "Arrivederci",
+   "do-vi-gè-gna"
+  ]
+ ],
+ "entry": {
+  "documents": "In Bosnia serve il passaporto o la carta d'identità elettronica, validi ancora tre mesi dopo il viaggio. In Montenegro il passaporto, o la carta d'identità elettronica fino a 30 giorni. Per i minori si controllano le regole prima. Chi ha un volo di sola andata può essere fermato all'imbarco: si tiene pronto il biglietto del ritorno, anche da un'altra città.",
+  "visa": "Gli italiani entrano senza visto: in Bosnia fino a 90 giorni ogni sei mesi, in Montenegro fino a 90 con il passaporto.",
+  "health": "Nessuna vaccinazione è obbligatoria. La tessera sanitaria italiana non basta: serve un'assicurazione con il rientro. Nei boschi ci sono zecche, e il medico può consigliare il vaccino per l'encefalite. Gli ospedali fuori dalle capitali sono poveri, e spesso si paga in contanti.",
+  "safety": "Non sono Paesi sconsigliati. In Bosnia il pericolo che conta sono le mine: mai fuori da strade e luoghi molto frequentati, mai negli edifici in rovina. Poi i borseggiatori a Sarajevo, le strade di sera, i temporali e le piene, gli incendi d'estate. Tra i due Paesi c'è una frontiera vera, con code di ore in luglio e agosto.",
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/BIH.pdf",
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/MNE.pdf",
+   "https://www.gov.uk/foreign-travel-advice/bosnia-and-herzegovina/safety-and-security",
+   "https://www.gov.uk/foreign-travel-advice/montenegro/safety-and-security",
+   "https://www.bhmac.org/trenutna-minska-situacija-plan-izvjestaj/"
+  ],
+  "checked_at": "2027-01-01",
+  "border": true
+ },
+ "driving": null,
+ "leave_before": [
+  1
+ ],
+ "emergency": {
+  "numbers": [
+   [
+    "112",
+    "Emergenze, in tutti e due i Paesi"
+   ],
+   [
+    "124",
+    "Ambulanza"
+   ],
+   [
+    "122",
+    "Polizia"
+   ],
+   [
+    "123",
+    "Vigili del fuoco"
+   ],
+   [
+    "+387 33 297000",
+    "Ospedale di Sarajevo"
+   ],
+   [
+    "+387 36 336000",
+    "Ospedale di Mostar"
+   ],
+   [
+    "+387 61 130246",
+    "Ambasciata d'Italia a Sarajevo, solo emergenze"
+   ],
+   [
+    "+382 69 337777",
+    "Ambasciata d'Italia a Podgorica, solo emergenze"
+   ]
+  ],
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/BIH.pdf",
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/MNE.pdf",
+   "https://www.gov.uk/foreign-travel-advice/bosnia-and-herzegovina/safety-and-security",
+   "https://www.gov.uk/foreign-travel-advice/montenegro/safety-and-security"
+  ],
+  "checked_at": "2027-01-01"
+ },
+ "embassy": {
+  "name": "Ambasciata d'Italia a Sarajevo",
+  "address": "Čekaluša 39, Sarajevo. In Montenegro: Ambasciata d'Italia a Podgorica, Bulevar Džordža Vašingtona 26, +382 20 234661",
+  "phone": "+387 33 565450",
+  "sources": [
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/BIH.pdf",
+   "https://www.viaggiaresicuri.it/schede_paese/pdf/MNE.pdf"
+  ],
+  "checked_at": "2027-01-01"
+ }
+}

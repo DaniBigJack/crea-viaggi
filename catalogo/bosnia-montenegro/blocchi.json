@@ -1,0 +1,1243 @@
+{
+ "format": 2,
+ "blocks": [
+  {
+   "id": "bm-bascarsija",
+   "destination": "bosnia-montenegro",
+   "base": "sarajevo",
+   "name": "Baščaršija, il vecchio bazar",
+   "category": "citta",
+   "ll": [
+    43.8597,
+    18.4312
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 2.6,
+   "cost_note": "5 KM la moschea di Gazi Husrev-beg nel 2026, in contanti. Il resto è gratis.",
+   "optional": false,
+   "weather": false,
+   "text": "La piazza dei piccioni con la fontana di legno, e attorno i vicoli degli artigiani. In via Kazandžiluk si sente battere il rame prima di vederlo. Poi la moschea di Gazi Husrev-beg, del 1531, il mercato coperto e Morića Han, la locanda delle carovane. Cento passi più in là i negozi diventano austriaci: una linea per terra segna il punto.",
+   "open": [
+    "08:00",
+    "18:00"
+   ],
+   "car_free": true,
+   "art": "bmbazar",
+   "walk": {
+    "km": 3,
+    "up_m": null,
+    "hours": 2
+   },
+   "warning": "In moschea spalle e ginocchia coperte, le donne con un foulard; si aspetta fuori durante la preghiera. Nella folla e sui tram ci sono borseggiatori.",
+   "photo": "bascarsija",
+   "chapter": "bascarsija",
+   "level": "researched",
+   "sources": [
+    "https://easybalkantransfers.com/blog/sarajevo-walking-tour-bascarsija/",
+    "https://eurocityguide.com/bosnia-and-herzegovina/sarajevo-old-town-guide"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-ponte-latino",
+   "destination": "bosnia-montenegro",
+   "base": "sarajevo",
+   "name": "Il Ponte Latino",
+   "category": "storia",
+   "ll": [
+    43.8576,
+    18.4289
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 0.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Gratis.",
+   "optional": false,
+   "weather": false,
+   "text": "Quattro archi di pietra sulla Miljacka. All'angolo del ponte, il 28 giugno 1914, un ragazzo sparò all'arciduca Francesco Ferdinando e a sua moglie Sofia. Un mese dopo cominciava la prima guerra mondiale. C'è una targa, e un piccolo museo per chi vuole capire meglio.",
+   "open": [
+    "08:00",
+    "20:00"
+   ],
+   "car_free": true,
+   "art": "bmponte",
+   "photo": "ponte-latino",
+   "chapter": "ponte-latino",
+   "level": "researched",
+   "sources": [
+    "https://easybalkantransfers.com/blog/sarajevo-walking-tour-bascarsija/",
+    "https://eurocityguide.com/bosnia-and-herzegovina/sarajevo-old-town-guide"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-vijecnica",
+   "destination": "bosnia-montenegro",
+   "base": "sarajevo",
+   "name": "La Vijećnica, il municipio dei libri",
+   "category": "palazzo",
+   "ll": [
+    43.8592,
+    18.4333
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 0.8,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 5.1,
+   "cost_note": "10 KM nel 2026, il prezzo più alto trovato. Meglio in contanti.",
+   "optional": false,
+   "weather": false,
+   "text": "Il palazzo più bello della città, del 1896: archi a righe, colonne e una cupola di vetro colorato. Era la biblioteca nazionale. Nell'agosto del 1992, durante l'assedio, le bombe la incendiarono e quasi tutti i libri bruciarono. L'hanno rifatta com'era, ed è stata riaperta nel 2014.",
+   "open": [
+    "09:00",
+    "16:00"
+   ],
+   "car_free": true,
+   "art": "bmvijecnica",
+   "photo": "vijecnica",
+   "chapter": "vijecnica",
+   "level": "researched",
+   "sources": [
+    "https://vijecnica.ba/en",
+    "https://www.sarajevo-trip.com/guides/vijecnica-visiting-guide/"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-tunnel",
+   "destination": "bosnia-montenegro",
+   "base": "sarajevo",
+   "name": "Il Tunnel della Speranza",
+   "category": "storia",
+   "ll": [
+    43.8197,
+    18.3372
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 10.2,
+   "cost_note": "20 KM, solo contanti; studenti 8. L'audioguida costa 3 KM. Il taxi dal centro non è contato.",
+   "optional": false,
+   "weather": false,
+   "text": "Durante l'assedio, dal 1993, la città viveva attraverso questo cunicolo scavato sotto l'aeroporto: passavano cibo, medicine, feriti. Cominciava nella casa di una famiglia, con i muri ancora segnati dai colpi. Oggi è un museo: si vedono un filmato, gli oggetti di quei giorni e un tratto originale di 25 metri. Si entra piano e in silenzio.",
+   "open": [
+    "08:30",
+    "16:00"
+   ],
+   "car_free": false,
+   "art": "bmtunnel",
+   "warning": "Il soffitto è basso: ci si china. Attorno al museo si resta sull'asfalto: nei prati ai bordi della città la guerra ha lasciato mine.",
+   "photo": "tunnel",
+   "chapter": "tunnel",
+   "level": "researched",
+   "sources": [
+    "https://tunelspasa.ba/",
+    "https://gotripzi.com/destinations/sarajevo-ba/cost",
+    "https://www.gov.uk/foreign-travel-advice/bosnia-and-herzegovina/safety-and-security"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-vrelo-bosne",
+   "destination": "bosnia-montenegro",
+   "base": "sarajevo",
+   "name": "Vrelo Bosne, dove nasce il fiume",
+   "category": "sorgente",
+   "ll": [
+    43.8189,
+    18.2694
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": null,
+   "cost_note": "L'ingresso costa pochi marchi: il prezzo di quest'anno non è stato trovato. Carrozza a parte.",
+   "optional": false,
+   "weather": true,
+   "text": "Ai piedi del monte Igman il fiume Bosna esce dalla terra già grande, in tante pozze trasparenti. Ponticelli di legno, cigni, salici. Ci si arriva lungo un viale dritto di platani, tre chilometri e mezzo da Ilidža: a piedi, in bici o in carrozza. Chi è stanco si fa lasciare al cancello.",
+   "open": "light",
+   "car_free": false,
+   "art": "bmfiume",
+   "walk": {
+    "km": 3.5,
+    "up_m": 0,
+    "hours": 1
+   },
+   "warning": "Si resta nel parco e sul viale asfaltato. Non si sale nei boschi dell'Igman: lì ci sono ancora zone non sminate.",
+   "photo": "vrelo-bosne",
+   "chapter": "vrelo-bosne",
+   "level": "researched",
+   "sources": [
+    "https://www.sarajevo-trip.com/destinations/vrelo-bosne/",
+    "https://www.gov.uk/foreign-travel-advice/bosnia-and-herzegovina/safety-and-security"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-fortezza",
+   "destination": "bosnia-montenegro",
+   "base": "sarajevo",
+   "name": "Il tramonto dai bastioni",
+   "category": "fortezza",
+   "ll": [
+    43.8615,
+    18.4377
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 1.5,
+   "difficulty": 2,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Gratis, con una cassetta per le offerte.",
+   "optional": false,
+   "weather": false,
+   "text": "Dal bazar si sale a piedi tra le case di Vratnik fino al Bastione Giallo, in un quarto d'ora ripido. Da lassù la città è tutta lì: i minareti, le chiese, le colline che si accendono. Chi ha fiato continua fino alla Fortezza Bianca, più in alto, riaperta dopo i lavori nel maggio 2026.",
+   "open": "sunset",
+   "car_free": true,
+   "art": "bmtramonto",
+   "walk": {
+    "km": null,
+    "up_m": null,
+    "hours": 0.7
+   },
+   "warning": "Si cammina solo sulle strade asfaltate del quartiere, mai nei prati sotto le mura. Gli orari della Fortezza Bianca si chiedono in albergo. Al ritorno, strade illuminate o taxi.",
+   "photo": "fortezza",
+   "chapter": "fortezza",
+   "level": "researched",
+   "sources": [
+    "https://www.sarajevo-trip.com/destinations/yellow-fortress/",
+    "https://fena.ba/article/1678521/the-white-bastion-site-in-sarajevo-reopens-for-summer-cultural-season-after-restoration-works",
+    "https://www.gov.uk/foreign-travel-advice/bosnia-and-herzegovina/safety-and-security"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-trebevic",
+   "destination": "bosnia-montenegro",
+   "base": "sarajevo",
+   "name": "La funivia e la pista di bob",
+   "category": "funivia",
+   "ll": [
+    43.8477,
+    18.4426
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 2.5,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 15.3,
+   "cost_note": "30 KM andata e ritorno per chi viene da fuori, nel 2026. Chi vive qui ne paga 6.",
+   "optional": false,
+   "weather": true,
+   "text": "Una cabina sale dai tetti sopra il bazar fino al monte Trebević. In cima c'è la pista di bob delle Olimpiadi del 1984: durante la guerra fu una postazione, poi il bosco e i ragazzi con le bombolette l'hanno ripresa. Oggi ci si cammina dentro, tra curve di cemento tutte dipinte.",
+   "open": [
+    "12:00",
+    "14:30"
+   ],
+   "car_free": true,
+   "art": "bmfunivia",
+   "walk": {
+    "km": 2,
+    "up_m": null,
+    "hours": 1
+   },
+   "warning": "Il monte è stato sminato, ma si resta sulla strada, sul sentiero segnato e dentro la pista: niente scorciatoie nel bosco e niente edifici in rovina. Il lunedì la mattina è ferma; con il vento si ferma.",
+   "photo": "trebevic",
+   "chapter": "trebevic",
+   "level": "researched",
+   "sources": [
+    "https://zicara.ba/",
+    "https://gotripzi.com/destinations/sarajevo-ba/cost",
+    "https://www.itf.si/news/sarajevos-mount-trebevic-mine-impact-free",
+    "https://www.gov.uk/foreign-travel-advice/bosnia-and-herzegovina/safety-and-security"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-stari-most",
+   "destination": "bosnia-montenegro",
+   "base": "mostar",
+   "name": "Stari Most, il Ponte Vecchio",
+   "category": "storia",
+   "ll": [
+    43.3373,
+    17.815
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Gratis. Ai tuffatori si lascia qualche moneta; il museo del ponte costa 8 KM.",
+   "optional": false,
+   "weather": false,
+   "text": "Un arco di pietra chiara sulla Neretva verde, costruito nel 1566. Fu abbattuto a cannonate nel novembre del 1993 e rifatto con la stessa pietra: dal 2004 unisce di nuovo le due rive. Attorno, le botteghe di Kujundžiluk. D'estate i ragazzi del posto si tuffano dall'alto, come si fa da secoli.",
+   "open": "light",
+   "car_free": true,
+   "art": "bmponte",
+   "warning": "Le pietre del ponte sono lisce come ghiaccio: scarpe di gomma, soprattutto con la pioggia. Dal ponte non ci si tuffa: è pericoloso, e lo fa solo chi si allena da anni.",
+   "photo": "stari-most",
+   "chapter": "stari-most",
+   "level": "researched",
+   "sources": [
+    "https://eurocityguide.com/bosnia-and-herzegovina/mostar-old-town-guide",
+    "https://bosnianvoyager.com/koski-mehmed-pasha-mosque/",
+    "https://www.viaggiaresicuri.it/schede_paese/pdf/BIH.pdf"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-koski",
+   "destination": "bosnia-montenegro",
+   "base": "mostar",
+   "name": "La moschea sul fiume",
+   "category": "tempio",
+   "ll": [
+    43.3387,
+    17.8148
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 0.8,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 12.8,
+   "cost_note": "15 KM la moschea e il cortile, altri 10 il minareto: il prezzo più alto trovato nel 2026. Altre guide scrivono 10 in tutto.",
+   "optional": false,
+   "weather": false,
+   "text": "La moschea di Koski Mehmed Pascià, del 1618, sta proprio sopra la Neretva. Nel cortile c'è la fontana, dentro una sala piccola e colorata, e dal giardino la foto più bella del ponte. Chi se la sente sale sul minareto: la scala è a chiocciola, stretta e buia, e in cima ci si sta in pochi.",
+   "open": [
+    "09:00",
+    "17:00"
+   ],
+   "car_free": true,
+   "art": "bmmoschea",
+   "warning": "Spalle e ginocchia coperte. Il minareto non è per chi soffre di vertigini o di spazi stretti.",
+   "photo": "koski",
+   "chapter": "koski",
+   "level": "researched",
+   "sources": [
+    "https://bosnianvoyager.com/koski-mehmed-pasha-mosque/",
+    "https://eurocityguide.com/bosnia-and-herzegovina/mostar-old-town-guide",
+    "https://thepetitewanderer.com/2026/07/10/the-ultimate-mostar-guide-bosnia-herzegovina/"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-ponte-storto",
+   "destination": "bosnia-montenegro",
+   "base": "mostar",
+   "name": "Il Ponte Storto",
+   "category": "storia",
+   "ll": [
+    43.3367,
+    17.8131
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 0.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Gratis.",
+   "optional": false,
+   "weather": false,
+   "text": "A due minuti dal ponte famoso ce n'è uno piccolo, sul torrente Radobolja, e quasi nessuno lo guarda. Si dice che fosse la prova generale di quello grande. Una piena lo portò via all'inizio del 2000, e l'hanno ricostruito. Attorno ci sono mulini, tavolini e rumore d'acqua.",
+   "open": "light",
+   "car_free": true,
+   "art": "bmstorto",
+   "photo": "ponte-storto",
+   "chapter": "ponte-storto",
+   "level": "researched",
+   "sources": [
+    "https://eurocityguide.com/bosnia-and-herzegovina/mostar-old-town-guide",
+    "https://thepetitewanderer.com/2026/07/10/the-ultimate-mostar-guide-bosnia-herzegovina/"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-blagaj",
+   "destination": "bosnia-montenegro",
+   "base": "mostar",
+   "name": "Blagaj, la casa dei dervisci",
+   "category": "tempio",
+   "ll": [
+    43.2573,
+    17.9036
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 0.8,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 5.1,
+   "cost_note": "10 KM, in contanti, per entrare nella casa; guardarla da fuori è gratis.",
+   "optional": false,
+   "weather": false,
+   "text": "Una casa bianca appoggiata a una parete di roccia alta duecento metri, e accanto una grotta da cui esce un fiume intero, la Buna, freddo e verde. Da secoli ci vivono e ci pregano i dervisci. Dentro: tappeti, soffitti di legno, finestre sull'acqua. Si tolgono le scarpe.",
+   "open": [
+    "08:00",
+    "19:00"
+   ],
+   "car_free": true,
+   "art": "bmtekija",
+   "warning": "Spalle e ginocchia coperte, le donne con un foulard: all'ingresso li prestano. Non si cammina sulle colline attorno, fuori dalla strada.",
+   "photo": "blagaj",
+   "chapter": "blagaj",
+   "level": "researched",
+   "sources": [
+    "https://exploremostar.com/blagaj-tekke/",
+    "https://theblogtrotter.com/destinations/bosnia-herzegovina/blagaj/"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-pocitelj",
+   "destination": "bosnia-montenegro",
+   "base": "mostar",
+   "name": "Počitelj, il paese di pietra",
+   "category": "paese",
+   "ll": [
+    43.1346,
+    17.732
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 0.8,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 0,
+   "cost_note": "Il paese è gratis; per torre e moschea a volte si paga qualche marco.",
+   "optional": false,
+   "weather": false,
+   "text": "Case di pietra una sopra l'altra, su una collina davanti alla Neretva, con la torre ottomana in cima. Si sale per scalini consumati, tra melograni e fichi. In autunno le nonne del paese vendono il succo di melograno. In alto il fiume fa una curva larga, tutta verde.",
+   "open": "light",
+   "car_free": false,
+   "art": "bmpietra",
+   "walk": {
+    "km": 1,
+    "up_m": null,
+    "hours": 0.7
+   },
+   "warning": "Gradini irregolari e lisci, niente ringhiere. Dentro il paese si va tranquilli, oltre le mura no: la campagna attorno non è tutta sminata.",
+   "photo": "pocitelj",
+   "chapter": "pocitelj",
+   "level": "researched",
+   "sources": [
+    "https://visitherzegovina.org/pocitelj/",
+    "https://exploremostar.com/kravica-waterfall-tour-from-mostar/"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-kravica",
+   "destination": "bosnia-montenegro",
+   "base": "mostar",
+   "name": "La cascata di Kravica",
+   "category": "cascata",
+   "ll": [
+    43.1541,
+    17.6037
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 2,
+   "difficulty": 2,
+   "wild": 3,
+   "cost_eur": 15.3,
+   "cost_note": "30 KM per chi viene da fuori (10 per chi vive qui), 15 dai 7 ai 18 anni: prezzi del parco. Contanti.",
+   "optional": false,
+   "weather": true,
+   "text": "Il fiume Trebižat cade da 28 metri in un anfiteatro largo più di cento, tra muschio e pioppi: non una cascata, ma decine. Sotto si apre un laghetto dove d'estate si fa il bagno. In aprile e maggio l'acqua è di più, in luglio e agosto è di più la gente.",
+   "open": [
+    "07:00",
+    "16:00"
+   ],
+   "car_free": false,
+   "art": "bmcascata",
+   "walk": {
+    "km": 1,
+    "up_m": null,
+    "hours": 0.5
+   },
+   "warning": "L'acqua è fredda e il fondo scivola: si entra solo dove entrano gli altri, mai sotto i getti e mai con il fiume in piena. Il bagno è a proprio rischio. Si resta sui camminamenti.",
+   "photo": "kravica",
+   "chapter": "kravica",
+   "level": "researched",
+   "sources": [
+    "https://kravica.ba/en/?p=238739",
+    "https://exploremostar.com/kravica-waterfall-tour-from-mostar/"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-trebinje",
+   "destination": "bosnia-montenegro",
+   "base": "trebinje",
+   "name": "Trebinje, la piazza dei platani",
+   "category": "citta",
+   "ll": [
+    42.7115,
+    18.3448
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Gratis.",
+   "optional": false,
+   "weather": false,
+   "text": "La città del sole e dei platani, dicono qui. Gli alberi della piazza sono grandi come case, e sotto ci stanno il mercato della mattina e i caffè. Due passi e si entra nella città vecchia ottomana, sul fiume Trebišnjica. Poi si segue l'acqua fino al ponte Arslanagić, che negli anni sessanta fu spostato pietra per pietra.",
+   "open": "light",
+   "car_free": true,
+   "art": "bmplatani",
+   "walk": {
+    "km": 3,
+    "up_m": null,
+    "hours": 1
+   },
+   "photo": "trebinje",
+   "chapter": "trebinje",
+   "level": "researched",
+   "sources": [
+    "https://bosniaguidebook.com/cities/trebinje/",
+    "https://tourstobalkans.com/trebinje-old-town-and-arslanagic-bridge-a-self-guided-half-day-walk/"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-gracanica",
+   "destination": "bosnia-montenegro",
+   "base": "trebinje",
+   "name": "La Gračanica sulla collina",
+   "category": "chiesa",
+   "ll": [
+    42.7107,
+    18.36
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 1.2,
+   "difficulty": 2,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Gratis. Il taxi per salire non è contato.",
+   "optional": false,
+   "weather": false,
+   "text": "Una chiesa ortodossa nuova ma fatta come una antica, copia di quella famosa di Gračanica in Kosovo. È qui per un poeta, Jovan Dučić, che voleva riposare nella sua Trebinje. Dalla terrazza si vede tutto: il fiume, i tetti rossi e le montagne nude verso il mare.",
+   "open": "light",
+   "car_free": true,
+   "art": "bmchiesa",
+   "walk": {
+    "km": 3,
+    "up_m": null,
+    "hours": 1
+   },
+   "warning": "Si sale solo per la strada asfaltata, a piedi o in taxi: niente sentieri sulle colline, in questo comune si sta ancora sminando. In chiesa spalle e ginocchia coperte.",
+   "photo": "gracanica",
+   "chapter": "gracanica",
+   "level": "researched",
+   "sources": [
+    "https://bosniaguidebook.com/cities/trebinje/",
+    "https://www.hireandtravel.com/en/me/hercegnovi/guide/route-blogs/hercegnovi-trebinje-tvrdos-gracanica-izlet/",
+    "https://www.viaggiaresicuri.it/schede_paese/pdf/BIH.pdf",
+    "https://www.bhmac.org/wp-content/uploads/2026/07/Plan-deminiranja-u-BiH-za-2026-Prijedlog.pdf"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-kotor",
+   "destination": "bosnia-montenegro",
+   "base": "kotor",
+   "name": "Cattaro, dentro le mura",
+   "category": "citta",
+   "ll": [
+    42.4241,
+    18.7719
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Gratis. La cattedrale di San Trifone costa circa 4 euro.",
+   "optional": false,
+   "weather": false,
+   "text": "Vicoli di marmo senza auto, piazzette, panni stesi e gatti dappertutto. Per secoli fu veneziana, e si vede. La cattedrale di San Trifone è dell'undicesimo secolo e ha due campanili diversi. Verso sera, quando le navi da crociera se ne vanno, la città torna piccola.",
+   "open": "any",
+   "car_free": true,
+   "art": "bmkotor",
+   "photo": "kotor",
+   "chapter": "kotor",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Kotor",
+    "https://easybalkantransfers.com/blog/perast-from-kotor/"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-mura-kotor",
+   "destination": "bosnia-montenegro",
+   "base": "kotor",
+   "name": "Le mura di Cattaro",
+   "category": "mura",
+   "ll": [
+    42.4221,
+    18.7749
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 2,
+   "difficulty": 3,
+   "wild": 2,
+   "cost_eur": 15,
+   "cost_note": "15 euro. Altre guide scrivono meno: è il prezzo più alto trovato, letto all'ingresso.",
+   "optional": false,
+   "weather": true,
+   "text": "Milletrecentocinquanta scalini sopra i tetti, fino alla fortezza di San Giovanni. A metà c'è la chiesetta della Madonna della Salute, con il campanile davanti alla baia: chi si ferma lì ha già la foto. In cima sembra un fiordo, anche se è il mare che ha riempito una valle.",
+   "open": [
+    "08:00",
+    "16:00"
+   ],
+   "car_free": true,
+   "art": "bmmura",
+   "walk": {
+    "km": 2.5,
+    "up_m": 254,
+    "hours": 2
+   },
+   "warning": "Da giugno a settembre si parte appena apre: poi il sole batte sulle pietre e non c'è ombra. Un litro d'acqua a testa. Con la pioggia i gradini scivolano. Si passa solo dai due ingressi ufficiali.",
+   "photo": "mura-kotor",
+   "chapter": "mura-kotor",
+   "level": "researched",
+   "sources": [
+    "https://moonhoneytravel.com/kotor-fortress/",
+    "https://en.wikivoyage.org/wiki/Kotor"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-perast",
+   "destination": "bosnia-montenegro",
+   "base": "kotor",
+   "name": "Perast e i suoi palazzi",
+   "category": "paese",
+   "ll": [
+    42.4863,
+    18.6989
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 1.2,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Gratis. Il museo nel palazzo Bujović costa 8 euro.",
+   "optional": false,
+   "weather": false,
+   "text": "Un paese lungo una strada sola, in riva al mare: sedici palazzi barocchi, due chiese e un campanile di 55 metri. Lo fecero i capitani di mare, quando erano ricchi. Oggi ci abitano in pochi, e la mattina si sente l'acqua contro le barche.",
+   "open": "light",
+   "car_free": true,
+   "art": "bmperast",
+   "photo": "perast",
+   "chapter": "perast",
+   "level": "researched",
+   "sources": [
+    "https://easybalkantransfers.com/blog/perast-from-kotor/"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-isola",
+   "destination": "bosnia-montenegro",
+   "base": "kotor",
+   "name": "La Madonna dello Scarpello",
+   "category": "chiesa",
+   "ll": [
+    42.4867,
+    18.6888
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 8,
+   "cost_note": "Circa 5 euro la barca andata e ritorno e fino a 3 il museo, in contanti. I prezzi li fanno i barcaioli.",
+   "optional": false,
+   "weather": true,
+   "text": "Un'isola fatta a mano. Nel 1452, dicono, dei marinai trovarono un'icona su uno scoglio. Da allora chi tornava sano e salvo buttava lì un sasso, e sopra i sassi venne su una chiesa. Dentro ci sono 2.500 targhette d'argento, una per ogni grazia. Si arriva in barca in pochi minuti.",
+   "open": [
+    "09:00",
+    "16:00"
+   ],
+   "car_free": true,
+   "art": "bmisola",
+   "warning": "Con il vento forte le barche non partono. In chiesa spalle coperte. Si chiede il prezzo prima di salire, e l'ora del ritorno.",
+   "photo": "isola",
+   "chapter": "isola",
+   "level": "researched",
+   "sources": [
+    "https://easybalkantransfers.com/blog/perast-from-kotor/"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-skadar",
+   "destination": "bosnia-montenegro",
+   "base": "podgorica",
+   "name": "In barca sul lago di Scutari",
+   "category": "lago",
+   "ll": [
+    42.2463,
+    19.0906
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": 30,
+   "cost_note": "25 euro il giro di due ore in gruppo, il prezzo più alto trovato nel 2026, più 5 del parco.",
+   "optional": false,
+   "weather": true,
+   "text": "Il lago più grande dei Balcani, tra montagne coniche e canne. Da Virpazar una barca di legno passa davanti a Grmožur, l'isola che fu prigione, e si infila tra le ninfee, in fiore da metà maggio a metà luglio. Con un po' di fortuna, pellicani. Spesso ci si ferma per un bagno.",
+   "open": [
+    "09:00",
+    "15:00"
+   ],
+   "car_free": false,
+   "book_ahead": true,
+   "art": "bmpalude",
+   "warning": "Con il vento forte il lago si alza e le barche restano a riva. Cappello e acqua: a bordo spesso non c'è ombra. Si chiede l'ora di rientro, per il treno.",
+   "photo": "skadar",
+   "chapter": "skadar",
+   "level": "researched",
+   "sources": [
+    "https://skutarisee.de/en/articles/complete-guide-lake-skadar-boat-tours-virpazar",
+    "https://www.thebalkanguide.com/country/montenegro/lake-skadar/things-to-do/",
+    "https://nparkovi.me/sections/30/skadarsko-jezero"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-skaline",
+   "destination": "bosnia-montenegro",
+   "base": "podgorica",
+   "name": "Il ponticello sulla Ribnica",
+   "category": "storia",
+   "ll": [
+    42.4362,
+    19.2622
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 0.7,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Gratis.",
+   "optional": false,
+   "weather": false,
+   "text": "Dove il torrente Ribnica entra nella Morača c'è un ponticello di pietra a un arco, forse turco, forse più vecchio ancora, con le rovine di una fortezza sopra. Sta quattro scalini sotto la città, e sembra un altro posto. La sera ci vengono i ragazzi a sedersi sui sassi.",
+   "open": [
+    "08:00",
+    "19:00"
+   ],
+   "car_free": true,
+   "art": "bmponte",
+   "photo": "skaline",
+   "chapter": "skaline",
+   "level": "researched",
+   "sources": [
+    "https://www.gpsmycity.com/tours/podgorica-introduction-walk-6281.html",
+    "https://cherylhoward.com/visit-podgorica/"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-ponte-millennio",
+   "destination": "bosnia-montenegro",
+   "base": "podgorica",
+   "name": "Il ponte del Millennio",
+   "category": "citta",
+   "ll": [
+    42.4451,
+    19.2584
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 0.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "cost_note": "Gratis.",
+   "optional": false,
+   "weather": false,
+   "text": "Una vela bianca sopra la Morača: un pilone di 57 metri tutto inclinato, tenuto fermo da decine di cavi. È lungo 173 metri e si passa a piedi. Accanto c'è una statua che nessuno si aspetta, il cantautore russo Vysockij a petto nudo con la chitarra.",
+   "open": [
+    "08:00",
+    "20:00"
+   ],
+   "car_free": true,
+   "art": "bmvela",
+   "photo": "ponte-millennio",
+   "chapter": "ponte-millennio",
+   "level": "researched",
+   "sources": [
+    "https://cherylhoward.com/visit-podgorica/",
+    "https://www.gpsmycity.com/tours/podgorica-introduction-walk-6281.html"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-lago-nero",
+   "destination": "bosnia-montenegro",
+   "base": "zabljak",
+   "name": "Il giro del Lago Nero",
+   "category": "lago",
+   "ll": [
+    43.1454,
+    19.0937
+   ],
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": 5,
+   "cost_note": "5 euro al giorno l'ingresso al parco. La barca a remi costa 10 euro l'ora.",
+   "optional": false,
+   "weather": true,
+   "text": "Si chiama nero, ma è verde e blu, con la parete del Međed che gli cade dentro. Il sentiero gira tutto intorno in tre chilometri e mezzo, tra abeti altissimi e qualche radice. Dal paese è mezz'ora abbondante a piedi, oppure cinque minuti di taxi fino al cancello.",
+   "open": "light",
+   "car_free": true,
+   "art": "bmlago",
+   "walk": {
+    "km": 3.5,
+    "up_m": null,
+    "hours": 1.5
+   },
+   "warning": "L'acqua è freddissima anche ad agosto. Con i tuoni si torna indietro. D'autunno e in primavera può esserci neve sul sentiero.",
+   "photo": "lago-nero",
+   "chapter": "lago-nero",
+   "level": "researched",
+   "sources": [
+    "https://nparkovi.me/sections/27/durmitor",
+    "https://loudavymkrokem.cz/en/durmitor-national-park-montenegro/",
+    "https://durmitor-guide.com/?lang=en"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-zminje",
+   "destination": "bosnia-montenegro",
+   "base": "zabljak",
+   "name": "Zminje jezero, il lago nel bosco",
+   "category": "cammino",
+   "ll": [
+    43.1555,
+    19.0703
+   ],
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "duration_h": 3.5,
+   "difficulty": 2,
+   "wild": 4,
+   "cost_eur": 5,
+   "cost_note": "5 euro al giorno l'ingresso al parco.",
+   "optional": false,
+   "weather": true,
+   "text": "Dal Lago Nero un sentiero segnato sale nella foresta: un'ora abbondante tra abeti e sassi, e in mezzo agli alberi compare un lago piccolo color smeraldo. Pochi ci arrivano, e si sente solo il vento. Il nome vuol dire lago del serpente. Si torna dalla stessa strada, o passando dal laghetto Barno.",
+   "open": [
+    "08:00",
+    "14:00"
+   ],
+   "car_free": true,
+   "art": "bmbosco",
+   "walk": {
+    "km": 5,
+    "up_m": null,
+    "hours": 2.5
+   },
+   "warning": "Si segue solo il segnavia rosso e bianco: nel bosco ci si perde, e il telefono va e viene. Scarponcini, acqua e una giacca. I temporali arrivano il pomeriggio. Soccorso: 112.",
+   "photo": "zminje",
+   "chapter": "zminje",
+   "level": "researched",
+   "sources": [
+    "https://www.durmitornp.com/montenegro/durmitor-ring-road-opens-for-2026-season/",
+    "https://loudavymkrokem.cz/en/durmitor-national-park-montenegro/",
+    "https://nparkovi.me/sections/27/durmitor",
+    "https://www.gov.uk/foreign-travel-advice/montenegro/safety-and-security"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-crvena-greda",
+   "destination": "bosnia-montenegro",
+   "base": "zabljak",
+   "name": "Crvena Greda, la cima rossa",
+   "category": "escursione",
+   "ll": [
+    43.167,
+    19.0609
+   ],
+   "months": [
+    7,
+    8,
+    9
+   ],
+   "duration_h": 5,
+   "difficulty": 3,
+   "wild": 5,
+   "cost_eur": 5,
+   "cost_note": "5 euro il parco, anche se al parcheggio di Bosača non c'è sempre qualcuno.",
+   "optional": true,
+   "weather": true,
+   "text": "La cima più facile da meritare del Durmitor. Si parte dai prati di Bosača, si passa dal lago Jablan, a 1.790 metri, e si sale fino all'orlo di una parete rossa a 2.175. Sotto i piedi ci sono la foresta, due laghi e l'altopiano fino al canyon del Tara. Quasi nove chilometri in tutto.",
+   "open": [
+    "07:30",
+    "10:00"
+   ],
+   "car_free": false,
+   "alternative": "Ci si ferma al lago Jablan, a metà strada e senza la salita finale; o si resta sulle rive del Lago Nero.",
+   "art": "bmcima",
+   "walk": {
+    "km": 8.8,
+    "up_m": 452,
+    "hours": 4
+   },
+   "warning": "Dalla cima la parete cade dritta: si sta lontani dall'orlo. Si parte presto e si è giù per l'una, prima dei temporali; con nebbia o tuoni non si sale. Scarponi, due litri d'acqua, giacca. Fino a inizio luglio può esserci neve. Soccorso: 112.",
+   "photo": "crvena-greda",
+   "chapter": "crvena-greda",
+   "level": "researched",
+   "sources": [
+    "https://thesandyfeet.com/crvena-greda-durmitor-hike/",
+    "https://durmitor.rs/izleti-planinarske-pesacke-ture/",
+    "https://www.gov.uk/foreign-travel-advice/montenegro/safety-and-security"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-bobotov",
+   "destination": "bosnia-montenegro",
+   "base": "zabljak",
+   "name": "Bobotov Kuk, il tetto del Durmitor",
+   "category": "escursione",
+   "ll": [
+    43.1281,
+    19.0347
+   ],
+   "months": [
+    7,
+    8,
+    9
+   ],
+   "duration_h": 8,
+   "difficulty": 5,
+   "wild": 5,
+   "cost_eur": 5,
+   "cost_note": "5 euro il parco. Il taxi fino al passo Sedlo costa 25 euro l'auto, solo andata. Una guida del parco 80 euro per otto ore.",
+   "optional": true,
+   "weather": true,
+   "text": "La cima più alta del massiccio, 2.523 metri, per chi in montagna ci va spesso. Dal passo Sedlo sono dieci chilometri tra andata e ritorno e quasi mille metri di salita, su ghiaie e rocce, con un ultimo tratto dove si usano le mani e un cavo. In cima si vede mezza Jugoslavia di una volta.",
+   "open": [
+    "07:00",
+    "08:30"
+   ],
+   "car_free": false,
+   "alternative": "La Crvena Greda: metà della salita e la stessa aria di alta montagna.",
+   "art": "bmcima",
+   "walk": {
+    "km": 10,
+    "up_m": 940,
+    "hours": 8
+   },
+   "warning": "Solo con tempo sicuro, scarponi, esperienza e passo fermo; meglio con una guida del parco. In luglio restano chiazze di neve ghiacciata. Si torna prima dei temporali del pomeriggio. Il telefono spesso non prende.",
+   "photo": "bobotov",
+   "chapter": "bobotov",
+   "level": "researched",
+   "sources": [
+    "https://loudavymkrokem.cz/en/durmitor-national-park-montenegro/",
+    "https://durmitor-guide.com/?lang=en",
+    "https://nparkovi.me/sections/27/durmitor",
+    "https://www.gov.uk/foreign-travel-advice/montenegro/safety-and-security"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-curevac",
+   "destination": "bosnia-montenegro",
+   "base": "zabljak",
+   "name": "Ćurevac, il canyon dall'alto",
+   "category": "canyon",
+   "ll": [
+    43.2015,
+    19.093
+   ],
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 1.5,
+   "difficulty": 2,
+   "wild": 4,
+   "cost_eur": 0,
+   "cost_note": "Il belvedere è gratis. Il taxi è contato a parte.",
+   "optional": false,
+   "weather": true,
+   "text": "Un balcone naturale sopra il Tara, il canyon più profondo d'Europa: più di mille metri di vuoto, e in fondo un filo d'acqua turchese. Dal parcheggio si sale a piedi tra i pini in meno di mezz'ora. Nel tardo pomeriggio la luce entra di lato e si vede ogni piega della roccia.",
+   "open": "light",
+   "car_free": false,
+   "art": "bmcanyon",
+   "walk": {
+    "km": 2,
+    "up_m": null,
+    "hours": 1
+   },
+   "warning": "Non c'è ringhiera dappertutto: i bambini per mano, e niente foto sull'orlo. Con la nebbia non si vede niente, con i tuoni non si sale.",
+   "photo": "curevac",
+   "chapter": "curevac",
+   "level": "researched",
+   "sources": [
+    "https://montenegroguidebook.com/routes/durmitor-ring-road/",
+    "https://loudavymkrokem.cz/en/durmitor-national-park-montenegro/",
+    "https://durmitor-guide.com/?lang=en"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-rafting",
+   "destination": "bosnia-montenegro",
+   "base": "zabljak",
+   "name": "In gommone sul Tara",
+   "category": "fiume",
+   "ll": [
+    43.1497,
+    19.2945
+   ],
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "duration_h": 5,
+   "difficulty": 3,
+   "wild": 4,
+   "cost_eur": 90,
+   "cost_note": "90 euro la mezza giornata nel 2026: trasporto da Žabljak, guida, attrezzatura e assicurazione. Altri partono da 70.",
+   "optional": false,
+   "weather": true,
+   "text": "Dieci chilometri nel fondo del canyon, due ore in acqua con una guida, senza bisogno di saperlo fare. Si passa sotto il grande ponte di Đurđevića Tara e davanti a Ljutica, un fiume lungo pochi metri. L'acqua è così pulita che le guide la bevono. Dopo, si torna a Žabljak in pulmino.",
+   "open": [
+    "09:00",
+    "14:00"
+   ],
+   "car_free": true,
+   "pickup": true,
+   "guide": true,
+   "book_ahead": true,
+   "art": "bmgommone",
+   "warning": "In maggio e a inizio giugno, con la neve che si scioglie, il fiume è forte: si dice alla guida chi non sa nuotare, e si chiede l'età minima dei bambini. Acqua molto fredda. Con la piena si rimanda, e non si insiste.",
+   "photo": "rafting",
+   "chapter": "rafting",
+   "level": "researched",
+   "sources": [
+    "https://www.zabljak.com/rafting-in-tara-zabljak-durmitor",
+    "https://nparkovi.me/sections/27/durmitor"
+   ],
+   "checked_at": "2027-01-01"
+  }
+ ]
+}

@@ -1,0 +1,144 @@
+{
+ "format": 2,
+ "drafts": [
+  {
+   "id": "bm-ponte-tara",
+   "destination": "bosnia-montenegro",
+   "base": "zabljak",
+   "name": "Il ponte di Đurđevića Tara",
+   "category": "storia",
+   "ll": [
+    43.1497,
+    19.2945
+   ],
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": 0,
+   "cost_note": "Gratis. Taxi da Žabljak 35 euro l'auto, solo andata.",
+   "optional": false,
+   "weather": false,
+   "text": "Cinque archi bianchi a 165 metri sopra il Tara, del 1940. Un ingegnere che aveva aiutato a costruirlo, Lazar Jauković, ne fece saltare un arco per fermare le truppe italiane, e ci rimise la vita.",
+   "open": "light",
+   "car_free": false,
+   "warning": "In attesa: a fine 2026 il ponte è a una corsia e ogni giorno chiude del tutto dalle 10:00 alle 15:30, con la fine dei lavori prevista per l'estate del 2027. La storia dell'ingegnere va controllata su una fonte.",
+   "level": "researched",
+   "sources": [
+    "https://montenegroguidebook.com/routes/durmitor-ring-road/",
+    "https://rtcg.me/",
+    "https://durmitor-guide.com/?lang=en"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-lovcen",
+   "destination": "bosnia-montenegro",
+   "base": "kotor",
+   "name": "Il Lovćen e Cettigne",
+   "category": "panorama",
+   "ll": [
+    42.4001,
+    18.8375
+   ],
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 6,
+   "difficulty": 2,
+   "wild": 3,
+   "cost_eur": null,
+   "cost_note": "Parco 3 euro. Manca il prezzo di una gita con partenza fissa da Cattaro.",
+   "optional": false,
+   "weather": true,
+   "text": "La montagna nera che ha dato il nome al Paese, con il mausoleo del principe poeta in cima, e sotto la vecchia capitale con il suo monastero. Senza auto serve una gita di un giorno.",
+   "open": "light",
+   "car_free": false,
+   "level": "researched",
+   "sources": [
+    "https://nparkovi.me/sections/29/lovcen"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-ostrog",
+   "destination": "bosnia-montenegro",
+   "base": "podgorica",
+   "name": "Il monastero di Ostrog",
+   "category": "chiesa",
+   "ll": [
+    42.6782,
+    19.0717
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 4,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": null,
+   "cost_note": "Manca un modo sicuro di arrivarci senza auto: il taxi da Žabljak costa 100 euro.",
+   "optional": false,
+   "weather": false,
+   "text": "Un monastero bianco incastrato in una parete di roccia, dove arrivano pellegrini di ogni religione.",
+   "open": "light",
+   "car_free": false,
+   "level": "researched",
+   "sources": [
+    "https://durmitor-guide.com/?lang=en"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-anello-durmitor",
+   "destination": "bosnia-montenegro",
+   "base": "zabljak",
+   "name": "L'anello del Durmitor in pulmino",
+   "category": "strada",
+   "ll": [
+    43.1338,
+    18.9724
+   ],
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "duration_h": 5,
+   "difficulty": 1,
+   "wild": 4,
+   "cost_eur": 20,
+   "cost_note": "20 euro a testa il pulmino del parco, con l'ingresso. Manca l'orario delle partenze.",
+   "optional": false,
+   "weather": true,
+   "text": "Settantasei chilometri di strada stretta attorno alle montagne, con il passo a 1.950 metri. Il parco organizza un giro in pulmino per chi non guida.",
+   "open": "light",
+   "car_free": false,
+   "level": "researched",
+   "sources": [
+    "https://nparkovi.me/sections/27/durmitor",
+    "https://montenegroguidebook.com/routes/durmitor-ring-road/"
+   ],
+   "checked_at": "2027-01-01"
+  }
+ ]
+}

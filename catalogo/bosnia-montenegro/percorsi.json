@@ -1,0 +1,632 @@
+{
+ "format": 2,
+ "routes": [
+  {
+   "id": "bm-treno-neretva",
+   "name": "Sarajevo e Mostar, in treno lungo il fiume verde",
+   "text": "Sei giorni per vedere la Bosnia senza guidare e senza correre. Il bazar di Sarajevo e il tunnel dell'assedio, poi il treno che scende lungo la Neretva fino al ponte di Mostar. Un giorno in pulmino porta dai dervisci di Blagaj, alla cascata di Kravica e nel paese di pietra di Počitelj. Passi facili, sempre su strade e luoghi frequentati.",
+   "photo": "stari-most",
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "difficulty": 2,
+   "wild": 2,
+   "vehicle": "public",
+   "airport": "SJJ",
+   "tested": false,
+   "budget_day_eur": null,
+   "budget_note": "Letti e cibo vengono da guide del 2026, divisi per due persone. I taxi sono divisi per due: in quattro si spende meno. Si conta sempre il prezzo più alto trovato. Volo, assicurazione e mance non sono contati.",
+   "early_visits": [
+    "bm-ponte-latino"
+   ],
+   "days": [
+    {
+     "title": "Arrivo a Sarajevo",
+     "art": "arrivo",
+     "base": "sarajevo",
+     "kind": "arrival",
+     "stops": [
+      {
+       "link": "bm-taxi-sarajevo",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Con un volo di sera si va dritti a letto. Chi arriva presto lascia le valigie, prende i primi marchi al bancomat e cammina fino al Ponte Latino. Prima cena facile: ćevapi nel pane caldo, in una bottega del bazar."
+    },
+    {
+     "title": "Il tunnel, il bazar e il tramonto",
+     "art": "bmbazar",
+     "base": "sarajevo",
+     "stops": [
+      {
+       "block": "bm-tunnel",
+       "at": "09:30"
+      },
+      {
+       "block": "bm-bascarsija",
+       "at": "13:30"
+      },
+      {
+       "block": "bm-fortezza",
+       "at": "17:30"
+      }
+     ],
+     "plan_b": "Con la pioggia il tunnel e i mercati coperti del bazar vanno bene lo stesso. Al posto dei bastioni si entra nella Vijećnica, il palazzo della biblioteca, entro le quattro. Se il tunnel stringe il cuore, ci si prende il tempo di un caffè prima di tornare in centro.",
+     "swappable": []
+    },
+    {
+     "title": "Il treno lungo la Neretva",
+     "art": "bmtreno",
+     "base": "mostar",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "bm-treno-mostar",
+       "at": "07:15"
+      },
+      {
+       "block": "bm-stari-most",
+       "at": "10:30"
+      },
+      {
+       "block": "bm-ponte-storto",
+       "at": "13:00"
+      }
+     ],
+     "plan_b": "Se il treno non parte, dalla stazione accanto c'è un pullman quasi ogni ora. Con il caldo di luglio si vede il ponte la mattina, si sta all'ombra fino alle cinque e si torna la sera, quando si accendono le luci e le gite sono finite.",
+     "swappable": []
+    },
+    {
+     "title": "Dervisci, cascata e paese di pietra",
+     "art": "bmcascata",
+     "base": "mostar",
+     "stops": [
+      {
+       "link": "bm-giro-erzegovina",
+       "at": "09:30"
+      },
+      {
+       "block": "bm-blagaj",
+       "at": "10:50"
+      },
+      {
+       "link": "bm-giro-erzegovina-kravica",
+       "at": "11:40"
+      },
+      {
+       "block": "bm-kravica",
+       "at": "12:30"
+      },
+      {
+       "block": "bm-pocitelj",
+       "at": "15:30"
+      },
+      {
+       "link": "bm-giro-erzegovina-ritorno",
+       "at": "16:30"
+      }
+     ],
+     "plan_b": "Con la pioggia forte si chiama l'agenzia la mattina stessa: o si sposta, o si va solo a Blagaj con il bus di città 10 o 12, mezz'ora di strada, perché la casa dei dervisci è al coperto. Con il fiume in piena a Kravica si guarda dall'alto e non si entra in acqua.",
+     "swappable": []
+    },
+    {
+     "title": "Una moschea sul fiume, e si torna su",
+     "art": "bmmoschea",
+     "base": "sarajevo",
+     "kind": "transfer",
+     "stops": [
+      {
+       "block": "bm-koski",
+       "at": "10:00"
+      },
+      {
+       "link": "bm-pullman-sarajevo",
+       "at": "15:00"
+      }
+     ],
+     "plan_b": "Se piove si resta nella moschea e nei caffè coperti di Kujundžiluk. Chi vuole rifare la strada in treno parte alle 17:09, nei giorni in cui c'è, e arriva alle 19:07. Se il pullman è pieno si prende quello dopo: l'ultimo è alle 20.",
+     "swappable": []
+    },
+    {
+     "title": "Il volo",
+     "art": "arrivo",
+     "base": null,
+     "kind": "departure",
+     "stops": [
+      {
+       "link": "bm-taxi-sarajevo",
+       "at": "10:00",
+       "back": true
+      }
+     ],
+     "plan_b": "Con un volo di sera resta una mattina per il bazar e per comprare un macinino da caffè di rame. Con un volo all'alba il taxi si chiede all'albergo la sera prima. In aeroporto tre ore prima."
+    }
+   ]
+  },
+  {
+   "id": "bm-durmitor",
+   "name": "Durmitor: laghi, cime e il canyon del Tara",
+   "text": "Una settimana al fresco, a 1.450 metri, quando in città si soffoca. Si dorme cinque notti a Žabljak e si cammina ogni giorno un po' di più: il giro del Lago Nero, il lago nascosto nel bosco, poi la cima rossa della Crvena Greda. In mezzo il canyon del Tara, dall'alto e in gommone. Si chiude in barca sul lago di Scutari. Niente auto: pullman, taxi e gambe.",
+   "photo": "lago-nero",
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "difficulty": 3,
+   "wild": 4,
+   "vehicle": "public",
+   "airport": "TGD",
+   "tested": false,
+   "budget_day_eur": null,
+   "budget_note": "Letti e cibo vengono da guide del 2026, divisi per due persone. I taxi sono divisi per due: in quattro si spende meno. Si conta sempre il prezzo più alto trovato. Volo, assicurazione e mance non sono contati. Il gommone è la spesa più grande: 90 euro a testa, e si può saltare.",
+   "early_visits": [
+    "bm-skaline",
+    "bm-ponte-millennio"
+   ],
+   "climate": {
+    "base": "zabljak",
+    "tmax_c": [
+     2.2,
+     2.6,
+     5.5,
+     9.7,
+     14.7,
+     18.8,
+     21.4,
+     22.1,
+     16.5,
+     12.8,
+     7.8,
+     3.2
+    ],
+    "tmin_c": [
+     -7.4,
+     -6.9,
+     -3.9,
+     -0.2,
+     4.2,
+     7.9,
+     9.2,
+     9.2,
+     5.6,
+     2.3,
+     -1.5,
+     -5.8
+    ],
+    "years": "1991-2020",
+    "sources": [
+     "https://en.wikipedia.org/wiki/%C5%BDabljak"
+    ],
+    "checked_at": "2027-01-01"
+   },
+   "days": [
+    {
+     "title": "Arrivo a Podgorica",
+     "art": "arrivo",
+     "base": "podgorica",
+     "kind": "arrival",
+     "stops": [
+      {
+       "link": "bm-taxi-podgorica",
+       "at": "16:00"
+      }
+     ],
+     "plan_b": "D'estate fa molto caldo: se si arriva presto si aspetta la sera per il ponticello sulla Ribnica, due passi dal centro. Prima di cena si passa alla stazione a comprare il pullman di domani."
+    },
+    {
+     "title": "Su in montagna, fino al Lago Nero",
+     "art": "bmlago",
+     "base": "zabljak",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "bm-pullman-zabljak",
+       "at": "10:14"
+      },
+      {
+       "block": "bm-lago-nero",
+       "at": "15:00"
+      }
+     ],
+     "plan_b": "Se piove o si arriva tardi, il giro del lago si fa domani passando di lì: stasera basta la spesa e una zuppa calda. Se il pullman delle 10:14 è pieno ce n'è uno alle 13:06.",
+     "swappable": []
+    },
+    {
+     "title": "Il lago del serpente",
+     "art": "bmbosco",
+     "base": "zabljak",
+     "stops": [
+      {
+       "block": "bm-zminje",
+       "at": "09:30"
+      }
+     ],
+     "plan_b": "Con la pioggia leggera il bosco è bello lo stesso, con la giacca. Con i tuoni si resta in paese, o sulla riva del Lago Nero, dove c'è un caffè al coperto. Chi ha ancora gambe torna passando dal laghetto Barno.",
+     "swappable": []
+    },
+    {
+     "title": "La cima rossa",
+     "art": "bmcima",
+     "base": "zabljak",
+     "stops": [
+      {
+       "link": "bm-taxi-bosaca",
+       "at": "08:00"
+      },
+      {
+       "block": "bm-crvena-greda",
+       "at": "08:30"
+      },
+      {
+       "link": "bm-taxi-bosaca",
+       "at": "13:45",
+       "back": true
+      },
+      {
+       "link": "bm-taxi-curevac",
+       "at": "16:30"
+      },
+      {
+       "block": "bm-curevac",
+       "at": "17:00"
+      },
+      {
+       "link": "bm-taxi-curevac",
+       "at": "18:30",
+       "back": true
+      }
+     ],
+     "plan_b": "Se le nuvole sono basse non si sale: si scambia questo giorno con quello del gommone, o con un giorno di riposo. Chi non se la sente si ferma al lago Jablan, a metà strada. In giugno, se c'è ancora neve, si fa solo il belvedere sul canyon.",
+     "over_limit": "Sono quasi undici chilometri a piedi in tutto: la cima la mattina, e a fine giornata il breve sentiero del belvedere. Chi è stanco salta il secondo.",
+     "swappable": []
+    },
+    {
+     "title": "Dentro il canyon del Tara",
+     "art": "bmgommone",
+     "base": "zabljak",
+     "stops": [
+      {
+       "block": "bm-rafting",
+       "at": "09:00"
+      }
+     ],
+     "plan_b": "Se il fiume è in piena o piove forte la guida rimanda. Allora si fa un giorno tranquillo: una barca a remi sul Lago Nero, che si paga a ore, e un pranzo lungo con formaggio e prosciutto. Chi non ama l'acqua fa la stessa cosa e risparmia.",
+     "swappable": []
+    },
+    {
+     "title": "Dalla montagna al lago di Scutari",
+     "art": "bmpalude",
+     "base": "podgorica",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "bm-pullman-zabljak",
+       "at": "08:50",
+       "back": true
+      },
+      {
+       "link": "bm-treno-virpazar",
+       "at": "12:55"
+      },
+      {
+       "block": "bm-skadar",
+       "at": "14:15"
+      },
+      {
+       "link": "bm-treno-virpazar",
+       "at": "17:00",
+       "back": true
+      }
+     ],
+     "plan_b": "Se il pullman arriva tardi o tira vento, niente treno: si lascia la valigia, si cena presto e si va al ponticello sulla Ribnica. Nessuna prenotazione di oggi vale una corsa. Se si perde il treno delle 17, i due dopo partono da Bar alle 17:05 e alle 18:33.",
+     "swappable": []
+    },
+    {
+     "title": "Il volo",
+     "art": "arrivo",
+     "base": null,
+     "kind": "departure",
+     "stops": [
+      {
+       "link": "bm-taxi-podgorica",
+       "at": "10:00",
+       "back": true
+      }
+     ],
+     "plan_b": "Con un volo di sera si passa la mattina lungo la Morača, prima che faccia caldo. Con un volo all'alba il taxi si ferma la sera prima, con il prezzo."
+    }
+   ]
+  },
+  {
+   "id": "bm-moschee-mare",
+   "name": "Da Sarajevo a Cattaro: dai minareti al mare",
+   "text": "Dieci giorni, due Paesi e un mare in fondo. Sarajevo con calma, il treno per Mostar, la cascata e i dervisci, una notte a Trebinje sotto i platani. Poi la frontiera, e la baia di Cattaro dall'alto delle sue mura. Si finisce in barca sul lago di Scutari. Si vola su Sarajevo e si torna da Podgorica. La tappa più delicata è il pullman per Trebinje: si compra per primo.",
+   "photo": "kotor",
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "difficulty": 3,
+   "wild": 2,
+   "vehicle": "public",
+   "airport": "SJJ",
+   "airport_out": "TGD",
+   "tested": false,
+   "budget_day_eur": null,
+   "budget_note": "Letti e cibo vengono da guide del 2026, divisi per due persone. I taxi sono divisi per due: in quattro si spende meno. Si conta sempre il prezzo più alto trovato. Volo, assicurazione e mance non sono contati.",
+   "early_visits": [
+    "bm-ponte-latino"
+   ],
+   "climate": {
+    "base": "mostar",
+    "tmax_c": [
+     9.3,
+     11.6,
+     15.8,
+     20.1,
+     25.1,
+     29.8,
+     33.0,
+     33.5,
+     27.2,
+     21.5,
+     15.1,
+     10.1
+    ],
+    "tmin_c": [
+     2.7,
+     3.4,
+     6.2,
+     9.3,
+     13.5,
+     17.4,
+     20.0,
+     20.3,
+     15.8,
+     11.7,
+     7.5,
+     3.9
+    ],
+    "years": "1991-2020",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Mostar"
+    ],
+    "checked_at": "2027-01-01"
+   },
+   "days": [
+    {
+     "title": "Arrivo a Sarajevo",
+     "art": "arrivo",
+     "base": "sarajevo",
+     "kind": "arrival",
+     "stops": [
+      {
+       "link": "bm-taxi-sarajevo",
+       "at": "15:30"
+      }
+     ],
+     "plan_b": "Con un volo di sera si va dritti a letto. Chi arriva presto lascia le valigie, prende i primi marchi al bancomat e cammina fino al Ponte Latino. Prima cena facile: ćevapi nel pane caldo, in una bottega del bazar."
+    },
+    {
+     "title": "Il bazar, i libri e il tramonto",
+     "art": "bmbazar",
+     "base": "sarajevo",
+     "stops": [
+      {
+       "block": "bm-bascarsija",
+       "at": "09:30"
+      },
+      {
+       "block": "bm-vijecnica",
+       "at": "12:00"
+      },
+      {
+       "block": "bm-fortezza",
+       "at": "17:30"
+      }
+     ],
+     "plan_b": "Con la pioggia si sta nei mercati coperti e nella Vijećnica, e si sale ai bastioni un'altra sera. Con il sole e la voglia di salire, al pomeriggio c'è la funivia del Trebević, tranne con il vento.",
+     "swappable": [
+      "bm-vijecnica"
+     ]
+    },
+    {
+     "title": "Il tunnel e la sorgente",
+     "art": "bmtunnel",
+     "base": "sarajevo",
+     "stops": [
+      {
+       "block": "bm-tunnel",
+       "at": "09:30"
+      },
+      {
+       "block": "bm-vrelo-bosne",
+       "at": "12:30"
+      }
+     ],
+     "plan_b": "Con la pioggia si fa solo il tunnel e si torna in centro: un caffè bosniaco lungo, e la moschea di Gazi Husrev-beg se ieri non c'è stato tempo.",
+     "swappable": []
+    },
+    {
+     "title": "Il treno lungo la Neretva",
+     "art": "bmtreno",
+     "base": "mostar",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "bm-treno-mostar",
+       "at": "07:15"
+      },
+      {
+       "block": "bm-stari-most",
+       "at": "10:30"
+      },
+      {
+       "block": "bm-koski",
+       "at": "13:00"
+      }
+     ],
+     "plan_b": "Se il treno non parte, dalla stazione accanto c'è un pullman quasi ogni ora. Con il caldo di luglio si vede il ponte la mattina, si sta all'ombra fino alle cinque e si torna la sera, quando si accendono le luci e le gite sono finite.",
+     "swappable": []
+    },
+    {
+     "title": "Dervisci, cascata e paese di pietra",
+     "art": "bmcascata",
+     "base": "mostar",
+     "stops": [
+      {
+       "link": "bm-giro-erzegovina",
+       "at": "09:30"
+      },
+      {
+       "block": "bm-blagaj",
+       "at": "10:50"
+      },
+      {
+       "link": "bm-giro-erzegovina-kravica",
+       "at": "11:40"
+      },
+      {
+       "block": "bm-kravica",
+       "at": "12:30"
+      },
+      {
+       "block": "bm-pocitelj",
+       "at": "15:30"
+      },
+      {
+       "link": "bm-giro-erzegovina-ritorno",
+       "at": "16:30"
+      }
+     ],
+     "plan_b": "Con la pioggia forte si chiama l'agenzia la mattina stessa: o si sposta, o si va solo a Blagaj con il bus di città 10 o 12, mezz'ora di strada, perché la casa dei dervisci è al coperto. Con il fiume in piena a Kravica si guarda dall'alto e non si entra in acqua.",
+     "swappable": []
+    },
+    {
+     "title": "Trebinje, la città dei platani",
+     "art": "bmplatani",
+     "base": "trebinje",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "bm-pullman-trebinje",
+       "at": "07:30"
+      },
+      {
+       "block": "bm-trebinje",
+       "at": "11:00"
+      },
+      {
+       "block": "bm-gracanica",
+       "at": "16:30"
+      }
+     ],
+     "plan_b": "Con la pioggia si sta sotto i portici della piazza, con un bicchiere di vino di Trebinje. Se il pullman delle 7:30 non c'è, si parte alle 17:30 e si arriva alle 21: la città si vede domattina, prima della corsa per Cattaro.",
+     "swappable": []
+    },
+    {
+     "title": "Oltre la frontiera, fino alla baia",
+     "art": "bmkotor",
+     "base": "kotor",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "bm-pullman-kotor",
+       "at": "13:00"
+      },
+      {
+       "block": "bm-kotor",
+       "at": "17:30"
+      }
+     ],
+     "plan_b": "La mattina si passa al mercato sotto i platani. Se la frontiera si ferma per ore, si arriva con il buio e basta una pizza: la città vecchia si vede domani, tra le mura e Perast. Con la pioggia i vicoli lucidi sono ancora più belli.",
+     "swappable": []
+    },
+    {
+     "title": "Le mura, e un'isola fatta a mano",
+     "art": "bmisola",
+     "base": "kotor",
+     "stops": [
+      {
+       "block": "bm-mura-kotor",
+       "at": "08:00"
+      },
+      {
+       "link": "bm-bus-perast",
+       "at": "11:30"
+      },
+      {
+       "block": "bm-perast",
+       "at": "12:15"
+      },
+      {
+       "block": "bm-isola",
+       "at": "14:00"
+      },
+      {
+       "link": "bm-bus-perast",
+       "at": "15:30",
+       "back": true
+      }
+     ],
+     "plan_b": "Con la pioggia le mura si saltano: i gradini scivolano. Si va a Perast e si guarda l'isola da riva. Con il vento forte la barca non parte, e allora si sale al campanile.",
+     "swappable": []
+    },
+    {
+     "title": "Un treno in mezzo al lago",
+     "art": "bmpalude",
+     "base": "podgorica",
+     "kind": "transfer",
+     "stops": [
+      {
+       "link": "bm-pullman-podgorica",
+       "at": "08:17"
+      },
+      {
+       "link": "bm-treno-virpazar",
+       "at": "11:35"
+      },
+      {
+       "block": "bm-skadar",
+       "at": "13:00"
+      },
+      {
+       "link": "bm-treno-virpazar",
+       "at": "17:00",
+       "back": true
+      }
+     ],
+     "plan_b": "Se il pullman arriva tardi, il treno dopo è alle 12:55. Con il vento le barche restano ferme: allora si pranza a Virpazar, davanti al ponte, o si resta a Podgorica. Dopo il treno delle 17 ce ne sono altri due.",
+     "swappable": []
+    },
+    {
+     "title": "Il volo da Podgorica",
+     "art": "arrivo",
+     "base": null,
+     "kind": "departure",
+     "stops": [
+      {
+       "link": "bm-taxi-podgorica",
+       "at": "10:00",
+       "back": true
+      }
+     ],
+     "plan_b": "Con un volo di sera si va al ponticello sulla Ribnica e al ponte del Millennio. Con un volo all'alba il taxi si ferma la sera prima, con il prezzo."
+    }
+   ]
+  }
+ ]
+}

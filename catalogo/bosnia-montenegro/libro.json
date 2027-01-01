@@ -1,0 +1,296 @@
+{
+ "format": 2,
+ "style": "hr",
+ "cover": [
+  "Il libro delle storie",
+  "Un ponte che cade e si rialza, un'isola fatta di sassi, un lago che fa l'occhiolino: un capitolo per ogni luogo del viaggio."
+ ],
+ "animal": {
+  "k": "gatto",
+  "testo": "Sul retro del libro, un gatto di Cattaro: è arrivato con una nave, e non ha nessuna intenzione di ripartire."
+ },
+ "plates": {
+  "bascarsija": [
+   "bmbazar",
+   0
+  ],
+  "ponte-latino": [
+   "bmponte",
+   0
+  ],
+  "vijecnica": [
+   "bmvijecnica",
+   0
+  ],
+  "tunnel": [
+   "bmtunnel",
+   0
+  ],
+  "vrelo-bosne": [
+   "bmfiume",
+   0
+  ],
+  "fortezza": [
+   "bmtramonto",
+   0
+  ],
+  "trebevic": [
+   "bmfunivia",
+   0
+  ],
+  "stari-most": [
+   "bmponte",
+   0
+  ],
+  "koski": [
+   "bmmoschea",
+   0
+  ],
+  "ponte-storto": [
+   "bmstorto",
+   0
+  ],
+  "blagaj": [
+   "bmtekija",
+   0
+  ],
+  "pocitelj": [
+   "bmpietra",
+   0
+  ],
+  "kravica": [
+   "bmcascata",
+   0
+  ],
+  "trebinje": [
+   "bmplatani",
+   0
+  ],
+  "gracanica": [
+   "bmchiesa",
+   0
+  ],
+  "kotor": [
+   "bmkotor",
+   0
+  ],
+  "mura-kotor": [
+   "bmmura",
+   0
+  ],
+  "perast": [
+   "bmperast",
+   0
+  ],
+  "isola": [
+   "bmisola",
+   0
+  ],
+  "skadar": [
+   "bmpalude",
+   0
+  ],
+  "skaline": [
+   "bmponte",
+   0
+  ],
+  "ponte-millennio": [
+   "bmvela",
+   0
+  ],
+  "lago-nero": [
+   "bmlago",
+   0
+  ],
+  "zminje": [
+   "bmbosco",
+   0
+  ],
+  "crvena-greda": [
+   "bmcima",
+   0
+  ],
+  "bobotov": [
+   "bmcima",
+   0
+  ],
+  "curevac": [
+   "bmcanyon",
+   0
+  ],
+  "rafting": [
+   "bmgommone",
+   0
+  ]
+ },
+ "chapters": {
+  "bascarsija": {
+   "t": "L'ultima fontana",
+   "s": "Un tempo in città c'erano centinaia di fontane di legno, una per quartiere, e l'acqua era di tutti. Poi arrivarono i tubi, e a una a una sparirono. Ne rimase una sola. Un architetto la spostò di qualche metro, e i piccioni, che non leggono i progetti, traslocarono con lei.",
+   "f": "Dicono che chi ne beve torna a Sarajevo. I piccioni non sono mai andati via.",
+   "checked": true
+  },
+  "ponte-latino": {
+   "t": "La strada sbagliata",
+   "s": "Quel giorno l'autista dell'arciduca prese la strada sbagliata. Si accorse, frenò, e l'auto si fermò proprio all'angolo del ponte. Lì, sul marciapiede, c'era un ragazzo di diciannove anni con una pistola. Due spari, e il mondo di prima finì.",
+   "f": "A volte la storia grande gira a un angolo piccolo.",
+   "checked": false
+  },
+  "vijecnica": {
+   "t": "La neve nera",
+   "s": "Quando la biblioteca bruciò, per giorni sulla città caddero pezzi di pagina, leggeri e neri come neve. La gente fece una fila e si passò i libri di mano in mano per salvarne qualcuno. Il palazzo è tornato. I libri perduti li ricorda chi li aveva letti.",
+   "f": "Oggi chi entra abbassa la voce da solo, come in biblioteca.",
+   "checked": false
+  },
+  "tunnel": {
+   "t": "La casa con la porta sul mondo",
+   "s": "La casa era di una famiglia come tante. Dal cortile si scendeva in un cunicolo basso e si camminava piegati, con l'acqua alle caviglie e il sacco sulle spalle. Dall'altra parte c'era la città chiusa, e qualcuno che aspettava. La famiglia ha tenuto la casa, e la porta è rimasta aperta.",
+   "f": "Si esce in silenzio, e fuori il cielo sembra più grande.",
+   "checked": false
+  },
+  "vrelo-bosne": {
+   "t": "Il fiume che nasce già grande",
+   "s": "Gli altri fiumi cominciano da piccoli, con un filo d'acqua tra i sassi. La Bosna no: dorme sotto la montagna, e quando esce è già un fiume, con le pozze, i pesci e i cigni. Il Paese, che cercava un nome, prese il suo.",
+   "f": "Un fiume che non è mai stato bambino.",
+   "checked": true
+  },
+  "fortezza": {
+   "t": "Il cannone della cena",
+   "s": "Nel mese del Ramadan non si mangia fino al tramonto. Ma come fa una città intera a sapere il momento giusto? Dal Bastione Giallo spara un cannone, a salve. In basso, nello stesso istante, si alzano migliaia di cucchiai.",
+   "f": "È l'unico cannone che fa venire fame.",
+   "checked": true
+  },
+  "trebevic": {
+   "t": "La pista che ha cambiato mestiere",
+   "s": "Nel 1984 ci passavano i bob, così veloci che si vedeva solo una riga. Poi venne la guerra, e la pista diventò un posto dove non si andava. Oggi i ragazzi la dipingono, curva dopo curva, e gli abeti ci guardano dentro.",
+   "f": "Il record di oggi lo fa chi ci cammina più piano.",
+   "checked": true
+  },
+  "stari-most": {
+   "t": "Il costruttore che scappò",
+   "s": "Il sultano disse all'architetto Hayruddin: se il ponte cade, paghi con la testa. Il giorno in cui tolsero i pali di legno, racconta la gente, lui non c'era: si era già scavato la fossa, per sicurezza. Il ponte restò su per 427 anni.",
+   "f": "Quando poi cadde, non fu colpa sua.",
+   "checked": false
+  },
+  "koski": {
+   "t": "Lo storico e il fiume",
+   "s": "Mehmed scriveva la storia degli altri: quella del gran visir, le sue guerre, i suoi viaggi. Alla fine volle lasciare qualcosa di suo, e scelse la curva più bella della Neretva. Morì prima di vederla finita. Il fratello finì i lavori, e il fiume continuò a raccontare.",
+   "f": "La foto più bella di Mostar si fa da casa sua.",
+   "checked": false
+  },
+  "ponte-storto": {
+   "t": "La prova generale",
+   "s": "Prima di un ponte grande, se ne fa uno piccolo: così, se viene male, ci si bagna solo i piedi. Il Ponte Storto è rimasto lì, sul suo torrente, otto anni più vecchio del fratello famoso. Una piena se l'è portato via, e l'hanno rifatto anche lui.",
+   "f": "Tutti fotografano il fratello. Lui almeno sta in pace.",
+   "checked": true
+  },
+  "blagaj": {
+   "t": "Dove dormono i fiumi",
+   "s": "Un pastore, si racconta, buttò il bastone in un buco della montagna, lontano da qui. Giorni dopo il bastone uscì dalla grotta di Blagaj, portato dall'acqua. Così capirono che il fiume veniva da lassù, al buio. I dervisci sentirono la storia e ci misero una casa davanti.",
+   "f": "Chi prega qui ha sempre un po' di rumore d'acqua nelle parole.",
+   "checked": false
+  },
+  "pocitelj": {
+   "t": "Il paese a scale",
+   "s": "A Počitelj non ci sono strade, ci sono scale. Per il pane si scende, per casa si sale, per vedere chi arriva si sale ancora, fino alla torre. Da lassù i soldati guardavano la Neretva. Oggi ci guardano i melograni, che hanno la vista migliore e non pagano l'affitto.",
+   "f": "Le ginocchia del paese sono le più forti di tutta l'Erzegovina.",
+   "checked": false
+  },
+  "kravica": {
+   "t": "Il fiume che si costruisce la cascata",
+   "s": "L'acqua del Trebižat porta con sé un po' di calcare. Dove trova muschio e radici lo lascia, un granello al giorno, e il granello diventa pietra. Così da migliaia di anni il fiume si fabbrica da solo il salto da cui cade.",
+   "f": "È l'unico muratore che lavora anche la domenica.",
+   "checked": false
+  },
+  "trebinje": {
+   "t": "Il ponte che ha fatto trasloco",
+   "s": "Quando fecero la diga, l'acqua coprì il ponte Arslanagić. Allora lo smontarono, numerarono le pietre e lo rimontarono più vicino alla città. Ci vollero anni. Il ponte non disse niente: aveva quattro secoli, e ne aveva viste di peggio.",
+   "f": "Forse una pietra è al posto sbagliato. Nessuno l'ha mai trovata.",
+   "checked": true
+  },
+  "gracanica": {
+   "t": "Il poeta che voleva tornare",
+   "s": "Jovan Dučić fece il diplomatico in mezzo mondo e morì in America, lontanissimo. Aveva scritto che voleva dormire nella sua Trebinje, sulla collina. Ci vollero quasi sessant'anni. Oggi è lassù, e sotto ha tutta la città che gli fa da libro.",
+   "f": "Nessun poeta ha una finestra più larga.",
+   "checked": true
+  },
+  "kotor": {
+   "t": "I gatti marinai",
+   "s": "A Cattaro i gatti arrivarono con le navi: ogni nave ne aveva uno per i topi, e qualcuno, visto il porto, decise di restare. I topi sparirono. I gatti no. Adesso dormono sui pozzi, sui motorini e sulle sedie migliori dei caffè.",
+   "f": "Il sindaco comanda di giorno. Loro sempre.",
+   "checked": false
+  },
+  "mura-kotor": {
+   "t": "Un muro che scala la montagna",
+   "s": "Di solito le mura girano attorno alla città. Qui la montagna era troppo vicina, e allora il muro si arrampicò su per la roccia, scalino dopo scalino, fino in cima, e tornò giù dall'altra parte. I nemici guardavano da sotto e si stancavano solo a vederlo.",
+   "f": "Anche noi.",
+   "checked": true
+  },
+  "perast": {
+   "t": "Il paese dei capitani",
+   "s": "A Perast i bambini imparavano prima a remare e poi a scrivere. Da grandi facevano i capitani, e a ogni viaggio tornavano con qualcosa: un mobile, uno specchio, una storia. I palazzi sono pieni di finestre perché le mogli potessero vedere le navi da lontano.",
+   "f": "Le finestre ci sono ancora. Le navi adesso portano noi.",
+   "checked": false
+  },
+  "isola": {
+   "t": "Un sasso per ogni ritorno",
+   "s": "C'era uno scoglio in mezzo alla baia, e sullo scoglio trovarono un'icona. I marinai promisero: ogni volta che torniamo vivi, portiamo un sasso. Un sasso, due, diecimila. Dopo due secoli c'era un'isola abbastanza grande per una chiesa.",
+   "f": "È l'isola con più ritorni al mondo.",
+   "checked": true
+  },
+  "skadar": {
+   "t": "La prigione degli uccelli",
+   "s": "Su Grmožur c'era una prigione, e per essere sicuri ci mettevano chi non sapeva nuotare. Le guardie rispondevano di persona: se uno scappava, finivano dentro loro. Poi tutti se ne andarono, e le celle le presero i cormorani.",
+   "f": "Adesso evadono ogni mattina e tornano per cena.",
+   "checked": false
+  },
+  "skaline": {
+   "t": "Gli scalini",
+   "s": "Sotto Podgorica c'è un posto dove due fiumi si incontrano. Ci passarono romani, turchi e soldati, e ognuno lasciò qualche pietra. Oggi ci passano i ragazzi la sera, e lasciano al massimo un nome scritto su un muro.",
+   "f": "Il fiume, che li ha visti tutti, non fa preferenze.",
+   "checked": true
+  },
+  "ponte-millennio": {
+   "t": "L'arpa di Podgorica",
+   "s": "Un giorno la città volle un ponte che si vedesse da lontano. Lo fecero bianco, con un palo storto e tanti cavi tesi. Quando soffia il vento dalla Morača qualcuno giura di sentire una nota sola, lunga.",
+   "f": "Accanto c'è un cantante di bronzo, pronto ad accompagnarla.",
+   "checked": false
+  },
+  "lago-nero": {
+   "t": "Gli occhi della montagna",
+   "s": "Da queste parti i laghi di montagna li chiamano gorske oči, occhi della montagna. Ce ne sono diciotto sul Durmitor, e il più grande è questo. D'estate, quando l'acqua cala, l'occhio si divide in due e sembra che faccia l'occhiolino.",
+   "f": "Chi gli fa una foto viene guardato anche lui.",
+   "checked": true
+  },
+  "zminje": {
+   "t": "Il serpente timido",
+   "s": "Si chiama lago del serpente, ma il serpente nessuno l'ha mai fotografato. C'è chi dice che bevesse lì ogni sera, e chi dice che il nome l'abbiano messo i pastori per avere il lago tutto per loro.",
+   "f": "Se è vero, ha funzionato: c'è pochissima gente.",
+   "checked": false
+  },
+  "crvena-greda": {
+   "t": "La parete che arrossisce",
+   "s": "Di mattina è gialla, a mezzogiorno è arancione, la sera diventa rossa. I pastori di Bosača non avevano l'orologio: guardavano la Crvena Greda. Quando era rossa si mungeva, e quando spariva si dormiva.",
+   "f": "Non arrossisce per i complimenti, ma provare non costa niente.",
+   "checked": false
+  },
+  "bobotov": {
+   "t": "Il fianco del Durmitor",
+   "s": "Kuk, in queste lingue, è il fianco: quello delle persone e quello delle montagne. Chi fosse Bobot non lo sa più nessuno. Si sa solo che da lassù, nei giorni puliti, si vedono montagne di tre o quattro Paesi e nemmeno un confine.",
+   "f": "Dall'alto le frontiere non si trovano.",
+   "checked": false
+  },
+  "curevac": {
+   "t": "Il fiume paziente",
+   "s": "Il Tara è un fiume piccolo con molta pazienza. Ha cominciato a grattare la montagna quando non c'era nessuno a guardare, e non ha mai smesso. Oggi il taglio è profondo più di mille metri, e lui là in fondo continua, come se niente fosse.",
+   "f": "Chi ha fretta qui impara qualcosa.",
+   "checked": true
+  },
+  "rafting": {
+   "t": "Il fiume più corto",
+   "s": "Ljutica è un fiume con un nome, una sorgente e una foce, come tutti gli altri. Solo che tra la sorgente e la foce ci sono pochi passi: si butta nel Tara appena nato. I geografi non sanno se misurarlo con il metro o con le scarpe.",
+   "f": "Corto, ma arrabbiato: il suo nome vuol dire quasi questo.",
+   "checked": false
+  }
+ }
+}

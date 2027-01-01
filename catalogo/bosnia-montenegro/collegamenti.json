@@ -1,0 +1,469 @@
+{
+ "format": 2,
+ "links": [
+  {
+   "id": "bm-taxi-sarajevo",
+   "by": "transfer",
+   "from": "SJJ",
+   "to": "sarajevo",
+   "both_ways": true,
+   "hours": 0.6,
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "weather": false,
+   "cost_eur": 5.1,
+   "cost_note": "Circa 20 KM l'auto, divisi per due. Il bus 200E costa 5 KM a testa, in contanti dall'autista.",
+   "text": "Il taxi si prende fuori dagli arrivi: si chiede il tassametro o si decide il prezzo prima di salire. In alternativa il bus 200E arriva fino alla Vijećnica in mezz'ora, dalle 6:10 alle 22:30, ma a volte ne passa uno ogni due ore.",
+   "warning": "Chi chiama i clienti dentro la sala chiede il doppio. Con i marchi appena presi al bancomat si paga e si evita il cambio a occhio.",
+   "sources": [
+    "https://getbybus.com/en/blog/airport-sarajevo/",
+    "https://gotripzi.com/destinations/sarajevo-ba/cost",
+    "https://www.viaggiaresicuri.it/schede_paese/pdf/BIH.pdf"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-treno-mostar",
+   "by": "train",
+   "from": "sarajevo",
+   "to": "mostar",
+   "both_ways": true,
+   "hours": 2.4,
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "weather": false,
+   "cost_eur": 7.3,
+   "cost_note": "14,10 KM la seconda classe nel 2026. Andata e ritorno insieme costa il 20% in meno.",
+   "text": "Due ore tra le più belle dei Balcani: la ferrovia scende a curve strette, poi segue il lago di Jablanica e la gola della Neretva. Andando a Mostar si sta a sinistra, tornando a destra. I posti non sono numerati: si arriva venti minuti prima. Il biglietto si fa in stazione, anche la mattina stessa.",
+   "board": {
+    "name": "Željeznička stanica Sarajevo",
+    "ll": [
+     43.8603,
+     18.3995
+    ]
+   },
+   "board_back": {
+    "name": "Željeznička stanica Mostar",
+    "ll": [
+     43.3489,
+     17.8136
+    ]
+   },
+   "operator": "ŽFBH",
+   "warning": "I treni sono due al giorno: alle 7:15 e alle 16:46 all'andata. Al ritorno quello delle 17:09 non c'è il venerdì, il sabato e la domenica dal 25 giugno al 26 settembre 2027: ne parte uno alle 19:56. Se il treno salta, c'è un pullman quasi ogni ora.",
+   "sources": [
+    "https://www.zfbh.ba/en/time-table",
+    "https://www.seat61.com/trains-and-routes/sarajevo-to-mostar-by-train.htm",
+    "https://www.openstreetmap.org/"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-pullman-sarajevo",
+   "by": "bus",
+   "from": "mostar",
+   "to": "sarajevo",
+   "both_ways": false,
+   "hours": 2.8,
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "weather": false,
+   "cost_eur": 18,
+   "cost_note": "Tra 11 e 18 euro nel 2026. Lo zaino nel bagagliaio si paga a parte, un marco o due.",
+   "text": "Il pullman delle 15:00 arriva alle 17:35. Ce n'è uno quasi ogni ora dalle 6 del mattino alle 20: se si perde, si aspetta il prossimo. La stazione è accanto a quella dei treni, un quarto d'ora a piedi dal ponte.",
+   "warning": "L'ora si ricontrolla il giorno prima alla stazione. Chi preferisce il treno parte alle 17:09, quando c'è.",
+   "sources": [
+    "https://getbybus.com/en/bus-mostar-to-sarajevo",
+    "https://www.seat61.com/trains-and-routes/sarajevo-to-mostar-by-train.htm"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-giro-erzegovina",
+   "by": "transfer",
+   "from": "mostar",
+   "to": "bm-blagaj",
+   "both_ways": false,
+   "hours": 1.3,
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "weather": false,
+   "cost_eur": 50,
+   "cost_note": "50 euro a testa il giro di tutta la giornata in pulmino, nel 2026: trasporto e guida. Ingressi e pranzo a parte.",
+   "text": "È un giro in piccolo gruppo, otto persone al massimo, che passa a prendere in albergo verso le 9:30. La prima sosta è il belvedere di Fortica, sopra Mostar; poi Blagaj, Kravica e Počitelj, con il ritorno verso le 17:30. Si prenota un giorno o due prima.",
+   "book_ahead": true,
+   "warning": "Ogni agenzia fa le tappe in un ordine suo, e può cambiarle con il tempo. Si tengono in tasca marchi in contanti per gli ingressi.",
+   "sources": [
+    "https://exploremostar.com/kravica-waterfall-tour-from-mostar/"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-giro-erzegovina-kravica",
+   "by": "transfer",
+   "from": "bm-blagaj",
+   "to": "bm-kravica",
+   "both_ways": false,
+   "hours": 0.8,
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "weather": false,
+   "cost_eur": 0,
+   "cost_note": "Compreso nel giro.",
+   "text": "Si resta sul pulmino del giro: tre quarti d'ora di campagna verso ovest.",
+   "sources": [
+    "https://exploremostar.com/kravica-waterfall-tour-from-mostar/"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-giro-erzegovina-ritorno",
+   "by": "transfer",
+   "from": "bm-pocitelj",
+   "to": "mostar",
+   "both_ways": false,
+   "hours": 0.8,
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "weather": false,
+   "cost_eur": 0,
+   "cost_note": "Compreso nel giro.",
+   "text": "Lo stesso pulmino riporta in albergo, verso le 17:30.",
+   "sources": [
+    "https://exploremostar.com/kravica-waterfall-tour-from-mostar/"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-pullman-trebinje",
+   "by": "bus",
+   "from": "mostar",
+   "to": "trebinje",
+   "both_ways": false,
+   "hours": 3,
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "weather": false,
+   "cost_eur": 16,
+   "cost_note": "Circa 16 euro nel 2026, più un marco o due per il bagaglio.",
+   "text": "Parte alle 7:30 e arriva alle 10:15 in città, non lontano dalla piazza. È una strada di montagna con poche soste: acqua e qualcosa da mangiare si portano a bordo. Il biglietto si compra alla stazione il giorno prima, o in rete.",
+   "book_ahead": true,
+   "warning": "È la corsa più delicata del viaggio: in alcuni giorni non risulta in vendita. Si compra prima di fermare i letti. Se manca, c'è quella delle 17:30 che arriva alle 21:00, oppure quella delle 9:30 che va fino a Cattaro.",
+   "sources": [
+    "https://www.checkmybus.com/mostar/trebinje",
+    "https://getbybus.com/en/bus-mostar-to-trebinje"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-pullman-kotor",
+   "by": "bus",
+   "from": "trebinje",
+   "to": "kotor",
+   "both_ways": false,
+   "hours": 2.8,
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "weather": false,
+   "cost_eur": 17,
+   "cost_note": "Tra 13 e 17 euro nel 2026.",
+   "text": "Parte alle 13:00 e arriva alle 15:15, se alla frontiera va bene. Si esce dalla Bosnia e si entra in Montenegro: i documenti si tengono in mano. Poi si scende verso il mare. La stazione di Cattaro è a cinque minuti a piedi dalle mura.",
+   "board": {
+    "name": "Autobuska stanica Trebinje",
+    "ll": [
+     42.7071,
+     18.342
+    ]
+   },
+   "book_ahead": true,
+   "warning": "È una frontiera fuori dall'Unione Europea: d'estate l'attesa può durare ore. Quel giorno non si prenota niente fino a sera. C'è anche una corsa alle 9:30. Chi perde quella delle 13:00 trova posto solo la sera tardi: meglio dormire ancora a Trebinje.",
+   "sources": [
+    "https://www.checkmybus.com/trebinje/kotor",
+    "https://getbybus.com/en/bus-trebinje-to-kotor",
+    "https://www.viaggiaresicuri.it/schede_paese/pdf/MNE.pdf",
+    "https://www.openstreetmap.org/"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-bus-perast",
+   "by": "bus",
+   "from": "kotor",
+   "to": "bm-perast",
+   "both_ways": true,
+   "hours": 0.5,
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "weather": false,
+   "cost_eur": 2,
+   "cost_note": "2 euro, in contanti dall'autista.",
+   "text": "Il bus Blue Line gira lungo la baia, più o meno ogni ora; la domenica ce ne sono meno. Si dice «Perast» all'autista e si scende sulla strada alta: il paese è sotto, in fondo alle scale. Per tornare si aspetta alla stessa fermata, dall'altra parte della strada.",
+   "warning": "Può arrivare con mezz'ora di ritardo. Se non passa, un taxi fino a Cattaro costa da 15 a 20 euro.",
+   "sources": [
+    "https://easybalkantransfers.com/blog/perast-from-kotor/"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-pullman-podgorica",
+   "by": "bus",
+   "from": "kotor",
+   "to": "podgorica",
+   "both_ways": false,
+   "hours": 2.5,
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "weather": false,
+   "cost_eur": 7,
+   "cost_note": "Circa 7 euro nel 2026.",
+   "text": "Parte alle 8:17 e arriva alle 10:30. Ce n'è uno ogni mezz'ora o ogni ora, dalle 5 alle 20:50. A Podgorica si scende accanto alla stazione dei treni: le valigie si lasciano al deposito, 4 euro al giorno.",
+   "board": {
+    "name": "Autobuska stanica Kotor",
+    "ll": [
+     42.4197,
+     18.7702
+    ]
+   },
+   "warning": "In luglio e agosto la strada della costa è lenta: meglio la corsa prima che quella dopo.",
+   "sources": [
+    "https://getbybus.com/en/bus-kotor-to-podgorica",
+    "https://busticket4.me/en/bus-from-kotor-to-podgorica",
+    "https://www.openstreetmap.org/"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-treno-virpazar",
+   "by": "train",
+   "from": "podgorica",
+   "to": "bm-skadar",
+   "both_ways": true,
+   "hours": 0.9,
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "weather": false,
+   "cost_eur": 2.8,
+   "cost_note": "Al massimo 2,80 euro, il prezzo fino a Bar: Virpazar è a metà strada. Si paga anche a bordo.",
+   "text": "Mezz'ora di treno locale: la ferrovia passa in mezzo al lago, su una striscia di terra. Dalla stazione di Virpazar al molo c'è circa un chilometro a piedi. Il ritorno parte da Bar alle 16:35 e passa da Virpazar verso le 17; i due dopo partono da Bar alle 17:05 e alle 18:33.",
+   "board": {
+    "name": "Željeznička stanica Podgorica",
+    "ll": [
+     42.4312,
+     19.2703
+    ]
+   },
+   "board_back": {
+    "name": "Željeznička stanica Virpazar",
+    "ll": [
+     42.2395,
+     19.0837
+    ]
+   },
+   "operator": "ŽPCG",
+   "warning": "Gli orari pubblicati valgono fino all'11 giugno 2027: dopo si ricontrollano in stazione. I ritardi sono normali. Se si perde l'ultimo treno, i pullman tra Bar e Podgorica passano dalla strada.",
+   "sources": [
+    "https://zicg.me/data/red-voznje/Red%20voznje%2013.12.2026.pdf",
+    "https://beta.zicg.me/wp-content/uploads/red-voznje/Timetable.pdf",
+    "https://www.zpcg.me/me/lokalni-prevoz/cijene",
+    "https://www.openstreetmap.org/"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-taxi-podgorica",
+   "by": "transfer",
+   "from": "TGD",
+   "to": "podgorica",
+   "both_ways": true,
+   "hours": 0.5,
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "weather": false,
+   "cost_eur": 11,
+   "cost_note": "22 euro l'auto, divisi per due: il prezzo più alto trovato per il 2027. Nel 2026 erano 12 o 15 fissi.",
+   "text": "L'aeroporto è a undici chilometri dalla città. Si prende un taxi autorizzato, in fila davanti agli arrivi, con il prezzo scritto su un cartello fuori; lo si ripete prima di salire. Al ritorno lo chiama l'albergo.",
+   "warning": "Chi offre un passaggio dentro la sala non è un taxi.",
+   "sources": [
+    "https://blictaxi.app/guides/taxi-prices-in-montenegro-2026",
+    "https://www.thebalkanguide.com/practical/podgorica-airport-transfer/",
+    "https://www.viaggiaresicuri.it/schede_paese/pdf/MNE.pdf"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-pullman-zabljak",
+   "by": "bus",
+   "from": "podgorica",
+   "to": "zabljak",
+   "both_ways": true,
+   "hours": 2.7,
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "weather": false,
+   "cost_eur": 13,
+   "cost_note": "Da 10 a 13 euro nel 2026, più un euro per il binario.",
+   "text": "Parte alle 10:14 e arriva alle 12:30; al ritorno parte alle 8:50 e arriva alle 11:15. Ce ne sono altri quattro al giorno, all'andata fino alle 17:05. Si passa da 50 a 1.450 metri, tutto a curve: chi soffre l'auto si siede davanti.",
+   "board": {
+    "name": "Autobuska stanica Podgorica",
+    "ll": [
+     42.4322,
+     19.2682
+    ]
+   },
+   "board_back": {
+    "name": "Autobuska stanica Žabljak",
+    "ll": [
+     43.1532,
+     19.1265
+    ]
+   },
+   "book_ahead": true,
+   "warning": "Le ore cambiano con la stagione: si ricontrollano il giorno prima, anche per il ritorno. Se il pullman passa dal ponte sul Tara, fino all'estate del 2027 ci possono essere chiusure dalle 10:00 alle 15:30.",
+   "sources": [
+    "https://www.checkmybus.com/podgorica-me/zabljak",
+    "https://www.checkmybus.com/zabljak/podgorica-me",
+    "https://busticket4.me/en/bus-from-podgorica-to-zabljak",
+    "https://www.openstreetmap.org/"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-taxi-bosaca",
+   "by": "transfer",
+   "from": "zabljak",
+   "to": "bm-crvena-greda",
+   "both_ways": true,
+   "hours": 0.4,
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "weather": false,
+   "cost_eur": 10,
+   "cost_note": "Contati 20 euro l'auto, divisi per due: è il prezzo per Ćurevac, perché quello per Bosača non è stato trovato.",
+   "text": "Bosača è a sette chilometri dal centro, venti minuti di strada stretta. I taxi aspettano vicino alla stazione dei pullman. Con l'autista si decide subito l'ora del ritorno e ci si fa dare il numero.",
+   "sources": [
+    "https://durmitor-guide.com/?lang=en",
+    "https://thesandyfeet.com/crvena-greda-durmitor-hike/"
+   ],
+   "checked_at": "2027-01-01"
+  },
+  {
+   "id": "bm-taxi-curevac",
+   "by": "transfer",
+   "from": "zabljak",
+   "to": "bm-curevac",
+   "both_ways": true,
+   "hours": 0.4,
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "weather": false,
+   "cost_eur": 10,
+   "cost_note": "20 euro l'auto a tratta, divisi per due. L'attesa si decide con l'autista.",
+   "text": "Una quindicina di minuti fino al parcheggio. Si chiede all'autista di aspettare un'ora e mezza, e si paga alla fine.",
+   "sources": [
+    "https://durmitor-guide.com/?lang=en",
+    "https://montenegroguidebook.com/routes/durmitor-ring-road/"
+   ],
+   "checked_at": "2027-01-01"
+  }
+ ]
+}
