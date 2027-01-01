@@ -152,7 +152,7 @@
   {
    "id": "bm-durmitor",
    "name": "Durmitor: laghi, cime e il canyon del Tara",
-   "text": "Una settimana al fresco, a 1.450 metri, quando in città si soffoca. Si dorme cinque notti a Žabljak e si cammina ogni giorno un po' di più: il giro del Lago Nero, il lago nascosto nel bosco, poi la cima rossa della Crvena Greda. In mezzo il canyon del Tara, dall'alto e in gommone. Si chiude in barca sul lago di Scutari. Niente auto: pullman, taxi e gambe.",
+   "text": "Una settimana al fresco, a 1.450 metri, quando in città si soffoca. Si dorme quattro notti a Žabljak e si cammina ogni giorno un po' di più: il giro del Lago Nero, il lago nascosto nel bosco, poi, da luglio a settembre, la cima rossa della Crvena Greda. In mezzo il canyon del Tara, dall'alto e in gommone. Si chiude in barca sul lago di Scutari. Niente auto: pullman, taxi e gambe.",
    "photo": "lago-nero",
    "months": [
     6,
@@ -253,7 +253,7 @@
      "swappable": []
     },
     {
-     "title": "La cima rossa",
+     "title": "In alto, sopra il canyon",
      "art": "bmcima",
      "base": "zabljak",
      "stops": [
@@ -285,7 +285,7 @@
       }
      ],
      "plan_b": "Se le nuvole sono basse non si sale: si scambia questo giorno con quello del gommone, o con un giorno di riposo. Chi non se la sente si ferma al lago Jablan, a metà strada. In giugno, se c'è ancora neve, si fa solo il belvedere sul canyon.",
-     "over_limit": "Sono quasi undici chilometri a piedi in tutto: la cima la mattina, e a fine giornata il breve sentiero del belvedere. Chi è stanco salta il secondo.",
+     "over_limit": "Con la Crvena Greda, da luglio, sono quasi undici chilometri a piedi in tutto: la cima la mattina, e a fine giornata il breve sentiero del belvedere. Chi è stanco salta il secondo.",
      "swappable": []
     },
     {
