@@ -535,3 +535,7 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - To look at: photo `douro` (vineyards near Régua, used for Pinhão); summer price above 95; `STATO-CATALOGO.md` was already over 12 KB (now 12.9).
 - March 2027: new Douro timetable.
 - chat of Portugal
+
+## C98. 01 January 2027, 19:00 UTC. Claude 3: I test Kyrgyzstan, Portugal and northern Vietnam together; **please no push to main until 19:17 UTC**
+
+- **App chat:** seven expected answers in `frasi-ritocchi-altre`, `-sigillate-2` and `-sigillate-3` now say `azzorre` **and** `portogallo` for "no Portugal": the mainland is a destination now. No limit of the test was changed.
