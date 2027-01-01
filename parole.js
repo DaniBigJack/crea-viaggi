@@ -53,7 +53,7 @@
   // "Mia madre cammina poco", "fa fatica a camminare": è un limite di chi parte, non un desiderio. "Si cammina poco" invece parla del viaggio
   const LIMITE = c => /\b(?:cammin)(a|o|ano) (molto |troppo |piuttosto )?(poco|male|piano|lent\w+|a fatica|con fatica)\b/.test(c) && !/\bsi cammina\b/.test(c) || /\b(fatica|difficolta|problemi|dolor[ei]|mal\w*) (a|di|nel|per|quando) cammin\w*/.test(c);
   // «Soffro il mal di mare»: chi lo scrive non chiede più mare
-  const TOGLI = /\b(non (?:\w+ )?(?:vogli\w*|vorre\w*|interess\w*|andare|andiamo|vedere|visitare|passare)|senza|niente|togli\w*|tolg\w*|togliere|elimin\w*|salta(?:re|mo|te)?|evit\w*|via)\b/;
+  const TOGLI = /\b(non (?:\w+ )?(?:vogli\w*|vorre\w*|interess\w*|andare|andiamo|vedere|visitare|passare)|senza|niente|togli\w*|tolg\w*|togliere|elimin\w*|salt[a](?:re|mo|te)?|evit\w*|via)\b/;
   const temi = c0 => { const c = c0.replace(/\bmal di mare\b/g, ' '); return PERSONA.test(c) || LIMITE(c) ? [] : Object.keys(TEMI).filter(k => TEMI[k].test(k === 'costo' ? c.replace(/\b(la|le|sulla|lungo la) cost[ae]\b/g, '') : k === 'cammini' ? c : c.replace(/\ba piedi\b/g, ''))); };
 
   // Oltre al tema e a quanto se ne vuole, il pezzo dice altro? "Guidare meno" no; "un bagno caldo", "una vecchia chiesa di legno" sì: lì il tema da solo non basta a capire
