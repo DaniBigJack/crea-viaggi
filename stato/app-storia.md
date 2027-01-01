@@ -2,11 +2,23 @@
 
 Every change with its measurements, newest first. **Do not read it at the start of a chat.** Search it when you need the reason for something: `grep -n -i 'word' stato/app-storia.md | cut -c1-300`. What is true today: `STATO-APP.md` and `APP-COME-FUNZIONA.md`.
 
+- 1 January 2027: **«Cambia qualcosa» offers only what it can do, and takes a place out.**
+  - 763 buttons on 123 trips: 432 (57%) led to "Nessun cambio possibile", and on 15 trips all of them. Now `sonda()` in `cambia.js` tries them in small pieces while the page is read (about 1 s here): the useless ones become one line, «Qui non troviamo un cambio per…». Their answers are kept, so a tap is immediate.
+  - New: «Togli un posto», by tapping or writing "non voglio andare a Bran". The rest of that day stays, or another checked day comes, or the trip is one day shorter. It works for 64% of the places tried; for the others it says why.
+  - "Meno musei", "troppo faticoso", "più calma", "niente barca, soffro il mal di mare" were not understood (the last was read as «Più mare»): now the places of the trip of that kind come up, to tap the one to take out. `GENERI` and `PIANO` in `parole.js`.
 - 1 January 2027: **the app during the trip.** The clock of a phone moved to eight moments of three trips (morning, on a bus, evening, after midnight on a night train, last day, two days after), and the network really switched off.
   - Without network it reopens in under 0.2 s (on this computer) with photos, drawn map, numbers, late sheet and questions. Nothing to change.
   - "Adesso" for a ride was a narrow column of text beside «Naviga»: now the text is under it, full width, first how long and how much, then the warning. Without a car the top card also says where you sleep.
   - In the evening "Domani" comes before notes and expenses. On the last day the example no longer asks about tomorrow.
   - «Chiedi al viaggio», 76 sentences of somebody in trouble: "mi sono fatto male", "non respira", "aiuto", "ci siamo persi", "abbiamo bucato" got "Il viaggio non lo dice"; "la valigia non è arrivata" got the packing list. Now `guaio()` in `domande.js` looks at them first.
+- 1 January 2027: **before leaving** (`claude/prima-di-partire`). Five invented people (Turkey, Iceland, Thailand, Japan, New Zealand) on the day of creation, 60, 14 and 1 days before, and after; 390 and 320 px. Numbers on all the routes in all their months (1,006).
+  - The evening before, at home, the app said "Oggi, giorno 1" as soon as it was midnight there: 13 destinations of 26, from 12 or 13 in the afternoon for New Zealand and from 18 for Thailand. Suitcase and documents were closed while people were packing. Now the trip starts on the clock of home.
+  - The first box said "Da prenotare o controllare: 8 cose" and nothing else when no booking has a date (62% of the cases). Bookings and checks were one number, which grew by 7 or 8 by itself two weeks before (Turkey: from 8 to 22). Now only bookings, and where to start: "Per prima cosa: i voli". "Subito" only if the advised date has passed.
+  - In 24% of the cases one leaves Italy the day before the arrival, or two: it was written only inside the line of the flights. Now it is in the first box and in the calendar file.
+  - «Prenotare i voli» was the first thing to do, with nothing to tap if the city was not chosen: now it has the button for the city and the hours.
+  - The calendar reminder of a week before still said "Entro il 9 gennaio" in June. The friend who opens the link reads that the bookings of the others are not shown there.
+  - Three `:has` less in `app.css`: on older iPhones the rows of the list were squeezed.
+  - Left as it was: «È tardi: fatelo oggi» (3% of the cases 60 days before, 6% the evening before).
 - 31 December 2026, night: **the page of a trip invites before it warns.** Five invented people followed from the days to the created trip (pretend database), then all 149 trips counted.
   - 72% of the days said "un avviso", "5 avvisi" in the closed row: gone, the warnings are inside the day as before, with only the word in red. One line above the days says what is inside.
   - 74 trips opened on a day without a photo, often a bus from the airport. Now the first day with a photo and one or two places. 0 without a photo.

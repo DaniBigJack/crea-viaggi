@@ -28,7 +28,7 @@ function guai(q, P, { route, via, r, k, cat, ora, chiesti = [] }) {
   // Il desiderio, rifacendo i conti
   const G = x => C.guida(A.adatta(x, D, r, regole.matching, true).days, x, D, tempi, regole.limits.local_min).filter(g => ['car', '4x4', 'guided'].includes(g.modo)).reduce((s, g) => s + g.h, 0), di = L => L.filter(b => !D.blocks[b].optional && (k === 'citta' ? ['paesi', 'storia'] : [k]).some(g => Sc.GUSTI[g][1].includes(D.blocks[b].category))).length;
   const aperta = L => L.filter(b => !D.blocks[b].optional && ['natura', 'mare', 'cammini', 'animali'].some(g => Sc.GUSTI[g][1].includes(D.blocks[b].category))).length;
-  const tutto = x => x.o.costo.esatto * x.route.days.length, buono = { guida: () => G(route) - G(q.route) >= .4, costo: () => tutto(ora) - tutto(q) >= 20 && q.o.senzaPrezzo.every(b => prima.has(b.id)), piu: () => days.length === route.days.length + 1, meno: () => days.length === route.days.length - 1, vedere: () => chiesti.every(b => dopo.includes(b)) }[k] || (() => di(dopo) > di([...prima]) && (k !== 'natura' || aperta(dopo) >= aperta([...prima])));
+  const tutto = x => x.o.costo.esatto * x.route.days.length, buono = { guida: () => G(route) - G(q.route) >= .4, costo: () => tutto(ora) - tutto(q) >= 20 && q.o.senzaPrezzo.every(b => prima.has(b.id)), piu: () => days.length === route.days.length + 1, meno: () => days.length === route.days.length - 1, vedere: () => chiesti.every(b => dopo.includes(b)), via: () => true }[k] || (() => di(dopo) > di([...prima]) && (k !== 'natura' || aperta(dopo) >= aperta([...prima])));
   if (!buono()) no.push('non dà quello che si voleva');
   // Le giornate nuove: si rifanno gli orari, uno per uno. Prima la strada o la corsa, poi la visita, e chi ha un orario si trova aperto
   const T = (a, z) => a === z ? 0 : tempi.min[tempi.points.indexOf(a)][tempi.points.indexOf(z)], min = s => +s.slice(0, 2) * 60 + +s.slice(3), piedi = Sc.senzaAuto(D), gia = new Set(luoghi({ days: route.days.filter(d => K.modo(d, route) === 'public') }));
@@ -94,6 +94,8 @@ async function figlio() {
       const com = JSON.stringify(route), base = A.risposte(route, D, regole.matching), mesi = tutto ? route.months : [route.months[i % route.months.length]];
       for (const mese of mesi) {
         const r = { ...base, mese }, { ora } = M.cerca(route, D, r, tempi, regole, '', { voglie: [] }), nome = `${route.id}${via && ':' + via} ${mese}`; if (!ora) { E.vuoti.push(nome); continue; }
+        // Togliere un posto: nelle proposte non c'è più, e il viaggio si riapre dal suo link
+        { const c = luoghi(ora.route), b = c[i % c.length]; if (b) { const x = M.cerca(route, D, r, tempi, regole, '', { voglie: [], via: [b] }), n = E.n.via ||= [0, 0]; n[0]++; if (x.proposte.length) n[1]++; for (const q of x.proposte) { if (luoghi(q.route).includes(b)) E.guai.push([nome, 'via', b, 'c\'è ancora']); for (const g of guai(q, P, { route, via, r, k: 'via', cat, ora })) E.guai.push([nome, 'via', q.ricetta, g]); } } }
         for (const k of M.voglie(ora, D)) {
           const t0 = performance.now(), x = M.cerca(route, D, r, tempi, regole, '', { voglie: [k] }); E.lento = Math.max(E.lento, performance.now() - t0); E.cercati++;
           const n = E.n[k] ||= [0, 0]; n[0]++; if (x.proposte.length) n[1]++;
@@ -202,7 +204,7 @@ async function padre() {
   { const [n, si] = [0, 1].map(j => somma(x => x.posti[j])), W = {}; for (const x of E) for (const k in x.senza) W[k] = (W[k] || 0) + x.senza[k]; prova(`${n} posti chiesti, ${si} con una giornata nuova (${Math.round(si / n * 100)}%), ${somma(x => x.corse)} volte con una corsa e ${somma(x => x.notti)} dormendo altrove; degli altri si sa il perché`, si / n > .25 && somma(x => x.corse) && somma(x => x.notti) && Object.keys(W).every(k => ['gia', 'mese', 'mezzo', 'senzaauto', 'corse', 'isola', 'strada', 'lontano', 'fatica', 'tempo', 'buio'].includes(k)), W); }
   { const [n, si] = [0, 1].map(j => somma(x => x.lista[j])); prova(`${n} posti nelle liste, ${si} per cui un giorno c'è: provati di fila o da soli la risposta è la stessa`, si > 200 && !male.some(x => /in fila/.test(x[2]))); }
   prova('la ricerca più lenta resta sotto i 2 secondi', Math.max(...E.map(x => x.lento)) < 2000, E.map(x => [x.id, Math.round(x.lento)]));
-  console.log('      ' + Object.entries(n).map(([k, [a, b]]) => `${M.VOGLIE[k][0]} ${Math.round(b / a * 100)}%`).join(', ') + `. La più lenta: ${Math.round(Math.max(...E.map(x => x.lento)))} ms`);
+  console.log('      ' + Object.entries(n).map(([k, [a, b]]) => `${(M.VOGLIE[k] || ['Togliere un posto'])[0]} ${Math.round(b / a * 100)}%`).join(', ') + `. La più lenta: ${Math.round(Math.max(...E.map(x => x.lento)))} ms`);
   console.log(`\n${ok} ok, ${ko} no`); process.exit(ko ? 1 : 0);
 }
 (process.argv[2] === '--figlio' ? figlio() : padre()).catch(e => { console.error(e); process.exit(1); });

@@ -368,6 +368,7 @@
     return {
       id, titolo: route.name, motto: d0.name, start: inizio, end: giorno(N - 1), tz: d0.timezone, ...(d0.utc_h == null ? {} : { utc: d0.utc_h }), paese: d0.country, lingua: d0.language, testo: route.text,
       chi: [quanti, citta && 'partenza da ' + citta].filter(Boolean).join(', '), conosciuti: A.conosciuti(tutte),
+      ...(via ? { via: { date: anticipo(d0, atterra).map(n => piu(atterra, -n)).sort(), detto: via } } : {}),
       ...(volato ? { voli: { frasi: volato.ok ? volato.frasi : [volato.perche, 'Il programma qui sotto è quello scritto, senza tenere conto dei voli.'], conti: volato.ok ? volato.conti : '', guaio: !volato.ok } } : {}),
       ...(rivedere.length ? { rivedere } : {}),
       ...(W?.date.length ? { chiusure: { frasi: W.date, restano: W.chiuse.length } } : {}),
