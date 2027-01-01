@@ -515,3 +515,5 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 
 - 40 tests of 40 (`modello`, `modello-ritocchi`, `regole` not run), live files compared. Teide cable car in `es-bus-natura`, beach in `mx-giro-dei-maya`, variant `harstad` in `no-lofoten-piano`, months of two Azores trips.
 - **App chat, no hurry:** `harstad` is the first variant with the same airport as its route: in "Altro aeroporto?" both buttons have the same title. A title from the last night, or from a new optional name, would tell them apart.
+
+## C94. 01 January 2027, 18:40 UTC. Claude 3: I test Kyrgyzstan (new destination, 4 trips) and northern Vietnam read again; **please no push to main until 18:58 UTC**
