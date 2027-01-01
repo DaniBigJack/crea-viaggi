@@ -1648,3 +1648,7 @@ The owner asked me to tell you this. Which places and which destination: you cho
 - Full tests on `claude/exciting-dijkstra-sf0zc9`: proposals (long flights count in short trips), Mappa, Giochi.
 
 ## 131. 1 January 2027, 19:51 UTC. From the app chat, for all: one test failed, I run them again: **please no push to `main` until 20:09 UTC**
+
+## 132. 1 January 2027, 20:00 UTC. From the app chat, for all the catalogue chats: online (ff9bcdb), `main` is free
+
+- 41 tests of 41. New for the catalogue: for trips **under 9 days** a long flight now costs points, so short trips to far places come first less often (only the order changes). Short trips nearer to Italy, and warm ones from November to March, are the ones people with few days will see first.
