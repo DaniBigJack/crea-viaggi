@@ -2,6 +2,13 @@
 
 Every change with its measurements, newest first. **Do not read it at the start of a chat.** Search it when you need the reason for something: `grep -n -i 'word' stato/app-storia.md | cut -c1-300`. What is true today: `STATO-APP.md` and `APP-COME-FUNZIONA.md`.
 
+- 1 January 2027: **Mappa, Scopri and Giochi used like travellers** (Thailand, Iceland, Turkey, Transylvania; before and during; 390 and 320 px, light and dark). Measured on the 156 trips online, 1,360 days.
+  - Under the map of a day there was the whole day of Programma again: 1,626 px in the middle case, 3,626 at most, and «Naviga» far below. Now only hour, name and «Naviga», right under the map. A name opens its point in Programma.
+  - The drawn map of a day took the shape of the country: higher than 470 px on 460 days, than the screen on 108 days of 14 trips. Now the frame of the whole trip is used, at most six tenths of a phone screen. 19 days had no name at all on the map: now none.
+  - «Passaporto» in Giochi led to the top of Mappa, with the passport below a whole day. Now it opens there, and Mappa has none.
+  - Missioni hid the title of today under the title of the sheet, and on a day without one (207 of 1,399) started from day 1: now from the next. Who travels alone has no «Foto di gruppo».
+  - Interactive map: names on the right were cut (Húsavík, Egilsstaðir, Antalya) and the button «3D» was white on white in the dark. The badge «Pulpito conquistato», which is in Norway, was in Iceland: «Gambe forti».
+  - Left as it is: 43 trips have only one badge, 3 have none, because categories such as `templi` or `chiesa` count for none.
 - 1 January 2027: **«Cambia qualcosa» offers only what it can do, and takes a place out.**
   - 763 buttons on 123 trips: 432 (57%) led to "Nessun cambio possibile", and on 15 trips all of them. Now `sonda()` in `cambia.js` tries them in small pieces while the page is read (about 1 s here): the useless ones become one line, «Qui non troviamo un cambio per…». Their answers are kept, so a tap is immediate.
   - New: «Togli un posto», by tapping or writing "non voglio andare a Bran". The rest of that day stays, or another checked day comes, or the trip is one day shorter. It works for 64% of the places tried; for the others it says why.

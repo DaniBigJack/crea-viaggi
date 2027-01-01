@@ -832,9 +832,23 @@ const server = http.createServer((q, r) => {
     pagina('In viaggio la mappa e le missioni partono da oggi', `?v=islanda.is-ring-road.${anno}-07-03.7-11-2-0-3-5#mappa`, '#mlist .day', { ora: `${anno}-07-11T10:00:00Z`, async poi(p, visto) {
       const b = p.locator('#mchips [aria-pressed=true]'), q = await b.boundingBox(); if (await b.getAttribute('data-i') !== '8' || q.x < 0 || q.x + q.width > 390) visto.oggi = [await b.innerText(), q]; if (!await p.locator('#mlist .day h3').isVisible()) visto.titolo = 'manca';
       if (await p.locator('#mlegend').isVisible()) visto.legenda = 'aperta'; await p.locator('.aiuto summary').click(); if (!/dove si dorme/.test(await p.locator('#mlegend').innerText())) visto.legenda = await p.locator('#mlegend').innerText();
-      if (!await p.locator('#mlist .stampbtn').first().isVisible()) visto.timbro = 'in viaggio deve esserci';
+      if (await b.innerText().then(t => !/^Oggi/.test(t))) visto.sigla = await b.innerText();
+      // Sotto la mappa c'è la strada, non tutto il giorno: una riga per tappa, ognuna con "Naviga", e da lì si arriva al suo punto del programma
+      const r = await p.evaluate(() => { const L = [...document.querySelectorAll('#mlist li')]; return { n: L.length, attese: TRIP.days[8].stops.length + !!TRIP.days[8].base, naviga: L.every(l => l.querySelector('a.nav[href*="destination="]')), alto: document.querySelector('#mlist').offsetHeight }; }); if (r.n !== r.attese || !r.naviga || r.alto > 900) visto.tappe = r;
+      await p.locator('#mlist .tappa').nth(1).click(); await p.locator('#v-programma.on #day-8 .stops').waitFor(); await p.waitForFunction(() => { const y = document.querySelectorAll('#day-8 .stops > li')[1].getBoundingClientRect().top; return y > 0 && y < 500; }, null, { timeout: 5000 }).catch(() => { visto.alGiorno = 'non arriva alla tappa'; });
+      await p.goBack(); await p.locator('#v-mappa.on #mlist .day').waitFor();
       await p.locator('#mchips button').first().click(); if (await p.locator('#mlist .day').count()) visto.tutto = 'resta il giorno';
-      await p.locator('nav.tabs a[href="#giochi"]').click(); await p.locator('[data-act="g-mis"]').click(); const o = await p.locator('.sheet [data-oggi]').boundingBox(); if (o.y < 60 || o.y > 420) visto.missioni = o;
+      await p.locator('nav.tabs a[href="#giochi"]').click(); await p.locator('[data-act="g-mis"]').click(); const o = await p.locator('.sheet [data-oggi]').boundingBox(), t = await p.locator('.sheet .hd').boundingBox(); if (o.y < t.y + t.height - 1 || o.y > 420) visto.missioni = [o, t];
+      // Il passaporto sta in Giochi e si apre lì, non in fondo alla mappa
+      await p.keyboard.press('Escape'); await p.locator('[data-act="g-pass"]').click(); if (!/timbri su \d+/.test(await p.locator('.sheet').innerText()) || !await p.locator('#v-giochi.on').count()) visto.passaporto = 'non si apre';
+    } }),
+    // Chi viaggia da solo non ha le missioni da fare insieme
+    pagina('Da soli: nelle missioni niente foto di gruppo', '?v=' + CODICE + '#giochi', '[data-act="g-mis"]', { database: { ...DOC, fields: { ...DOC.fields, persone: { integerValue: '1' } } }, async poi(p, visto) {
+      await p.locator('[data-act="g-mis"]').click(); const t = await p.locator('.sheet').innerText(); if (/Insieme/.test(t) || !/Per conto tuo/.test(t)) visto.missioni = t.slice(0, 300);
+    } }),
+    // Un Paese lungo e stretto: la mappa sta tutta sullo schermo, e nessun giorno è più alto
+    pagina('La mappa di un Paese lungo sta sullo schermo', '?v=lapponia-finlandese.fi-helsinki-lago-inari.2028-12-12.12-13-1-1-3-5#mappa', '#mchips button', { async poi(p, visto) {
+      for (let i = 0, n = await p.locator('#mchips button').count(); i < n; i++) { await p.locator('#mchips button').nth(i).click(); const h = await p.evaluate(() => document.querySelector('.mapbox').offsetHeight); if (h > 844 * .6 + 2) (visto.alta ||= {})[i] = h; const f = await fuori(p, '#map'); if (i === 0 && f.length) visto.fuori = f; }
     } }),
     // eco: il database finto risponde con quello che la pagina gli ha appena scritto, invece che con un viaggio pronto
     // Per creare il viaggio basta il giorno: due tocchi, il pulsante già sullo schermo. Poi si dice che cosa si ha in mano: un link da mandare, e il proprio da tenere
