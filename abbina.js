@@ -218,7 +218,7 @@
     // Un costo che non si sa ancora vale un po' meno di uno vero appena oltre il budget. Conta per l'ordine: da solo non toglie un viaggio
     if (!scelta && punti + (dBudget == null ? P.budget * .25 : Math.max(0, quanto(largo) - quanto(dBudget))) < R.points_min) return null;
     return {
-      id: route.id, route, D, mese: r.mese, volo, punti: punti - volo - lontanoDalClima(tmax, r.clima, R), scarto, tmax, tmin, dClima, clima: fasciaClima(tmax, R), moltoCaldo: tmax >= R.very_hot_c, dBudget, alGiorno, costo, spese, ...a,
+      id: route.id, route, D, mese: r.mese, volo, pieni: punti, punti: punti - volo - lontanoDalClima(tmax, r.clima, R), scarto, tmax, tmin, dClima, clima: fasciaClima(tmax, R), moltoCaldo: tmax >= R.very_hot_c, dBudget, alGiorno, costo, spese, ...a,
       facoltative: tappe.filter(t => t.b.optional).map(t => t.b),
       oltre: a.days.filter(d => d.over_limit).length,
       ingressi: eur(tappe.filter(t => !t.b.optional)),
@@ -311,7 +311,7 @@
   // Chi arriva da una pagina su un viaggio (strumenti/pagine.js) non ha risposto alle domande: si prendono le risposte che quel viaggio soddisfa in più mesi, con il mese ancora da scegliere
   function risposte(route, D, R) {
     const r = { mese: 0, giorni: Math.min(R.days[1], Math.max(R.days[0], route.days.length)), selvaggio: route.wild, fatica: route.difficulty };
-    const quanto = x => route.months.reduce((s, mese) => s + (valuta(route, D, { ...x, mese }, R)?.punti || 0), 0);
+    const quanto = x => route.months.reduce((s, mese) => s + (valuta(route, D, { ...x, mese }, R)?.pieni || 0), 0);   // pieni: quanto è lontano e quanti gradi mancano servono a mettere in ordine più viaggi, qui ce n'è uno
     return [0, 1, 2].flatMap(clima => [0, 1, 2].map(budget => ({ ...r, clima, budget }))).reduce((a, b) => quanto(b) > quanto(a) ? b : a);
   }
 
