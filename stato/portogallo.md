@@ -25,6 +25,11 @@ All: effort 2, no car, in at Lisbon and out from Porto. 30 places, 9 drafts, 12 
 4. Évora is a draft (good photos found: temple, Chapel of Bones, square): its morning trains from Lisbon differ between weekdays and weekends, and a ride holds one hour only.
 5. Weak sources: bed prices (1001traveltips, porto-north-portugal, Lonely Planet, secret-portugal), bus 1624 fare, tourist tax (theportugalnews).
 
+6. **Test `ritocchi` fails, 39 of 40 pass** (1 January 2027; `modello`, `modello-ritocchi`, `regole` not run). "No Portugal" now leaves out both `azzorre` and `portogallo`, which is right, but the expected answers name one only. Not changed here: `frasi-ritocchi-altre.json` lines 13, 107, 108, 109; `frasi-ritocchi-sigillate-2.json` line 35; `frasi-ritocchi-sigillate-3.json` lines 15 and 22.
+7. **Blind spot in `prova-componi.js`** ("mappa prima di creare"): it compares the order of the places, not the day. When the app moves the last visit of a day to the start of the next one, it cries wolf. Avoided by putting the Jerónimos first on day 2.
+
+Measured on 13,500 answers (5, 7, 10, 13 and 16 days): Portugal is proposed in 2,293, first in 476: the 7 days 1,072 times, the 10 days 748, the 13 days 473.
+
 # Facts read, with the source (31 December 2026)
 
 ## Sicurezza (viaggiaresicuri.it, `schede_paese/pdf/PRT.pdf`, aggiornata il 27/12/2026)
