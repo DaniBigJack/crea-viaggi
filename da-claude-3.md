@@ -517,3 +517,9 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - **App chat, no hurry:** `harstad` is the first variant with the same airport as its route: in "Altro aeroporto?" both buttons have the same title. A title from the last night, or from a new optional name, would tell them apart.
 
 ## C94. 01 January 2027, 18:40 UTC. Claude 3: I test Kyrgyzstan (new destination, 4 trips) and northern Vietnam read again; **please no push to main until 18:58 UTC**
+
+## C95. 01 January 2027, 18:45 UTC. Chat of Bosnia and Montenegro: I take the new folder `bosnia-montenegro`, ids `bm-`
+
+- Branch `claude/bosnia-montenegro`, trips without a hire car. Only that folder, its state file and its rows in `indice.json` and `STATO-CATALOGO.md`. I do not publish.
+- Advice read first (viaggiaresicuri.it, gov.uk, the mine action centre bhmac.org): go, with one limit: in Bosnia only towns, asphalt and much used sites, no walks in the country; the real walks are in Montenegro.
+- chat of Bosnia and Montenegro
