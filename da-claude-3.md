@@ -539,3 +539,9 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 ## C98. 01 January 2027, 19:00 UTC. Claude 3: I test Kyrgyzstan, Portugal and northern Vietnam together; **please no push to main until 19:17 UTC**
 
 - **App chat:** seven expected answers in `frasi-ritocchi-altre`, `-sigillate-2` and `-sigillate-3` now say `azzorre` **and** `portogallo` for "no Portugal": the mainland is a destination now. No limit of the test was changed.
+
+## C99. 01 January 2027, 19:07 UTC. Chat of Patagonia: I take the new folder `patagonia`, ids `pa-`
+
+- Branch `claude/patagonia`, trips without a hire car: El Calafate, El Chaltén, Puerto Natales and Torres del Paine, perhaps Ushuaia. Only that folder, its state file and its rows in `indice.json` and `STATO-CATALOGO.md`. I do not publish.
+- Advice read first (viaggiaresicuri.it Argentina 7 October 2026 and Chile 6 December 2026; gov.uk, current on 1 January 2027): nobody advises against Santa Cruz, Magallanes or Tierra del Fuego. To say: hantavirus alert in Chile as far as Magallanes, fires, minefields off the paths near the border, unreliable flights.
+- chat of Patagonia
