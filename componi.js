@@ -394,7 +394,7 @@
   // Una cosa da prenotare con la sua data, vista oggi. d: il giorno che conta. subito: è già ora
   function scadenza(c, oggi) {
     if (c?.apre) return c.apre > oggi ? { d: c.apre, apre: true, testo: `Si prenota da circa ${con('il', c.apre)}.` } : { subito: true, testo: 'Si può già prenotare.' };
-    if (c?.entro) return c.entro >= oggi ? { d: c.entro, testo: `Entro ${con('il', c.entro)}.` } : { subito: true, tardi: true, testo: 'È tardi: fatelo oggi.' };
+    if (c?.entro) return c.entro >= oggi ? { d: c.entro, testo: `Entro ${con('il', c.entro)}.` } : { subito: true, tardi: true, testo: 'Il momento consigliato è passato: meglio farlo presto.' };
     return null;
   }
 
