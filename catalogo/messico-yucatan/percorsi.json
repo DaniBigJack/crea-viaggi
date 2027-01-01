@@ -104,14 +104,15 @@
      "title": "I fenicotteri di Celestún",
      "art": "fenicottero",
      "base": "merida",
-     "waiting": [
-      "mx-celestun-spiaggia"
-     ],
-     "plan_b": "Con vento forte la barca non parte: si resta sulla spiaggia, o si torna a Mérida con calma: i cenote di Homún sono già un altro giorno del viaggio. Le colonie più grandi ci sono da dicembre a febbraio.",
+     "plan_b": "Con vento forte la barca non parte: si resta sulla spiaggia, o si torna a Mérida con calma: i cenote di Homún sono già un altro giorno del viaggio. Le colonie più grandi ci sono da dicembre a febbraio. Dalla spiaggia si riparte entro le 14:30, per arrivare a Mérida con la luce.",
      "stops": [
       {
        "block": "mx-celestun",
        "at": "09:30"
+      },
+      {
+       "block": "mx-celestun-spiaggia",
+       "at": "11:45"
       }
      ]
     },

@@ -135,6 +135,62 @@
           ],
           "plan_b": "Da Svolvær all'aeroporto sono quasi 3 ore, e sulla E10 ci sono lavori: si parte con un'ora in più. Con un volo di mattina la sosta si salta, e l'ultima notte conviene dormire a Harstad, più vicino all'aeroporto."
         }
+      ],
+      "variants": [
+        {
+          "id": "harstad",
+          "text": "Per chi riparte la mattina: l'aeroporto è lo stesso, ma l'ultima notte si dorme a Harstad, a 45 minuti dal volo e non a quasi 3 ore. Reine e Å si vedono nello stesso giorno, con una notte sola a Reine.",
+          "replace": [
+            5,
+            7
+          ],
+          "days": [
+            {
+              "title": "Reine, Å e la strada verso Svolvær",
+              "art": "rorbu",
+              "base": "svolvaer",
+              "plan_b": "Con il brutto tempo si comincia da Å, che ha due musei al coperto, e si guarda Reine dopo. Da Å si riparte entro le 14:30: per Svolvær ci vogliono quasi 3 ore, più l'attesa alla galleria in lavori, e a fine settembre fa buio presto.",
+              "stops": [
+                {
+                  "block": "no-reine",
+                  "at": "09:30"
+                },
+                {
+                  "block": "no-aa",
+                  "at": "12:00"
+                }
+              ]
+            },
+            {
+              "title": "La capitale antica e il fiordo della piccola chiesa",
+              "art": "chiesa",
+              "base": "harstad",
+              "plan_b": "Dal fiordo a Harstad sono circa 3 ore, e sulla E10 ci sono lavori: si pranza prima di partire. Con la pioggia si resta di più all'acquario di Kabelvåg e la sosta sul fiordo si salta.",
+              "stops": [
+                {
+                  "block": "no-chiesa-vagan",
+                  "at": "09:30"
+                },
+                {
+                  "block": "no-kabelvag",
+                  "at": "10:15"
+                },
+                {
+                  "block": "no-austnesfjorden",
+                  "at": "12:15"
+                }
+              ]
+            },
+            {
+              "title": "Rientro da Harstad",
+              "art": "porto",
+              "base": null,
+              "kind": "departure",
+              "stops": [],
+              "plan_b": "Da Harstad all'aeroporto sono circa 45 minuti. Con un volo di pomeriggio si fanno due passi sul porto."
+            }
+          ]
+        }
       ]
     },
     {

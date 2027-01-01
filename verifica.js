@@ -12,8 +12,8 @@
     <div class="poi"><button class="btn wide" type="submit">Pianifica</button>${window.PAROLE_AI ? '<p class="small mute" id="rc-n">Quello che l\'app non capisce da sola lo legge un\'intelligenza artificiale: non scrivere nomi o cose private.</p>' : ''}</div></form>${solo ? '' : '<p class="oppure" id="oppure">Oppure rispondi alle sei domande</p>'}`;
 
   // ——— le risposte, come stanno adesso ———
-  const NOMI = { mese: 'Quando', giorni: 'Quanti giorni', budget: 'Budget', clima: 'Clima', selvaggio: 'Selvaggio o comodo', fatica: 'Fatica', persone: 'In quanti', citta: 'Da dove', senza: 'Auto' };
-  const presa = k => k in s.tocchi ? s.tocchi[k] == null ? null : { v: s.tocchi[k], mio: true } : k === 'persone' || k === 'citta' || k === 'senza' ? s.x[k] : s.x.r[k];
+  const NOMI = { mese: 'Quando', giorni: 'Quanti giorni', budget: 'Budget', clima: 'Clima', selvaggio: 'Selvaggio o comodo', fatica: 'Fatica', persone: 'In quanti', citta: 'Da dove', senza: 'Auto', dove: 'Dove' };
+  const presa = k => k in s.tocchi ? s.tocchi[k] == null ? null : { v: s.tocchi[k], mio: true } : k === 'persone' || k === 'citta' || k === 'senza' || k === 'dove' ? s.x[k] : s.x.r[k];
   // La cifra detta si rifà a ogni risposta: "900 euro" vuol dire una cosa in 7 giorni e un'altra in 10
   const soldi = () => s.x.soldi && !s.x.aperte.budget?.contro && L.conto(s.x.soldi, presa('giorni')?.v, presa('persone')?.v, p.cat.regole.matching);
   const alGiorno = c => c.giorno.length > 1 && c.giorno[0] !== c.giorno[1] ? `da ${euro(c.giorno[0])} a ${euro(c.giorno[1])}` : `circa ${euro(c.giorno[0])}`;
@@ -48,7 +48,7 @@
   // Città e «senza auto» si possono solo togliere: la città si sceglie dopo, nel viaggio, e l'auto sopra le proposte
   function extra(k) {
     const y = presa(k); if (!y) return '';
-    return `<section class="rc detta" data-riga="${k}"><div class="su2"><div><h4>${esc(NOMI[k])}</h4><p class="val">${esc(k === 'senza' ? 'Solo viaggi senza auto' : y.v === 'altra' ? 'Un\'altra città' : A.CITTA[y.v])}</p><p class="small mute">${y.ai ? 'Letto dall\'intelligenza artificiale in ' : 'Da '}${cita(y.per)}${y.ai ? '. Controlla.' : ''}</p></div><button class="btn ghost" type="button" data-rc="togli" data-val="${k}" aria-label="Togli: ${esc(NOMI[k])}">Togli</button></div></section>`;
+    return `<section class="rc detta" data-riga="${k}"><div class="su2"><div><h4>${esc(NOMI[k])}</h4><p class="val">${esc(k === 'senza' ? 'Solo viaggi senza auto' : k === 'dove' ? `Solo ${y.v.nome}: ${y.v.ids.length === 1 ? 'una meta' : y.v.ids.length + ' mete'}` : y.v === 'altra' ? 'Un\'altra città' : A.CITTA[y.v])}</p><p class="small mute">${y.ai ? 'Letto dall\'intelligenza artificiale in ' : 'Da '}${cita(y.per)}${y.ai ? '. Controlla.' : ''}</p></div><button class="btn ghost" type="button" data-rc="togli" data-val="${k}" aria-label="Togli: ${esc(NOMI[k])}">Togli</button></div></section>`;
   }
 
   // ——— i posti nominati, e quello che le domande non chiedono ———
@@ -67,7 +67,7 @@
   function resto() {
     const di = che => s.x.altro.filter(y => y.che === che), detti = che => citate(di(che).map(y => y.per)), R = [];
     if (di('servizio').length) R.push(`${detti('servizio')}: questo non si può ancora chiedere.`);
-    if (di('zona').length) R.push(`${detti('zona')}: non si può scegliere una zona. Le trovi tutte in <a href="#mete">Tutte le mete</a>.`);
+    if (di('zona').length) R.push(`${detti('zona')}: lì non abbiamo ancora mete, oppure non sappiamo quali intendi. Le trovi tutte in <a href="#mete">Tutte le mete</a>.`);
     for (const [L, t] of [[di('tranne').filter(y => y.ids.length), 'lo lasciamo fuori dalle proposte. Sopra i viaggi puoi rimetterlo.'], [di('tranne').filter(y => !y.ids.length), 'non è fra le nostre mete, quindi non esce.']]) if (L.length) R.push(`${citate(L.map(y => y.per))}: ${t}`);
     if (di('accesso').length) R.push(`${detti('accesso')}: non sappiamo ancora quali tappe siano accessibili. Da verificare prima di scegliere.${di('accesso').some(y => /rotelle|carrozz/i.test(y.per)) ? ' "Per tutti" vuol dire che si cammina poco, non che il viaggio sia adatto a una sedia a rotelle: non lo abbiamo verificato.' : ''}`);
     if (di('mezzo').length) R.push(`${detti('mezzo')}: i viaggi partono con un volo e, dove serve, un'auto a noleggio.`);
@@ -81,7 +81,7 @@
   function gruppi(chiedePersone, M) {
     const prime = L.CHIAVI.flatMap(k => !s.prime.includes(k) ? [] : k === 'budget' && (chiedePersone || s.prime.includes('persone')) ? ['persone', k] : [k]), poi = L.CHIAVI.filter(k => !s.prime.includes(k) && !s.dopo.includes(k)).flatMap(k => k === 'budget' && !prime.includes('persone') && (chiedePersone || presa('persone')) ? ['persone', k] : [k]);
     if (!prime.includes('persone') && !poi.includes('persone') && presa('persone')) poi.push('persone');
-    const altre = poi.map(riga).join('') + extra('citta') + extra('senza'), n = nonCapito();
+    const altre = poi.map(riga).join('') + extra('dove') + extra('citta') + extra('senza'), n = nonCapito();
     return `<div class="rcs">${prime.length ? `<h3 class="rch">${M.length ? M.length === 1 ? 'Manca una risposta' : `Mancano ${M.length} risposte` : 'Non manca più niente'}</h3><div class="gr">${prime.map(riga).join('')}</div>${n ? `<p class="small rcn">${n} Se conta per una delle domande, scegli tu.</p>` : ''}` : ''}${altre ? `<h3 class="rch">Abbiamo capito</h3><div class="gr">${altre}</div>` : ''}${s.dopo.length ? `<h3 class="rch">Se vuoi, adesso o dopo</h3><p class="small mute">Puoi scegliere anche guardando i viaggi.</p><div class="gr">${s.dopo.map(riga).join('')}</div>` : ''}${gusti()}</div>`;
   }
   const STATO = { aspetta: 'Un\'intelligenza artificiale sta leggendo il resto della frase…', no: 'Adesso l\'intelligenza artificiale non risponde: vale quello che l\'app ha capito da sola.', rete: 'Sei senza rete: vale quello che l\'app ha capito da sola.' };
@@ -147,7 +147,7 @@
       const [m] = mancano(); if (m) { const h = el.querySelector(`[data-riga="${m}"]`); h.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'center' }); return h.querySelector('button').focus({ preventScroll: true }); }
       // Una risposta aperta parte con quelle che la frase fa pensare; il numero è quello di mezzo, e da solo non decide
       const libere = Object.fromEntries(DOPO.filter(k => risposta(k) == null).map(k => [k, s.x.aperte[k]?.tra || []])), mezzo = T => T.length ? T[T.length >> 1] : 3, via = [...new Set(s.x.altro.filter(y => y.che === 'tranne').flatMap(y => y.ids))].filter(id => !s.x.mete.some(m => m.id === id));
-      p.fine({ ...Object.fromEntries(L.CHIAVI.map(k => [k, k in libere ? mezzo(libere[k]) : risposta(k).v])), ...(Object.keys(libere).length && { libere }), ...(presa('senza') && { senza: true }), ...(s.voglie.length && { voglie: s.voglie }), ...(via.length && { via }) }, { ...(presa('persone') && { persone: presa('persone').v }), ...(presa('citta') && { citta: presa('citta').v }) });
+      p.fine({ ...Object.fromEntries(L.CHIAVI.map(k => [k, k in libere ? mezzo(libere[k]) : risposta(k).v])), ...(Object.keys(libere).length && { libere }), ...(presa('senza') && { senza: true }), ...(presa('dove') && { dove: presa('dove').v }), ...(s.x.mete.length && { detti: s.x.mete.slice(0, 3).map(m => m.id) }), ...(s.voglie.length && { voglie: s.voglie }), ...(via.length && { via }) }, { ...(presa('persone') && { persone: presa('persone').v }), ...(presa('citta') && { citta: presa('citta').v }) });
     } else { s.tocchi[k] = Number(v); s.aperto = ''; disegna(`[data-rc="apri"][data-val="${k}"]`); }
   });
   if (window.RACCONTA_IN_PROVA && !window.TRIP) document.getElementById('ttl').textContent = 'Prova accesa';

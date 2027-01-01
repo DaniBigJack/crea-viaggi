@@ -321,8 +321,15 @@ Not read: the museums of La Gomera (museos.lagomera.es refuses programs, 403); t
 - Christmas bus hours of 2027-28: December 2027.
 
 **Only proposals**
-- `es-bus-natura` day 6 and `es-bus-verde` day 3: 45 minutes of visit and more than three hours of waiting at 2,100 m. The shuttle 341 and the cable car (`optional`, as in `es-bus-isola`) would fill them.
+- (Done for `es-bus-natura`, not for `es-bus-verde`: last section.) `es-bus-natura` day 6 and `es-bus-verde` day 3: 45 minutes of visit and more than three hours of waiting at 2,100 m. The shuttle 341 and the cable car (`optional`, as in `es-bus-isola`) would fill them.
 - Routes by car on the Anaga day: the programme still shows the drive to Cruz del Carmen; the shuttle from La Laguna should be a ride. The car park of Las Quinteras costs 0.60 euros an hour and has queues on busy days (Diario de Avisos).
 - Hours of the ferry on 25 December and 1 January: not found on an official page.
 
 **Checks:** `build.ps1` refuses nothing; `prove.js` 40 of 40 on 52ee78c, on top of main eee7bd8 (`modello`, `modello-ritocchi`, `regole` not run). A first run failed in `prova-modifiche.js` because a new `plan_b` named another day, which people can take out: reworded, no test changed. Seven bus trips opened at 390 x 844: no page error, nothing wider than the screen.
+
+## Small improvements, 31 December 2026
+
+- **`es-bus-natura` day 6:** as in `es-bus-isola`: Roques 11:15, shuttle 341 at 12:15, cable car 12:35 (`optional`), bus 348 from the cable car at 16:05. The visit to the Roques starts at 11:15 and not 11:30. From about 83-90 to 87-94 euros a day: same budget band, same proposals. Hours of the lines are those read in December 2026, not read again.
+- **`es-bus-verde` day 3: left as it was, on purpose.** The ticket (43 euros on five days) takes it from 79.6 to 88 euros a day, out of the low budget from March to June and from September to November. Counted on all 29,700 answers with `abbina.js`: low-budget proposals of this trip without a car fall from 1,685 to 227; answers with fewer than three trips go from 210 to 294 without a car (none: 7 to 9) and from 106 to 171 with all the trips (5 to 7). Only its `plan_b` now says how to go up for who wants to. **Do not add the cable car there while low budget is the gap of the catalogue.**
+
+Checks: `build.ps1` refuses nothing; `prove.js` 40 of 40 on 79fe6dc, with main c91570c inside (`modello`, `modello-ritocchi`, `regole` not run); after it only the state files. No test changed. Changed days opened at 390 x 844: no page error, nothing wider than the screen.

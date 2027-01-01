@@ -78,6 +78,14 @@ else (async () => {
   const [pool, prima, dopo, primo, primoDopo, fuori] = ['pool', 'prima', 'dopo', 'primo', 'primoDopo', 'fuori'].map(unisci), per = (x, k) => Math.round(x[k] / pool[k] * 100) + '%';
   for (const k of K) console.log(`      ${A.VOGLIE[k]}: il primo viaggio ce l'ha ${per(primo, k)} delle volte, con il desiderio ${per(primoDopo, k)}; almeno uno dei proposti ${per(prima, k)}, con il desiderio ${per(dopo, k)}`);
   // Limite 85%. Il 29 dicembre 2026, con il Cile, le camminate erano scese a 84,7% e il limite, con il sì di Daniele, a 84%; con il Nepal sono all'88% e il limite è tornato a 85%
+  { // Pochi euro e pochi gradi oltre non mandano in fondo il viaggio che ha quello che si è chiesto
+    const cat = await A.carica(leggi), male = [], R = cat.regole.matching; let n = 0;
+    for (const k of ['mare', 'animali', 'cammini', 'citta']) for (let mese = 1; mese < 13; mese++) for (const giorni of [6, 9]) for (const budget of [0, 1]) for (const clima of [0, 1, 2]) {
+      const P = A.proponi(cat, { mese, giorni, budget, clima, selvaggio: 3, fatica: 3, voglie: [k] }); if (P.length < 2 || A.voglia(P[0], k).ha) continue; n++;
+      const o = P.find(o => A.voglia(o, k).ha && o.costo && o.alGiorno <= R.budget_day_eur[budget] + R.costs.round && !o.dClima && !o.scarto && o.punti >= P[0].punti - 10); if (o) male.push([k, mese, giorni, budget, clima, P[0].id, o.id]);
+    }
+    prova(`cinque euro oltre il budget non mandano in fondo chi ha il desiderio (${n} pagine)`, n && !male.length, male.slice(0, 4));
+  }
   prova('un desiderio che un viaggio adatto può dare di solito si vede fra i proposti', K.every(k => dopo[k] >= prima[k] && dopo[k] / pool[k] > .85 && primoDopo[k] >= primo[k]), [pool, dopo]);
   // La prima proposta senza il desiderio va bene solo se quelle che ce l'hanno costano di più, hanno un altro clima o vanno bene molto meno. Vale anche con le risposte ancora aperte, come dopo una frase
   const strane = []; let guardate = 0; for (const k of K) for (const aperte of [false, true]) for (const mese of [2, 5, 9]) for (const budget of [0, 1, 2]) for (const clima of [0, 2]) {

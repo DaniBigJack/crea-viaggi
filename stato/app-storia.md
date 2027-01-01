@@ -2,6 +2,16 @@
 
 Every change with its measurements, newest first. **Do not read it at the start of a chat.** Search it when you need the reason for something: `grep -n -i 'word' stato/app-storia.md | cut -c1-300`. What is true today: `STATO-APP.md` and `APP-COME-FUNZIONA.md`.
 
+- 31 December 2026, night: **the page of a trip invites before it warns.** Five invented people followed from the days to the created trip (pretend database), then all 149 trips counted.
+  - 72% of the days said "un avviso", "5 avvisi" in the closed row: gone, the warnings are inside the day as before, with only the word in red. One line above the days says what is inside.
+  - 74 trips opened on a day without a photo, often a bus from the airport. Now the first day with a photo and one or two places. 0 without a photo.
+  - 36 trips had more than three season notes (up to 13, 1,966 px) before the form: three are open, the others under «Altre 6 cose da sapere» (highest now 644 px). The line at the top opens them all.
+  - "Costa più del budget" says how much. Alone: «Manda a un amico».
+- 31 December 2026, night: **what the sentence says reaches the proposals.** Ten ordinary sentences followed to the first cards. Wrong before, right now:
+  - "Una settimana al mare a giugno, paesini": first a trip without sea, because the one with four days of sea cost 85 euro with a limit of 80. In 4,320 combinations the first trip had none of the wishes while another on the page did 635 times, now 459; the same trips on every page, only the order changes.
+  - "L'aurora boreale": offered only while checking the sentence, then Riga and Krakow. Now a box above the cards.
+  - "In Asia": repeated as impossible, and Egypt came out. Now it is a zone. "Templi" lit only Città e storia (the rule had "tempi" for "templi"); "animali" in a list was not understood.
+  - "Da sola", "io e tre amici": prices were always for two. Alone, Brașov 5 days is 475 euro and not 350.
 - 31 December 2026, later: **the form, the moment after, and the open day** (`claude/ux-partenza`). Five simulated people, not real ones, at 390 x 844 and 320 x 640.
   - Form «Quando partite?»: from 1,355 to 713 px at 390, from 1,511 to 846 at 320. From «Scegli la data» to the created trip: a couple in a hurry 4 touches to 2, a family of four 6 to 4, another day 7 to 5, no flights yet 5 to 3, no car 4 to 2; who has the flights already 9 and 9. At 390 the button is on the first screen. The city was compulsory and is used only to search flights: now it waits.
   - After creating, nothing on the first screen said what to do, and «Manda il viaggio» was at the bottom of a page of 4,000 px. Now it is the first thing.

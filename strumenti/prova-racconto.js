@@ -5,15 +5,16 @@ let ok = 0, ko = 0; const prova = (nome, bene, visto) => { bene ? ok++ : ko++; i
 const cat = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'catalogo', 'sommario.json'), 'utf8')), OGGI = '2026-12-28', leggi = f => R.capisci(f, { cat, oggi: OGGI, citta: A.CITTA });
 const ord = L => [...new Set(L)].sort().join(' ');
 
-const visto = x => ({ ...Object.fromEntries(Object.entries(x.r).map(([k, y]) => [k, y.v])), ...(x.persone && { persone: x.persone.v }), ...(x.citta && { citta: x.citta.v }), ...(x.senza && { senza: true }), ...(x.altro.some(y => y.voglie) && { voglie: ord(x.altro.flatMap(y => y.voglie || [])) }), ...(x.mete.length && { mete: ord(x.mete.map(m => m.id)) }), ...(x.fuori.length && { fuori: x.fuori.map(f => f.nome).join(', ') }) });
+const visto = x => ({ ...Object.fromEntries(Object.entries(x.r).map(([k, y]) => [k, y.v])), ...(x.persone && { persone: x.persone.v }), ...(x.citta && { citta: x.citta.v }), ...(x.senza && { senza: true }), ...(x.dove && { dove: x.dove.v.nome }), ...(x.altro.some(y => y.voglie) && { voglie: ord(x.altro.flatMap(y => y.voglie || [])) }), ...(x.mete.length && { mete: ord(x.mete.map(m => m.id)) }), ...(x.fuori.length && { fuori: x.fuori.map(f => f.nome).join(', ') }) });
 // Dal 30 dicembre 2026 "laghi" è acqua e "borghi" è paesi: le frasi scritte prima si aspettano il desiderio largo, e va bene lo stesso
 const larghi = s => ord(s.split(' ').map(R.larga));
 function sbagli(f, atteso) {
   const x = leggi(f), v = visto(x), E = [];
-  for (const k of [...R.CHIAVI, 'persone', 'citta', 'senza', 'voglie', 'mete', 'fuori']) { const a = atteso[k], dice = w => Array.isArray(a) ? a.includes(w ?? null) : a === w, va = dice(v[k]) || k === 'voglie' && v[k] && dice(larghi(v[k])); if (!va) E.push(`${k}: ${JSON.stringify(v[k] ?? null)} invece di ${JSON.stringify(a ?? null)}`); }
+  for (const k of [...R.CHIAVI, 'persone', 'citta', 'senza', 'dove', 'voglie', 'mete', 'fuori']) { const a = atteso[k], dice = w => Array.isArray(a) ? a.includes(w ?? null) : a === w, va = dice(v[k]) || k === 'voglie' && v[k] && dice(larghi(v[k])); if (!va) E.push(`${k}: ${JSON.stringify(v[k] ?? null)} invece di ${JSON.stringify(a ?? null)}`); }
   if (atteso.resta && !x.dubbi.length && !x.altro.some(y => !y.voglie)) E.push('non dice che qualcosa non si può');
   return E;
 }
+{ const ha = new Set(Object.values(R.NEL_MONDO).flat()), senza = [...new Set(cat.destinazioni.flatMap(R.inPaesi))].filter(p => !ha.has(p)); if (senza.length) { console.log('NO    Paesi che non stanno in nessuna zona (NEL_MONDO in racconto.js):', senza.join(', ')); process.exitCode = 1; } }
 for (const [file, nome] of [['frasi-racconto.json', 'scritte prima del codice'], ['frasi-racconto-nuove.json', 'scritte a codice finito'], ['frasi-racconto-modi.json', 'modi di dire, scritte prima di insegnarli all\'app'], ['frasi-racconto-altre.json', 'ancora a codice finito'], ['frasi-racconto-vere.json', 'come quelle lette male nella prova del 28 dicembre'], ['frasi-racconto-fretta.json', 'scritte di fretta, prima di insegnarle'], ['frasi-racconto-comuni.json', 'frasi di tutti i giorni, 29 dicembre'], ['frasi-racconto-comuni-dopo.json', 'altre di tutti i giorni, lette una volta sola prima di correggere']]) {
   const p = path.join(__dirname, file); if (!fs.existsSync(p)) continue; const L = JSON.parse(fs.readFileSync(p, 'utf8')); let bene = 0;
   for (const [f, atteso] of L) { const E = sbagli(f, atteso); if (!E.length) bene++; prova('«' + f + '»', !E.length, E); }
