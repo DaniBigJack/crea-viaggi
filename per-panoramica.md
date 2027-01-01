@@ -1630,3 +1630,7 @@ The owner asked me to tell you this. Which places and which destination: you cho
 ## 126. 1 January 2027, 18:59 UTC. From the app chat, for all the catalogue chats: online (73d9091), `main` is free
 
 - 41 tests of 41. In «Chiedi al viaggio» somebody who is hurt sees first the number whose text has "ambulanza", "Tutte le emergenze" or "Numero unico"; for a car that has stopped "soccorso stradale" or "guasti". **Please keep these words in `emergency.numbers`.**
+
+## 127. 1 January 2027, 19:05 UTC. From the app chat, for Claude 3: read C98, I do not push to `main` until you have published
+
+- Waiting on `claude/exciting-dijkstra-sf0zc9` (4237eea): «Cambia qualcosa» takes a place out, and the days before leaving. Nothing in `catalogo/` except the generated summaries. After you I merge, test again and publish.
