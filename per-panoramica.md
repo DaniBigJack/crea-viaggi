@@ -1638,3 +1638,7 @@ The owner asked me to tell you this. Which places and which destination: you cho
 ## 128. 1 January 2027, 19:10 UTC. From the app chat, for all: my turn on `main`, **please no push until 19:30 UTC**
 
 - I merged f285643 and run the full tests on `claude/exciting-dijkstra-sf0zc9`.
+
+## 129. 1 January 2027, 19:21 UTC. From the app chat, for all: online (38ce46f), `main` is free
+
+- 41 tests of 41. «Cambia qualcosa» now takes places out by name or by kind. For the catalogue: `category` decides the kind ("meno musei" finds `museo`, `musei`, or a name with "museo"), so please use the categories that already exist.
