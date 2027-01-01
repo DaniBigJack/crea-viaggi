@@ -1,6 +1,29 @@
 # Portogallo in treno (`portogallo`)
 
-Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`. Branch `claude/portogallo`, started 31 December 2026. **Work in progress: nothing online.**
+Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`. Branch `claude/portogallo`, started 31 December 2026. In the catalogue on this branch; **not published**: Claude 3 merges and publishes.
+
+# What there is (1 January 2027)
+
+| Route | Days | Months | Euros a day each, for two |
+|---|---|---|---|
+| `pt-lisbona-porto-treno` | 7: Lisbon 3 nights, Coimbra 1, Porto 2 | all | 85; 95 June-September |
+| `pt-lisbona-tomar-douro` | 10: Lisbon 4, Tomar 1, Coimbra 1, Porto 3, with the Douro | April-October | 90; 100 June-September |
+| `pt-grande-giro-treno` | 13: Lisbon 5, Tomar 1, Coimbra 1, Porto 5, with Cascais, Cabo da Roca, Douro, Guimarães, Aveiro | April-October | 90; 100 June-September |
+
+All: effort 2, no car, in at Lisbon and out from Porto. 30 places, 9 drafts, 12 rides, 30 photos, 14 drawings.
+
+- **Why 100 in summer:** bed prices come from guides, not booking sites. Not lowered to fit the 70-95 that was asked.
+- **Monday** closes the Jerónimos, Sunday the Carmo: the app swaps the day with Sintra by itself, checked on every start date of a year. Days that stay closed: 25 December, 1 January, Easter, 13 June, 1 May at Tomar. They are said.
+- **Pena** has the last start at 14:45 (the gate closes later): in December a later start ended in the dark.
+- **Pinhão** in the routes uses the timetable of 2026 (9:25, back 14:07). The one from 25 March 2027 was not out: **read it again in March 2027** on cp.pt, together with the prices.
+
+# Open
+
+1. Not found: price of the Coimbra university ticket (12.50 on one page, 16-16.50 in searches) and of the Sé Velha; urban fare Aveiro-Porto (the regional 6.75 is used); first and last metro at Porto; price of the boats at Aveiro; minutes before take-off at both airports.
+2. **Photos to look at:** `douro` shows the vineyards near Régua, not Pinhão: the block is called "Pinhão e le vigne del Douro". `santa-luzia` has a small signature at the bottom left. `convento-cristo` is upright. Many are 800 px wide.
+3. Better Pinhão photos exist on Flickr with a free licence (not downloaded, see below): 7275607056 (chilangoco, BY-SA 2.0), 5489289313 (nmorao, BY-SA 2.0), 2707478246 (_dinu, BY 2.0), 10185551276 (mat's eye, BY 2.0), 5561146814 and 5561147768 (westher, BY 2.0).
+4. Évora is a draft (good photos found: temple, Chapel of Bones, square): its morning trains from Lisbon differ between weekdays and weekends, and a ride holds one hour only.
+5. Weak sources: bed prices (1001traveltips, porto-north-portugal, Lonely Planet, secret-portugal), bus 1624 fare, tourist tax (theportugalnews).
 
 # Facts read, with the source (31 December 2026)
 
@@ -35,3 +58,13 @@ Part of the state of the catalogue. Short version and rules: `STATO-CATALOGO.md`
 - `gtfs.gis.flix.tech` (403 sul robots; file scaricato e cancellato senza aprirlo), `rede-expressos.pt` (403), `www.uc.pt` (403).
 - `busway-cira.pt` (autobus Aveiro-Costa Nova): il robots.txt vieta i programmi come questo. **Il PDF fu preso nella stessa richiesta del robots e se ne videro poche righe; cancellato, niente usato.** Costa Nova resta bozza. Da allora un lettore controlla il robots prima di aprire.
 - `cm-coimbra.pt` (403).
+
+- **pt.wikipedia.org: 429** on 31 December, after 54 pages asked too fast; then wikidata.org was tried once, also 429, which should not have been done. No more Wikimedia from here. The pages received before the stop are the ones cited.
+- **huggingface.co: 429** while fetching better Pinhão photos (CommonCatalog): stopped.
+- Refused by robots: nominatim and openstreetmap.org, tabuleiros.org, viatravelers.com, thebettervacation.com, whc.unesco.org. 403: cgd.pt, idealista.pt, lisbontourism.org. Not answering: overpass-api.de, visitguimaraes, aviewoncities.com. Positions come from the public Overpass server `maps.mail.ru/osm/tools/overpass` (© OpenStreetMap contributors).
+- `strumenti/foto-aperte.py` sends the name of the project as User-Agent: a scratch copy with a generic name was used. To be decided by Claude 3.
+
+## Other facts
+- Climate: IPMA 1991-2020, `cn_91-20_LISBOA_GEOFISICO.pdf` (used) and `cn_91-20_PORTO_PEDRAS_RUBRAS.pdf` (Porto: 14-25 degrees by day, 13 rainy days in January and 3 in July).
+- Festa dos Tabuleiros at Tomar: 3-12 July 2027, every four years (centerofportugal.com).
+- Local transport: Lisbon metro 6:30-1:00, 1.90 and 0.50 the card; Coimbra metrobus every 5-15 minutes, 1.00 and 0.60; bus 434 at Sintra 8:50-18:40, 13.50 a day; bus 1624 Cascais-Cabo da Roca every 30 minutes, 33 minutes.

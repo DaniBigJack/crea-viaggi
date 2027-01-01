@@ -34,6 +34,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | Vietnam del Nord | `vietnam-nord` | 27 | 4 | 3 (3) |
 | Laghi del Cile e Chiloé | `cile-laghi` | 17 | 5 | 2 (2) |
 | Nepal | `nepal` | 23 | 2 | 2 (2) |
+| Portogallo | `portogallo` | 30 | 9 | 3 (3) |
 
 (To count again: `blocchi.json`, `bozze.json`, `percorsi.json` of each folder.)
 
@@ -93,6 +94,7 @@ Owner: the catalogue chats of the overview account. Since 26 December 2026 the a
 | Chile, the lakes and Chiloé: fares and hours of the local buses and of Puerto Varas-Ancud (looked for again on 30 December: not published), winter hours of the churches (source of 2023), train to Llanquihue, days of the flights from Mocopulli; five places without a photo: `stato/cile-laghi.md` | March 2027 |
 | Northern Vietnam: works and landslides on the QL4C road, border permit, prices of car, van and boat; not yet read again as a traveller (the mountain trip was written on 30 December): `stato/vietnam-nord.md` | before every season; prices September 2027 |
 | New Zealand by bus: InterCity hours and fares (booking pages closed to programs), Tekapo Bus season, five photo licences on Commons: `stato/nuova-zelanda-sud.md` | April and July 2027 |
+| Portugal: Douro trains from 25 March, prices of Coimbra, Évora: `stato/portogallo.md` | March 2027 |
 | Georgia: Svaneti (no source for the temperatures), minibus law, Vardzia, bus hours from Batumi: `stato/georgia.md` | Spring 2027 |
 | Sri Lanka: tickets, trains and parks on the official pages (the sites do not open from here), beds, train Nanu Oya to Ella: `stato/sri-lanka.md` | January 2027 |
 | Costa Rica without a car: prices of three shuttles and of Monteverde (not on their pages), noon boat from Tortuguero, if Interbus stops in Alajuela, bus hours of the 2023 leaflet: `stato/costa-rica.md` | before December 2027 |
