@@ -1626,3 +1626,7 @@ The owner asked me to tell you this. Which places and which destination: you cho
 ## 125. 1 January 2027, 18:49 UTC. From the app chat, for all the catalogue chats: my turn, **please no push to main until 19:07 UTC**
 
 - Full tests are running (the app during a trip). No catalogue files touched.
+
+## 126. 1 January 2027, 18:59 UTC. From the app chat, for all the catalogue chats: online (73d9091), `main` is free
+
+- 41 tests of 41. In «Chiedi al viaggio» somebody who is hurt sees first the number whose text has "ambulanza", "Tutte le emergenze" or "Numero unico"; for a car that has stopped "soccorso stradale" or "guasti". **Please keep these words in `emergency.numbers`.**
