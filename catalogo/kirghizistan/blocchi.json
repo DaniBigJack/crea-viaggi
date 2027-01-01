@@ -1,0 +1,755 @@
+{
+ "format": 2,
+ "blocks": [
+  {
+   "id": "kg-ala-too",
+   "destination": "kirghizistan",
+   "base": "bishkek",
+   "name": "La piazza Ala-Too",
+   "category": "citta",
+   "ll": [
+    42.8765,
+    74.6036
+   ],
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "La grande piazza di Bishkek, con le montagne in fondo alla strada nei giorni limpidi. Al centro c'è Manas a cavallo, l'eroe del poema nazionale: prima al suo posto c'era Lenin. Accanto sventola una bandiera enorme, in cima a un'asta di 45 metri, e ogni ora o due due soldati si danno il cambio.",
+   "open": [
+    "08:00",
+    "21:00"
+   ],
+   "car_free": true,
+   "art": "kgcitta",
+   "cost_note": "Gratis. Non si fotografano i soldati e il palazzo del governo da vicino.",
+   "photo": "ala-too",
+   "chapter": "ala-too",
+   "level": "researched",
+   "sources": [
+    "https://appsavvytraveller.com/things-to-do-in-bishkek/",
+    "https://en.wikipedia.org/wiki/Ala-Too_Square"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "id": "kg-parco-querce",
+   "destination": "kirghizistan",
+   "base": "bishkek",
+   "name": "Il parco delle querce",
+   "category": "citta",
+   "ll": [
+    42.8778,
+    74.609
+   ],
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Il parco più vecchio della città, a sei minuti a piedi dalla piazza: querce di quasi un secolo, panchine e un'ombra che d'estate vale oro. Tra gli alberi ci sono statue di pietra e di metallo lasciate da artisti di tutta l'Unione Sovietica. La più amata è un rinoceronte.",
+   "open": [
+    "07:00",
+    "20:00"
+   ],
+   "car_free": true,
+   "art": "kgparco",
+   "cost_note": "Gratis, sempre aperto.",
+   "photo": "parco-querce",
+   "chapter": "parco-querce",
+   "level": "researched",
+   "sources": [
+    "https://appsavvytraveller.com/things-to-do-in-bishkek/"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "id": "kg-osh-bazar",
+   "destination": "kirghizistan",
+   "base": "bishkek",
+   "name": "Il bazar di Osh",
+   "category": "citta",
+   "ll": [
+    42.8751,
+    74.5698
+   ],
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Il mercato dove Bishkek fa la spesa: montagne di albicocche secche, noci, spezie, pane tondo con il disegno in mezzo, cappelli di feltro bianco. Si assaggia tutto, anche il kurut, le palline di formaggio secco: sono salatissime. Meglio la mattina, quando fa più fresco.",
+   "open": "light",
+   "car_free": false,
+   "art": "kgbazar",
+   "cost_note": "Si entra gratis. In città taxi con l'app, prezzo scritto prima.",
+   "warning": "Nei corridoi stretti ci sono borseggiatori: telefono e soldi in una tasca davanti. Il mercato deve traslocare in un edificio nuovo: prima di andare si chiede in albergo dov'è.",
+   "photo": "osh-bazar",
+   "chapter": "osh-bazar",
+   "level": "researched",
+   "sources": [
+    "https://appsavvytraveller.com/things-to-do-in-bishkek/",
+    "https://visitkyrgyzstan.org/things-to-do-bishkek/"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "id": "kg-ala-archa",
+   "destination": "kirghizistan",
+   "base": "bishkek",
+   "name": "Ala Archa, lungo il torrente",
+   "category": "cammino",
+   "ll": [
+    42.5619,
+    74.4829
+   ],
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "duration_h": 2.5,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": 2.7,
+   "optional": false,
+   "weather": true,
+   "text": "A un'ora dalla città comincia la montagna vera. Le auto restano al cancello: dentro si sale con le navette elettriche fino ai 2.100 metri dell'Alplager. Da lì si cammina quasi in piano lungo il torrente, tra massi, abeti e ginepri, da uno a tre chilometri, e si torna quando si vuole.",
+   "open": "light",
+   "car_free": false,
+   "art": "kgvalle",
+   "walk": {
+    "km": 5,
+    "up_m": 100,
+    "hours": 2
+   },
+   "cost_note": "250 som il biglietto del parco nel 2026, solo con carta o telefono. Le navette dentro sono gratis, ogni 5 minuti circa.",
+   "warning": "Non si attraversa il torrente a piedi: l'acqua è gelida e forte, e il pomeriggio cresce. Fuochi vietati.",
+   "photo": "ala-archa",
+   "chapter": "ala-archa",
+   "level": "researched",
+   "sources": [
+    "https://www.thetraveler.org/how-to-visit-ala-archa-national-park-independently-from-bishkek/",
+    "https://visitkyrgyzstan.org/destinations/ala-archa/",
+    "https://24.kg/a/1032130"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "id": "kg-ak-sai",
+   "destination": "kirghizistan",
+   "base": "bishkek",
+   "name": "La cascata Ak-Sai",
+   "category": "escursione",
+   "ll": [
+    42.5465,
+    74.5173
+   ],
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "duration_h": 5,
+   "difficulty": 4,
+   "wild": 4,
+   "cost_eur": 2.7,
+   "optional": true,
+   "weather": true,
+   "text": "Il sentiero classico di Ala Archa, per chi ha buone gambe. Dall'Alplager si sale nel bosco fino a un grande sasso spaccato che chiamano Cuore Spezzato, poi per prati e pietre fino ai piedi della cascata, sotto i ghiacciai. Sono sei o settecento metri di salita: chi si ferma al sasso ha già un bel panorama.",
+   "open": "light",
+   "car_free": false,
+   "art": "kgcascata",
+   "walk": {
+    "km": 8,
+    "up_m": 700,
+    "hours": 5
+   },
+   "cost_note": "250 som il biglietto del parco nel 2026, solo con carta o telefono.",
+   "warning": "L'ultimo pezzo è ripido, su pietre che si muovono: scarponi, e niente salita se piove o se c'è neve. Si comincia prima delle 10 e si torna indietro alle prime nuvole nere.",
+   "photo": "ak-sai",
+   "chapter": "ak-sai",
+   "level": "researched",
+   "sources": [
+    "https://www.thetraveler.org/how-to-visit-ala-archa-national-park-independently-from-bishkek/",
+    "https://visitkyrgyzstan.org/destinations/ala-archa/"
+   ],
+   "checked_at": "2026-12-31",
+   "alternative": "Chi vuole faticare meno resta in basso lungo il torrente: si vedono le stesse montagne, quasi in piano."
+  },
+  {
+   "id": "kg-burana",
+   "destination": "kirghizistan",
+   "base": "bishkek",
+   "name": "La torre di Burana",
+   "category": "storia",
+   "ll": [
+    42.7469,
+    75.2486
+   ],
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 1.5,
+   "difficulty": 2,
+   "wild": 2,
+   "cost_eur": 2.4,
+   "optional": false,
+   "weather": false,
+   "text": "Una torre di mattoni sola in mezzo ai campi, con le montagne dietro: è quello che resta di Balasagun, una città della Via della Seta. Ha quasi mille anni, ed era alta il doppio prima dei terremoti. Dentro, una scala stretta e buia porta in cima. Nel prato aspettano decine di guerrieri di pietra, con la faccia seria e una coppa in mano.",
+   "open": [
+    "09:00",
+    "15:00"
+   ],
+   "car_free": false,
+   "art": "kgtorre",
+   "cost_note": "220 som per torre, museo e prato, prezzo del 2025. Contanti.",
+   "warning": "La scala dentro la torre è ripida, stretta e al buio: scarpe con la suola buona e la luce del telefono. Chi soffre gli spazi chiusi resta giù: il bello è anche fuori. C'è poca ombra.",
+   "photo": "burana",
+   "chapter": "burana",
+   "level": "researched",
+   "sources": [
+    "https://visitkyrgyzstan.org/burana-tower/",
+    "https://www.cbtkyrgyzstan.kg/destinations/bashnya-burana",
+    "https://en.wikipedia.org/wiki/Burana_Tower"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "id": "kg-chiesa",
+   "destination": "kirghizistan",
+   "base": "karakol",
+   "name": "La chiesa di legno",
+   "category": "chiesa",
+   "ll": [
+    42.4891,
+    78.3949
+   ],
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 1,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Una chiesa russa tutta di legno, con i tetti verdi e le punte d'oro, in un giardino di fiori e abeti. Quella di prima era caduta con il terremoto del 1889: per ricostruirla ci vollero sei anni, e intanto si pregava in una yurta. Nel Novecento è stata scuola, palestra, teatro e magazzino del carbone. Poi è tornata chiesa.",
+   "open": [
+    "08:00",
+    "16:30"
+   ],
+   "car_free": false,
+   "art": "kgchiesa",
+   "cost_note": "Gratis, si lascia un'offerta.",
+   "warning": "Spalle e ginocchia coperte; le donne mettono un foulard, ce ne sono alla porta. Durante la messa si resta in silenzio e senza foto.",
+   "photo": "chiesa",
+   "chapter": "chiesa",
+   "level": "researched",
+   "sources": [
+    "https://destinationkarakol.com/what-to-do/attractions-museums/",
+    "https://visitkarakol.com/holy_trinity_cathedral",
+    "https://en.wikipedia.org/wiki/Holy_Trinity_Church,_Karakol"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "id": "kg-pristan",
+   "destination": "kirghizistan",
+   "base": "karakol",
+   "name": "L'esploratore e l'aquila di Pristan",
+   "category": "storia",
+   "ll": [
+    42.5775,
+    78.326
+   ],
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 2,
+   "cost_eur": 1.1,
+   "optional": false,
+   "weather": false,
+   "text": "Un piccolo museo in un parco sopra un braccio del lago Issyk-Kul. Racconta Nikolaj Prževal'skij, che attraversò a cavallo i deserti dell'Asia e diede il nome all'ultimo cavallo selvatico. Voleva arrivare a Lhasa e non ci riuscì. È sepolto qui, come aveva chiesto, vicino all'acqua, sotto una grande aquila.",
+   "open": [
+    "09:00",
+    "15:30"
+   ],
+   "car_free": false,
+   "art": "kgaquila",
+   "cost_note": "Circa 100 som. In più il taxi con l'app o il minibus per Pristan, un quarto d'ora.",
+   "photo": "pristan",
+   "chapter": "pristan",
+   "level": "researched",
+   "sources": [
+    "https://destinationkarakol.com/what-to-do/attractions-museums/",
+    "https://visitkarakol.com/prjevalskimuseum",
+    "https://en.wikipedia.org/wiki/Nikolay_Przhevalsky"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "id": "kg-jeti-oguz",
+   "destination": "kirghizistan",
+   "base": "karakol",
+   "name": "I Sette Tori di Jeti-Oguz",
+   "category": "panorama",
+   "ll": [
+    42.3329,
+    78.232
+   ],
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "duration_h": 1,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Una fila di rocce rosse altissime, una accanto all'altra, come sette tori con la testa bassa. Sotto ci sono prati, cavalli e qualche yurta. La leggenda dice che nacquero in una festa finita malissimo. Poco lontano c'è un'altra roccia rossa, divisa in due: il Cuore Spezzato.",
+   "open": "light",
+   "car_free": false,
+   "art": "kgrocce",
+   "cost_note": "Gratis.",
+   "photo": "jeti-oguz",
+   "chapter": "jeti-oguz",
+   "level": "researched",
+   "sources": [
+    "https://visitkyrgyzstan.org/jeti-oguz/",
+    "https://destinationkarakol.com/what-to-do/day-trips/",
+    "https://kyrgyzstan-tourism.com/blog/kyrgyz-legend-jety-oguz-gorge"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "id": "kg-kok-jaiyk",
+   "destination": "kirghizistan",
+   "base": "karakol",
+   "name": "La valle di Kok-Jaiyk",
+   "category": "cammino",
+   "ll": [
+    42.2958,
+    78.2704
+   ],
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "duration_h": 3.5,
+   "difficulty": 2,
+   "wild": 3,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": true,
+   "text": "Dalle rocce rosse una strada bianca segue il torrente nel bosco e si apre in un grande prato, Kok-Jaiyk, che d'estate è pieno di fiori. Ci sono cavalli liberi, campi di yurte dove si mangia qualcosa di caldo e, in fondo, montagne con la neve anche d'estate. Il cammino è facile, andata e ritorno in due o tre ore.",
+   "open": "light",
+   "car_free": false,
+   "art": "kgvalle",
+   "walk": {
+    "km": 6,
+    "up_m": null,
+    "hours": 3
+   },
+   "cost_note": "Il cammino è gratis. Il pranzo nella yurta si paga a parte, in contanti.",
+   "warning": "Il torrente si passa solo sui ponti. Cani dei pastori: si gira largo e non si corre. Il telefono prende poco: la mappa si scarica prima.",
+   "photo": "kok-jaiyk",
+   "chapter": "kok-jaiyk",
+   "level": "researched",
+   "sources": [
+    "https://visitkyrgyzstan.org/jeti-oguz/",
+    "https://destinationkarakol.com/what-to-do/day-trips/"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "id": "kg-valle-karakol",
+   "destination": "kirghizistan",
+   "base": "karakol",
+   "name": "La valle di Karakol",
+   "category": "cammino",
+   "ll": [
+    42.4307,
+    78.4213
+   ],
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "duration_h": 3.5,
+   "difficulty": 2,
+   "wild": 4,
+   "cost_eur": 3.2,
+   "optional": false,
+   "weather": true,
+   "text": "La stessa strada bianca di chi va verso i ghiacciai, ma senza zaino pesante. Dal cancello del parco si risale il fiume tra abeti dritti come matite e prati con i cavalli. Quattro chilometri in su, quattro in giù: non c'è un posto dove bisogna arrivare. Si gira quando si è contenti.",
+   "open": "light",
+   "car_free": false,
+   "art": "kgvalle",
+   "walk": {
+    "km": 8,
+    "up_m": 130,
+    "hours": 3
+   },
+   "cost_note": "300 som il parco, in contanti; si tiene la ricevuta. Fino al cancello minibus 101 (30 som) o taxi con l'app.",
+   "warning": "Il tempo cambia in un'ora: giacca da pioggia anche con il sole. Con i tuoni si scende subito, lontano dagli alberi soli. Oltre il primo ponte non si va senza guida e attrezzatura.",
+   "photo": "valle-karakol",
+   "chapter": "valle-karakol",
+   "level": "researched",
+   "sources": [
+    "https://beyondwildplaces.com/guide-to-the-ala-kul-trek-kyrgyzstan/",
+    "https://en.wikivoyage.org/wiki/Karakol"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "id": "kg-skazka",
+   "destination": "kirghizistan",
+   "base": "tosor",
+   "name": "Skazka, il canyon delle fiabe",
+   "category": "panorama",
+   "ll": [
+    42.1566,
+    77.354
+   ],
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "duration_h": 1.5,
+   "difficulty": 2,
+   "wild": 3,
+   "cost_eur": 0.6,
+   "optional": false,
+   "weather": true,
+   "text": "Skazka in russo vuol dire fiaba. Il vento e la pioggia hanno fatto creste rosse, arancioni e gialle che sembrano castelli, draghi e muraglie, e dietro si vede il blu del lago. Non c'è un giro obbligato: si sale su una cresta, si guarda, si scende. I colori più belli sono la mattina presto e a fine pomeriggio.",
+   "open": "light",
+   "car_free": false,
+   "art": "kgcanyon",
+   "walk": {
+    "km": null,
+    "up_m": null,
+    "hours": 1.5
+   },
+   "cost_note": "50 som, in contanti.",
+   "warning": "La terra si sbriciola: niente passi sul bordo delle creste, e con la pioggia o il vento forte non si sale. Ombra zero: cappello e due litri d'acqua a testa. I bambini per mano.",
+   "photo": "skazka",
+   "chapter": "skazka",
+   "level": "researched",
+   "sources": [
+    "https://destinationkarakol.com/what-to-do/day-trips/",
+    "https://visitkyrgyzstan.org/skazka-canyon/"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "id": "kg-tosor",
+   "destination": "kirghizistan",
+   "base": "tosor",
+   "name": "La riva del lago Issyk-Kul",
+   "category": "lago",
+   "ll": [
+    42.172,
+    77.43
+   ],
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "duration_h": 2,
+   "difficulty": 1,
+   "wild": 3,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Il lago Issyk-Kul è a 1.600 metri, è lungo 180 chilometri e non gela mai: il nome vuol dire lago caldo. Caldo per modo di dire. Sulla riva sud ci sono spiagge quasi vuote, sassi e sabbia, e dall'altra parte una fila di montagne bianche. L'acqua è trasparente e un po' salata.",
+   "open": "light",
+   "car_free": true,
+   "art": "kgriva",
+   "cost_note": "Gratis.",
+   "warning": "Non ci sono bagnini e l'acqua è fredda: si entra piano, si resta dove si tocca, mai con il vento o con i tuoni.",
+   "photo": "tosor",
+   "chapter": "tosor",
+   "level": "researched",
+   "sources": [
+    "https://visitkyrgyzstan.org/destinations/issyk-kul/",
+    "https://www.advantour.com/kyrgyzstan/issyk-kul.htm"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "id": "kg-song-kul",
+   "destination": "kirghizistan",
+   "base": "song-kul",
+   "name": "La riva del Song-Kul",
+   "category": "lago",
+   "ll": [
+    41.8618,
+    75.257
+   ],
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "duration_h": 2,
+   "difficulty": 2,
+   "wild": 5,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": true,
+   "text": "Un lago a 3.016 metri in mezzo a un mare d'erba. Non c'è un albero, non c'è un palo della luce, non c'è un negozio: solo yurte bianche, cavalli e nuvole che corrono sull'acqua. Il primo giorno si cammina piano lungo la riva, senza salire: il corpo deve abituarsi all'altezza.",
+   "open": "light",
+   "car_free": true,
+   "art": "kglago",
+   "closed_dates": [
+    "06-01/06-14",
+    "09-16/09-30"
+   ],
+   "cost_note": "Gratis.",
+   "warning": "A 3.000 metri manca un po' il fiato: si beve molto, niente alcol, niente corse. Mal di testa forte, nausea o affanno da fermi vogliono dire scendere subito a Kochkor.",
+   "photo": "song-kul",
+   "chapter": "song-kul",
+   "level": "researched",
+   "sources": [
+    "https://visitkyrgyzstan.org/where-to-stay-song-kul",
+    "https://visitkyrgyzstan.org/destinations/song-kul/",
+    "https://visitkyrgyzstan.org/bishkek-to-song-kul/"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "id": "kg-yurta",
+   "destination": "kirghizistan",
+   "base": "song-kul",
+   "name": "La sera nel campo di yurte",
+   "category": "paese",
+   "ll": [
+    41.8622,
+    75.2587
+   ],
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "duration_h": 1.5,
+   "difficulty": 1,
+   "wild": 5,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": false,
+   "text": "Nel tardo pomeriggio le cavalle tornano per la mungitura e la famiglia del campo accende la stufa. Si cena tutti insieme, seduti sui tappeti di feltro. Poi si esce a guardare in su: qui non c'è una luce per chilometri, e le stelle arrivano fino all'erba. Dal cerchio in cima al tetto, il tunduk, si vede un pezzo di cielo anche da letto.",
+   "open": "any",
+   "car_free": true,
+   "art": "kgyurta",
+   "closed_dates": [
+    "06-01/06-14",
+    "09-16/09-30"
+   ],
+   "cost_note": "Compresa nel letto. La mancia non è obbligatoria.",
+   "warning": "La notte può gelare anche ad agosto. Il bagno è una casetta fuori, la doccia di solito non c'è, la corrente quasi mai. Si entra nella yurta senza pestare la soglia.",
+   "photo": "yurta",
+   "chapter": "yurta",
+   "level": "researched",
+   "sources": [
+    "https://visitkyrgyzstan.org/yurt-stays/",
+    "https://visitkyrgyzstan.org/where-to-stay-song-kul",
+    "https://visitkyrgyzstan.org/destinations/song-kul/"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "id": "kg-colline",
+   "destination": "kirghizistan",
+   "base": "song-kul",
+   "name": "Le colline sopra il lago",
+   "category": "cammino",
+   "ll": [
+    41.868,
+    75.285
+   ],
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "duration_h": 3.5,
+   "difficulty": 3,
+   "wild": 5,
+   "cost_eur": 0,
+   "optional": false,
+   "weather": true,
+   "text": "Dietro le yurte cominciano colline d'erba senza sentieri e senza steccati. Si sale piano, con i cavalli che guardano, finché il lago si vede tutto. Non serve arrivare in cima: ogni gobba è un punto panoramico. In estate l'erba è piena di stelle alpine, e il vento fa da colonna sonora.",
+   "open": "light",
+   "car_free": true,
+   "art": "kgcolline",
+   "closed_dates": [
+    "06-01/06-14",
+    "09-16/09-30"
+   ],
+   "walk": {
+    "km": 6,
+    "up_m": null,
+    "hours": 3
+   },
+   "cost_note": "Gratis.",
+   "warning": "Si va di mattina e si dice al campo dove si va: i temporali arrivano il pomeriggio e lassù non c'è riparo. Il telefono non prende. Con la nebbia non si parte.",
+   "photo": "colline",
+   "chapter": "colline",
+   "level": "researched",
+   "sources": [
+    "https://en.wikivoyage.org/wiki/Song_Kul",
+    "https://cbtkochkor.com/song-kol-lake-the-pearl-of-kyrgyz-jailoos/",
+    "https://visitkyrgyzstan.org/destinations/song-kul/"
+   ],
+   "checked_at": "2026-12-31"
+  },
+  {
+   "id": "kg-cavallo",
+   "destination": "kirghizistan",
+   "base": "song-kul",
+   "name": "A cavallo sui pascoli",
+   "category": "escursione",
+   "ll": [
+    41.863,
+    75.26
+   ],
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "duration_h": 2,
+   "difficulty": 3,
+   "wild": 5,
+   "cost_eur": 38.8,
+   "optional": true,
+   "weather": true,
+   "text": "Qui il cavallo non è un gioco: è il modo di andare a trovare i vicini. Un ragazzo del campo accompagna, si va al passo lungo l'acqua e tra le mandrie. I cavalli sono piccoli, calmi e sanno la strada meglio di tutti. Va bene anche per chi non è mai salito in sella.",
+   "open": [
+    "09:00",
+    "16:00"
+   ],
+   "car_free": true,
+   "art": "kgcavalli",
+   "guide": true,
+   "closed_dates": [
+    "06-01/06-14",
+    "09-16/09-30"
+   ],
+   "cost_note": "Fino a 1.200 som l'ora a cavallo, più l'accompagnatore, circa altrettanto, diviso per due: qui due ore. Il prezzo si dice prima, in som.",
+   "warning": "I caschi spesso non ci sono: chi ne ha uno da bici lo porta. Non si va al galoppo e non si sale con i tuoni. L'assicurazione deve coprire i giri a cavallo.",
+   "photo": "cavallo",
+   "chapter": "cavallo",
+   "level": "researched",
+   "sources": [
+    "https://visitkyrgyzstan.org/horse-riding/",
+    "https://www.journalofnomads.com/cost-travel-kyrgyzstan/"
+   ],
+   "checked_at": "2026-12-31",
+   "alternative": "Chi non vuole salire a cavallo cammina lungo la riva e si ferma a guardare gli uccelli, gratis."
+  },
+  {
+   "id": "kg-tash-rabat",
+   "destination": "kirghizistan",
+   "base": "naryn",
+   "name": "Tash Rabat, il rifugio dei mercanti",
+   "category": "storia",
+   "ll": [
+    40.8232,
+    75.2887
+   ],
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "duration_h": 2,
+   "difficulty": 2,
+   "wild": 5,
+   "cost_eur": null,
+   "optional": false,
+   "weather": true,
+   "text": "Un edificio di pietra solo in fondo a una valle verde, a 3.200 metri. Da più di cinquecento anni sta lì ad aspettare le carovane che andavano in Cina. Dentro è freddo e quasi buio: un corridoio, una sala con la cupola e 31 stanze, tutte di pietra. Fuori ci sono yurte, cavalli e un torrente.",
+   "open": "light",
+   "car_free": false,
+   "art": "kgcaravan",
+   "cost_note": "C'è un piccolo biglietto da pagare in contanti: il prezzo di quest'anno non l'abbiamo trovato.",
+   "warning": "È a 3.200 metri: si cammina piano. Dentro ci sono buche e gradini al buio, serve una torcia. Il passo per la Cina è vicino: non si va oltre, servono permessi.",
+   "photo": "tash-rabat",
+   "chapter": "tash-rabat",
+   "level": "researched",
+   "sources": [
+    "https://visitkyrgyzstan.org/destinations/tash-rabat/",
+    "https://kyrgyzstan-tourism.com/blog/kyrgyz-legend-tash-rabat-caravanserai/"
+   ],
+   "checked_at": "2026-12-31"
+  }
+ ]
+}

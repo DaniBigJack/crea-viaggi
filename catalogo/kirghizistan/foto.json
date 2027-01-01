@@ -1,0 +1,149 @@
+{
+ "format": 2,
+ "photos": {
+  "ala-too": {
+   "author": "vlitvinov",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/59724445@N07/7487407542/",
+   "w": 1280,
+   "h": 720
+  },
+  "parco-querce": {
+   "author": "vlitvinov",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/59724445@N07/7487403744/",
+   "w": 1280,
+   "h": 720
+  },
+  "osh-bazar": {
+   "author": "neiljs",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/59367690@N00/3527537017/",
+   "w": 1280,
+   "h": 761
+  },
+  "chiesa": {
+   "author": "rapidtravelchai",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/65638600@N05/6086375183/",
+   "w": 1280,
+   "h": 960
+  },
+  "pristan": {
+   "author": "rapidtravelchai",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/65638600@N05/6086922534/",
+   "w": 1280,
+   "h": 960
+  },
+  "jeti-oguz": {
+   "author": "mmmavocado",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/10239508@N07/4224442306/",
+   "w": 1024,
+   "h": 768
+  },
+  "skazka": {
+   "author": "Fieryvoice",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/61460802@N03/6082384677/",
+   "w": 1280,
+   "h": 925
+  },
+  "tosor": {
+   "author": "Fieryvoice",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+   "url": "https://www.flickr.com/photos/61460802@N03/6082383661/",
+   "w": 1280,
+   "h": 758
+  },
+  "ala-archa": {
+   "author": "Vitaliknyc",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Kyrgyzstan_Ala_Archa_National_Park_01.jpg",
+   "w": 800,
+   "h": 535
+  },
+  "ak-sai": {
+   "author": "Vitaliknyc",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Kyrgyzstan_Ala_Archa_National_Park_02.jpg",
+   "w": 800,
+   "h": 531
+  },
+  "burana": {
+   "author": "Zossolino",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:2015-09-06-111718_-_Balasagun_-_Burana-Turm.JPG",
+   "w": 800,
+   "h": 533
+  },
+  "kok-jaiyk": {
+   "author": "Tadeáš Gregor",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Oguz-Bashi_northface_from_Djeti-Oguz_valley.jpg",
+   "w": 800,
+   "h": 600
+  },
+  "valle-karakol": {
+   "author": "Ekrem Canli",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Karakol_canyon.jpg",
+   "w": 800,
+   "h": 532
+  },
+  "song-kul": {
+   "author": "Peretz Partensky",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Serenity_on_Song-Kul._(3968872838).jpg",
+   "w": 800,
+   "h": 499
+  },
+  "yurta": {
+   "author": "Ondřej Žváček",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Kyrgyzsk%C3%A1_jurta,_Song-k%C3%B6l.jpg",
+   "w": 800,
+   "h": 600
+  },
+  "cavallo": {
+   "author": "Doron",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:SongKolHorses.jpg",
+   "w": 800,
+   "h": 523
+  },
+  "colline": {
+   "author": "Peretz Partensky",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Cows_grazing_on_the_shore_of_Song-Kul._(3968097979).jpg",
+   "w": 800,
+   "h": 519
+  },
+  "tash-rabat": {
+   "author": "Martin Jung",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "url": "https://commons.wikimedia.org/wiki/File:Tash_Rabat_September.JPG",
+   "w": 800,
+   "h": 600
+  }
+ }
+}

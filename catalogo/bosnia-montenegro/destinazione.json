@@ -29,7 +29,7 @@
   "mura": "Mura",
   "fortezza": "Tramonti",
   "cascata": "Cascate",
-  "sorgente": "Sorgenti",
+  "parco": "Parchi e sorgenti",
   "lago": "Laghi",
   "fiume": "Fiumi",
   "canyon": "Canyon",
@@ -62,7 +62,7 @@
     "lago",
     "fiume",
     "cascata",
-    "sorgente",
+    "parco",
     "canyon"
    ]
   ],

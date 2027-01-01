@@ -1,0 +1,196 @@
+{
+ "format": 2,
+ "style": "hr",
+ "cover": [
+  "Il libro delle storie",
+  "Sette tori di pietra, una principessa in una torre, un pozzo senza tappo: un capitolo per ogni luogo del viaggio."
+ ],
+ "animal": {
+  "k": "aquila",
+  "testo": "Sul retro del libro, un'aquila: qui i cacciatori la portano sul braccio, e la chiamano per nome."
+ },
+ "plates": {
+  "ala-too": [
+   "kgcitta",
+   0
+  ],
+  "parco-querce": [
+   "kgparco",
+   0
+  ],
+  "osh-bazar": [
+   "kgbazar",
+   0
+  ],
+  "ala-archa": [
+   "kgvalle",
+   0
+  ],
+  "ak-sai": [
+   "kgcascata",
+   0
+  ],
+  "burana": [
+   "kgtorre",
+   0
+  ],
+  "chiesa": [
+   "kgchiesa",
+   0
+  ],
+  "pristan": [
+   "kgaquila",
+   0
+  ],
+  "jeti-oguz": [
+   "kgrocce",
+   0
+  ],
+  "kok-jaiyk": [
+   "kgvalle",
+   1
+  ],
+  "valle-karakol": [
+   "kgvalle",
+   2
+  ],
+  "skazka": [
+   "kgcanyon",
+   0
+  ],
+  "tosor": [
+   "kgriva",
+   0
+  ],
+  "song-kul": [
+   "kglago",
+   0
+  ],
+  "yurta": [
+   "kgyurta",
+   0
+  ],
+  "cavallo": [
+   "kgcavalli",
+   0
+  ],
+  "colline": [
+   "kgcolline",
+   0
+  ],
+  "tash-rabat": [
+   "kgcaravan",
+   0
+  ]
+ },
+ "chapters": {
+  "ala-too": {
+   "t": "Un cavaliere al posto di Lenin",
+   "s": "Per anni in mezzo alla piazza c'è stato Lenin, con il braccio alzato. Poi il Paese diventò libero, e un giorno Lenin fu spostato. Al suo posto arrivò Manas, l'eroe del poema dei Kirghisi, sul suo cavallo. Il poema è così lungo che chi lo racconta a memoria può andare avanti per giorni.",
+   "f": "Lenin non si è offeso: abita ancora lì vicino, dietro il museo.",
+   "checked": false
+  },
+  "parco-querce": {
+   "t": "Il rinoceronte tra le querce",
+   "s": "I fondatori della città piantarono delle querce, piccole come matite. Dopo quasi cento anni i rami si toccano. Un giorno arrivarono artisti da mezzo mondo e lasciarono le loro statue sotto gli alberi. Uno, un polacco, lasciò un rinoceronte di pietra. Nessuno gli ha mai chiesto perché.",
+   "f": "Non morde: i bambini hanno già controllato.",
+   "checked": true
+  },
+  "osh-bazar": {
+   "t": "La pallina più salata del mondo",
+   "s": "I pastori avevano troppo latte e nessun frigorifero. Allora lo fecero diventare formaggio, lo salarono, ne fecero palline e le misero al sole. Il kurut dura mesi e sta in una tasca. Oggi si compra al bazar, e chi lo assaggia per la prima volta fa sempre la stessa faccia.",
+   "f": "La faccia è gratis, l'acqua no.",
+   "checked": true
+  },
+  "ala-archa": {
+   "t": "Il parco dei ginepri",
+   "s": "In kirghiso archa è il ginepro, l'albero basso e profumato che cresce tra i sassi. Qui ce n'è così tanto che il parco porta il suo nome. Dal 2025 il ginepro sente meglio il suo profumo: le auto a benzina restano al cancello.",
+   "f": "E il torrente, finalmente, si sente parlare.",
+   "checked": true
+  },
+  "ak-sai": {
+   "t": "Il sasso dal cuore spezzato",
+   "s": "Un giorno un sasso grande come una casa rotolò giù dalla montagna e si fermò sul sentiero, spaccato in due. Chi sale verso la cascata ci passa accanto, si siede, beve un sorso e gli dice di farsi coraggio. Lo chiamano Cuore Spezzato.",
+   "f": "Da lassù però ha una vista bellissima.",
+   "checked": false
+  },
+  "burana": {
+   "t": "La principessa e il ragno",
+   "s": "Un indovino disse al khan: tua figlia morirà a sedici anni. Il khan costruì una torre altissima e la chiuse in cima, da sola. Il giorno del compleanno salì tutto contento con un cesto di frutta: ce l'avevamo fatta! Nella frutta c'era un ragno velenoso.",
+   "f": "Per questo la torre non serve a scappare dal destino: serve a guardare il panorama.",
+   "checked": true
+  },
+  "chiesa": {
+   "t": "La chiesa dalle mille vite",
+   "s": "Il terremoto del 1889 buttò giù la chiesa di Karakol. Ne fecero una tutta di legno, e intanto per sei anni si pregò in una yurta. Poi la chiesa diventò scuola, palestra, teatro, e perfino magazzino del carbone. Alla fine è tornata chiesa, con le sue punte d'oro.",
+   "f": "Ha fatto più mestieri di un cugino in cerca di lavoro.",
+   "checked": true
+  },
+  "pristan": {
+   "t": "Quello che voleva arrivare a Lhasa",
+   "s": "Nikolaj Prževal'skij attraversò l'Asia a cavallo e scoprì più piante e animali di quanti riuscisse a contare. Sognava Lhasa, la città proibita, ma non ci arrivò mai. Nel 1888 si ammalò qui. Chiese di essere sepolto sulla riva del lago, senza tornare a casa.",
+   "f": "Dicono che il monumento guardi verso Lhasa.",
+   "checked": true
+  },
+  "jeti-oguz": {
+   "t": "La festa dei sette tori",
+   "s": "Un khan cattivo rubò la moglie a un altro khan e non volle ridarla. Fece una grande festa e ordinò di uccidere sette tori. All'ultimo toro uccise anche lei. Allora dalla terra uscì un fiume rosso, che portò via il khan, la corte e i sette tori. I tori si fermarono nella valle e diventarono roccia.",
+   "f": "Le feste con troppi tori finiscono sempre male.",
+   "checked": true
+  },
+  "kok-jaiyk": {
+   "t": "Il cuore di roccia",
+   "s": "All'inizio della valle c'è una roccia rossa divisa in due. Era il cuore di una ragazza bellissima. Due giovani la amavano, e invece di chiederle chi preferiva fecero un duello: morirono tutti e due. A lei si spezzò il cuore, e il cuore diventò montagna.",
+   "f": "Bastava chiedere a lei.",
+   "checked": true
+  },
+  "valle-karakol": {
+   "t": "La strada di chi sale",
+   "s": "Ogni mattina d'estate qualcuno passa di qui con uno zaino enorme: va al lago Ala-Kul, a più di 3.500 metri, e tornerà tra tre giorni. Saluta, suda e guarda con invidia chi ha solo una borraccia e un panino. Poi la strada gira, e resta solo il rumore del fiume.",
+   "f": "Il panino vince quasi sempre.",
+   "checked": false
+  },
+  "skazka": {
+   "t": "Il castello che si scioglie",
+   "s": "Il vento e la pioggia sono due architetti testardi. Hanno costruito muraglie, draghi e torri di terra rossa, e ogni anno cambiano idea: tolgono un pezzo qui, aprono un corridoio là. Chi torna dopo dieci anni non trova più lo stesso drago.",
+   "f": "Il canyon delle fiabe non racconta mai due volte la stessa.",
+   "checked": false
+  },
+  "tosor": {
+   "t": "Il pozzo senza tappo",
+   "s": "C'era una città con una sorgente così forte che, dopo aver preso l'acqua, bisognava chiuderla con una pietra. Un ragazzo e una ragazza si incontrarono lì, si misero a chiacchierare e si dimenticarono la pietra. L'acqua coprì la città e tutta la valle. È il lago Issyk-Kul.",
+   "f": "Morale: prima il tappo, poi l'amore.",
+   "checked": true
+  },
+  "song-kul": {
+   "t": "Il lago delle ragazze",
+   "s": "Un khan crudele chiudeva nel suo palazzo le ragazze più belle delle montagne. Una notte il palazzo sprofondò, e al suo posto venne un lago. Dicono che il Song-Kul sia così bello perché ha dentro la bellezza di tutte loro.",
+   "f": "Del khan non è rimasto neanche il nome.",
+   "checked": true
+  },
+  "yurta": {
+   "t": "La casa che si smonta",
+   "s": "Una famiglia di pastori arriva sul prato con un camion e qualche cavallo. Prima il muro di legno che si apre come una fisarmonica, poi le stanghe, poi il cerchio in alto, il tunduk, poi il feltro. In poche ore c'è una casa, con la stufa accesa. A settembre si smonta tutto e si scende.",
+   "f": "Il tunduk è così importante che lo hanno messo sulla bandiera.",
+   "checked": true
+  },
+  "cavallo": {
+   "t": "Le ali dell'uomo",
+   "s": "I Kirghisi dicono che i cavalli sono le ali dell'uomo. I bambini imparano a stare in sella quasi prima di camminare, e d'estate gli uomini giocano a kok-boru: due squadre a cavallo, una mischia, e chi porta il bottino nella porta vince. Il tuo cavallo invece va al passo, e pensa all'erba.",
+   "f": "Se si ferma a mangiare, decide lui per quanto.",
+   "checked": false
+  },
+  "colline": {
+   "t": "L'ultimo lago",
+   "s": "Un pastore cercava erba buona per le sue pecore. Salì una valle, poi un'altra, poi un passo dove il fiato era corto. Dall'altra parte c'era un lago, e intorno solo erba fino al cielo. Lo chiamò l'ultimo lago, perché dopo, pensò, non c'è più niente da cercare.",
+   "f": "Tanti traducono così il nome Song-Kul. La storia del pastore l'abbiamo immaginata noi.",
+   "checked": false
+  },
+  "tash-rabat": {
+   "t": "I due fratelli",
+   "s": "Un vecchio khan aveva due figli. Il più grande costruì un rifugio di pietra per i mercanti: chiunque trovava un letto, e il paese diventò ricco. Poi comandò il fratello, che i mercanti li derubava. Arrivò la guerra, e delle ricchezze restarono solo i muri.",
+   "f": "I muri ospitano ancora tutti, anche chi non ha un cammello.",
+   "checked": true
+  }
+ }
+}

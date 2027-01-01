@@ -32,7 +32,7 @@
 ["papà fa ottant'anni e ci tiene a vedere l'oceano", {"voglie": [["mare"], null], "fatica": ["giu", null]}],
 ["non sopporto il gelo, ma nemmeno boccheggiare: così è giusto", {}],
 ["Desidererei un accompagnatore fisso per tutto il tour, e qualche camminata in meno", {"fatica": ["giu", null], "voglie_no": [["cammini"], null]}],
-["Portogallo e Slovenia bocciati, l'Andalusia invece la terrei ma con una giornata in meno", {"via": ["portogallo", "slovenia"], "giorni": ["giu", 9]}],
+["Portogallo e Slovenia bocciati, l'Andalusia invece la terrei ma con una giornata in meno", {"via": ["azzorre", "portogallo", "slovenia"], "giorni": ["giu", 9]}],
 ["rimescola le carte e proponimi tre viaggi nuovi", {"altri": true}],
 ["Mio cognato vorrebbe scalare qualsiasi cosa, noialtri vorremmo solo sopravvivere", {"fatica": ["giu", null], "voglie_no": [["cammini"], null]}],
 ["Che differenza c'è tra il primo e il terzo?", {}],

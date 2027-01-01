@@ -228,8 +228,8 @@
   },
   "lan-ha": {
    "t": "Trecentosessantasette isole",
-   "s": "Le isole di Cat Ba sono 367, quasi una per ogni giorno dell'anno. Alcune hanno un nome, altre solo una forma: un gallo, un dito, una tartaruga. Tra l'una e l'altra ci sono case che galleggiano, con le reti stese e le ostriche sotto.",
-   "f": "Una al giorno, e vi restano due giorni di riposo.",
+   "s": "Le isole di Cat Ba sono 367, due in più dei giorni di un anno. Alcune hanno un nome, altre solo una forma: un gallo, un dito, una tartaruga. Tra l'una e l'altra ci sono case che galleggiano, con le reti stese e le ostriche sotto.",
+   "f": "Una al giorno, e un anno non basta.",
    "checked": true
   },
   "ospedale": {
