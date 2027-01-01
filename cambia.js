@@ -75,13 +75,16 @@ function ascolta(p, s) {
   const qui = new Set(voglieDi(p)), nomeV = k => `«${M.VOGLIE[k][0]}»`, ci = new Set(p.ora.o.days.flatMap(d => d.tappe.map(t => t.b.id))), posti = [...ci].map(id => p.D.blocks[id]), altri = Object.values(p.D.blocks).filter(b => !ci.has(b.id));
   const x = P.capisci(s.testo, { giorni: p.ora.m.giorni, luoghi: posti, altri }), si = x.voglie.filter(k => qui.has(k)), no = x.voglie.filter(k => !qui.has(k));
   s.voglie = new Set(si); s.tieni = new Set(x.tieni); s.vedere = new Set(x.vedere); s.via = new Set(x.via); s.idee = [];
+  // «Meno musei», «più calma»: quale posto togliere lo sceglie chi legge (scegliete())
+  const che = [x.generi.length ? 'meno ' + elenco(x.generi) : '', x.piano ? 'giornate più tranquille' : ''].filter(Boolean), L = x.piano ? posti.map(b => b.id).filter(b => !x.via.includes(b) && !x.tieni.includes(b)) : x.quali;
+  s.quali = che.length ? { che, L, dice: L.length ? `${x.piano ? 'Si fa togliendo qualcosa' : 'Il viaggio ne ha'}: toccate qui sotto che cosa togliere.` : 'Ma in questo viaggio non ce ne sono.' } : null;
   s.capito = [
-    si.length || x.tieni.length || x.vedere.length || x.via.length ? `Abbiamo capito: ${elenco([...x.via.map(b => `togliere «${p.D.blocks[b].name}»`), ...x.vedere.map(b => `vedere «${p.D.blocks[b].name}»`), ...si.map(nomeV), ...x.tieni.map(b => `tenere «${p.D.blocks[b].name}»`)])}. Se non è così, ${si.length || x.vedere.length || x.via.length ? 'toccate qui sotto per cambiare' : 'riscrivetelo'}.` : '',
-    !si.length && !x.vedere.length && !x.via.length && x.tieni.length ? 'E che cosa vorreste diverso?' : '', x.molti && (si.includes('piu') || si.includes('meno')) ? 'Si cambia un giorno alla volta: accettato il primo, si può continuare.' : '',
+    si.length || x.tieni.length || x.vedere.length || x.via.length || che.length ? `Abbiamo capito: ${elenco([...che, ...x.via.map(b => `togliere «${p.D.blocks[b].name}»`), ...x.vedere.map(b => `vedere «${p.D.blocks[b].name}»`), ...si.map(nomeV), ...x.tieni.map(b => `tenere «${p.D.blocks[b].name}»`)])}. ${che.length ? s.quali.dice : `Se non è così, ${si.length || x.vedere.length || x.via.length ? 'toccate qui sotto per cambiare' : 'riscrivetelo'}.`}` : '',
+    !si.length && !x.vedere.length && !x.via.length && !che.length && x.tieni.length ? 'E che cosa vorreste diverso?' : '', x.molti && (si.includes('piu') || si.includes('meno')) ? 'Si cambia un giorno alla volta: accettato il primo, si può continuare.' : '',
     no.length ? `Per questo viaggio non si può chiedere: ${elenco(no.map(nomeV))}.${p.fissi && no.some(k => k === 'piu' || k === 'meno') ? ' Avete scritto il volo di ritorno.' : ''}` : '', x.dubbi.length ? `Questo non l'abbiamo capito, o qui non si può ancora chiedere: ${elenco(x.dubbi.map(d => `«${d}»`))}.` : '',
-    !si.length && !x.tieni.length && !x.vedere.length && !x.via.length ? 'Provate con parole semplici, come «guidare meno» o «togliere» e il nome di un posto, oppure toccate qui sotto.' : ''
+    !si.length && !x.tieni.length && !x.vedere.length && !x.via.length && !che.length ? 'Provate con parole semplici, come «guidare meno» o «togliere» e il nome di un posto, oppure toccate qui sotto.' : ''
   ].filter(Boolean).join(' ');
-  return x.dubbi.length || x.resta || !si.length && !x.via.length && !x.vedere.length && !x.tieni.length && !no.length ? { capito: s.capito, certe: x.certe } : null;   // resta qualcosa da capire
+  return x.dubbi.length || x.resta || !si.length && !che.length && !x.via.length && !x.vedere.length && !x.tieni.length && !no.length ? { capito: s.capito, certe: x.certe } : null;   // resta qualcosa da capire
 }
 // Le parole che non si capiscono da soli le legge un'AI (servizio/parole/). Partono la frase e i posti fra cui scegliere, che sono quelli pubblicati nel catalogo: niente nomi, date o codici
 async function chiediAI(p, frase) {
@@ -97,8 +100,8 @@ function ascoltaAI(p, s, x, { capito, certe }) {
   if (x.posti.length) s.voglie = new Set([...s.voglie].filter(k => certe.includes(k)));   // trovato il posto, i desideri solo indovinati da una parola lasciano il passo
   const qui = voglieDi(p); for (const k of x.desideri) if (qui.includes(k) && !(k === 'piu' && s.voglie.has('meno')) && !(k === 'meno' && s.voglie.has('piu'))) s.voglie.add(k);
   s.idee = x.posti.filter(i => !s.vedere.has(i.b));
-  const L = [...[...s.via].map(b => `togliere «${p.D.blocks[b].name}»`), ...[...s.vedere].map(b => `vedere «${p.D.blocks[b].name}»`), ...[...s.voglie].map(k => `«${M.VOGLIE[k][0]}»`), ...[...s.tieni].map(b => `tenere «${p.D.blocks[b].name}»`)];
-  s.capito = [L.length ? `Abbiamo capito: ${elenco(L)}.` : '', s.idee.length ? 'I posti qui sotto li ha scelti un\'intelligenza artificiale, fra quelli del nostro catalogo: può sbagliare. Gli orari e le strade li controlla l\'app.' : '',
+  const L = [...s.quali?.che || [], ...[...s.via].map(b => `togliere «${p.D.blocks[b].name}»`), ...[...s.vedere].map(b => `vedere «${p.D.blocks[b].name}»`), ...[...s.voglie].map(k => `«${M.VOGLIE[k][0]}»`), ...[...s.tieni].map(b => `tenere «${p.D.blocks[b].name}»`)];
+  s.capito = [L.length ? `Abbiamo capito: ${elenco(L)}.${s.quali ? ' ' + s.quali.dice : ''}` : '', s.idee.length ? 'I posti qui sotto li ha scelti un\'intelligenza artificiale, fra quelli del nostro catalogo: può sbagliare. Gli orari e le strade li controlla l\'app.' : '',
     x.resto.length ? `A questo qui non possiamo rispondere: ${elenco(x.resto.map(d => `«${d}»`))}.` : '', !L.length && !s.idee.length ? `${x.resto.length ? '' : 'Fra i posti che possiamo aggiungere non ce n\'è uno che somigli a quello che avete scritto. '}Provate con altre parole, o toccate qui sotto.` : ''].filter(Boolean).join(' ');
 }
 const scrivi = s => `<form class="aparole"><label for="cambia-t">Scrivetelo con parole vostre</label><div><input id="cambia-t" type="text" maxlength="${P.LUNGO}" autocomplete="off" enterkeyhint="search" placeholder="Togliere un posto" value="${esc(s.testo)}"><button class="btn sec" type="submit">Cerca</button></div></form>${window.PAROLE_AI ? '<p class="small mute">Quello che l\'app non capisce da sola lo legge un\'intelligenza artificiale: non scriveteci nomi o dati personali.</p>' : ''}${s.capito ? `<p class="nota capito" role="status" tabindex="-1">${esc(s.capito)}</p>` : ''}`;
@@ -107,6 +110,7 @@ function chips(p, s) {
   const tutte = voglieDi(p), L = tutte.filter(k => !p.puo || p.puo.has(k) || s.voglie.has(k)), no = tutte.filter(k => !L.includes(k)), lista = posti(p, s);
   return `${L.length || lista ? `<p class="small oppure">${L.length > 1 ? 'Oppure toccate, anche più di uno:' : L.length ? 'Oppure toccate:' : 'Oppure scegliete un posto:'}</p>` : ''}${p.fissi ? '<p class="small mute">Il volo di ritorno è scritto, quindi i giorni restano quanti sono.</p>' : ''}<div class="chips wrap" role="group" aria-label="Che cosa vorreste"${L.length ? '' : ' hidden'}>${L.map(k => tocco('voglia', k, esc(M.VOGLIE[k][0]), '', ` aria-pressed="${s.voglie.has(k)}"`)).join('')}</div>${no.length ? `<p class="small mute nonqui">Qui non troviamo un cambio per: ${esc(elenco(no.map(k => M.VOGLIE[k][0].toLowerCase())))}.</p>` : ''}${lista}${togliere(p, s)}`;
 }
+const scegliete = (p, s) => s.quali?.L.length ? `<div class="togliere"><div class="chips wrap" role="group" aria-label="Che cosa togliere">${s.quali.L.map(b => tocco('togli', b, esc(p.D.blocks[b].name), '')).join('')}</div></div>` : '';
 // I posti del viaggio, da togliere con un tocco: quelli da vedere, non le corse
 function togliere(p, s) {
   const L = [...new Map(p.ora.o.days.flatMap(d => d.tappe.map(t => [t.b.id, t.b]))).values()].filter(b => !s.via.has(b.id) && !s.tieni.has(b.id)); if (L.length < 2 || s.via.size > 2) return '';
@@ -224,7 +228,7 @@ function html(p, s) {
   return `<section class="box cambia" aria-labelledby="cambia"><h2 id="cambia" tabindex="-1"${fatto || !p.codice ? '' : ' class="sr"'}>${fatto ? 'L\'avete cambiato voi' : 'Cambia qualcosa'}</h2>${p.prova ? `<p class="small mute">${esc(p.prova)}</p>` : ''}${s.detto ? `<p class="nota" role="status">${esc(s.detto)}</p>` : ''}${s.guarda != null && s.esito?.proposte[s.guarda] ? confronto(p, s) : `${daSalvare(p, s)}${fatto
     ? `<p>Rispetto a «${esc(p.com.name)}»: ${esc(delta(p.prima, p.ora)[1].join(', '))}.</p>${righe('In più', nuovi, 'arriva')}${righe('Non c\'è più', via, 'va')}
       <div class="row">${tocco('era', '', 'Rimetti com\'era', 'btn sec')}${fatto > 1 ? tocco('ultimo', '', 'Togli l\'ultimo cambio') : ''}</div><h3>Volete cambiare altro?</h3>`
-    : '<p class="small">Che cosa vorreste diverso? Vi facciamo vedere come cambierebbe il viaggio.</p>'}${scrivi(s)}${s.capito ? trovati(p, s) : ''}<div class="tocchi">${chips(p, s)}</div>${s.capito ? '' : trovati(p, s)}`}</section>`;   // a chi scrive la risposta va subito sotto; a chi tocca, sotto quello che ha toccato
+    : '<p class="small">Che cosa vorreste diverso? Vi facciamo vedere come cambierebbe il viaggio.</p>'}${scrivi(s)}${s.capito ? scegliete(p, s) + trovati(p, s) : ''}<div class="tocchi">${chips(p, s)}</div>${s.capito ? '' : trovati(p, s)}`}</section>`;   // a chi scrive la risposta va subito sotto; a chi tocca, sotto quello che ha toccato
 }
 
 // ——— i tocchi ———
@@ -280,7 +284,7 @@ function attiva(el, p, s, cambiato) {
       if (!p.puo) { if (!fetta(g)) return setTimeout(passo, 4); p.puo = puo; }
       if (sottoUnDito(300)) return setTimeout(passo, 100);
       // Si rifanno solo i bottoni: la lista dei posti, se è aperta, resta com'è
-      const t = el.querySelector('.tocchi'); if (!t) return; const su = document.activeElement?.closest?.('.tocchi [data-cb]'), nuovo = document.createElement('div'); nuovo.innerHTML = chips(p, s); const lista = t.querySelector('.posti'), sua = nuovo.querySelector('.posti'); if (lista && sua) sua.replaceWith(lista); const via = t.querySelector('.togliere'), sue = nuovo.querySelector('.togliere'); if (via && sue) sue.replaceWith(via);
+      const t = el.querySelector('.tocchi'); if (!t) return; const su = document.activeElement?.closest?.('.tocchi [data-cb]'), nuovo = document.createElement('div'); nuovo.innerHTML = chips(p, s); const lista = t.querySelector('.posti'), sua = nuovo.querySelector('.posti'); if (lista && sua) sua.replaceWith(lista); const via = t.querySelector('details.togliere'), sue = nuovo.querySelector('details.togliere'); if (via && sue) sue.replaceWith(via);
       t.replaceChildren(...nuovo.childNodes); if (su) (el.querySelector(sel(su.dataset.cb, su.dataset.val)) || el.querySelector('#cambia'))?.focus({ preventScroll: true });
     };
     setTimeout(passo, 600);

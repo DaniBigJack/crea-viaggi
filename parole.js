@@ -53,7 +53,13 @@
   // "Mia madre cammina poco", "fa fatica a camminare": è un limite di chi parte, non un desiderio. "Si cammina poco" invece parla del viaggio
   const LIMITE = c => /\b(?:cammin)(a|o|ano) (molto |troppo |piuttosto )?(poco|male|piano|lent\w+|a fatica|con fatica)\b/.test(c) && !/\bsi cammina\b/.test(c) || /\b(fatica|difficolta|problemi|dolor[ei]|mal\w*) (a|di|nel|per|quando) cammin\w*/.test(c);
   // «Soffro il mal di mare»: chi lo scrive non chiede più mare
-  const TOGLI = /\b(non (?:\w+ )?(?:vogli\w*|vorre\w*|interess\w*|andare|andiamo|vedere|visitare|passare)|senza|niente|togli\w*|tolg\w*|togliere|elimin\w*|salt[a](?:re|mo|te)?|evit\w*|via)\b/;
+  const TOGLI = /\b(non (?:\w+ )?(?:vogli\w*|vorre\w*|interess\w*|piac\w*|andare|andiamo|vedere|visitare|passare)|senza|niente|togli\w*|tolg\w*|togliere|elimin\w*|salt[a](?:re|mo|te)?|evit\w*|via)\b/;
+  // «Meno musei», «senza castelli», «troppe chiese»: un genere di posti. Quale togliere lo sceglie chi legge, fra quelli che il viaggio ha: [come si scrive, le categorie, i nomi]
+  const GENERI = {
+    musei: [/\bmuse[oi]\b|\bgalleri[ae]\b/, /^muse[oi]$/, /\bmuse[oi]\b|\bgalleria\b/], chiese: [/\bchies[ae]\b|\bcattedral[ei]\b|\babbazi[ae]\b|\bmonaster[oi]\b/, /^(chiesa|abbazia)$/, /\b(chiesa|chiese|cattedrale|abbazia|monastero|monasteri)\b/],
+    templi: [/\btemp(?:io|li)\b/, /^(templi|tempio)$/, /\b(tempio|templi)\b/], castelli: [/\bcastell[oi]\b/, /^castello$/, /\bcastell[oi]\b/], 'città e paesi': [/\bcitta\b|\bpaesi\b|\bborghi\b/, /^(citta|paese|villaggio)$/],
+    spiagge: [/\bspiagg(?:ia|e)\b/, /^spiaggia$/, /\bspiagg(?:ia|e)\b/], camminate: [/\bcammin\w*|\btrekking\b|\bescursion[ei]\b|\bsentier[oi]\b/, /^(cammino|passeggiate|trekking|escursione)$/], 'gite in barca': [/\bbarc(?:a|he)\b|\bbattell[oi]\b|\bcrocier[ae]\b|\bmal di mare\b/, /^battello$/, /\b(barca|battello|crociera)\b/] };
+  const PIANO = /\bfaticos\w*|\bstancant\w*|\bcalma\b|\brelax\b|\brilass\w*|\brallent\w*|\bpiu (?:lent|tranquill)\w*|\b(?:troppe|meno) (?:cose|tappe|visite)\b|\bcorsa continua\b/;
   const temi = c0 => { const c = c0.replace(/\bmal di mare\b/g, ' '); return PERSONA.test(c) || LIMITE(c) ? [] : Object.keys(TEMI).filter(k => TEMI[k].test(k === 'costo' ? c.replace(/\b(la|le|sulla|lungo la) cost[ae]\b/g, '') : k === 'cammini' ? c : c.replace(/\ba piedi\b/g, ''))); };
 
   // Oltre al tema e a quanto se ne vuole, il pezzo dice altro? "Guidare meno" no; "un bagno caldo", "una vecchia chiesa di legno" sì: lì il tema da solo non basta a capire
@@ -80,9 +86,9 @@
 
   // Il posto che si vorrebbe vedere: deve avere una parola tutta sua. "Un castello" non è il castello di Bran, "Bran" sì
   const suo = (c, L) => { const b = posto(c, L); if (!b) return null; const W = new Set(S.radici(c)); return b.name.split(/[^\p{L}\p{N}]+/u).some(w => w.length > 3 && !temi(liscio(w)).length && !VAGHE.test(liscio(w)) && S.radici(w).some(r => W.has(r))) ? b : null; };
-  // giorni: quanti sono adesso; luoghi: i posti del viaggio [{ id, name }]; altri: quelli della stessa destinazione che non ci sono. Restituisce { voglie, tieni, vedere: quelli da aggiungere, molti: più di un giorno alla volta, dubbi: i pezzi non capiti, com'erano scritti, certe: i desideri chiesti chiaramente ("meno guida") e non solo indovinati da una parola, resta: la frase dice anche altro, e un'AI la capirebbe meglio }
+  // giorni: quanti sono adesso; luoghi: i posti del viaggio [{ id, name }]; altri: quelli della stessa destinazione che non ci sono. Restituisce { voglie, tieni, vedere: quelli da aggiungere, molti: più di un giorno alla volta, dubbi: i pezzi non capiti, com'erano scritti, certe: i desideri chiesti chiaramente ("meno guida") e non solo indovinati da una parola, resta: la frase dice anche altro, e un'AI la capirebbe; via: i posti da togliere, generi e quali: «meno musei», e i musei che il viaggio ha; piano: si vogliono giornate meno piene meglio }
   function capisci(testo, { giorni = 0, luoghi = [], altri = [] } = {}) {
-    const vero = String(testo || '').slice(0, LUNGO).normalize('NFC'), t = liscio(vero), voglie = new Set(), tieni = new Set(), vedere = new Set(), via = new Set(), certe = new Set(), dubbi = [], tutti = [...luoghi, ...altri]; let prima = 0, tengo = false, molti = false, resta = false;
+    const vero = String(testo || '').slice(0, LUNGO).normalize('NFC'), t = liscio(vero), voglie = new Set(), tieni = new Set(), vedere = new Set(), via = new Set(), certe = new Set(), dubbi = [], generi = new Set(), quali = new Set(), tutti = [...luoghi, ...altri]; let prima = 0, piano = false, pochi = false, tengo = false, molti = false, resta = false;
     for (const [a, z, come] of pezzi(t, senzaVerbo(vero, t))) {
       const c = t.slice(a, z).trim(), scritto = vero.slice(a, z).trim(), dubbio = () => { if (come !== 'motivo') dubbi.push(scritto); };
       let T = temi(c);
@@ -90,6 +96,10 @@
       tengo = false; let capito = false;
       // «Non voglio andare a Bran», «togliete il museo di Cnosso»: un posto che nel viaggio c'è, detto per nome
       const no = !come && TOGLI.test(c) && suo(c, luoghi); if (no) { via.add(no.id); continue; }
+      // Un genere di posti di troppo, o giornate troppo piene: si dice quali posti si possono togliere (quali)
+      const G = luoghi.some(b => b.category) && come !== 'motivo' && !PIU.test(c) && !POCO.test(c) && !(NON.test(c) && /\bmeno\b/.test(c)) ? Object.keys(GENERI).filter(k => GENERI[k][0].test(c) && (pochi || come === 'invece' || /\bmeno\b|\btropp[oaie]\b|\bmal di mare\b/.test(c) || TOGLI.test(c))) : [];
+      if (G.length) { pochi = true; prima = -1; for (const k of G) { generi.add(k); for (const b of luoghi) if (GENERI[k][1].test(b.category) || GENERI[k][2]?.test(liscio(b.name)) || k === 'camminate' && b.walk) quali.add(b.id); } continue; }
+      pochi = false; if (luoghi.some(b => b.category) && PIANO.test(c) && !/\bnon\b.*\b(?:calma|relax|rilass|rallent|piu )/.test(c)) { piano = true; continue; }
       const b = altri.length && !come && !NON.test(c) && !MENO.test(c) && suo(c, tutti);
       if (b) { (altri.includes(b) ? vedere : tieni).add(b.id); capito = true; if (!/\bpiu\b/.test(c)) T = []; }
       const g = PIU_G.test(c) ? 'piu' : MENO_G.test(c) && !(T.includes('guida') && /\bin meno (di|d')/.test(c)) ? 'meno' : '', n = c.match(/\b(\d{1,2}|[a-z]+) (?:giorni|notti|settimane)\b/), quanti = n && (Number(n[1]) || NUMERI[n[1]] || 0);
@@ -104,7 +114,7 @@
       if (!capito && c.split(/[^a-z0-9]+/).some(w => w && !VUOTE.has(w))) dubbio();
     }
     if (voglie.has('piu') && voglie.has('meno')) { voglie.delete('piu'); voglie.delete('meno'); dubbi.push('un giorno in più o uno in meno'); }
-    return { voglie: [...voglie], via: [...via].slice(0, 3), tieni: [...tieni].slice(0, 4), vedere: [...vedere].slice(0, 3), molti, dubbi, certe: [...voglie].filter(k => certe.has(k) || k === 'piu' || k === 'meno'), resta };
+    return { voglie: [...voglie], via: [...via].slice(0, 3), tieni: [...tieni].slice(0, 4), generi: [...generi], quali: [...quali].filter(b => !tieni.has(b) && !via.has(b)), piano, vedere: [...vedere].slice(0, 3), molti, dubbi, certe: [...voglie].filter(k => certe.has(k) || k === 'piu' || k === 'meno'), resta };
   }
 
   const api = { capisci, LUNGO, liscio, NUMERI };   // liscio e NUMERI servono anche a racconto.js

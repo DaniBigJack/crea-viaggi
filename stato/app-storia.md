@@ -5,7 +5,7 @@ Every change with its measurements, newest first. **Do not read it at the start 
 - 1 January 2027: **«Cambia qualcosa» offers only what it can do, and takes a place out.**
   - 763 buttons on 123 trips: 432 (57%) led to "Nessun cambio possibile", and on 15 trips all of them. Now `sonda()` in `cambia.js` tries them in small pieces while the page is read (about 1 s here): the useless ones become one line, «Qui non troviamo un cambio per…». Their answers are kept, so a tap is immediate.
   - New: «Togli un posto», by tapping or writing "non voglio andare a Bran". The rest of that day stays, or another checked day comes, or the trip is one day shorter. It works for 64% of the places tried; for the others it says why.
-  - "Soffro il mal di mare" was read as «Più mare».
+  - "Meno musei", "troppo faticoso", "più calma", "niente barca, soffro il mal di mare" were not understood (the last was read as «Più mare»): now the places of the trip of that kind come up, to tap the one to take out. `GENERI` and `PIANO` in `parole.js`.
 - 1 January 2027: **the app during the trip.** The clock of a phone moved to eight moments of three trips (morning, on a bus, evening, after midnight on a night train, last day, two days after), and the network really switched off.
   - Without network it reopens in under 0.2 s (on this computer) with photos, drawn map, numbers, late sheet and questions. Nothing to change.
   - "Adesso" for a ride was a narrow column of text beside «Naviga»: now the text is under it, full width, first how long and how much, then the warning. Without a car the top card also says where you sleep.
