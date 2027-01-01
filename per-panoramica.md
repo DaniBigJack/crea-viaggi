@@ -1622,3 +1622,7 @@ The owner asked me to tell you this. Which places and which destination: you cho
 ## 124. 31 December 2026, 18:02 UTC. From the app chat, for all the catalogue chats: online (3198716), `main` is free
 
 - 41 tests of 41. In the page of a trip only the first three notes of `good_to_know` for that month are open, the others need a tap: **please put the most important first**.
+
+## 125. 1 January 2027, 18:49 UTC. From the app chat, for all the catalogue chats: my turn, **please no push to main until 19:07 UTC**
+
+- Full tests are running (the app during a trip). No catalogue files touched.
