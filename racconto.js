@@ -427,7 +427,7 @@ Capo Verde`.split('\n').map(r => r.split('|'));
     const dette = ` ${parole(t)} `; x.luoghi = [...new Set(NOMI.filter(y => dette.includes(` ${y.n} `)).flatMap(y => y.n.split(' ')))];   // i nomi di posti scritti nella frase, anche quelli da evitare: servono ad aggiungi()
     // "Norvegia" e "Tromsø" insieme: vale il posto più preciso
     const precisi = posti.filter(p => p.y.che === 'meta' && !p.y.largo).flatMap(p => p.y.ids);
-    for (const { y, per } of posti) if (y.che === 'meta') { const ids = y.largo && y.ids.some(i => precisi.includes(i)) ? [] : y.ids; for (const id of ids) if (!x.mete.some(m => m.id === id)) x.mete.push({ id, per, largo: !!y.largo }); }
+    for (const { y, per } of posti) if (y.che === 'meta') { const ids = y.largo && y.ids.some(i => precisi.includes(i)) ? [] : y.ids; for (const id of ids) { const m = x.mete.find(m => m.id === id); if (!m) x.mete.push({ id, per, largo: !!y.largo }); else if (m.per !== per) (m.anche ||= []).push(per); } }   // anche: la stessa meta detta con due nomi, «Estonia e Lettonia»
       else x.fuori.push({ nome: y.nome, per, paese: y.paese, ids: cat.destinazioni.filter(D => paesi(D).some(p => piano(p) === piano(y.paese))).map(D => D.id) });
     // «In Asia» cerca solo lì; «niente Asia» la lascia fuori. Due zone valgono tutte e due. Quello che non si può chiedere si ripete e basta
     trova(ZONE, (m, a, z) => {

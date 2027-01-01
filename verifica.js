@@ -55,8 +55,8 @@
   const D = id => p.cat.destinazioni.find(d => d.id === id), quanti = n => n === 1 ? 'Un viaggio pronto' : n + ' viaggi pronti';
   function posti() {
     const m = risposta('mese')?.v, tasto = (id, cl = 'sec') => { const d = D(id), va = m ? d.routes.filter(r => r.months.includes(m)).length : 0; return `<button class="btn ${cl}" type="button" data-rc="meta" data-val="${esc(id)}">${esc(d.dest.name)}<small>${quanti(d.routes.length)}${m ? va ? `, ${va === d.routes.length ? d.routes.length === 1 ? 'va bene' : 'tutti vanno bene' : va === 1 ? 'uno va bene' : va + ' vanno bene'} ${esc(A.aMese(m))}` : `, nessuno va bene ${esc(A.aMese(m))}` : ''}</small></button>`; };
-    const M = s.x.mete, F = s.x.fuori;
-    return (M.length ? `<div class="box rcm"><b>${citate(M.map(x => x.per))}: ${new Set(M.map(x => x.per)).size > 1 ? 'ci sono' : 'c\'è'}!</b>${M.map(x => tasto(x.id, '')).join('')}<p class="small mute">Le risposte qui sotto, invece, cercano fra tutte le mete.</p></div>` : '')
+    const M = s.x.mete, F = s.x.fuori, detto = [...new Set(M.flatMap(x => [x.per, ...(x.anche || [])]))].sort((a, b) => s.frase.indexOf(a) - s.frase.indexOf(b));
+    return (M.length ? `<div class="box rcm"><b>${citate(detto)}: ${detto.length > 1 ? 'ci sono' : 'c\'è'}!</b>${M.map(x => tasto(x.id, '')).join('')}<p class="small mute">Le risposte qui sotto, invece, cercano fra tutte le mete.</p></div>` : '')
       + F.map(f => { const altre = f.ids.filter(id => !M.some(x => x.id === id)); return `<div class="nota rcm"><b>${cita(f.per)} non c'è ancora.</b> Non è fra le nostre mete.${altre.length ? ` Dello stesso Paese abbiamo:${altre.map(id => tasto(id)).join('')}` : ' Con le risposte qui sotto cerchi fra quelle che ci sono.'}</div>`; }).join('');
   }
   // I desideri: quelli detti nella frase sono già accesi, e si tolgono o si aggiungono con un tocco. Decidono quali viaggi vengono prima (abbina.js)
