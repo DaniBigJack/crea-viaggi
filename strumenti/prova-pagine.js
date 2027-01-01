@@ -874,6 +874,7 @@ const server = http.createServer((q, r) => {
       await p.locator('#cm-t').fill('Lofoten'); await p.locator('.tessera:visible').click(); await controlla('cercando'); await p.locator('.su a').click(); await p.locator('#cm-t').fill('tromso'); await p.locator('.tessera:visible').first().waitFor();
       await p.locator('#cm-t').fill('valle dei re'); if (await p.locator('.tessera:visible').count() !== 1) visto.intera = await p.locator('#mete-n').innerText();
       await p.locator('#cm-t').fill('norvegia'); await p.locator('.tessera[data-meta="norvegia-nord"]').click(); await p.locator('.via-di').first().waitFor(); if (await p.locator('h3.nonora').count()) visto.tutta = await p.locator('h3.nonora').allInnerTexts();
+      for (const [n, id, quanti] of [['creta', 'creta', 0], ['riga', 'baltici', 0], ['tallinn', 'baltici', 1], ['la canea', 'creta', 1], ['sintra', 'portogallo', 0]]) { await p.goto(U + '#mete'); await p.locator('#cm-t').fill(n); await p.locator(`.tessera[data-meta="${id}"]`).click(); await p.locator('.via-di').first().waitFor(); if (!!await p.locator('h3.nonora').count() !== !!quanti) (visto.nomi ||= []).push(n); }
       await p.goto(U + '#racconta'); await p.locator('#rc-t').fill('una settimana alle Lofoten'); await p.locator('.racconta [type=submit]').click(); await p.locator('[data-rc=meta]').first().click(); await controlla('raccontando');
     } }),
     pagina('Cercare fra le mete', '#mete', '.posti .prop', { async poi(p, visto) {

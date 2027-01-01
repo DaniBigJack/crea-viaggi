@@ -438,9 +438,10 @@ const LETTERE = { ø: 'o', ł: 'l', ı: 'i', đ: 'd', ð: 'd', þ: 'th', æ: 'ae
 // Le parole con cui si trova una meta: il posto, i suoi viaggi e i luoghi che ci sono dentro
 const paroleDi = {}, parole = D => paroleDi[D.id] ||= liscio([D.dest.name, D.dest.country, ...A.altriNomi(D.id), ...D.routes.map(x => x.name), ...Object.values(D.blocks).map(b => b.name), ...Object.values(D.bases || {}).map(b => b.name)].filter(Boolean).join(' '));
 // I viaggi di una meta che passano da un posto: chi cerca «Lofoten» vuole quelli, non tutta la Norvegia del nord. Il posto è nel nome del viaggio, nelle tappe o dove si dorme; «La Canea» vale Chania (ALTRI_NOMI)
-const testoDi = {}, testoViaggio = (x, D) => testoDi[x.id] ||= liscio([x.name, ...x.days.flatMap(g => g.stops.map(s => D.blocks[s.block]?.name)), ...(x.beds || []).map(k => D.sleep[k]?.[0])].filter(Boolean).join(' ; '));
+const testoDi = {}, testoViaggio = (x, D) => testoDi[x.id] ||= liscio([x.name, ...x.days.flatMap(g => g.stops.map(s => D.blocks[s.block]?.name)), ...(x.beds || []).map(([k]) => D.sleep[k]?.[0])].filter(Boolean).join(' ; '));
 function passano(D, L, posto) {
   const q = liscio(posto).trimEnd(); if (q.length < 3) return [];
+  if (liscio(D.dest.name + ' ' + D.dest.country).includes(q) && !Object.values(D.sleep).some(x => liscio(x[0]).includes(q))) return L;   // «Creta», «Islanda»: è tutta la meta. «Riga» no, lì si dorme
   const Q = [q, ...(A.ALTRI_NOMI[D.id] || '').split('|').map(y => y.split('=')).filter(([n, vero]) => vero && liscio(n).startsWith(q)).map(([, vero]) => liscio(vero).trimEnd())];
   return L.filter(x => Q.some(y => testoViaggio(x, D).includes(y)));
 }

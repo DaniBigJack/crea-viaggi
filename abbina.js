@@ -15,14 +15,14 @@
   // "a Berat", ma "ad Alajuela" e "ad Ålesund"
   const prepA = s => /^[aàáâåä]/i.test(s) ? 'ad' : 'a';
   // Le città da cui si può partire: quelle con un aeroporto da cui di solito si vola, da nord a sud
-  // Altri nomi con cui si cerca una meta, oltre al suo nome, al Paese e alle città dove si dorme: posti famosi dove i viaggi si fermano davvero, e modi diversi di scrivere («Oporto=Porto»).
+  // Altri nomi con cui si cerca una meta, oltre al suo nome, al Paese e alle città dove si dorme: posti famosi dove i viaggi si fermano davvero, e modi diversi di scrivere («Oporto=Porto»). «=*» è un nome che vale per tutti i viaggi della meta.
   // Li usano «Raccontaci», che dice «c'è!», e la ricerca fra le mete. Un posto che si vede solo da lontano qui non va: prova-racconto.js controlla che stia nel catalogo
   const ALTRI_NOMI = {
-    islanda: 'Jökulsárlón|Landmannalaugar|Geysir=Strokkur', 'norvegia-occidentale': 'Fiordi norvegesi=Norvegia|Geirangerfjord|Preikestolen', 'norvegia-nord': 'Lofoten', 'croazia': 'Plitvice|Krka', slovenia: 'Bled|Postumia|Vintgar',
-    baltici: 'Baltici=Lituania|Repubbliche baltiche=Lituania|Trakai', 'tatra-cracovia': 'Wieliczka|Monti Tatra=Zakopane', transilvania: 'Castello di Bran|Castello di Dracula=Castello di Bran|Peleș', 'albania-sud': 'Himara=Himarë|Butrinto',
-    creta: 'La Canea=Chania|Candia=Heraklion|Cnosso|Matala', 'turchia-licia': 'Kaş|Ölüdeniz|Kekova|Olympos', georgia: 'Caucaso=Tbilisi|Vardzia', portogallo: 'Oporto=Porto|Sintra', azzorre: 'Sete Cidades', 'canarie-tenerife-gomera': 'Teide|Masca|Anaga',
-    'marocco-sud': 'Aït Benhaddou|Ait Ben Haddou=Aït Benhaddou|Erg Chebbi|Sahara=Erg Chebbi|Dadès|Todra', 'egitto-nilo': 'Karnak|Valle dei Re|Edfu', kirghizistan: 'Kyrgyzstan=Bishkek|Kirghisistan=Bishkek|Issyk-Kul|Via della Seta|Ala Archa', nepal: 'Kathmandu|Katmandu=Kathmandu|Himalaya=Kathmandu',
-    'sri-lanka': 'Ceylon=Sigiriya', thailandia: 'Krabi=Railay|Railay', 'vietnam-nord': 'Ninh Binh|Trang An|Lan Ha', 'giappone-kansai': 'Arashiyama|Fushimi Inari|Kumano', 'messico-yucatan': 'Chichén Itzá', 'costa-rica': 'Arenal|Corcovado', 'nuova-zelanda-sud': 'Milford Sound|Mount Cook=Aoraki|Monte Cook=Aoraki', 'cile-laghi': 'Osorno'
+    islanda: 'Jökulsárlón|Landmannalaugar|Geysir=Strokkur', 'norvegia-occidentale': 'Fiordi norvegesi=*|Geirangerfjord|Preikestolen', 'norvegia-nord': 'Lofoten', 'croazia': 'Plitvice|Krka', slovenia: 'Bled|Postumia|Vintgar',
+    baltici: 'Baltici=*|Repubbliche baltiche=*|Trakai', 'tatra-cracovia': 'Wieliczka|Monti Tatra=*|Tatra=*', transilvania: 'Castello di Bran|Castello di Dracula=Castello di Bran|Peleș', 'albania-sud': 'Himara=Himarë|Butrinto',
+    creta: 'La Canea=Chania|Candia=Heraklion|Cnosso|Matala', 'turchia-licia': 'Kaş|Ölüdeniz|Kekova|Olympos', georgia: 'Caucaso=*|Vardzia', portogallo: 'Oporto=Porto|Sintra=Quinta da Regaleira', azzorre: 'Sete Cidades|São Miguel=Ponta Delgada|São Miguel=Furnas', 'canarie-tenerife-gomera': 'Teide|Masca|Anaga',
+    'marocco-sud': 'Aït Benhaddou|Ait Ben Haddou=Aït Benhaddou|Erg Chebbi|Sahara=Erg Chebbi|Dadès|Todra', 'egitto-nilo': 'Karnak|Valle dei Re|Edfu', kirghizistan: 'Kyrgyzstan=*|Kirghisistan=*|Issyk-Kul|Via della Seta|Ala Archa', nepal: 'Kathmandu=*|Katmandu=*|Himalaya=*',
+    'sri-lanka': 'Ceylon=*', thailandia: 'Krabi=Railay|Railay', 'vietnam-nord': 'Ninh Binh|Trang An|Lan Ha', 'giappone-kansai': 'Arashiyama|Fushimi Inari|Kumano', 'messico-yucatan': 'Chichén Itzá', 'costa-rica': 'Arenal|Corcovado', 'nuova-zelanda-sud': 'Milford Sound|Mount Cook=Aoraki|Monte Cook=Aoraki', 'cile-laghi': 'Osorno'
   };
   const altriNomi = id => (ALTRI_NOMI[id] || '').split('|').filter(Boolean).map(x => x.split('=')[0]);
   const CITTA = { torino: 'Torino', milano: 'Milano', bergamo: 'Bergamo', venezia: 'Venezia', verona: 'Verona', bologna: 'Bologna', firenze: 'Firenze', pisa: 'Pisa', roma: 'Roma', napoli: 'Napoli', bari: 'Bari', brindisi: 'Brindisi', 'lamezia-terme': 'Lamezia Terme', olbia: 'Olbia', cagliari: 'Cagliari', palermo: 'Palermo', catania: 'Catania' };
