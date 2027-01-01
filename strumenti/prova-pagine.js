@@ -867,6 +867,15 @@ const server = http.createServer((q, r) => {
       await eco(p);       await p.locator('[data-parti] [type=submit]').click(); await p.locator('#salvalink').waitFor(); if (await p.locator('#salvalink [data-act="condividi"]').count() || !await p.locator('#salvalink [data-act="link-mio"]').count()) visto.riquadro = await p.locator('#salvalink').innerText();
     } }),
     // Tutte le mete: si cerca un posto, un suo luogo o il Paese, dall'inizio delle parole e senza badare agli accenti
+    // Chi cerca un posto trova prima i viaggi che ci passano, e lo stesso se l'ha scritto in «Raccontaci»
+    pagina('Cercare un posto: prima i viaggi che ci passano', '#mete', '.posti .prop', { config: ';window.RACCONTA=true;window.PAROLE_AI="";', async poi(p, visto) {
+      const D = cat.destinazioni.find(D => D.id === 'norvegia-nord'), lof = D.routes.filter(x => /Lofoten/.test(x.name)).length, controlla = async dove => { await p.locator('h3.nonora').first().waitFor(); const T = await p.locator('h3.nonora').allInnerTexts(), N = await p.locator('.via-di h3').allInnerTexts(); if (!T[0].includes(`${lof} viaggi con «Lofoten»`) || !/^Gli altri \d+ viaggi$/.test(T[1]) || N.length !== D.routes.length || N.slice(0, lof).some(n => !/Lofoten/.test(n)) || N.slice(lof).some(n => /Lofoten/.test(n))) visto[dove] = [T, N]; };
+      await p.locator('#cm-t').fill('lofoten'); await p.waitForFunction(() => document.querySelectorAll('.tessera:not([hidden])').length === 1); if (!(await p.locator('.tessera:visible .trovato').innerText()).includes(`${lof} viaggi su ${D.routes.length}`) || !(await p.locator('#mete-n').innerText()).startsWith(lof + ' viaggi')) visto.tessera = await p.locator('#mete-n').innerText();
+      await p.locator('#cm-t').fill('Lofoten'); await p.locator('.tessera:visible').click(); await controlla('cercando'); await p.locator('.su a').click(); await p.locator('#cm-t').fill('tromso'); await p.locator('.tessera:visible').first().waitFor();
+      await p.locator('#cm-t').fill('valle dei re'); if (await p.locator('.tessera:visible').count() !== 1) visto.intera = await p.locator('#mete-n').innerText();
+      await p.locator('#cm-t').fill('norvegia'); await p.locator('.tessera[data-meta="norvegia-nord"]').click(); await p.locator('.via-di').first().waitFor(); if (await p.locator('h3.nonora').count()) visto.tutta = await p.locator('h3.nonora').allInnerTexts();
+      await p.goto(U + '#racconta'); await p.locator('#rc-t').fill('una settimana alle Lofoten'); await p.locator('.racconta [type=submit]').click(); await p.locator('[data-rc=meta]').first().click(); await controlla('raccontando');
+    } }),
     pagina('Cercare fra le mete', '#mete', '.posti .prop', { async poi(p, visto) {
       const cerca = async t => { await p.locator('#cm-t').fill(t); return p.locator('.posti .prop:visible').evaluateAll(L => L.map(a => a.dataset.meta)); };
       const D = POSTI.at(-1), b = Object.values(D.blocks)[0]; if (!(await cerca(D.dest.name.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''))).includes(D.id)) visto.nome = D.id;

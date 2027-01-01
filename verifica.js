@@ -139,7 +139,7 @@
   document.addEventListener('submit', e => { if (!e.target.classList.contains('racconta')) return; e.preventDefault(); const t = e.target.querySelector('textarea'), v = t.value.replace(/\s+/g, ' ').trim(); if (!v) return t.focus(); if (s?.frase !== v) daLeggere = v; location.hash = 'racconto'; });
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-rc]'); if (!b || !s) return; const k = b.dataset.rc, v = b.dataset.val;
-    if (k === 'meta') p.meta(v, risposta('mese')?.v || 0);
+    if (k === 'meta') { const m = s.x.mete.find(x => x.id === v); p.meta(v, risposta('mese')?.v || 0, m && [m.per, ...(m.anche || [])]); }
     else if (k === 'apri') { s.aperto = s.aperto === v ? '' : v; disegna(`[data-rc="apri"][data-val="${v}"]`); }
     else if (k === 'togli') { s.tocchi[v] = null; disegna(); el.querySelector('[data-rc=fine]').focus({ preventScroll: true }); }
     else if (k === 'voglia') { s.voglie = A.voglie({ voglie: s.voglie.includes(v) ? s.voglie.filter(x => x !== v) : [...s.voglie, v] }); disegna(`[data-rc=voglia][data-val=${v}]`); }

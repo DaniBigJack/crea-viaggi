@@ -434,20 +434,29 @@ function proposte() {
 const comEra = (x, D) => A.flessibile(x, D, A.risposte(x, D, R()), R(), quando || mese0());
 let quando = 0;   // il mese toccato in cima alle mete. 0 = tutti
 let cercata = '';   // quello che si è scritto in cima alle mete: resta mentre si guarda un viaggio e si torna
-const liscio = t => ' ' + t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ');   // ogni parola ha uno spazio davanti: si cerca dall'inizio della parola
+const LETTERE = { ø: 'o', ł: 'l', ı: 'i', đ: 'd', ð: 'd', þ: 'th', æ: 'ae' }, liscio = t => ' ' + t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[øłıđðþæ]/g, c => LETTERE[c]).replace(/[^a-z0-9]+/g, ' ');   // ogni parola ha uno spazio davanti: si cerca dall'inizio della parola
 // Le parole con cui si trova una meta: il posto, i suoi viaggi e i luoghi che ci sono dentro
 const paroleDi = {}, parole = D => paroleDi[D.id] ||= liscio([D.dest.name, D.dest.country, ...A.altriNomi(D.id), ...D.routes.map(x => x.name), ...Object.values(D.blocks).map(b => b.name), ...Object.values(D.bases || {}).map(b => b.name)].filter(Boolean).join(' '));
+// I viaggi di una meta che passano da un posto: chi cerca «Lofoten» vuole quelli, non tutta la Norvegia del nord. Il posto è nel nome del viaggio, nelle tappe o dove si dorme; «La Canea» vale Chania (ALTRI_NOMI)
+const testoDi = {}, testoViaggio = (x, D) => testoDi[x.id] ||= liscio([x.name, ...x.days.flatMap(g => g.stops.map(s => D.blocks[s.block]?.name)), ...(x.beds || []).map(k => D.sleep[k]?.[0])].filter(Boolean).join(' ; '));
+function passano(D, L, posto) {
+  const q = liscio(posto).trimEnd(); if (q.length < 3) return [];
+  const Q = [q, ...(A.ALTRI_NOMI[D.id] || '').split('|').map(y => y.split('=')).filter(([n, vero]) => vero && liscio(n).startsWith(q)).map(([, vero]) => liscio(vero).trimEnd())];
+  return L.filter(x => Q.some(y => testoViaggio(x, D).includes(y)));
+}
+let posto = null;   // { id, nomi }: il posto detto in «Raccontaci», finché non si torna all'elenco
 // Un posto trovato per un suo luogo dice quale: chi scrive «Plitvice» legge perché esce la Croazia
 function cercaMete() {
-  const W = liscio(cercata).split(' ').filter(Boolean), si = t => W.every(w => t.includes(' ' + w)), tutte = inElenco(), T = tutte.filter(x => si(parole(x.D)));
+  const W = liscio(cercata).split(' ').filter(Boolean), intera = ' ' + W.join(' '), una = W.length > 1 && cat.destinazioni.some(D => parole(D).includes(intera)), si = t => una ? t.includes(intera) : W.every(w => t.includes(' ' + w)), tutte = inElenco(), T = tutte.filter(x => si(parole(x.D))); let nViaggi = T.reduce((s, x) => s + x.L.length, 0);
   for (const a of box.querySelectorAll('.tessera')) {
     const D = T.find(x => x.D.id === a.dataset.meta)?.D, b = D && W.length && !si(liscio(D.dest.name)) && Object.values(D.blocks).find(b => si(liscio(b.name))), c = a.querySelector('.trovato');
-    a.hidden = !D; c.hidden = !b; c.textContent = b ? 'C\'è: ' + b.name : '';
+    const L = T.find(x => x.D === D)?.L || [], P = D ? passano(D, L, cercata) : [], alcuni = P.length && P.length < L.length ? `in ${viaggi(P.length)} su ${L.length}` : ''; if (alcuni) nViaggi -= L.length - P.length;
+    a.hidden = !D; c.hidden = !b && !alcuni; c.textContent = b ? `C'è: ${b.name}${alcuni ? ', ' + alcuni : ''}` : alcuni && maiu(alcuni);
   }
   // Un gruppo rimasto vuoto non si vede, e delle foto restano gli autori di quelle che si vedono
   for (const x of box.querySelectorAll('.dellefoto [data-foto]')) x.hidden = !T.some(y => y.D.id === x.dataset.foto);
   for (const x of box.querySelectorAll('.gruppo, .dellefoto p, .dellefoto')) x.hidden = !x.querySelector('.tessera:not([hidden]), [data-foto]:not([hidden])');
-  const n = T.reduce((s, x) => s + x.L.length, 0), fuori = cat.destinazioni.filter(D => !tutte.some(x => x.D === D) && si(parole(D)));
+  const n = nViaggi, fuori = cat.destinazioni.filter(D => !tutte.some(x => x.D === D) && si(parole(D)));
   box.querySelector('#mete-n').textContent = (T.length ? `${viaggi(n)} in ${inPosti(T.length)}${quando ? ' ' + A.aMese(quando) : ''}.` : `${fuori.length ? 'Niente' : 'Non c\'è ancora niente'} per «${cercata.trim()}»${quando ? ' ' + A.aMese(quando) : ''}.`)
     + (!fuori.length ? '' : fuori.length > 3 ? ` Altri ${inPosti(fuori.length)} vanno bene in altri mesi.` : ` In altri mesi: ${A.elenco(fuori.map(D => D.dest.name))}.`);
 }
@@ -500,12 +509,13 @@ const nelMese = (x, D) => quando && x.months.includes(quando) && A.valuta(x, D, 
 const confrontoDi = L => confronto(L, 'scheda');
 function meta(id) {
   const D = cat.destinazioni.find(D => D.id === id); if (!D) return location.replace('#mete');
-  const T = D.routes.map(x => nelMese(x, D)).filter(Boolean).sort((a, b) => a.route.days.length - b.route.days.length), si = o => !quando || o.route.months.includes(quando), L = T.filter(si), no = T.filter(o => !si(o)), k = (L[0] || T[0]).route.photo;
+  const T = D.routes.map(x => nelMese(x, D)).filter(Boolean).sort((a, b) => a.route.days.length - b.route.days.length), si = o => !quando || o.route.months.includes(quando), nomi = posto?.id === id ? posto.nomi : cercata.trim() ? [cercata.trim()] : [], ha = nomi.map(n => new Set(passano(D, D.routes, n).map(x => x.id))), tutti = o => nomi.length > 0 && ha.every(H => H.has(o.id)), prima = [...T.filter(tutti), ...T.filter(o => !tutti(o))],
+    L = prima.filter(si), no = prima.filter(o => !si(o)), nL = L.filter(tutti).length, conPosto = nL && nL < L.length, strade = L => `<div class="proposte strade">${L.map(o => viaggioDi(o, diversi)).join('')}</div>`, k = (L[0] || T[0]).route.photo;
   // Quello che è uguale per tutti si dice una volta sola, in cima
   const diversi = new Set(T.map(o => o.route.months.join())).size > 1, insieme = [!diversi && `${T.length > 1 ? 'Vanno' : 'Va'} bene ${neiMesi(T[0].route.months)}.`, quando && L.length && `${maiu(caldo({ D, L: L.map(o => o.route) }))}.`].filter(Boolean);
   mostra(`<p class="su"><a class="btn ghost" href="#mete">Tutte le mete</a></p><div class="pfoto diqui"><img src="${foto({ D }, k)}" alt=""><div class="ptx"><h2 class="hand">${esc(D.dest.name)}</h2></div></div><p class="credit">${credito({ D }, k)}</p>
     <div class="capo"><b>${L.length ? `${viaggi(L.length)}${quando ? ' ' + A.aMese(quando) : ''}, ${daA(L.map(o => o.route.days.length))}` : `Nessun viaggio ${A.aMese(quando)}`}</b>${sceltaMese()}</div>${insieme.length ? `<p class="small mute">${insieme.map(esc).join(' ')}</p>` : ''}${confrontoDi(L)}
-    ${L.length ? `<div class="proposte strade">${L.map(o => viaggioDi(o, diversi)).join('')}</div>` : ''}${no.length ? `${L.length ? `<h3 class="nonora">Non ${esc(A.aMese(quando))}</h3>` : ''}<div class="proposte strade">${no.map(o => viaggioDi(o, diversi)).join('')}</div>` : ''}${altroPosto()}`);
+    ${conPosto ? `<h3 class="nonora">${viaggi(nL)} con ${nomi.map(n => `«${esc(n)}»`).join(' e ')}</h3>${strade(L.slice(0, nL))}<h3 class="nonora">${L.length - nL === 1 ? 'L\'altro viaggio' : `Gli altri ${L.length - nL} viaggi`}</h3>${strade(L.slice(nL))}` : L.length ? strade(L) : ''}${no.length ? `${L.length ? `<h3 class="nonora">Non ${esc(A.aMese(quando))}</h3>` : ''}${strade(no)}` : ''}${altroPosto()}`);
 }
 // Un viaggio aperto dalle mete: finché si guarda valgono le risposte che gli vanno bene, poi tornano quelle di chi guarda, che non si toccano
 let vere = null;
@@ -902,7 +912,7 @@ box.addEventListener('submit', async e => {
 
 // ——— navigazione ———
 // «Raccontaci il viaggio» (verifica.js): che cosa gli serve di questa pagina. Le risposte cambiano solo in fine(), quando chi scrive le ha controllate; quelle di prima si possono rimettere
-const racconto = { mostra, get cat() { return cat; }, get Q() { return Q; }, meta(id, mese) { quando = mese; location.hash = 'mete-' + id; }, pieno: () => mancante() < 0, adesso: () => maiu([...risposteDate().map(q => q.s(r[q.k]).toLowerCase()), ...(r.senza ? ['senza auto'] : []), ...(A.voglie(r).length ? [nomiVoglie(r)] : [])].join(', ')),
+const racconto = { mostra, get cat() { return cat; }, get Q() { return Q; }, meta(id, mese, nomi) { quando = mese; posto = nomi?.length ? { id, nomi } : null; location.hash = 'mete-' + id; }, pieno: () => mancante() < 0, adesso: () => maiu([...risposteDate().map(q => q.s(r[q.k]).toLowerCase()), ...(r.senza ? ['senza auto'] : []), ...(A.voglie(r).length ? [nomiVoglie(r)] : [])].join(', ')),
   fine(nuove, gente) { prima = mancante() < 0 && !stesse(r, nuove) ? r : null; chiPrima = prima && chi; r = nuove; salva(); chi = { ...chi, ...gente }; salvaChi(); posti.proposte = 0; location.hash = 'proposte'; } };
 // Le sei domande e le mete si vedono con la prima parte dei file (loader.js). Per tutto il resto serve la seconda: chi tocca prima che sia arrivata la aspetta qui, sulla pagina dov'è
 const SUBITO = /^([1-6]|mete(-.*)?)?$/, qui = () => location.hash.slice(1);
@@ -925,6 +935,7 @@ function vai() {
   } };
   if (h === 'racconto' && window.Verifica) return Verifica.apri(racconto);
   if (h === 'racconta' && window.Verifica && window.RACCONTA && m < 0) return Verifica.scrivi();
+  if (h === 'mete') posto = null;
   if (h === 'mete') return mete(), dov('mete-');
   if (h.startsWith('mete-')) return meta(h.slice(5)), dov('scheda-');
   if (h.startsWith('scheda-')) return guarda(h.slice(7));
