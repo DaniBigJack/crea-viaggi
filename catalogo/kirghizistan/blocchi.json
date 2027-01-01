@@ -378,7 +378,7 @@
    "id": "kg-kok-jaiyk",
    "destination": "kirghizistan",
    "base": "karakol",
-   "name": "La valle dei fiori",
+   "name": "La valle di Kok-Jaiyk",
    "category": "cammino",
    "ll": [
     42.2958,
@@ -396,7 +396,7 @@
    "cost_eur": 0,
    "optional": false,
    "weather": true,
-   "text": "Dalle rocce rosse una strada bianca segue il torrente nel bosco e si apre in un grande prato: Kok-Jaiyk, la valle dei fiori. Ci sono cavalli liberi, campi di yurte dove si mangia qualcosa di caldo e, in fondo, montagne con la neve anche d'estate. Il cammino è facile, andata e ritorno in due o tre ore.",
+   "text": "Dalle rocce rosse una strada bianca segue il torrente nel bosco e si apre in un grande prato, Kok-Jaiyk, che d'estate è pieno di fiori. Ci sono cavalli liberi, campi di yurte dove si mangia qualcosa di caldo e, in fondo, montagne con la neve anche d'estate. Il cammino è facile, andata e ritorno in due o tre ore.",
    "open": "light",
    "car_free": false,
    "art": "kgvalle",
