@@ -24,16 +24,8 @@ const RP = DAYS.flatMap(d => [...d.stops.flatMap(s => s.da ? [s.da, s.ll] : [s.l
 // sel: un giorno solo (null = tutto il viaggio). mode 'hero': la mappa di copertina, blu, con le frecce; 'ricordo': la stessa, senza le parole Partenza e Rientro, e i nomi stanno lontani dai puntini se appena possono. width: quanto sarà larga, per la grandezza dei nomi
 function svg(sel, mode, width, forma) {
   const all = DAYS.flatMap((d, i) => d.stops.map((s, j) => ({ ...s, i, j }))), bases = DAYS.filter(d => d.base);
-  let vb;
-  if (sel == null) vb = riquadro(RP, M, forma);
-  else {
-    const pts = [...DAYS[sel].stops.map(s => s.ll), DAYS[sel].ll, sel ? DAYS[sel - 1].ll : DAYS[0].ll].map(xy);
-    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
-    let w = Math.max(Math.max(...xs) - Math.min(...xs), 160) * 1.35, h = Math.max(Math.max(...ys) - Math.min(...ys), 160) * 1.35;
-    const cx = (Math.max(...xs) + Math.min(...xs)) / 2, cy = (Math.max(...ys) + Math.min(...ys)) / 2;
-    if (w / h < M.w / M.h) w = h * M.w / M.h; else h = w * M.h / M.w;
-    vb = [cx - w / 2, cy - h / 2, w, h];
-  }
+  // Un giorno solo: lo stesso riquadro, intorno alle sue tappe e a dove ci si sveglia
+  const sveglia = sel ? DAYS[sel - 1] : null, vb = riquadro(sel == null ? RP : [...DAYS[sel].stops.flatMap(s => s.da ? [s.da, s.ll] : [s.ll]), DAYS[sel].ll, (sveglia || DAYS[0]).ll].map(xy), M, forma);
   const [vx, , vw] = vb, fs = vw / (width || 380) * 13, r = fs * .42, hero = mode === 'hero' || mode === 'ricordo';
   const on = s => sel == null || s.i === sel;
   const L = [], capi = Math.hypot(P1[0] - P0[0], P1[1] - P0[1]) > r * 6 ? [P0, P1] : [P0];   // i due capi del percorso, uno solo se si torna dove si è arrivati
@@ -46,6 +38,7 @@ function svg(sel, mode, width, forma) {
     bases.forEach(d => { const i = DAYS.indexOf(d); if (sel == null ? bases.findIndex(e => e.base === d.base) === bases.indexOf(d) : i === sel) L.push({ p: xy(d.ll), t: d.base.split(' /')[0], f: fs, o: r * 2.2, base: true }); });
     // Un luogo con lo stesso nome del posto dove si dorme (Te Anau, Dunedin) si scrive una volta sola
     if (sel != null) DAYS[sel].stops.forEach(s => { const t = s.n.split(',')[0].replace(/^(Traghetto|Strada) /, '').split(' – ')[0]; if (!L.some(l => l.t === t)) L.push({ p: xy(s.ll), t, f: fs * .85, o: r * 1.6 }); });
+    if (sveglia?.base && !L.some(l => l.t === sveglia.base.split(' /')[0])) L.push({ p: xy(sveglia.ll), t: sveglia.base.split(' /')[0], f: fs * .85, o: r * 2.2 });
   }
   const box = [], dots = hero ? notti.map(d => xy(d.ll)) : [...all.filter(on).map(s => xy(s.ll)), ...bases.map(d => xy(d.ll))];
   const hit = b => b[0] < vx + fs * .4 || b[2] > vx + vw - fs * .4 || box.some(c => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]) || dots.some(([x, y]) => x > b[0] && x < b[2] && y > b[1] && y < b[3]);

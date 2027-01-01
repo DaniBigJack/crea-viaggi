@@ -168,7 +168,7 @@ const BADGES = [
   { k: 'mare', n: 'Lupo di mare', cats: ['traghetto'], c: '#1c4a66', g: 'M3 15h18l-3 5H6zM8 15V9h8v6M12 9V5' },
   { k: 'strade', n: 'Re delle strade', cats: ['strada', 'pista'], c: '#b84a14', g: 'M6 21l3-6-3-4 4-4-2-4M14 21l2-6 4-4-3-4 2-4' },
   { k: 'vette', n: 'Sopra le nuvole', cats: ['funivia', 'panorama'], c: '#6b5fa8', g: 'M2 19l7-11 4 6 3-4 6 9z' },
-  { k: 'pulpito', n: 'Pulpito conquistato', cats: ['trekking'], c: '#2f8f83', g: 'M4 20V10h9l3 3v7M13 10V4' },
+  { k: 'pulpito', n: 'Gambe forti', cats: ['trekking'], c: '#2f8f83', g: 'M4 20V10h9l3 3v7M13 10V4' },
   { k: 'natura', n: 'Spirito selvaggio', cats: ['natura', 'fauna'], c: '#5f7a3a', g: 'M12 3l4 7h-2l4 6h-5v5h-2v-5H6l4-6H8z' },
   { k: 'sauna', n: 'Vichingo della sauna', cats: ['sauna'], c: '#8a5a3a', g: 'M5 20h14M7 20v-7h10v7M9 10c0-2 2-2 2-4M13 10c0-2 2-2 2-4' },
   { k: 'laghi', n: 'Occhi di smeraldo', cats: ['lago', 'fiume'], c: '#1f8a7a', g: 'M3 15c3-2 6 2 9 0s6 2 9 0M3 19c3-2 6 2 9 0s6 2 9 0M12 4l3 6H9z' },
@@ -966,6 +966,8 @@ function renderProg() {
 // Due mappe: quella interattiva (MapLibre su OpenFreeMap, con rilievi 3D) quando c'è rete,
 // e quella disegnata (SVG) che funziona sempre, anche offline. Si passa dall'una all'altra in un tocco.
 const inMappa = i => i < DAYS.length - 1 || DAYS[i].stops.some(s => s.c !== 'volo');   // l'ultimo giorno solo se c'è altro oltre al volo
+// Il nome di un giorno nelle file di pulsanti (Mappa e Scopri): in viaggio si cerca oggi, non il suo numero
+const siglaDi = i => phase() === 'during' && i === dayIdx(today()) ? 'Oggi' : 'G' + (i + 1);
 let msel = phase() === 'during' && inMappa(dayIdx(today())) ? dayIdx(today()) : null;   // in viaggio si parte da oggi, come in Scopri
 const ML_DIR = 'vendor/maplibre-5.24.2/';
 const MAP_STYLE = 'https://tiles.openfreemap.org/styles/liberty';
@@ -995,6 +997,8 @@ function gmBounds(sel) {
   const la = pts.map(p => p[0]), lo = pts.map(p => p[1]);
   return [[Math.min(...lo), Math.min(...la)], [Math.max(...lo), Math.max(...la)]];
 }
+// A destra c'è posto per i nomi, che stanno a destra dei quadrati, e per i pulsanti
+const GM_BORDI = { top: 40, bottom: 40, left: 30, right: 110 };
 class Gm3D {
   onAdd() { this.el = document.createElement('div'); this.el.className = 'maplibregl-ctrl maplibregl-ctrl-group'; this.el.innerHTML = '<button type="button" class="gm3d" aria-pressed="false" title="Montagne e fiordi in 3D" aria-label="Rilievi in 3D">3D</button>'; this.el.firstChild.onclick = gmToggle3D; return this.el; }
   onRemove() { this.el.remove(); }
@@ -1037,7 +1041,7 @@ async function renderLiveMap() {
   } catch (e) { return gmFail(); }
   box.innerHTML = '';
   try {
-    gm = new maplibregl.Map({ container: box, style: MAP_STYLE, bounds: gmBounds(msel), fitBoundsOptions: { padding: 40 }, attributionControl: { compact: true }, maxPitch: 75, dragRotate: true });
+    gm = new maplibregl.Map({ container: box, style: MAP_STYLE, bounds: gmBounds(msel), fitBoundsOptions: { padding: GM_BORDI, maxZoom: 11.5 }, attributionControl: { compact: true }, maxPitch: 75, dragRotate: true });
   } catch (e) { return gmFail(); }
   gm.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
   gm.addControl(new maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: true }, trackUserLocation: true }), 'top-right');
@@ -1088,28 +1092,39 @@ function gmUpdate(fly) {
   gm.setPaintProperty('route', 'line-opacity', msel == null ? 0.7 : 0.3);
   gmBaseMk.forEach(m => m.getElement().classList.toggle('dim', msel != null && !DAYS[msel].base?.startsWith(m.getElement().textContent)));
   document.querySelectorAll('.maplibregl-popup').forEach(p => p.remove());
-  if (fly !== false) gm.fitBounds(gmBounds(msel), { padding: { top: 50, bottom: 40, left: 40, right: 60 }, duration: 900, maxZoom: 11.5, pitch: gm3d ? 62 : 0 });
+  if (fly !== false) gm.fitBounds(gmBounds(msel), { padding: GM_BORDI, duration: 900, maxZoom: 11.5, pitch: gm3d ? 62 : 0 });
 }
 window.__mappa = () => ({ gm, state: gmState, msel, webgl: webglOK(), d3: gm3d });   // per i test automatici
-function passHTML() {
+// In Giochi: i timbri presi e i badge. Nella Mappa stava sotto a tutto il giorno, e chi lo cercava da Giochi non lo trovava
+function passSheet() {
   const p = passport();
-  return `<div class="passport"><div class="row" style="align-items:baseline"><h2 style="margin:0;flex:1">Passaporto</h2><b class="pct">${p.seen.length}/${p.all.length}</b></div>
-  <p class="mute small" style="margin:4px 0 10px">Quando arrivi a una tappa, tocca "Segna come visto": il timbro resta qui e sblocca i badge.</p>
-  <div class="prog"><i style="width:${p.seen.length / Math.max(1, p.all.length) * 100}%"></i></div>
-  <div class="badges">${p.badges.map(b => `<div class="badge${b.done ? ' on' : ''}">${badgeSVG(b)}<b>${esc(b.n)}</b><small>${b.got}/${b.tot}</small></div>`).join('')}</div></div>`;
+  sheet('Passaporto', `<p class="pct">${p.seen.length} <small>${p.seen.length === 1 ? 'timbro' : 'timbri'} su ${p.all.length}</small></p><div class="prog"><i style="width:${p.seen.length / Math.max(1, p.all.length) * 100}%"></i></div>
+  <p class="mute small">In viaggio, sotto ogni luogo del programma c'è "Segna come visto": mette un timbro qui${p.badges.length ? ' e sblocca i badge' : ''}.</p>
+  <div class="badges">${p.badges.map(b => `<div class="badge${b.done ? ' on' : ''}">${badgeSVG(b)}<b>${esc(b.n)}</b><small>${b.got}/${b.tot}</small></div>`).join('')}</div>`);
+}
+// Sotto la mappa di un giorno: dove si va, a che ora, e come arrivarci. Il resto è nel Programma, a un tocco: qui il giorno intero nascondeva "Naviga"
+function tappeHTML(d, i) {
+  const s = sosta(i), alGiorno = (j, testo, cls) => `<a class="${cls}" href="#programma" data-act="open-day" data-i="${i}"${j == null ? '' : ` data-j="${j}"`}>${testo}</a>`;
+  const riga = (cls, ora, nome, url, chi) => `<li class="${cls}"><div>${ora ? `<span class="t">${esc(ora)}</span> ` : ''}${nome}</div><a class="nav" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Naviga: ${esc(chi)}">Naviga →</a></li>`;
+  return `<div class="day"><div class="dayin"><h3>Giorno ${i + 1} · ${esc(d.t)}</h3><p class="sub">${fmtD(d.d)}</p>
+  <ol class="stops brevi">${d.stops.map((x, j) => riga((x.opt ? 'opt' : '') + (stamp(i, j) ? ' seen' : ''), x.h, alGiorno(j, `<span class="n">${esc(x.n)}</span>${x.opt ? ' <span class="tag opt">facoltativa</span>' : ''}`, 'tappa'), gnav(dove(x), d), x.n)).join('')}
+  ${d.base ? riga('base', '', `<span class="n">${s?.x && !s.diverso ? esc(s.x.nome) : `Notte ${prepA(d.base)} ${esc(d.base)}`}</span>`, s?.x && !s.diverso ? casaMaps(s) : gnav(d.ll, d), s?.x && !s.diverso ? s.x.nome : d.base) : ''}</ol>
+  ${d.strada === false ? '' : `<a class="btn sec wide" href="${routeURL(i)}" target="_blank" rel="noopener">Percorso in Google Maps</a>`}${alGiorno(null, `Tutto il giorno ${i + 1}${d.stops.some(x => x.avv) ? ', con gli avvisi' : ''} →`, 'btn ghost wide')}</div></div>`;
 }
 function renderMap() {
   const c = $('#mchips');
-  c.innerHTML = `<button type="button" data-act="msel" data-i="" aria-pressed="${msel == null}">Tutto</button>` + DAYS.map((d, i) => inMappa(i) ? `<button type="button" data-act="msel" data-i="${i}" aria-pressed="${msel === i}">G${i + 1}<span class="sr">, giorno ${i + 1}: ${esc(d.t)}</span></button>` : '').join('');
+  c.innerHTML = `<button type="button" data-act="msel" data-i="" aria-pressed="${msel == null}">Tutto</button>` + DAYS.map((d, i) => inMappa(i) ? `<button type="button" data-act="msel" data-i="${i}" aria-pressed="${msel === i}">${siglaDi(i)}<span class="sr">, giorno ${i + 1}: ${esc(d.t)}</span></button>` : '').join('');
   const mio = c.querySelector('[aria-pressed=true]'); if (mio && (mio.offsetLeft < c.scrollLeft || mio.offsetLeft + mio.offsetWidth > c.scrollLeft + c.clientWidth)) c.scrollLeft = mio.offsetLeft - (c.clientWidth - mio.offsetWidth) / 2;   // il giorno scelto si vede nella fila
-  const m = $('#map'), w = m.clientWidth || Math.min(innerWidth, 640), tmp = document.createElement('div');
-  tmp.innerHTML = mapSVG(msel, null, w); const s = tmp.firstElementChild;
+  const m = $('#map'), w = m.parentElement.clientWidth || Math.min(innerWidth, 640), tmp = document.createElement('div');
+  // Un Paese lungo (Finlandia, Norvegia) uscirebbe dallo schermo: il disegno sta tutto in vista, e i nomi si misurano su quanto è largo davvero
+  const disegna = w => { tmp.innerHTML = mapSVG(msel, null, w); return tmp.firstElementChild; }, alto = Math.max(innerHeight * (innerWidth < 900 ? .6 : .8), 340);
+  let s = disegna(w); const [, , vw, vh] = s.getAttribute('viewBox').split(' '), stretta = w * vh / vw > alto, largo = alto * vw / vh; if (stretta) s = disegna(largo);
+  m.style.width = stretta ? Math.round(largo) + 'px' : ''; m.parentElement.classList.toggle('stretta', stretta);
   m.setAttribute('viewBox', s.getAttribute('viewBox')); m.innerHTML = s.innerHTML;
   const live = mapLive() && gmState !== 'fail';
   mapTesti();
   if (live) renderLiveMap(); else { $('#gmap').hidden = true; m.style.display = ''; }
-  $('#mlist').innerHTML = msel == null ? '' : dayHTML(DAYS[msel], msel);
-  $('#mpass').innerHTML = passHTML();
+  $('#mlist').innerHTML = msel == null ? '' : tappeHTML(DAYS[msel], msel);
 }
 // Le parole sotto la mappa: seguono quella che si vede davvero
 function mapTesti() {
@@ -1319,7 +1334,7 @@ const shareSVG = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="t
 const heartSVG = f => `<svg viewBox="0 0 24 24" width="14" height="14" fill="${f ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.6-9.5-9.3C1.1 8.3 3.3 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.7 0 5.9 3.8 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg>`;
 // I giorni che hanno un luogo, nell'ordine della pagina. In viaggio si comincia da oggi, e quelli passati vanno in fondo
 const giorniAlbum = () => { const G = [...new Set(SC.map(s => s.day))].sort((a, b) => a - b), o = phase() === 'during' ? dayIdx(today()) : -1; return { poi: G.filter(g => g >= o), passati: G.filter(g => g < o) }; };
-const giorniScopri = G => G.length < 3 ? '' : `<div class="chips fissi" role="group" aria-label="Vai ai luoghi di un giorno">${G.map(g => `<button type="button" data-act="sc-giorno" data-i="${g}">G${g + 1}<span class="sr">, giorno ${g + 1}: ${esc(DAYS[g].t)}</span></button>`).join('')}</div>`;
+const giorniScopri = G => G.length < 3 ? '' : `<div class="chips fissi" role="group" aria-label="Vai ai luoghi di un giorno">${G.map(g => `<button type="button" data-act="sc-giorno" data-i="${g}">${siglaDi(g)}<span class="sr">, giorno ${g + 1}: ${esc(DAYS[g].t)}</span></button>`).join('')}</div>`;
 // I pulsanti che restano in alto mentre si scorre (i giorni in Scopri, le parti di Info): si accende quello del pezzo che si sta leggendo, e la fila scorre fino a lì.
 // pezzi: gli elementi nell'ordine della pagina; suo: da un pezzo al suo pulsante. Vale l'ultimo pezzo già salito sopra una riga a due quinti dello schermo: l'osservatore guarda da lì in su, senza fine
 const osservatori = {};
@@ -1377,15 +1392,19 @@ const flagSVG = `<svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="tr
 const BL = (() => { const L = []; for (let r = 0; r < 4; r++) L.push([0, 1, 2, 3].map(c => r * 4 + c)); for (let c = 0; c < 4; c++) L.push([0, 1, 2, 3].map(r => r * 4 + c)); L.push([0, 5, 10, 15], [3, 6, 9, 12]); return L; })();
 const bingoLines = () => BL.filter(l => l.every(i => G('bingo_' + i))).length;
 const quizDone = () => T.quiz.map((_, k) => G('quiz_' + k)).filter(Boolean);
-const misTot = () => T.missioni.reduce((n, m) => n + !!m.s + !!m.p, 0), misFatte = () => T.missioni.reduce((n, _, d) => n + (G(`mis_${d}_s`) ? 1 : 0) + (G(`mis_${d}_p`) ? 1 : 0), 0);
+// Le missioni, nell'ordine dei giorni. Chi viaggia da solo non ha quelle da fare insieme ("Foto di gruppo…"), se gliene restano altre
+const missioni = () => {
+  const L = T.missioni.flatMap((m, d) => DAYS[d] ? [['s', 'Insieme'], ['p', 'Per conto tuo']].filter(([k]) => m[k]).map(([k, lab]) => ({ d, k, lab, txt: m[k], id: `mis_${d}_${k}` })) : []), sue = L.filter(m => m.k === 'p');
+  return window.Viaggi?.mio(T.id)?.v?.persone === 1 && sue.length ? sue : L;
+};
 function renderGiochi() {
-  const q = quizDone(), ok = q.filter(x => x.ok).length, nb = [...Array(16).keys()].filter(i => G('bingo_' + i)).length, bl = bingoLines(), P = passport();
+  const q = quizDone(), ok = q.filter(x => x.ok).length, M = missioni(), oggi = phase() === 'during' && M.find(m => m.d === dayIdx(today()) && !G(m.id)), nb = [...Array(16).keys()].filter(i => G('bingo_' + i)).length, bl = bingoLines(), P = passport();
   $('#v-giochi').innerHTML = `<div class="ghead"><h2>Giochi</h2><p class="mute">Per le ore ${kmTot() ? 'in auto' : 'in viaggio'} e per guardarsi intorno. I risultati restano su questo telefono.</p></div>
   <div class="games">
-    ${T.quiz.length ? `<button class="gcard g2" type="button" data-act="g-quiz"><span class="gicon">?</span><span class="gtx"><b>Quiz del viaggio</b><span>${q.length ? `${ok} giuste su ${q.length} risposte, di ${T.quiz.length} domande` : `${T.quiz.length} domande: quanto ne sai${phase() === 'pre' ? ' prima di partire' : ''}?`}</span></span></button>` : ''}
-    ${misTot() ? `<button class="gcard" type="button" data-act="g-mis"><span class="gicon m">${flagSVG}</span><span class="gtx"><b>Missioni</b><span>${misFatte()} fatte su ${misTot()}, insieme e per conto tuo</span></span></button>` : ''}
+    ${T.quiz.length ? `<button class="gcard g2" type="button" data-act="g-quiz"><span class="gicon">?</span><span class="gtx"><b>Quiz del viaggio</b><span>${q.length ? `Risposte ${q.length} su ${T.quiz.length}, giuste ${ok}` : `${T.quiz.length} domande: quanto ne sai${phase() === 'pre' ? ' prima di partire' : ''}?`}</span></span></button>` : ''}
+    ${M.length ? `<button class="gcard" type="button" data-act="g-mis"><span class="gicon m">${flagSVG}</span><span class="gtx"><b>Missioni</b><span>${oggi ? `Oggi: ${esc(oggi.txt)}` : `${M.filter(m => G(m.id)).length} fatte su ${M.length}: una cosa piccola da fare ogni giorno`}</span></span></button>` : ''}
     ${T.bingo.length >= 16 ? `<button class="gcard" type="button" data-act="g-bingo"><span class="gicon b">${nb}<small>/16</small></span><span class="gtx"><b>Bingo della strada</b><span>${nb ? `${bl} ${bl === 1 ? 'riga completa' : 'righe complete'}` : `${kmTot() ? 'In auto' : 'Dal finestrino e a piedi'}: chi avvista qualcosa tocca la casella`}</span></span></button>` : ''}
-    <a class="gcard" href="#mappa"><span class="gicon s">${P.seen.length}<small>/${P.all.length}</small></span><span class="gtx"><b>Passaporto</b><span>I timbri dei luoghi visti. ${P.badges.filter(b => b.done).length} badge su ${P.badges.length}</span></span></a>
+    <button class="gcard" type="button" data-act="g-pass"><span class="gicon s">${P.seen.length}<small>/${P.all.length}</small></span><span class="gtx"><b>Passaporto</b><span>I timbri dei luoghi visti${P.badges.length ? `. ${P.badges.filter(b => b.done).length} badge su ${P.badges.length}` : ''}</span></span></button>
   </div>`;
 }
 function quizSheet() {
@@ -1419,9 +1438,9 @@ function quizSheet() {
   });
 }
 function misSheet() {
-  const oggi = phase() === 'during' ? dayIdx(today()) : -1;   // in viaggio il foglio si apre sulle missioni di oggi
-  const riga = (d, k, lab, txt) => { const on = !!G(`mis_${d}_${k}`); return `<li class="${on ? 'done' : ''}"><input type="checkbox" id="ms-${d}-${k}" data-m="mis_${d}_${k}" ${on ? 'checked' : ''}><label for="ms-${d}-${k}"><b>${lab}</b><small>${esc(txt)}</small></label></li>`; };
-  sheet('Missioni', T.missioni.map((m, d) => DAYS[d] && (m.s || m.p) ? `<p class="dh"${d === oggi ? ' data-oggi' : ''}><b>${esc(dayLabel(d))}</b> · ${esc(DAYS[d].t)}</p><ul class="todo">${m.s ? riga(d, 's', 'Insieme', m.s) : ''}${m.p ? riga(d, 'p', 'Per conto tuo', m.p) : ''}</ul>` : '').join(''), {
+  const M = missioni(), giorni = [...new Set(M.map(m => m.d))], vai = phase() === 'during' ? giorni.find(d => d >= dayIdx(today())) : null;   // in viaggio il foglio si apre sulle missioni di oggi, o sulle prossime
+  const riga = m => { const on = !!G(m.id); return `<li class="${on ? 'done' : ''}"><input type="checkbox" id="${m.id}" data-m="${m.id}" ${on ? 'checked' : ''}><label for="${m.id}"><b>${m.lab}</b><small>${esc(m.txt)}</small></label></li>`; };
+  sheet('Missioni', giorni.map(d => `<p class="dh"${d === vai ? ' data-oggi' : ''}><b>${esc(dayLabel(d))}</b> · ${esc(DAYS[d].t)}</p><ul class="todo">${M.filter(m => m.d === d).map(riga).join('')}</ul>`).join(''), {
     mount: b => { b.addEventListener('change', e => { const c = e.target.closest('[data-m]'); if (!c) return; c.checked ? Store.put('giochi', c.dataset.m, { t: Date.now() }) : Store.del('giochi', c.dataset.m); c.closest('li').classList.toggle('done', c.checked); }); b.querySelector('[data-oggi]')?.scrollIntoView({ block: 'start', behavior: 'instant' }); }
   });
 }
@@ -1756,6 +1775,7 @@ document.addEventListener('click', async e => {
     case 'g-quiz': quizSheet(); break;
     case 'g-mis': misSheet(); break;
     case 'g-bingo': bingoSheet(); break;
+    case 'g-pass': passSheet(); break;
     case 'scopri-go': scTarget = a.dataset.k; if (curView === 'scopri') { e.preventDefault(); renderScopri(); } break;
     case 'sc-giorno': { accendi(scelto = a); const t = $('#sc-' + SC.find(s => s.day === i).k); t.closest('.pagina').scrollIntoView({ behavior: morbido(), block: 'start' }); vaiA(t.querySelector('button')); break; }
     case 'luogo': luogoSheet(a.dataset.k); break;
