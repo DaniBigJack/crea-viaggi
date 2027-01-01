@@ -22,6 +22,7 @@ The task asked for 50-65 euros a day. With the highest price found for everythin
 - **Mostar-Trebinje at 07:30 is the weak point** of the long route: on some days it is not on sale. The intro, the warning and the plan B say it, with two other ways.
 - **Day of the border:** nothing is booked that day, and the coach is at 13:00.
 - **Durmitor from June, not before:** snow. Crvena Greda only July to September, optional. In June the day keeps only Ćurevac. Bobotov kuk (hard, 2,523 m) is a ready place in no route.
+- **Landing after midnight at Podgorica: Durmitor is refused** and the app says why: the coach of day 2 is at 10:14. Up to 23:00 it works. The later coach (13:06) would leave no time for the lake in September, so it stays like this. The other two routes accept every hour.
 - **The last night is always near the airport** (Sarajevo or Podgorica).
 - **Kurban Bajram** is on 16 May 2027 in one source and 17 May (to be confirmed) in another: it is in `periods` with the year.
 - The story of the architect of the Old Bridge, the cats of Kotor and the like are legends and are not marked as checked.

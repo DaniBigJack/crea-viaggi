@@ -178,6 +178,50 @@
    "block": "bm-lago-nero"
   },
   {
+   "q": "Che cosa vuol dire Zminje jezero?",
+   "o": [
+    "Lago del serpente",
+    "Lago della luna",
+    "Lago del re"
+   ],
+   "a": 0,
+   "x": "Del serpente, però, non c'è traccia.",
+   "block": "bm-zminje"
+  },
+  {
+   "q": "Quanto è profondo il canyon del Tara nel punto più fondo?",
+   "o": [
+    "130 metri",
+    "1.300 metri",
+    "13.000 metri"
+   ],
+   "a": 1,
+   "x": "È il più profondo d'Europa.",
+   "block": "bm-curevac"
+  },
+  {
+   "q": "Come si dice grazie, da Sarajevo a Cattaro?",
+   "o": [
+    "Molim",
+    "Hvala",
+    "Polako"
+   ],
+   "a": 1,
+   "x": "Polako vuol dire piano, con calma: serve anche quella.",
+   "block": null
+  },
+  {
+   "q": "Quanti marchi bosniaci vale sempre un euro?",
+   "o": [
+    "Quasi due",
+    "Dieci",
+    "Cento"
+   ],
+   "a": 0,
+   "x": "1,96: basta dividere a metà, e il conto viene quasi giusto.",
+   "block": null
+  },
+  {
    "q": "Che cosa vuol dire Crvena Greda?",
    "o": [
     "Roccia rossa",
