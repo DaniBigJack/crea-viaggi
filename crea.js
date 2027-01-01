@@ -166,7 +166,7 @@ const BREVI = 3;   // quante cose da sapere sulla stagione si leggono senza apri
 const oltre = o => { const x = Math.round(o.alGiorno - R().budget_day_eur[r.budget]); return x > 0 ? `circa ${euro(x)} al giorno` : ''; };
 function avvisi(o) {
   const L = [], n = o.route.days.length;
-  if (o.scarto) L.push(`Dura ${n} giorni, ${['', 'uno', 'due', 'tre'][Math.abs(o.scarto)] || Math.abs(o.scarto)} ${o.scarto > 0 ? 'in più' : 'in meno'} di quelli che hai chiesto.`);
+  if (o.scarto) L.push(`${Math.abs(o.scarto) === 1 ? 'Un giorno' : `${['', '', 'Due', 'Tre'][Math.abs(o.scarto)] || Math.abs(o.scarto)} giorni`} ${o.scarto > 0 ? 'in più' : 'in meno'} di quanto hai chiesto.`);
   if (o.dClima) L.push(`Il clima è ${CLIMA[o.clima].toLowerCase()}, non ${CLIMA[r.clima].toLowerCase()}: ${A.aMese(o.mese)} la massima media è ${gradi(o.tmax)}.`);
   else if (o.moltoCaldo) L.push(`${maiu(A.aMese(o.mese))} fa molto caldo.`);
   // "Circa 80 €" con un budget fino a 80 €: è il resto, senza prezzo, che lo porta oltre
@@ -266,7 +266,7 @@ function quattro(o) {
 
 // primo: il viaggio con più punti degli altri, quando ce n'è più d'uno. Sulla scheda resta quello in cui i viaggi sono diversi: che il clima e il budget vanno bene lo dice già il titolo della pagina
 const scheda = (o, primo, noti, subito) => `<article class="prop corta"><a class="pfoto" href="#viaggio-${esc(o.id)}">${testata(o, 'h3', subito)}${primo ? '<span class="primo">Il più adatto a te</span>' : ''}</a>${cuore(S.codice({ id: o.id, r: { ...sue(o), mese: o.mese } }), o.route.name)}
-  <div class="sotto">${strada(o)}${quattro(o)}${lista([...desideri(o, true), ...(o.mesi ? perche(o).slice(0, 1) : [])], 'si')}${lista([...desideri(o, false).map(x => x + '.'), ...avvisi(o)], 'attenti')}${nonContati(o) ? `<p class="small mute">${esc(nonContati(o))}</p>` : ''}${noti ? conosciuti(o) : ''}
+  <div class="sotto">${strada(o)}${quattro(o)}${lista([...desideri(o, true), ...(o.mesi ? perche(o).slice(0, 1) : [])], 'si')}${lista([...desideri(o, false).map(x => x + '.'), ...avvisi(o)], 'attenti')}${noti ? conosciuti(o) : ''}
   <a class="btn sec wide" href="#viaggio-${esc(o.id)}">Vedi i giorni</a><p class="credit">${credito(o, o.route.photo)}</p></div></article>`;
 
 const riassunto = () => `<div class="chips wrap risposte" role="group" aria-label="Le tue risposte: tocca per cambiarle">${Q.map((q, i) => aperta(q) ? '' : `<button type="button" data-vai="${i + 1}">${esc(q.s(r[q.k]))}</button>`).join('')}${r.dove?.ids ? `<button type="button" data-ovunque aria-label="Solo ${esc(r.dove.nome)}. Tocca per cercare ovunque">Solo ${esc(r.dove.nome)} <span aria-hidden="true">×</span></button>` : ''}</div>`;

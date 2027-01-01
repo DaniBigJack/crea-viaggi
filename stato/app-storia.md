@@ -2,6 +2,7 @@
 
 Every change with its measurements, newest first. **Do not read it at the start of a chat.** Search it when you need the reason for something: `grep -n -i 'word' stato/app-storia.md | cut -c1-300`. What is true today: `STATO-APP.md` and `APP-COME-FUNZIONA.md`.
 
+- 1 January 2027: **the cards of the proposals.** At 320 px «Il più adatto a te» covered the name of the destination: now the photo grows with the title (it did so only with very large text). The dark layer covered all the photo: now only the part under the words, and the photo is 32 px taller. "Dura 5 giorni, uno in più di quelli che hai chiesto" (half of the cards) is one line, and what is not in the price is only in the page of the trip: the price line already says "e 2 visite".
 - 1 January 2027: **«Cambia qualcosa» offers only what it can do, and takes a place out.**
   - 763 buttons on 123 trips: 432 (57%) led to "Nessun cambio possibile", and on 15 trips all of them. Now `sonda()` in `cambia.js` tries them in small pieces while the page is read (about 1 s here): the useless ones become one line, «Qui non troviamo un cambio per…». Their answers are kept, so a tap is immediate.
   - New: «Togli un posto», by tapping or writing "non voglio andare a Bran". The rest of that day stays, or another checked day comes, or the trip is one day shorter. It works for 64% of the places tried; for the others it says why.

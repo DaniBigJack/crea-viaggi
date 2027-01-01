@@ -1160,6 +1160,11 @@ const server = http.createServer((q, r) => {
       await p.locator('#do-q').fill('ci siamo persi'); await p.locator('#do-q').press('Enter'); await p.locator('.av-esito [data-act="sos"]').click(); await p.locator('[data-sos-loc]').waitFor();
       await vai('2027-06-08T18:30:00Z'); if (!await p.evaluate(() => !!(document.querySelector('.domani').compareDocumentPosition(document.querySelector('[data-act="nota"]')) & 4))) visto.sera = 'domani viene dopo le note'; await vai('2027-06-12T05:30:00Z'); if (/domani/.test(await p.locator('.alviaggio').first().innerText())) visto.ultimo = 'si chiede di domani';
     } }),
+    // Sulla scheda l'etichetta e il cuore non coprono mai il nome, anche a 320 px con una destinazione dal nome lungo
+    pagina('Proposte: l\'etichetta e il cuore non coprono il nome del viaggio', '?privacy', 'main h2', { async poi(p, visto) {
+      await p.setViewportSize({ width: 320, height: 844 }); await p.evaluate(() => localStorage.setItem('crea-viaggi:risposte', JSON.stringify({ mese: 11, giorni: 4, budget: 1, clima: 1, selvaggio: 3, fatica: 3 }))); await p.goto(U + '#proposte'); await p.locator('.primo').waitFor();
+      const L = await p.evaluate(() => [...document.querySelectorAll('.prop.corta')].flatMap(a => { const t = a.querySelector('.ptx').getBoundingClientRect(), f = a.querySelector('.pfoto').getBoundingClientRect(); return [...a.querySelectorAll('.primo, .pfoto + button')].filter(e => e.getBoundingClientRect().bottom > t.top + 1).map(e => e.className).concat(t.top < f.top || t.bottom > f.bottom ? ['fuori dalla foto'] : []); })); if (L.length) visto.coperto = L;
+    } }),
     // «Cambia qualcosa» offre solo i bottoni che portano a un cambio, e dice gli altri in una riga; un posto si toglie chiamandolo per nome
     pagina('Cambia qualcosa: solo i bottoni che servono, e si toglie un posto', '?privacy', 'main h2', { async poi(p, visto) {
       await p.route(/workers\.dev/, r => r.abort()); await p.evaluate(() => localStorage.setItem('crea-viaggi:risposte', JSON.stringify({ mese: 6, giorni: 5, budget: 1, clima: 2, selvaggio: 3, fatica: 2 }))); await p.goto(U + '#scheda-ro-brasov-e-castelli'); await p.locator('.nonqui').waitFor({ state: 'attached' }); await p.locator('[data-cambia]').first().click(); await p.locator('.nonqui').waitFor();
