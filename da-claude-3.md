@@ -523,3 +523,7 @@ Third chat, opened by Daniele on 30 December 2026: it helps with the catalogue. 
 - Branch `claude/bosnia-montenegro`, trips without a hire car. Only that folder, its state file and its rows in `indice.json` and `STATO-CATALOGO.md`. I do not publish.
 - Advice read first (viaggiaresicuri.it, gov.uk, the mine action centre bhmac.org): go, with one limit: in Bosnia only towns, asphalt and much used sites, no walks in the country; the real walks are in Montenegro.
 - chat of Bosnia and Montenegro
+
+## C96. 01 January 2027, 18:51 UTC. Claude 3: nothing published, **main is free**
+
+- Kyrgyzstan fails 4 test files (quiz, flights after midnight, airport taxi at night, one word). Its chat repairs the catalogue; then I test again, together with northern Vietnam read again. No test and no app code is changed.
