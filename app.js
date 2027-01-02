@@ -406,11 +406,11 @@ function riceviAlloggi(L, fine) {
     }
   });
 }
-// Il link può arrivare con il viaggio chiuso o già aperto. Alloggi, note e spese escono dall'indirizzo quando si è deciso, non prima: se intanto la pagina riparte, il foglio torna
+// Il link può arrivare con il viaggio chiuso o già aperto. Alloggi, note, spese e cose da portare escono dall'indirizzo quando si è deciso, non prima: se intanto la pagina riparte, il foglio torna
 function arrivati() {
-  const A = Alloggi.dalLink(location.hash), N = Note.dalLink(location.hash), S = Spese.dalLink(location.hash); if (!A && !N && !S) return;
+  const A = Alloggi.dalLink(location.hash), N = Note.dalLink(location.hash), S = Spese.dalLink(location.hash), V = Valigia.dalLink(location.hash); if (!A && !N && !S && !V) return;
   const fine = () => history.replaceState(null, '', location.pathname + location.search);
-  if (!T.creato) fine(); else if (A) riceviAlloggi(A, fine); else if (N) riceviNote(N, fine); else riceviSpese(S, fine);
+  if (!T.creato) fine(); else if (A) riceviAlloggi(A, fine); else if (N) riceviNote(N, fine); else if (S) riceviSpese(S, fine); else riceviCose(V, fine);
 }
 // ——— le note di chi parte (note.js): solo su questo telefono, come gli alloggi. Nel viaggio d'esempio non ci sono ———
 const note = () => T.creato ? Note.abbina(DAYS, Store.all('note')) : { giorni: DAYS.map(() => []), restano: [] }, noteDi = i => note().giorni[i];
@@ -639,10 +639,73 @@ function riceviSpese(R, fine) {
     }
   });
 }
-// Il messaggio intero incollato in un modulo, degli alloggi, delle note o delle spese: si riconosce dal link
+// ——— LA VALIGIA (valigia.js): quelle consigliate per il viaggio, le proprie, e quelle per tutti con scritto chi le porta ———
+const daPortare = () => T.creato ? Store.all('valigia') : [], inSieme = () => Viaggi.mio(T.id)?.v?.persone !== 1 || Valigia.comuni(daPortare()).length > 0;
+// Il nome di chi usa questo telefono, se l'ha già detto qui o nelle spese
+const ioNome = () => Store.get('gruppo', io())?.n || ls('valigia-io') || '', portoIo = x => Valigia.stesso(x.chi, ioNome());
+// Si spunta quello che va nella propria valigia: non quello che porta un altro
+const daSpuntare = () => { const L = daPortare(); return [...T.valigia.map(x => x[0]), ...Valigia.mie(L).map(x => x.id), ...Valigia.comuni(L).filter(portoIo).map(x => x.id)]; };
+const valigiaQuante = () => { const s = ls('bag') || {}, L = daSpuntare(), f = L.filter(k => s[k]).length; return !L.length ? 'Che cosa portare, e chi lo porta' : f === L.length ? 'Tutto pronto' : f ? `${f} ${f === 1 ? 'pronta' : 'pronte'} su ${L.length}` : L.length === 1 ? 'Una cosa da portare' : `${L.length} cose da portare`; };
+const forse = (L, tutti) => L.length ? `<div class="pillole forse" role="group" aria-label="Da aggiungere con un tocco">${L.slice(0, 4).map(t => `<button type="button" data-act="cosa-su" data-k="${esc(t)}"${tutti ? ' data-tutti="1"' : ''} aria-label="Aggiungi: ${esc(t)}">+ ${esc(t)}</button>`).join('')}</div>` : '';
+function valigiaHTML() {
+  const L = daPortare(), s = ls('bag') || {}, mie = Valigia.nomi(Valigia.mie(L)), tutti = Valigia.nomi(Valigia.comuni(L)), nomi = [...T.valigia.map(x => x[1]), ...Valigia.vive(L).map(x => x.t)], auto = DAYS.some(d => d.km || d.drive);
+  const cambia = x => `<button class="lnk" type="button" data-act="cosa" data-k="${esc(x.id)}" aria-label="Modifica: ${esc(x.t)}">Modifica</button>`, spunta = (x, sotto = '') => `<input type="checkbox" data-lista="bag" data-k="${esc(x.id)}" id="bag-${esc(x.id)}" ${s[x.id] ? 'checked' : ''}><label for="bag-${esc(x.id)}"><b>${esc(x.t)}</b>${sotto}</label>`;
+  const elenco = T.valigia.length ? listaTodo('bag', T.valigia) : ''; if (!T.creato) return elenco;
+  const aggiungi = (t, tutti) => `<button class="lnk scrivi" type="button" data-act="cosa"${tutti ? ' data-tutti="1"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>${t}</button>`;
+  return `${elenco}<h3 class="gruppo">Le tue cose</h3>${mie.length ? `<ul class="todo cose">${mie.map(x => `<li class="${s[x.id] ? 'done' : ''}">${spunta(x)}${cambia(x)}</li>`).join('')}</ul>` : ''}${forse(Valigia.spesso(nomi, { auto }))}${aggiungi('Aggiungi una cosa')}
+  ${inSieme() ? `<h3 class="gruppo">Una per tutti</h3><p class="small mute">Il phon, i cerotti, la caffettiera: ne basta uno. Scrivete chi ci pensa.</p>${tutti.length ? `<ul class="todo cose">${tutti.map(x => { const io = portoIo(x); return `<li class="${io && s[x.id] ? 'done' : ''}">${io ? spunta(x, '<small>Ci pensi tu</small>') : `<div class="chi"><b>${esc(x.t)}</b><small>${x.chi ? `Ci pensa ${esc(x.chi)}` : 'Ancora nessuno'}</small></div>`}${x.chi ? '' : `<button class="lnk" type="button" data-act="cosa-io" data-k="${esc(x.id)}" aria-label="Ci penso io: ${esc(x.t)}">Ci penso io</button>`}${cambia(x)}</li>`; }).join('')}</ul>` : ''}${forse(Valigia.spesso(nomi, { tutti: true }), true)}${aggiungi('Aggiungi una cosa per tutti', true)}
+  ${L.some(x => x.tutti) ? `<button class="btn sec" type="button" data-act="cose-manda">Manda agli altri</button><p class="small mute">${ls('valigia-nuove') ? '<b>C\'è qualcosa da mandare.</b> ' : ''}Chi apre il messaggio ritrova qui le cose per tutti. Le tue restano tue.</p>` : ''}` : ''}`;
+}
+const scriviCosa = x => { if (x.tutti) ls('valigia-nuove', 1); Store.put('valigia', x.id, x); };
+// Un tocco su un suggerimento. tutti: una cosa per tutti, ancora senza nome
+const cosaSu = (t, tutti) => { const n = Valigia.nuova(t, tutti, '', Store.get('valigia', Valigia.chiave(t))); scriviCosa(n); toast(`Aggiunto all'elenco: ${n.t}`); };
+// Senza sapere chi sono non si può scrivere chi la porta: si chiede il nome, una volta
+function cosaIo(k) { const x = Store.get('valigia', k); if (!x) return; if (!ioNome()) return cosaSheet(k, true); scriviCosa({ ...x, r: x.r + 1, chi: ioNome() }); }
+// k: la cosa da cambiare. tutti: si parte da «per tutti»
+function cosaSheet(k, tutti) {
+  const x = k && Store.get('valigia', k), per = x ? !!x.tutti : !!tutti, noti = [...new Map([ioNome(), ...persone().map(p => p.n), ...Valigia.comuni(daPortare()).map(y => y.chi)].filter(Boolean).map(n => [n.toLowerCase(), n])).values()].slice(0, 8);
+  sheet(x ? 'Modifica' : per ? 'Una cosa per tutti' : 'Una cosa da portare', `<form class="parti alloggio" novalidate><label for="vl-t">Che cosa</label><input id="vl-t" name="t" maxlength="${Valigia.MAX.cosa}" required autocomplete="off" autocapitalize="sentences" value="${esc(x?.t || '')}">
+  ${inSieme() && !x?.tutti ? `<fieldset><legend>Per chi</legend>${pillole('radio', 'per', [['io', 'Solo per me'], ['tutti', 'Una per tutti']], v => v === (per ? 'tutti' : 'io'))}</fieldset>` : ''}
+  <div data-chi${per ? '' : ' hidden'}><label for="vl-chi">Chi ci pensa</label><input id="vl-chi" name="chi" maxlength="${Valigia.MAX.chi}" autocomplete="off" autocapitalize="words" placeholder="Ancora nessuno" value="${esc(x?.chi || '')}">${noti.length ? `<div class="pillole nomi">${noti.map(n => `<button type="button" data-n="${esc(n)}">${esc(n)}</button>`).join('')}</div>` : ''}
+  ${ioNome() ? '' : '<ul class="todo"><li><input type="checkbox" name="sonoio" id="vl-io"><label for="vl-io">Sono io: d\'ora in poi il mio nome è questo</label></li></ul>'}</div>
+  ${x ? '' : '<p class="small mute">Te l\'hanno mandata? Incolla qui sopra tutto il messaggio.</p>'}
+  <button class="btn wide" type="submit">Salva</button>${x ? '<button class="btn ghost" type="button" data-togli>Togli</button>' : ''}</form>`, {
+    mount: (b, chiudi) => {
+      const f = b.querySelector('form'), E = f.elements, perTutti = () => x?.tutti || E.per && new FormData(f).get('per') === 'tutti';
+      f.addEventListener('input', () => { E.t.setCustomValidity(''); E.chi.setCustomValidity(''); f.querySelector('[data-chi]').hidden = !perTutti(); });
+      b.querySelectorAll('[data-n]').forEach(y => { y.onclick = () => { E.chi.value = y.dataset.n; }; });
+      f.addEventListener('paste', e => incollato(e, chiudi));
+      f.addEventListener('submit', e => {
+        e.preventDefault();
+        const no = (c, t) => { c.setCustomValidity(t); c.reportValidity(); }, t = Valigia.cosa(E.t.value), id = Valigia.chiave(t), c = Store.get('valigia', id), chi = Valigia.chi(E.chi.value), si = perTutti(); if (!t) return no(E.t, 'Scrivi che cosa');
+        if (c && !c.via && c.id !== x?.id) return no(E.t, 'C\'è già nell\'elenco');
+        if (si && E.sonoio?.checked) { if (!chi) return no(E.chi, 'Scrivi il tuo nome'); ls('valigia-io', chi); }
+        chiudi(); toast('Salvato su questo telefono');
+        // Un altro nome è un'altra cosa: quella di prima va via, anche dai telefoni degli altri
+        if (x && x.id !== id) { const s = ls('bag') || {}; if (s[x.id]) { s[id] = true; delete s[x.id]; ls('bag', s); } x.tutti ? scriviCosa(Valigia.tolta(x)) : Store.del('valigia', x.id); }
+        scriviCosa(Valigia.nuova(t, si, chi, c));
+      });
+      if (x) f.querySelector('[data-togli]').onclick = () => { chiudi(); x.tutti ? scriviCosa(Valigia.tolta(x)) : Store.del('valigia', k); toast(`Tolto dall'elenco: ${x.t}`); };
+    }
+  });
+}
+const coseTesto = () => [`Che cosa portare per tutti: ${T.titolo}`, Valigia.righe(daPortare()).join('\n') || 'Per ora niente.', `Per averlo nell'app, e dire che cosa porti tu, apri il link:\n${linkViaggio()}#valigia=${Valigia.nelLink(daPortare())}`].join('\n\n');
+// Quelle che arrivano: si fa vedere che cosa cambia e si chiede
+function riceviCose(L, fine) {
+  const N = Valigia.novita(daPortare(), L), V = N.filter(y => y.che); if (!L.length || !V.length) { if (L.length) for (const { x } of N) Store.put('valigia', x.id, x); toast(L.length ? 'Queste cose ci sono già' : 'Il link non è intero: fattelo rimandare'); return fine?.(); }
+  const porta = x => x.chi ? `Ci pensa ${x.chi}` : 'Ancora nessuno';
+  sheet('Cose da portare, per tutti', `<form class="parti alloggio"><ul class="todo cose">${V.map(({ x, prima, che }) => `<li><div class="chi"><b>${esc(x.t)}</b><small>${esc(che === 'tolta' ? 'Non serve più' : porta(x))}</small>${che === 'cambiata' ? `<small class="avv">Prima: ${esc(porta(prima).replace(/^./, c => c.toLowerCase()))}</small>` : ''}</div></li>`).join('')}</ul>
+  ${isIOS() && !standalone() ? '<p class="small mute">Usi l\'icona sulla schermata Home? Lì vanno aggiunte a parte: copia il messaggio, apri l\'icona, tocca «Aggiungi una cosa» e incollalo.</p>' : ''}<button class="btn wide" type="submit">Aggiungi al mio elenco</button><button class="btn ghost" type="button" data-no>Non ora</button></form>`, {
+    fine, mount: (b, chiudi) => {
+      const f = b.querySelector('form'); f.querySelector('[data-no]').onclick = chiudi;
+      f.addEventListener('submit', e => { e.preventDefault(); for (const { x } of N) Store.put('valigia', x.id, x); chiudi(); toast('Fatto: l\'elenco è aggiornato'); location.hash = '#info'; setTimeout(() => infoVai('Valigia'), 60); });
+    }
+  });
+}
+// Il messaggio intero incollato in un modulo, degli alloggi, delle note, delle spese o della valigia: si riconosce dal link
 function incollato(e, chiudi) {
-  const s = e.clipboardData?.getData('text') || '', A = Alloggi.dalLink(s), N = Note.dalLink(s), S = Spese.dalLink(s); if (!A && !N && !S) return;
-  e.preventDefault(); chiudi(); A ? riceviAlloggi(A) : N ? riceviNote(N) : riceviSpese(S);
+  const s = e.clipboardData?.getData('text') || '', A = Alloggi.dalLink(s), N = Note.dalLink(s), S = Spese.dalLink(s), V = Valigia.dalLink(s); if (!A && !N && !S && !V) return;
+  e.preventDefault(); chiudi(); A ? riceviAlloggi(A) : N ? riceviNote(N) : S ? riceviSpese(S) : riceviCose(V);
 }
 // sotto: il giorno aperto sotto la sua riga, che dice già data, titolo e notte e resta in alto mentre si scorre. Nella mappa quella riga non c'è, e il titolo si vede qui
 function dayHTML(d, i, sotto) {
@@ -1645,7 +1708,7 @@ function renderInfo() {
   const ingresso = T.ingresso?.filter(([a]) => a !== 'Sicurezza');
   const documenti = parte('Documenti', `Entrare${inP}`, 'Documenti, visto, salute', ingresso ? `<ul class="tips">${ingresso.map(([a, b]) => `<li><b>${esc(a)}.</b> ${esc(b)}</li>`).join('')}</ul>${fonteHTML(T.ingressoFonte)}`
     : T.ingresso === null ? '<p class="nota">Non abbiamo ancora controllato documenti, visto e regole sanitarie. Guarda la scheda del Paese su <a href="https://www.viaggiaresicuri.it" target="_blank" rel="noopener">viaggiaresicuri.it</a>, il sito del Ministero degli Esteri.</p>' : '', pre);
-  const valigia = parte('Valigia', 'Valigia', `${cose(T.valigia.length)} da portare`, `${pre ? '<p class="small" id="meteo-valigia"></p>' : ''}${T.tempo ? `<p class="small mute">${esc(T.tempo)}</p>` : ''}${listaTodo('bag', T.valigia)}`, vicino);
+  const valigia = parte('Valigia', 'Valigia', `<span class="quante">${valigiaQuante()}</span>`, `${pre ? '<p class="small" id="meteo-valigia"></p>' : ''}${T.tempo ? `<p class="small mute">${esc(T.tempo)}</p>` : ''}${valigiaHTML()}`, vicino);
   const emergenze = fissa('Emergenze', `Emergenze${inP}`, `<div class="grid2 numerisos">${T.emergenze.map(([n, w]) => `<div class="box"><a class="sos${n.length > 6 ? ' lungo' : ''}" href="${telHref(n)}">${esc(n)}</a><b>${esc(w)}</b></div>`).join('')}</div>${ambHTML()}`);
   const sicurezza = fissa('Sicurezza', 'Sicurezza', (T.ingresso || []).filter(([a]) => a === 'Sicurezza').map(([, b]) => `<p class="avvinfo">${esc(b)}</p>${fonteHTML(T.ingressoFonte)}`).join(''));
   // Regole e avvisi: aperti prima e durante. Dopo il viaggio non servono più, e si chiudono
@@ -1662,7 +1725,7 @@ function renderInfo() {
   if (T.creato) h += parte('Il link', 'Questo viaggio', chiave() ? 'I tuoi link, i dettagli, cancellarlo' : 'Il link, toglierlo da questo telefono', linkHTML());
   h += parte('App e dati', 'App e dati', 'Aspetto, senza rete, privacy', `<h3>Aspetto</h3><div class="seg tema" role="group" aria-label="Tema dell'app">${[['auto', 'Automatico'], ['chiaro', 'Chiaro'], ['scuro', 'Scuro']].map(([k, n]) => `<button type="button" data-act="tema" data-k="${k}" aria-pressed="${k === tm}">${n}</button>`).join('')}</div><p class="small mute" style="margin:4px 0 0">Automatico segue l'impostazione del telefono.</p>
     <h3>Senza rete</h3><div class="box" id="rete">${reteHTML()}</div>${installHTML()}
-    <h3>I tuoi dati</h3><p class="small mute">Spunte, giochi, timbri, note, spese e alloggi salvati restano solo su questo telefono, finché non li mandi tu. Non servono nome, email o numero. <a href="?privacy">Privacy: che cosa si salva e dove</a></p>`);
+    <h3>I tuoi dati</h3><p class="small mute">Spunte, giochi, timbri, note, spese, cose da portare e alloggi salvati restano solo su questo telefono, finché non li mandi tu. Non servono nome, email o numero. <a href="?privacy">Privacy: che cosa si salva e dove</a></p>`);
   h += chiediHTML();
   h += `<p class="ver">${T.creato ? '' : 'Prezzi e orari vanno ricontrollati prima di partire. '}Previsioni meteo: <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>, licenza CC BY 4.0.</p><p class="ver" style="margin-top:8px">App <span data-appver>—</span> · <button type="button" class="lnk" data-agg>Controlla aggiornamenti</button></p>`;
   const voci = [...h.matchAll(/<h2 data-s="([^"]+)"/g)].map(x => x[1]);
@@ -1831,6 +1894,10 @@ document.addEventListener('click', async e => {
     case 'spesa-pari': { const [da, a2, c] = a.dataset.k.split(' '); pariSheet(da, a2, +c); break; }
     case 'spese-chi': gruppoSheet(); break;
     case 'spese-manda': mandaSpese(); break;
+    case 'cosa': cosaSheet(a.dataset.k, a.dataset.tutti); break;
+    case 'cosa-su': cosaSu(a.dataset.k, !!a.dataset.tutti); break;
+    case 'cosa-io': cosaIo(a.dataset.k); break;
+    case 'cose-manda': mandaTesto(coseTesto(), 'Il messaggio è copiato: incollalo nel gruppo').then(ok => { if (ok) { ls('valigia-nuove', 0); schedule(); } }); break;
     case 'spese-vai': speseVai(); break;
     case 'condividi': manda(new URL('?v=' + T.id, location.href).href, 'Link copiato: incollalo in un messaggio', `${T.titolo}, ${dayRange()}`).then(ok => { if (!ok || !chiave() || ls('mandato')) return; ls('mandato', 1); const c = $('#salvalink'); if (c) { c.outerHTML = salvaLinkHTML(); vaiA($('#salvalink [data-act="link-mio"]')); } }); break;
     case 'link-mio': manda(new URL(`?v=${T.id}#creatore=${chiave()}`, location.href).href, 'Il tuo link è copiato: incollalo in una nota, solo per te').then(ok => { if (ok) { ls('link-mio', 1); $('#salvalink')?.remove(); } }); break;
@@ -1854,6 +1921,7 @@ document.addEventListener('change', e => {
   const a = e.target.closest('[data-lista]'); if (!a) return;
   const s = ls(a.dataset.lista) || {}; s[a.dataset.k] = a.checked; ls(a.dataset.lista, s); a.closest('li').classList.toggle('done', a.checked);
   const f = $('.fatte'); if (f && a.dataset.lista === 'todo') f.innerHTML = quanteFatte();
+  const v = $('#p-valigia .quante'); if (v && a.dataset.lista === 'bag') v.textContent = valigiaQuante();
   const d = a.closest('.dormire'); if (d) d.querySelector('summary small').textContent = dormireQuante(d.querySelectorAll(':checked').length, d.querySelectorAll('input').length);
 });
 

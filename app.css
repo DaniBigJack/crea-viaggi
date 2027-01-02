@@ -749,3 +749,6 @@ main:has(>#crea:not([hidden]):empty),main:has(>#crea[hidden]~.on>p.empty:only-ch
 .postolibro,.album [data-libro]:empty{height:100px;margin:18px 0 6px}.senzalibro :is(.postolibro,.album [data-libro]:empty){display:none}
 /* Finché arriva la prima domanda (loader.js) il foglio bianco tiene già il suo posto: il titolo non si sposta */
 .foglio.attesa{min-height:40.9rem}@media(min-width:560px){.foglio.attesa{min-height:39.6rem}}
+/* La valigia: le proprie cose e quelle per tutti */
+.cose .lnk{min-height:44px;margin:-10px 0;font-weight:700;font-size:.9375rem;color:var(--fjord2)}.cose .chi{flex:1;min-width:0;overflow-wrap:anywhere}.cose label{overflow-wrap:anywhere}.cose small{display:block}.cose .avv{color:var(--risk)}
+.pillole button{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);font:inherit;font-size:.9375rem;cursor:pointer;overflow-wrap:anywhere}.pillole.forse{margin:10px 0 4px}.pillole.nomi{margin-top:8px}
