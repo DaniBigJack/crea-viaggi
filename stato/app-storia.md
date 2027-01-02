@@ -2,6 +2,7 @@
 
 Every change with its measurements, newest first. **Do not read it at the start of a chat.** Search it when you need the reason for something: `grep -n -i 'word' stato/app-storia.md | cut -c1-300`. What is true today: `STATO-APP.md` and `APP-COME-FUNZIONA.md`.
 
+- 2 January 2027: **«Volo corto» and «Viaggi in auto» among the wishes.** About 12 of the sample sentences ask for a near place ("niente voli lunghi", "paura dell'aereo") and were answered "questo non si può ancora chiedere"; "on the road" was understood and then counted for nothing. Over 324 sets of answers the first proposal has a short flight 282 times (144 before), and is by car 226 times (82 before). "Un volo più corto", written under the proposals, no longer asks for a shorter trip. "L'aeroporto più vicino" and "vicino al mare" are not wishes for a short flight.
 - 2 January 2027: **what the other apps have and ours did not** (comparison in `stato/confronto.md`). Four things, all on the phone, without a server, a cost or a new service:
   - **Tickets** (`biglietti.js`): only beds could be saved. Files in IndexedDB as bytes, because localStorage holds about 5 MB and some iPhones lose a Blob.
   - **Suitcase** (`valigia.js`): the list was fixed. Own things, and one for everybody with who brings it.

@@ -122,7 +122,7 @@
 ["il budget lo alzerei un pochino",{"budget":["su",null]}],
 ["non alziamo il budget",{}],
 ["meno strada no? guidiamo sempre",{"voglie":[["guida"],null]}],
-["guidare ci piace, anche di più",{}],
+["guidare ci piace, anche di più",{"voglie":["auto"]}],
 ["non ho detto che voglio il mare",{}],
 ["da soli senza nessuno intorno",{"selvaggio":["su",null]}],
 ["vorrei partire prima",{}],

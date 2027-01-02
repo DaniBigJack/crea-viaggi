@@ -17,7 +17,7 @@
 ["dormire in mezzo alla natura, ma con un letto comodo",{"selvaggio":[null,2,3,4],"voglie":"natura"}],
 ["un paesino dove non passa nessuno",{"selvaggio":[null,4,5],"voglie":"citta"}],
 ["un'atmosfera da deserto del Sahara",{"voglie":[null,"natura"],"mete":[null,"marocco-sud"]}],
-["tipo Islanda, ma senza volare troppo lontano",{"mete":[null,"islanda"]}],
+["tipo Islanda, ma senza volare troppo lontano",{"mete":[null,"islanda"],"voglie":"volo"}],
 ["il caldo di Marrakech non fa per noi, 5 giorni ad aprile",{"mese":4,"giorni":5,"clima":[null,0,1],"mete":[null,"marocco-sud"]}],
 ["io e le mie due figlie, 7 giorni a Pasqua",{"giorni":7,"persone":3}],
 ["viaggio con mio marito e tre bambini, 9 giorni a luglio",{"mese":7,"giorni":9,"persone":5}],
