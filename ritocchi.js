@@ -23,6 +23,8 @@
     [`\\b(${MESI}) (?:invece|anziche|al posto)(?: (?:di|che|a|ad|del|${MESI}))*\\b`, m => ({ k: 'mese', a: MESI.split('|').indexOf(m[1]) + 1 })],
     [`\\b(${MESI}),? (?:e )?non (?:a |ad |in |di )?(?:${MESI})\\b|\\bnon (?:a |ad |in |di |e )?(?:${MESI}),? (?:ma |bensi |e )?(?:a |ad |in |di )?(${MESI})\\b`, m => ({ k: 'mese', a: MESI.split('|').indexOf(m[1] || m[2]) + 1 })],
     [`\\b(?:spost\\w+|anticip\\w+|posticip\\w+|rimand\\w+|partiamo|partire|andiamo|andare)(?: (?:tutto|il viaggio|la partenza|le date|pure|direttamente))? (?:a|ad|in|per|verso) (?:meta |fine |inizio )?(${MESI})\\b`, m => ({ k: 'mese', a: MESI.split('|').indexOf(m[1]) + 1 })],
+    // «Più giorni in ogni posto» vuol dire cambiare meno alberghi, non un viaggio più lungo
+    ['\\b(?:(?:ferm|rest|rimane|sta)\\w* (?:di )?)?(?:piu|almeno (?:due|tre|quattro|[2-4])) (?:(?:giorni|notti|tempo) )?(?:in|per) (?:ogni|ciascun\\w*) (?:posto|citta|tappa|luogo|paese)\\b', { voglie: ['alberghi'] }],
     // il volo: prima dei giorni, che in «un volo più corto» vedrebbero un viaggio più corto
     [`\\b(?:(?:e|sono|sta|stanno|mi sembra|ci sembra|senza|non|volare|andare) )*${TROPPO} lontan[oaie]\\b(?! d)|(?:\\b(?!di |un po)([a-z]+) )?(?:\\b(?:di|un po(?:'|co)?) )*\\bpiu vicin[oaie]\\b(?! a| d)|\\b(?:un |il |i )?vol[oi] (?:(?:e|sono|sia|siano) )?(?:piu |meno |${TROPPO} |cosi )(?:cort|brev|lung)\\w+|\\btropp[oe] (?:ore (?:di|in) )?(?:volo|aereo)\\b`,
       m => /\bmeno (?:cort|brev)|piu lung|tropp\w+ (?:cort|brev)/.test(m[0]) || m[1] && !/^(?:post[oi]|qualcosa|viagg\w+|met[ae]|cos[ae]|ma|e|o|pero|siano|preferi\w+|vorre\w+|molto|ancora|magari)$/.test(m[1]) ? null : { voglie: ['volo'] }],   // «l'aeroporto più vicino» è un'altra cosa

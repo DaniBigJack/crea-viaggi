@@ -432,8 +432,14 @@ Capo Verde`.split('\n').map(r => r.split('|'));
     for (const { y, per } of posti) if (y.che === 'meta') { const ids = y.largo && y.ids.some(i => precisi.includes(i)) ? [] : y.ids; for (const id of ids) { const m = x.mete.find(m => m.id === id); if (!m) x.mete.push({ id, per, largo: !!y.largo }); else if (m.per !== per) (m.anche ||= []).push(per); } }   // anche: la stessa meta detta con due nomi, «Estonia e Lettonia»
       else x.fuori.push({ nome: y.nome, per, paese: y.paese, ids: cat.destinazioni.filter(D => paesi(D).some(p => piano(p) === piano(y.paese))).map(D => D.id) });
     // «In Asia» cerca solo lì; «niente Asia» la lascia fuori. Due zone valgono tutte e due. Quello che non si può chiedere si ripete e basta
+    // «Fuori dall'Europa», «un posto esotico»: tutte le mete tranne l'Europa. «Mai stati fuori dall'Europa» racconta, e non si sa se ne vogliono uscire
+    trova(/\b(?:(?:(?:qualcosa|un (?:posto|viaggio)|una meta|posti|mete) )?(?:di )?(?:piu |molto )?(?:esotic\w+|extra ?europe\w+)|(?:al di )?(?:fuori|lontan\w|via) (?:dall'|dell'|d')?europa|(?:un )?altr[oi] continent[ei])\b/g, (m, a, z) => {
+      const E = zona('europa', cat); if (!E || nega(a) || /\b(?:cib\w|cucin\w|piatt\w|frutt\w|animal\w|spezi\w+) $/.test(t.slice(0, a))) return false; if (/\bmai (?:stat\w|andat\w|uscit\w) $/.test(t.slice(0, a))) { const i = t.slice(0, a).search(/\S+ \S+ $/); x.dubbi.push(scritto(i, z)); leva(i, z); return; }
+      x.dove = { v: { nome: 'fuori dall\'Europa', ids: cat.destinazioni.map(D => D.id).filter(id => !E.ids.includes(id)) }, per: scritto(a, z) };
+    });
     trova(ZONE, (m, a, z) => {
-      const per = scritto(a, z), dove = zona(m[0], cat), no = nega(a) || (/\b(?:viv|abit|lavor|trasferit|nat|cresciut)\w+ (?:in|nel|nei|ai) $/.test(t.slice(0, a)) ? 'casa' : giudizio('zona', a, z).replace('altro', ''));   // «in treno», dopo, non toglie la zona if (no === true || no === 'no') { x.altro.push(dove?.ids.length ? { per, che: 'tranne', ids: dove.ids } : { per, che: 'zona' }); return; }
+      const per = scritto(a, z), dove = zona(m[0], cat), no = nega(a) || (/\b(?:viv|abit|lavor|trasferit|nat|cresciut)\w+ (?:in|nel|nei|ai) $/.test(t.slice(0, a)) ? 'casa' : giudizio('zona', a, z).replace('altro', ''));   // «in treno», dopo, non toglie la zona
+      if (no === true || no === 'no') { x.altro.push(dove?.ids.length ? { per, che: 'tranne', ids: dove.ids } : { per, che: 'zona' }); return; }
       if (!no && dove?.ids.length) x.dove = x.dove ? { v: { nome: x.dove.v.nome + ' e ' + dove.nome, ids: [...new Set([...x.dove.v.ids, ...dove.ids])] }, per: x.dove.per + ', ' + per } : { v: dove, per }; else x.altro.push({ per, che: 'zona' });
     });
 
@@ -632,7 +638,7 @@ Capo Verde`.split('\n').map(r => r.split('|'));
       if (dubbi.some(d => !SERVIZI.test(piano(d)) && tiene(d).some(w => w.length > 3)) || voglie.length && y.resta || incerti.some(i => i >= a && i < z)) if (!RACCONTANO.test(t.slice(a, z))) daChiedere.push(scritto(a, z));
     }
     // Una frase da cui non esce niente si dice tutta: "qualcosa di bello"
-    if (vero.trim() && !x.dubbi.length && !x.altro.length && !x.mete.length && !x.fuori.length && !x.persone && !x.citta && !x.senza && !x.soldi && CHIAVI.every(k => !voci[k].length)) x.dubbi.push(vero.replace(/\s+/g, ' ').trim());
+    if (vero.trim() && !x.dubbi.length && !x.altro.length && !x.mete.length && !x.fuori.length && !x.persone && !x.citta && !x.senza && !x.soldi && !x.dove && CHIAVI.every(k => !voci[k].length)) x.dubbi.push(vero.replace(/\s+/g, ' ').trim());
     // All'AI resta solo questo: i pezzi con dentro qualcosa di non capito, e le domande di cui non si è detto niente. Mese e giorni no: date e numeri si leggono qui, e un'AI li indovinerebbe
     // Una risposta capita a metà ("trekking": 3, 4 o 5?) si chiede anche all'AI, che può scegliere solo fra quelle rimaste. Se la frase si contraddice sceglie la persona
     const resta = k => x.aperte[k].ai || x.aperte[k].tra, libera = k => !!x.aperte[k]?.libera, ameta = k => x.aperte[k] && !x.aperte[k].contro && resta(k).length > 1, mancano = [...['budget', 'clima', 'selvaggio', 'fatica'].filter(k => (!voci[k].length || ameta(k) || libera(k)) && !(k === 'budget' && x.soldi)), ...(x.persone ? [] : ['persone']), ...(x.senza || conAuto ? [] : ['senza'])];
