@@ -52,7 +52,7 @@ function* cerca(p, s) {
 // A pezzi (yield), come aPezzi() in modifiche.js: chi la chiede mentre la pagina è in uso si ferma quando vuole
 function* risposta(p, s) {
   if (s.idee.length) return yield* idee(p, s);
-  const chi = [p.com, p.D, p.r, p.tempi, p.regole, p.ora.ricetta, { voglie: [...s.voglie], tieni: [...s.tieni], vedere: [...s.vedere], via: [...s.via] }, p.vale ? 9 : 3], x = s.vedere.size ? yield* M.aPezzi(...chi) : yield* M.cercaPezzi(...chi), proposte = yield* buone(p, x.proposte);
+  const chi = [p.com, p.D, p.r, p.tempi, p.regole, p.ora.ricetta, { voglie: [...s.voglie], tieni: [...s.tieni], vedere: [...s.vedere], via: [...s.via], fissi: p.fissi }, p.vale ? 9 : 3], x = s.vedere.size ? yield* M.aPezzi(...chi) : yield* M.cercaPezzi(...chi), proposte = yield* buone(p, x.proposte);
   return { ...x, proposte, data: x.proposte.length > 0 && !proposte.length };
 }
 
@@ -65,7 +65,7 @@ function* idee(p, s) {
   const proposte = [], no = [], visti = new Set(); let soli = false;   // soli: con i desideri insieme non si può, restano i posti
   for (const V of s.voglie.size ? [[...s.voglie], []] : [[]]) { if (proposte.length) break; no.length = 0; soli = V.length < s.voglie.size; for (const { b, per } of s.idee) {
     if (proposte.length > 2) break;
-    const x = yield* M.aPezzi(p.com, p.D, p.r, p.tempi, p.regole, p.ora.ricetta, { voglie: V, tieni: [...s.tieni], vedere: [...s.vedere, b], via: [...s.via] }, p.vale ? 4 : 1), q = (yield* buone(p, x.proposte))[0];
+    const x = yield* M.aPezzi(p.com, p.D, p.r, p.tempi, p.regole, p.ora.ricetta, { voglie: V, tieni: [...s.tieni], vedere: [...s.vedere, b], via: [...s.via], fissi: p.fissi }, p.vale ? 4 : 1), q = (yield* buone(p, x.proposte))[0];
     if (q && !visti.has(q.ricetta)) { visti.add(q.ricetta); proposte.push({ ...q, per, idea: b }); } else if (!q) no.push(...x.proposte.length ? [{ b, che: 'data' }] : x.senza.filter(y => y.b === b)); } }
   return { proposte, senza: no, sole: [], soli: soli && proposte.length > 0 };
 }

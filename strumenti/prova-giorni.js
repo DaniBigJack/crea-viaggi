@@ -14,7 +14,10 @@ let ok = 0, ko = 0; const prova = (nome, bene, visto) => { bene ? ok++ : ko++; c
       for (const v of [base, { ...base, voli: { arrivo: start + 'T11:00', rientro: fine + 'T18:00' } }]) {
         const T = G.rifatto('x', v, '', pezzi), com = C.percorso(v, pezzi).route, ora = M.valida(com, D, r, tempi, regole, M.scrivi(M.diPartenza(com))); if (!ora) continue; ora.m = M.misure(ora); provati++;
         const V = M.voglie(ora, D).filter(k => !(v.voli && ['piu', 'meno'].includes(k))), k = V[giro++ % V.length];   // uno a testa: tutti quanti ci metterebbero un minuto
-        for (const q of M.cerca(com, D, r, tempi, regole, ora.ricetta, { voglie: [k] }, 9).proposte) {
+        // Un desiderio, e un posto da aggiungere. fissi, come nella pagina: con il ritorno scritto un giorno in più si vedeva nel confronto e poi spariva (2 gennaio 2027)
+        const fissi = !!v.voli, P = M.chiedibili(ora, D, r), b = P[giro % (P.length || 1)];
+        for (const q of [...M.cerca(com, D, r, tempi, regole, ora.ricetta, { voglie: [k], fissi }, 9).proposte, ...(b ? M.aggiungi(com, D, r, tempi, regole, ora.ricetta, { vedere: [b.id], fissi }, 4).proposte : [])]) {
+          if (fissi && q.route.days.length !== x.days.length) male.giorni.push([x.id, q.ricetta, 'un giorno in più con il ritorno scritto']);
           let T2 = null; try { T2 = G.rifatto('x', v, q.ricetta, pezzi); } catch (e) { male.rotti.push([x.id, q.ricetta, e.message]); continue; }
           if (G.guaio(T, T2, v)) { scartati++; continue; } cambi++;
           if (v.voli && (T2.voli?.guaio || T2.days.at(-1).d !== fine || T2.days[0].d !== start)) male.voli.push([x.id, q.ricetta]);

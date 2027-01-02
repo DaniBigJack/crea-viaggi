@@ -46,7 +46,8 @@ function apri(x) {
     com, D, tempi, regole, r: { ...v.r, dal: T.days[0].d, al: T.days.at(-1).d }, terra: x.terra, fissi: !!v.voli?.rientro, data: i => C.con('il', C.piu(T.days[0].d, i)).replace(/^\S+?[ ']/, ''),
     prova: x.prova && 'In prova: questo bottone per ora lo vede solo questo telefono. «Salva per tutti» però salva davvero: il viaggio cambia per chiunque abbia il link.',
     orari: `Gli orari qui sono quelli del programma scritto: salvando, l'app li riadatta alla data${v.voli ? ' e ai vostri voli' : ''}.`,
-    vale: q => { const k = ricettaDi(q); if (!vanno.has(k)) { const t = tutto(k); vanno.set(k, !!t && !guaio(T, t, v)); } return vanno.get(k); },
+    // Tanti giorni quanti se ne vedono nel confronto: con il ritorno scritto, quelli in più li taglierebbe il programma
+    vale: q => { const k = ricettaDi(q); if (!vanno.has(k)) { const t = tutto(k); vanno.set(k, !!t && t.days.length === q.route.days.length && !guaio(T, t, v)); } return vanno.get(k); },
     avvisi: q => { const t = tutto(ricettaDi(q)); if (!t) return []; const ci = new Set(q.o.days.flatMap(d => d.tappe.map(y => y.b.id))), via = T.days.flatMap(d => d.stops.map(s => D.blocks[s.id])).filter((b, i, L) => b && !ci.has(b.id) && L.indexOf(b) === i); return avvisi(T, t, { salvati: x.salvati(), via, voli: v.voli, persone: v.persone }); },
     daSalvare: s => (s.L.at(-1) || '') !== gia,
     salva: (s, btn, no) => { btn.disabled = true; btn.textContent = 'Salvo…'; x.salva(s.L.at(-1) || '').catch(e => { console.warn(e); btn.disabled = false; btn.textContent = 'Salva per tutti'; no(e.stato === 'PERMISSION_DENIED' ? 'Il database non ha accettato il cambio: il viaggio è rimasto com\'era.' : 'Non riesco a salvare: il viaggio è rimasto com\'era. Controlla la connessione e riprova.'); }); }
