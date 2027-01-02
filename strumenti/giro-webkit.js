@@ -14,13 +14,15 @@ const server = http.createServer((q, s) => {
 });
 const aspetta = ms => new Promise(r => setTimeout(r, ms)), V = '?v=islanda.is-ring-road.2027-07-03.7-11-2-0-3-5', X = 'button[aria-label*="hiudi"]';
 const R = { mese: 5, giorni: 10, budget: 1, clima: 1, selvaggio: 3, fatica: 3 };
-// [nome, indirizzo, [che cosa toccare, testo], …]. SCRIVI: riempie un campo e manda
+// [nome, indirizzo, [che cosa toccare, testo], …]. SCRIVI: riempie un campo e manda. FILE: un biglietto con un PDF e una foto, che poi si devono rivedere
 const GIRI = [
   ['frase', '', ['SCRIVI', 'textarea', 'siamo in due, una settimana a maggio, mare e paesini, budget medio, clima mite'], ['main button', 'Vedi i viaggi']],
   ['proposte', '#proposte', ['a,button', 'Confronta i'], ['SCRIVI', '#rt-t', 'costa troppo, vorrei più mare'], ['summary', 'Che cosa ti piace'], ['a,button', 'Vedi i giorni']],
   ['mete', '#mete'], ['meta', '#mete-islanda', ['summary', 'Confronta gli']], ['scheda', '#scheda-is-ring-road', ['button', 'Scegli la data']],
   ['programma', V, ['button', 'Siamo in ritardo'], [X, ''], ['button', 'Aggiungi una nota'], [X, ''], ['button', 'SOS']],
-  ['mappa', V + '#mappa'], ['manifesto', V + '#programma', ['button', 'Il manifesto da appendere']], ['scopri', V + '#scopri', ['button,a', 'Kirkjufell']], ['giochi', V + '#giochi', ['button,a', 'Quiz']], ['info', V + '#info', ['button,a', 'Chiedi al viaggio'], [X, ''], ['button,a', 'Spese']]
+  ['mappa', V + '#mappa'], ['manifesto', V + '#programma', ['button', 'Il manifesto da appendere']], ['scopri', V + '#scopri', ['button,a', 'Kirkjufell']], ['giochi', V + '#giochi', ['button,a', 'Quiz']], ['info', V + '#info', ['button,a', 'Chiedi al viaggio'], [X, ''], ['button,a', 'Spese']],
+  ['biglietto', V + '#info', ['#p-biglietti summary', ''], ['button', 'Aggiungi un biglietto'], ['FILE', ''], ['button', 'Salva'], ['.biglietto', 'Volo'], ['button', 'Modifica'], ['button', 'Togli']],
+  ['valigia', V + '#info', ['#p-valigia summary', ''], ['button', 'Aggiungi una cosa per tutti'], [X, ''], ['#p-valigia .forse button', 'Medicine'], ['#p-spese button', 'Comincia']]
 ];
 (async () => {
   await new Promise(r => server.listen(0, '127.0.0.1', r)); const O = `http://127.0.0.1:${server.address().port}/`; let no = 0;
@@ -35,10 +37,11 @@ const GIRI = [
       await q('POST', S + '/url', { url: O + u }); await js(() => { window.__e = []; addEventListener('error', e => __e.push(e.message || 'non si carica ' + (e.target.src || e.target.href)), true); addEventListener('unhandledrejection', e => __e.push('' + e.reason)); }); await aspetta(3000);
       for (const p of [['', ''], ...passi]) {
         const r = !p[0] || await js((sel, testo, scritto) => {
+          if (sel === 'FILE') { const c = document.createElement('canvas'); c.width = 40; c.height = 30; const b = Uint8Array.from(atob(c.toDataURL('image/png').split(',')[1]), x => x.charCodeAt(0)), d = new DataTransfer(), e = document.querySelector('.sheet [type=file]'); if (!e) return false; d.items.add(new File(['%PDF-1.4\n%%EOF'], 'carta.pdf', { type: 'application/pdf' })); d.items.add(new File([b], 'foto.png', { type: 'image/png' })); document.querySelector('#bg-t').value = 'Volo'; e.files = d.files; e.dispatchEvent(new Event('change', { bubbles: true })); return true; }
           if (sel === 'SCRIVI') { const t = document.querySelector(testo); if (!t) return false; t.value = scritto; t.dispatchEvent(new Event('input', { bubbles: true })); t.closest('form').requestSubmit(); return true; }
           const su = [...document.querySelectorAll('dialog[open],[role=dialog]')].filter(e => e.getClientRects().length).pop() || document, e = [...su.querySelectorAll(sel)].find(e => e.getClientRects().length && e.innerText.includes(testo)); if (!e) return false; e.click(); return true;
         }, ...p); if (p[0]) await aspetta(p[0] === 'SCRIVI' ? 5000 : 1200);
-        const x = await js(() => ({ largo: document.documentElement.scrollWidth - innerWidth, errori: __e.splice(0), testo: document.body.innerText.length })), bene = r && x.largo <= 0 && !x.errori.length && x.testo > 200; if (!bene) no++;
+        const x = await js(() => ({ largo: document.documentElement.scrollWidth - innerWidth, errori: __e.splice(0), testo: document.body.innerText.length })), resto = nome !== 'biglietto' ? true : p[0] === 'FILE' ? await js(() => document.querySelectorAll('.sheet [data-file] li').length === 2) : p[0] === '.biglietto' ? await js(() => document.querySelector('.bigvedi img')?.naturalWidth === 40 && (() => { const c = document.createElement('canvas'), x = c.getContext('2d'); x.drawImage(document.querySelector('.bigvedi img'), 0, 0); return x.getImageData(5, 5, 1, 1).data[0] > 240; })() && !!document.querySelector('.bigvedi a[href^="blob:"]')) : true, bene = r && resto && x.largo <= 0 && !x.errori.length && x.testo > 200; if (!bene) no++;
         console.log(bene ? 'ok   ' : 'NO   ', nome, p[1] || p[0] || 'si apre', bene ? '' : JSON.stringify({ trovato: r, ...x }));
         if (foto) fs.writeFileSync(path.join(foto, `${nome}-${[['', ''], ...passi].indexOf(p)}.png`), Buffer.from(await q('GET', S + '/screenshot'), 'base64'));
       }

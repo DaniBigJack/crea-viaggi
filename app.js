@@ -691,7 +691,8 @@ const pesoMax = () => Math.round(Biglietti.MAX.byte / 1e6);
 async function leggiFile(f) {
   const che = Biglietti.tipo(new Uint8Array(await f.slice(0, 12).arrayBuffer())); if (!che) return null;
   if (che === 'application/pdf') { if (f.size > Biglietti.MAX.byte) throw new Error('grande'); return { byte: await f.arrayBuffer(), tipo: che }; }
-  const c = await riduci(f, Biglietti.MAX.lato), b = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .92)); return b && { byte: await b.arrayBuffer(), tipo: 'image/jpeg' };
+  const c = await riduci(f, Biglietti.MAX.lato), x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'destination-over'; x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);   // un codice QR su fondo trasparente in JPEG diventa tutto nero
+  const b = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .92)); return b && { byte: await b.arrayBuffer(), tipo: 'image/jpeg' };
 }
 // k: il biglietto da cambiare. voce: la chiave della cosa da prenotare da cui si parte
 function bigliettoForm(k, voce) {

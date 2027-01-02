@@ -2,6 +2,12 @@
 
 Every change with its measurements, newest first. **Do not read it at the start of a chat.** Search it when you need the reason for something: `grep -n -i 'word' stato/app-storia.md | cut -c1-300`. What is true today: `STATO-APP.md` and `APP-COME-FUNZIONA.md`.
 
+- 2 January 2027: **what the other apps have and ours did not** (comparison in `stato/confronto.md`). Four things, all on the phone, without a server, a cost or a new service:
+  - **Tickets** (`biglietti.js`): only beds could be saved. Files in IndexedDB as bytes, because localStorage holds about 5 MB and some iPhones lose a Blob.
+  - **Suitcase** (`valigia.js`): the list was fixed. Own things, and one for everybody with who brings it.
+  - **Expenses** for who travels alone (hidden before), and what is left of the estimate or of what one wants to spend. Not an average per day: two days with the car paid in one go would say the wrong thing.
+  - **Listen** (`voce.js`): phrases, places, the day. Of the phrases, those written in Latin letters for Arabic, Japanese, Nepali, Kyrgyz have no button: an Italian or Arabic voice would read them wrong.
+  - The class `.voce` was already a card of Info: the speaker icon became as big as the button. Seen only by looking. It is `.ascolto`.
 - 1 January 2027: **the flight counts.** With 4 to 6 days the first trip was more than 5,000 km away for 15-20% of the answers (4 days in January, low budget: Bangkok, "~225 €"), always with a nearer one that fits. Now `troppoVolo()` in `abbina.js` takes points away from long flights for trips under 9 days: 4%, 4% and 14%. Only the order changes, no trip disappears, and who names the place (`r.detti`) has no penalty. With a wish the points come back as far as the trip has it (`volo`), or animals and hot springs, often far, would show up less. The card says "Almeno 10 ore di volo, scali esclusi", and that the flight can cost more than the trip if the trip costs up to 600 €.
   - Same place, `lontanoDalClima()`: who wants heat had Tenerife at 17° and Luxor at 23° as equals ("mite"). Now beyond 3 degrees every degree counts.
   - «Che cosa ti piace» said its title twice when open.
