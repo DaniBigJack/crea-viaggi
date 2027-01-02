@@ -61,8 +61,8 @@
   }
   // I desideri: quelli detti nella frase sono già accesi, e si tolgono o si aggiungono con un tocco. Decidono quali viaggi vengono prima (abbina.js)
   function gusti() {
-    const senza = !!presa('senza')?.v, V = A.voglie({ voglie: s.voglie, senza }), per = s.x.altro.filter(y => y.voglie?.some(k => V.includes(k))).map(y => y.per);
-    return `<section class="rc" data-riga="voglie"><h4>Che cosa ti piace</h4>${V.length ? `<p class="val">${esc(maiu(V.map(k => A.VOGLIE[k].toLowerCase()).join(', ')))}</p>` : ''}<p class="small mute">${per.length ? `Da ${citate(per)}. ` : ''}${V.length ? `Vengono prima i viaggi ${V.length === 1 && V[0] === 'bambini' ? 'più leggeri: poca guida, pochi cambi d\'albergo, poche camminate' : 'che ne hanno di più'}. Tocca per togliere.` : 'Se vuoi, tocca: vengono prima i viaggi che ne hanno di più.'}</p><div class="chips wrap" role="group" aria-label="Che cosa ti piace">${Object.entries(A.VOGLIE).filter(([k]) => k !== 'auto' || !senza).map(([k, n]) => `<button type="button" data-rc="voglia" data-val="${k}" aria-pressed="${V.includes(k)}">${esc(n)}</button>`).join('')}</div></section>`;
+    const senza = !!presa('senza')?.v, V = A.voglie({ voglie: s.voglie, senza }), C = s.cose, per = s.x.altro.filter(y => y.voglie?.some(k => V.includes(k)) || y.cose?.some(k => C.includes(k))).map(y => y.per).filter((y, i, L) => !L.some((z, j) => j !== i && (z.length > y.length || z.length === y.length && j < i) && z.toLowerCase().includes(y.toLowerCase())));
+    return `<section class="rc" data-riga="voglie"><h4>Che cosa ti piace</h4>${V.length || C.length ? `<p class="val">${esc(maiu([...C.map(k => A.COSE[k].n), ...V.filter(k => !C.some(c => A.COSE[c].largo === k)).map(k => A.VOGLIE[k])].join(', ').toLowerCase()))}</p>` : ''}<p class="small mute">${per.length ? `Da ${citate(per)}. ` : ''}${C.length ? 'Vengono prima i viaggi con una tappa dedicata. Tocca per togliere.' : V.length ? `Vengono prima i viaggi ${V.length === 1 && V[0] === 'bambini' ? 'più leggeri: poca guida, pochi cambi d\'albergo, poche camminate' : 'che ne hanno di più'}. Tocca per togliere.` : 'Se vuoi, tocca: vengono prima i viaggi che ne hanno di più.'}</p><div class="chips wrap" role="group" aria-label="Che cosa ti piace">${Object.entries(A.VOGLIE).filter(([k]) => k !== 'auto' || !senza).map(([k, n]) => `<button type="button" data-rc="voglia" data-val="${k}" aria-pressed="${V.includes(k)}">${esc(n)}</button>`).join('')}${A.cose({ cose: s.x.altro.flatMap(y => y.cose || []) }).map(k => `<button type="button" data-rc="cosa" data-val="${k}" aria-pressed="${C.includes(k)}">${esc(A.COSE[k].n)}</button>`).join('')}</div></section>`;
   }
   function resto() {
     const di = che => s.x.altro.filter(y => y.che === che), detti = che => citate(di(che).map(y => y.per)), R = [];
@@ -114,7 +114,7 @@
   }
 
   function leggi(frase) {
-    const x = L.capisci(frase, { cat: p.cat, oggi: new Date().toLocaleDateString('sv-SE'), citta: A.CITTA }); s = { frase, x, tocchi: {}, voglie: A.voglie({ voglie: x.altro.flatMap(y => y.voglie || []) }), aperto: '', ai: '', prime: [], dopo: [] }; chiediAI();
+    const x = L.capisci(frase, { cat: p.cat, oggi: new Date().toLocaleDateString('sv-SE'), citta: A.CITTA }); s = { frase, x, tocchi: {}, voglie: A.voglie({ voglie: x.altro.flatMap(y => y.voglie || []) }), cose: A.cose({ cose: x.altro.flatMap(y => y.cose || []) }), aperto: '', ai: '', prime: [], dopo: [] }; chiediAI();
   }
   // Chi ha già le sei risposte finisce subito fra le proposte, e la prima domanda gli serve a cambiare il mese: il viaggio lo riscrive qui. Le risposte di adesso restano finché, dopo il controllo, non tocca «Vedi i viaggi»
   const RESTANO = 'Le risposte di adesso restano finché non tocchi «Vedi i viaggi».';
@@ -143,11 +143,12 @@
     else if (k === 'apri') { s.aperto = s.aperto === v ? '' : v; disegna(`[data-rc="apri"][data-val="${v}"]`); }
     else if (k === 'togli') { s.tocchi[v] = null; disegna(); el.querySelector('[data-rc=fine]').focus({ preventScroll: true }); }
     else if (k === 'voglia') { s.voglie = A.voglie({ voglie: s.voglie.includes(v) ? s.voglie.filter(x => x !== v) : [...s.voglie, v] }); disegna(`[data-rc=voglia][data-val=${v}]`); }
+    else if (k === 'cosa') { s.cose = A.cose({ cose: s.cose.includes(v) ? s.cose.filter(x => x !== v) : [...s.cose, v] }); disegna(`[data-rc=cosa][data-val=${v}]`); }
     else if (k === 'fine') {
       const [m] = mancano(); if (m) { const h = el.querySelector(`[data-riga="${m}"]`); h.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'center' }); return h.querySelector('button').focus({ preventScroll: true }); }
       // Una risposta aperta parte con quelle che la frase fa pensare; il numero è quello di mezzo, e da solo non decide
       const libere = Object.fromEntries(DOPO.filter(k => risposta(k) == null).map(k => [k, s.x.aperte[k]?.tra || []])), mezzo = T => T.length ? T[T.length >> 1] : 3, via = [...new Set(s.x.altro.filter(y => y.che === 'tranne').flatMap(y => y.ids))].filter(id => !s.x.mete.some(m => m.id === id));
-      p.fine({ ...Object.fromEntries(L.CHIAVI.map(k => [k, k in libere ? mezzo(libere[k]) : risposta(k).v])), ...(Object.keys(libere).length && { libere }), ...(presa('senza') && { senza: true }), ...(presa('dove') && { dove: presa('dove').v }), ...(s.x.mete.length && { detti: s.x.mete.slice(0, 3).map(m => m.id) }), ...(s.x.mete.some(m => !m.paragone) && { chiesti: s.x.mete.filter(m => !m.paragone).map(m => m.id) }), ...(s.voglie.length && { voglie: s.voglie }), ...(via.length && { via }) }, { ...(presa('persone') && { persone: presa('persone').v }), ...(presa('citta') && { citta: presa('citta').v }) });
+      p.fine({ ...Object.fromEntries(L.CHIAVI.map(k => [k, k in libere ? mezzo(libere[k]) : risposta(k).v])), ...(Object.keys(libere).length && { libere }), ...(presa('senza') && { senza: true }), ...(presa('dove') && { dove: presa('dove').v }), ...(s.x.mete.length && { detti: s.x.mete.slice(0, 3).map(m => m.id) }), ...(s.x.mete.some(m => !m.paragone) && { chiesti: s.x.mete.filter(m => !m.paragone).map(m => m.id) }), ...(s.voglie.length && { voglie: s.voglie }), ...(s.cose.length && { cose: s.cose }), ...(via.length && { via }) }, { ...(presa('persone') && { persone: presa('persone').v }), ...(presa('citta') && { citta: presa('citta').v }) });
     } else { s.tocchi[k] = Number(v); s.aperto = ''; disegna(`[data-rc="apri"][data-val="${k}"]`); }
   });
   if (window.RACCONTA_IN_PROVA && !window.TRIP) document.getElementById('ttl').textContent = 'Prova accesa';

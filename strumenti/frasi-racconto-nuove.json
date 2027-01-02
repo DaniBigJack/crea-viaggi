@@ -4,7 +4,7 @@
 ["12 giorni on the road in Islanda",{"giorni":12,"mete":"islanda","voglie":"auto"}],
 ["vacanza rilassante a giugno, non più di sei giorni, max 600 euro a persona",{"mese":6,"giorni":6,"budget":1,"selvaggio":[null,1,2],"fatica":[1,2]}],
 ["Vorrei andare alle Canarie a dicembre per 7 giorni",{"mese":12,"giorni":7,"mete":"canarie-tenerife-gomera"}],
-["Tailandia, tre settimane a gennaio, zaino in spalla",{"mese":1,"giorni":[null,14],"mete":"thailandia","resta":true}],
+["Tailandia, tre settimane a gennaio, zaino in spalla",{"mese":1,"giorni":[null,14],"budget":0,"mete":"thailandia"}],
 ["papà mamma e due bimbi piccoli, posto tranquillo con spiaggia, prima settimana di luglio",{"mese":7,"giorni":[null,7],"persone":[null,4],"voglie":"bambini mare"}],
 ["io da solo, novembre, 4 gg, partenza Milano, spendere il meno possibile",{"mese":11,"giorni":4,"persone":1,"citta":"milano","budget":0}],
 ["un viaggio dove non serva la macchina, a ottobre",{"mese":10,"senza":true}],

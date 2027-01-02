@@ -162,6 +162,21 @@
     antico: 'al-butrint ma-tombe-saadiane ma-taroudant cr-guayabo cr-orosi tr-porta-adriano tr-phaselis tr-olympos tr-tombe-fethiye tr-xanthos gr-koules gr-gortina gr-fortezza eg-elefantina lk-galle-mura vn-hoa-lu np-patan np-durbar-bhaktapur np-kali mx-campeche fi-suomenlinna',
     musei: 'fi-siida cr-museo-oro cl-frutillar-museo np-patan'
   }).map(([k, s]) => [k, new Set(s.split(' '))]));
+  // Le cose che si nominano: chi scrive «balene» non vuole animali qualunque. n: il nome; c: le categorie; q: il nome della tappa; si: le tappe che le hanno anche se il nome non lo dice; no: quelle che ne portano solo il nome (un acquario, una leggenda, una spiaggia a forma di coda). Letti uno a uno nei testi del catalogo; un luogo nuovo entra da solo, dal nome o dalla categoria
+  const COSE = Object.fromEntries(Object.entries({
+    balene: ['Balene', '', /\bbalen[ae]\b|capodogl/i, '', 'cr-marino-ballena jp-kaiyukan'], delfini: ['Delfini', '', /delfin/i, 'cr-balene nz-akaroa az-balene'],
+    pinguini: ['Pinguini', '', /pinguin/i], pulcinelle: ['Pulcinelle di mare', '', /pulcinell/i, 'is-latrabjarg is-londrangar'],
+    tartarughe: ['Tartarughe', '', /tartarug/i, 'tr-cirali-spiaggia tr-patara-spiaggia'], elefanti: ['Elefanti', '', /\belefant[ei]\b/i, 'lk-yala', 'is-herjolfsdalur'], leopardi: ['Leopardi', '', /leopard/i, 'lk-wilpattu'],
+    deserto: ['Deserto', 'deserto', /\bdeserto\b|\bsahara\b/i], stelle: ['Cielo stellato', 'stelle', /\bstelle\b/i, 'ma-erg-chebbi kg-yurta'], ghiacciai: ['Ghiacciai', 'ghiacciaio', /ghiacciai/i, 'is-svartifoss is-costa-sud-bus'],
+    vulcani: ['Vulcani', 'vulcano', /\bvulcan[oi]\b/i], grotte: ['Grotte', 'grotta', /\bgrott[ae]\b/i, '', 'vn-ospedale'], canyon: ['Canyon e gole', 'canyon gola', /\bcanyon\b|\bgol[ae]\b/i, '', 'es-masca tr-kaputas'],
+    cascate: ['Cascate', 'cascata', /\bcascat[ae]\b/i, 'is-cerchio-oro-bus'], castelli: ['Castelli', 'castello', /\bcastell[oi]\b/i, '', 'pl-wawel-cattedrale pl-grotta-drago'], yurte: ['Yurte', '', /\byurt[ae]\b/i], vigne: ['Vigne', '', /\bvign[ae]\b|\bcantine?\b/i, 'ge-sighnaghi']
+  }).map(([k, [n, c, q, si = '', no = '']]) => [k, { n, c: new Set(c.split(' ').filter(Boolean)), q, si: new Set(si.split(' ')), no: new Set(no.split(' ')) }]));
+  // Il desiderio largo da cui viene ognuna: detta quella, non si ripete
+  for (const [l, s] of [['animali', 'balene delfini pinguini pulcinelle tartarughe elefanti leopardi'], ['acqua', 'cascate'], ['antico', 'castelli'], ['monti', 'vulcani ghiacciai']]) for (const k of s.split(' ')) COSE[k].largo = l;
+  const haCosa = (b, k) => { const x = COSE[k]; return !x.no.has(b.id) && (x.c.has(b.category) || x.si.has(b.id) || x.q.test(b.name)); };
+  const cose = r => Array.isArray(r.cose) ? Object.keys(COSE).filter(k => r.cose.includes(k)) : [];
+  // Dove un viaggio ha una di queste cose, in quel mese: { ha, luoghi, facoltativa: solo in tappe facoltative }. Qui le facoltative contano, e si dice che lo sono: le balene quasi sempre sono un'uscita che si sceglie
+  function cosa(o, k) { const L = [...new Set(o.days.flatMap(d => d.tappe.map(t => t.b)))].filter(b => haCosa(b, k)).sort((a, b) => !!a.optional - !!b.optional); return { ha: L.length > 0, luoghi: L, facoltativa: L.length > 0 && L.every(b => b.optional) }; }
   const DOLCE = new Set(['mx-bacalar']);   // nel catalogo la categoria è mare, ma è una laguna d'acqua dolce: il mare non si promette
   // Una camminata è almeno 4 km, o 2 ore se i km non si sanno. In miniera si cammina, ma non è quello che si cerca
   const lunga = w => !!w && (w.km == null ? w.hours >= 2 : w.km >= 4);
@@ -305,9 +320,16 @@
   }
   // Chi nomina un posto («8 giorni alle Canarie») lo vede per primo, se un suo viaggio va bene con le risposte: gli altri restano sotto. In r.chiesti i posti voluti davvero, non i paragoni (racconto.js)
   function proponi(cat, r, dal) {
-    const P = scegli(cat, r, dal), C = Array.isArray(r.chiesti) ? cat.destinazioni.filter(D => r.chiesti.includes(D.id)) : []; if (!C.length) return P;
-    const suoi = C.map(D => P.find(o => o.D === D) || scegli({ ...cat, destinazioni: [D] }, r, dal)[0]).filter(Boolean).sort((a, b) => (b.voto ?? b.punti) - (a.voto ?? a.punti));
+    const P = conCose(cat, r, dal), C = Array.isArray(r.chiesti) ? cat.destinazioni.filter(D => r.chiesti.includes(D.id)) : []; if (!C.length) return P;
+    const suoi = C.map(D => (K => K.length ? conCose({ ...cat, destinazioni: [D] }, r, dal)[0] : P.find(o => o.D === D) || scegli({ ...cat, destinazioni: [D] }, r, dal)[0])(cose(r))).filter(Boolean).sort((a, b) => (b.voto ?? b.punti) - (a.voto ?? a.punti));
     return [...suoi, ...P.filter(o => !suoi.includes(o))].slice(0, Math.max(P.length, cat.regole.matching.options_max));
+  }
+  // Con r.cose vengono prima i viaggi che ci passano davvero, fra quelli adatti alle risposte: chi ne ha di più davanti. Un viaggio lontano passa davanti solo se le ha tutte: «deserto e stelle» non porta in Nuova Zelanda per le sole stelle. Nessuno ce l'ha: le proposte di sempre, e la pagina dice dov'è (crea.js)
+  const solo = (cat, K) => ({ ...cat, destinazioni: cat.destinazioni.map(D => ({ D, L: D.routes.filter(x => x.days.some(d => (d.stops || []).some(s => { const b = D.blocks[s.block]; return b && K.some(k => haCosa(b, k)); }))) })).filter(y => y.L.length).map(({ D, L }) => L.length === D.routes.length ? D : { ...D, routes: L }) });
+  function conCose(cat, r, dal) {
+    const K = cose(r), P = scegli(cat, r, dal); if (!K.length) return P;
+    const quante = o => K.filter(k => cosa(o, k).ha).length, suoi = scegli(solo(cat, K), r, dal).filter(o => quante(o) === K.length || quante(o) && oreVolo(o.D) < 6).sort((a, b) => quante(b) - quante(a)).map(o => ({ ...o, D: cat.destinazioni.find(D => D.id === o.D.id) }));
+    return [...suoi, ...P.filter(o => !suoi.some(y => y.id === o.id))].slice(0, Math.max(P.length, suoi.length));
   }
   function scegli(cat, r, dal) {
     if (libere(r).length) return probabili(cat, r, dal);
@@ -434,6 +456,6 @@
       places: Object.fromEntries(luoghi.map(p => [p.id, p.name])), ll: Object.fromEntries(luoghi.map(p => [p.id, p.ll])) };
   }
 
-  const api = { diBambini, ALTRI_NOMI, altriNomi, km, oreVolo, piu, data, con, elenco, MESI, aMese, prepA, clima, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, visitato, conosciuti, variante, giorniAuto, VOGLIE, GENERI, NESSUNO, ANCHE, voglie, voglia, letti, piace, senzaVoglia, valuta, riga, adatta, flessibile, uno, libere, chiudi, lascia, proponi, risposte, esce, quasi, cambi, carica, completa, nomePassaggio, conRitorno, tieni, figure };
+  const api = { COSE, cose, cosa, haCosa, solo, diBambini, ALTRI_NOMI, altriNomi, km, oreVolo, piu, data, con, elenco, MESI, aMese, prepA, clima, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, visitato, conosciuti, variante, giorniAuto, VOGLIE, GENERI, NESSUNO, ANCHE, voglie, voglia, letti, piace, senzaVoglia, valuta, riga, adatta, flessibile, uno, libere, chiudi, lascia, proponi, risposte, esce, quasi, cambi, carica, completa, nomePassaggio, conRitorno, tieni, figure };
   if (typeof module === 'object') module.exports = api; else root.Abbina = api;
 })(this);

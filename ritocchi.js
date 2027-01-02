@@ -80,7 +80,7 @@
   // r: le risposte di adesso. viste: le proposte sullo schermo [{ id, D, … }]. Torna { cambi: [{ k, v, per }], voglie, voglieNo, senza, via: [{ id, per }], altri, forse: [{ k, verso, per }], mete, dubbi, resto }
   function capisci(testo, { cat, r, viste = [], oggi, citta } = {}) {
     const vero = String(testo || '').replace(/(^|\s)\+ ?(?=\p{L})/gu, '$1più ').replace(/(^|\s)- ?(?=\p{L})/gu, '$1meno ').replace(/\s+/g, ' ').trim().slice(0, R.LUNGO), t0 = piano(vero); let t = t0;
-    const x = { cambi: [], voglie: [], voglieNo: [], senza: null, via: [], altri: false, forse: [], mete: [], altro: [], dubbi: [] }, copri = (a, z) => { t = t.slice(0, a) + '#'.repeat(z - a) + t.slice(z); }, detto = (a, z) => vero.slice(a, z).trim();
+    const x = { cambi: [], voglie: [], voglieNo: [], senza: null, via: [], altri: false, forse: [], mete: [], altro: [], dubbi: [], cose: [], coseNo: [] }, copri = (a, z) => { t = t.slice(0, a) + '#'.repeat(z - a) + t.slice(z); }, detto = (a, z) => vero.slice(a, z).trim();
     const pezzo = a => { let i = 0, f = t0.length; for (const m of t0.matchAll(/[;:.!?\n](?!\d)|,|\b(?:ma|pero|invece|anche se)\b/g)) if (m.index + m[0].length <= a) i = m.index + m[0].length; else if (m.index >= a) { f = m.index; break; } return [i, f]; };
     // Un cambio è certo, o è solo possibile. «Non c'è qualcosa di meno caro?» lo chiede; «non accorciatelo» no; «non troppo caro» e «è troppo faticoso per una bambina?» si chiedono indietro
     const peso = (a, z, y) => {
@@ -136,14 +136,18 @@
     for (const m of t0.matchAll(NON_PER_ME)) if (!t.slice(m.index, m.index + m[0].length).includes('#')) copri(m.index, m.index + m[0].length);
     for (let i = 0; i < t0.length; ) { const [a, f] = pezzo(i); if (PASSATO.test(t0.slice(a, f))) copri(a, f); i = Math.max(f, i) + 1; }   // quello che è già successo
     for (const m of t.matchAll(CORNICE)) if (!m[0].includes('#') && !/^nn? |^non /.test(m[0])) copri(m.index, m.index + m[0].length);
+    // Le cose nominate («mettici le balene»): si leggono nella frase intera, perché il desiderio largo («animali») può aver già preso la parola
+    const NOMINA = s => R.COSE_DETTE.some(([, q]) => piano(s).search(q) >= 0) ? R.capisci(s, { cat, oggi, citta }).altro.flatMap(y => y.cose || []) : [], togliere = [];
+    const resta = vero.replace(/\b(?:meno|basta(?: con)?|via|togli\w*|niente|senza|tropp\w+|non)\b((?:(?! (?:e|ma|con|però|invece) )[^,.;])*)/gi, (m, dopo) => { togliere.push(...NOMINA(dopo)); return ' , '; });
+    x.coseNo = [...new Set(togliere)].filter(k => (r.cose || []).includes(k)); if (!/\b(?:dov|quand|quant|com)[oei]?\b/.test(t0)) x.cose = NOMINA(resta).filter(k => !x.coseNo.includes(k));
     let resto = ''; for (let i = 0; i < vero.length; i++) resto += t[i] === '#' ? (t[i - 1] === '#' ? '' : ' , ') : vero[i];
     if (/[a-z0-9]/i.test(resto.replace(/\b(?:e|ma|il|la|i|un|po)\b/gi, ''))) {
       const y = R.capisci(resto, { cat, oggi, citta }), gia = k => x.cambi.some(c => c.k === k);
       for (const [k, e] of Object.entries(y.r)) if (!gia(k)) x.cambi.push({ k, a: e.v, per: e.per, da: piano(vero).indexOf(piano(e.per)) });
       for (const [k, e] of Object.entries(y.aperte)) if (!gia(k) && e.tra.length && e.tra.length < 5 && !e.tra.includes(r[k])) { const lato = [...new Set(e.tra.map(n => Math.sign(n - r[k])))]; if (k !== 'mese' && lato.length === 1) x.cambi.push({ k, a: e.tra.reduce((p, n) => Math.abs(n - r[k]) < Math.abs(p - r[k]) ? n : p), per: e.detto.join(', ') }); else x.forse.push({ k, tra: e.tra, per: e.detto.join(', ') }); }
       if (y.dove) x.dove = y.dove; if (y.persone) x.persone = y.persone; if (y.citta) x.citta = y.citta; if (y.senza && !x.senza) x.senza = { v: true, per: y.senza.per };
-      for (const e of y.altro) if (e.voglie) x.voglie.push(...e.voglie.map(k => ({ k, per: e.per }))); else if (e.che === 'tranne' && e.ids.length) x.via.push(...e.ids.map(id => ({ id, per: e.per }))); else x.altro.push(e);
-      const mostrati = new Set(viste.map(o => o.D.id)); x.mete = y.mete.filter(m => !mostrati.has(m.id) && !x.via.some(v => v.id === m.id)); x.fuori = y.fuori; x.dubbi = y.dubbi.map(pulito).filter(Boolean);
+      for (const e of y.altro) if (e.voglie) x.voglie.push(...e.voglie.map(k => ({ k, per: e.per }))); else if (e.che === 'cosa') continue; else if (e.che === 'tranne' && e.ids.length) x.via.push(...e.ids.map(id => ({ id, per: e.per }))); else x.altro.push(e);
+      const mostrati = new Set(viste.map(o => o.D.id)); x.mete = y.mete.filter(m => !mostrati.has(m.id) && !x.via.some(v => v.id === m.id)); x.fuori = y.fuori; x.dubbi = y.dubbi.map(pulito).filter(d => d && !((x.cose.length || x.coseNo.length) && (/^(?:basta|togli\w*|via|niente|senza) \S+(?: \S+)?$/.test(piano(d)) && NOMINA(d.replace(/^\S+ /, '')).some(k => x.coseNo.includes(k)) || /^(?:(?:mett|aggiung|inser|infil|togli|lev)\w*(?: anche| pure| via)?|anche|pure|via|basta(?: con)?|non (?:mi|ci) interess\w+(?: piu)?)$/.test(piano(d)))));
     }
     // «Più economico, anzi no, lasciamo così»: quello che viene prima di «anzi no» non vale più. «Più lungo, anzi più corto»: vale l'ultimo
     { const m = [...t0.matchAll(/\b(?:anzi no|no,? anzi|come non detto|no,? aspett\w+|(?:ripensandoci)(?: no)?|anzi)\b/g)].pop();
@@ -173,6 +177,7 @@
     if (x.senza) if (x.senza.v) n.senza = true; else delete n.senza;
     else if (x.voglie.some(y => y.k === 'auto')) delete n.senza;   // «on the road» dopo «senza auto»: vale l'ultima cosa detta
     const V = [...new Set([...(r.voglie || []), ...x.voglie.map(y => y.k)])].filter(k => !x.voglieNo.some(y => y.k === k)); if (V.length) n.voglie = V; else delete n.voglie;
+    const C = [...new Set([...(r.cose || []), ...(x.cose || [])])].filter(k => !x.coseNo?.includes(k)); if (C.length) n.cose = C; else delete n.cose;
     const via = [...new Set([...(r.via || []), ...x.via.map(y => y.id), ...(x.altri ? viste.map(o => o.id) : [])])]; if (via.length) n.via = via;
     return { r: n, fermi };
   }
@@ -181,7 +186,7 @@
   // Dopo una frase capita restano spesso solo code ("raga", "purtroppo"): si chiede solo se il pezzo dice qualcosa, perché le domande gratis del giorno sono di tutti. Partono i pezzi di frase dove c'è qualcosa di non capito (interi, da una virgola all'altra: "dopo mezz'ora" da solo non dice niente), senza i dati personali che si riconoscono, e quali cambi sono ancora aperti
   const CODICI = ['budget', 'clima', 'selvaggio', 'fatica', 'giorni'], GUSTI = ['mare', 'natura', 'citta', 'cammini', 'guida'], DICE = s => piano(s).split(/[^a-z]+/).filter(w => w.length > 2 && !VUOTE.has(w)).length;
   function chiedere(x, { cat, r, frase: vera = '' }) {
-    if (x.domanda || !x.dubbi.length) return null; const capito = !!(x.cambi.length || x.voglie.length || x.voglieNo.length || x.via.length || x.altri || x.senza || x.forse.length || x.mete.length || x.altro.length || x.persone || x.citta || x.dove);
+    if (x.domanda || !x.dubbi.length) return null; const capito = !!(x.cambi.length || x.voglie.length || x.voglieNo.length || x.via.length || x.altri || x.senza || x.forse.length || x.mete.length || x.altro.length || x.cose.length || x.coseNo.length || x.persone || x.citta || x.dove);
     const L = capito ? x.dubbi.filter(d => DICE(d) > 2) : x.dubbi; if (!L.length || !capito && DICE(L.join(' ')) < 2) return null;
     const detti = new Set([...x.cambi, ...x.gia, ...x.forse, ...x.voglie, ...x.voglieNo].flatMap(y => [y.k, R.larga(y.k)])), mancano = [...CODICI.filter(k => !detti.has(k)), ...GUSTI.filter(k => !detti.has(k) && !(r.voglie || []).some(y => R.larga(y) === k)), ...(x.senza || r.senza ? [] : ['senza']), ...(x.altri || x.via.length ? [] : ['altri'])], P_ = [...new Set(L.flatMap(d => d.split(', ')).filter(d => DICE(d)))], righe = String(vera).split(/[.;:!?,\n]+|\s(?:ma|per\u00f2|pero)\s/i).map(c => c.trim()).filter(c => P_.some(d => c.includes(d))), frase = R.nascondi((righe.length ? righe : L).join(', '), cat).slice(0, 200);
     return DICE(frase) ? { frase, mancano } : null;

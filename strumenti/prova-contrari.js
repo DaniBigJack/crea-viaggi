@@ -33,5 +33,5 @@ for (const [file, nome, almeno] of [['frasi-contrari.json', 'scritte prima di le
   if (male || bene < almeno) ko++;
 }
 // "Svegliarci con le mucche" non dice quanto selvaggio, ma comodo no: l'AI aveva risposto "soprattutto comodo" (29 dicembre 2026)
-for (const f of ['vogliamo svegliarci con le mucche', 'addormentarci con i grilli', 'la mattina ci svegliano le mucche', 'il gallo come sveglia', 'una baita con la stufa a legna', 'guardare le stelle']) if (R.aggiungi(leggi(f), { selvaggio: { v: 2, per: f } }).r.selvaggio || !R.aggiungi(leggi(f), { selvaggio: { v: 4, per: f } }).r.selvaggio) { ko++; console.log(`NO    l'AI può rispondere comodo, o non può rispondere selvaggio: «${f}»`); }
+for (const f of ['vogliamo svegliarci con le mucche', 'addormentarci con i grilli', 'la mattina ci svegliano le mucche', 'il gallo come sveglia', 'una baita con la stufa a legna']) if (R.aggiungi(leggi(f), { selvaggio: { v: 2, per: f } }).r.selvaggio || !R.aggiungi(leggi(f), { selvaggio: { v: 4, per: f } }).r.selvaggio) { ko++; console.log(`NO    l'AI può rispondere comodo, o non può rispondere selvaggio: «${f}»`); }
 console.log(ko ? 'da rivedere' : 'ok'); process.exitCode = ko ? 1 : 0;
