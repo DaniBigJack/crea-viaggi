@@ -741,20 +741,21 @@ const serveGiorno = k => k === 'auto' ? Math.max(0, DAYS.findIndex(d => d.drive 
 function bigliettoSheet(k) {
   const x = Store.get('biglietti', k); if (!x) return; const U = []; let sveglia, chiuso = false;
   sheet(x.t, `<div class="bigvedi">${bigQuando(x) ? `<p>${esc(bigQuando(x).replace(/^./, c => c.toUpperCase()))}</p>` : ''}${x.codice ? `<p><small class="mute">Codice</small><b class="codone cod">${esc(x.codice)}</b></p>` : ''}${x.nota ? `<p class="acapo">${esc(x.nota)}</p>` : ''}<div data-file>${x.f.length ? '<p class="mute">Apro i file…</p>' : ''}</div>
-  <div class="row"><button class="btn sec" type="button" data-manda>Manda</button><button class="btn ghost" type="button" data-cambia>Modifica</button></div><p class="small mute">Con il codice a volte si può cambiare o disdire tutto: mandalo solo a chi parte con te.</p></div>`, {
+  <div class="row"><button class="btn sec" type="button" data-manda${x.f.length ? ' disabled' : ''}>Manda</button><button class="btn ghost" type="button" data-cambia>Modifica</button></div><p class="small mute">Con il codice a volte si può cambiare o disdire tutto: mandalo solo a chi parte con te.</p></div>`, {
     fine: () => { chiuso = true; U.forEach(u => URL.revokeObjectURL(u)); sveglia?.release?.().catch(() => {}); },
     mount: async (b, chiudi) => {
       b.querySelector('[data-cambia]').onclick = () => { chiudi(); bigliettoForm(k); };
-      const pronti = [];
-      b.querySelector('[data-manda]').onclick = async () => {
+      // «Manda» aspetta che i file siano letti tutti: prima partirebbe un biglietto senza, e nessuno lo direbbe
+      const pronti = [], manda = b.querySelector('[data-manda]');
+      manda.onclick = async () => {
         const t = Biglietti.testo(x, T.titolo, x.d ? fmtD(x.d) : ''), files = pronti.map(y => new File([y.b], y.n.replace(/\.(heic|heif|png|webp|jpe?g|gif|avif)$/i, '') + (y.b.type === 'application/pdf' && !/\.pdf$/i.test(y.n) ? '.pdf' : y.b.type === 'image/jpeg' ? '.jpg' : ''), { type: y.b.type }));
-        if (files.length && navigator.canShare?.({ files })) try { await navigator.share({ files, text: t }); return; } catch (e) { if (e.name === 'AbortError') return; }
-        mandaTesto(t, files.length ? 'Il testo è copiato. I file vanno mandati a parte' : 'Il messaggio è copiato: incollalo nel gruppo');
+        if (files.length && navigator.canShare?.({ files })) try { await navigator.share({ files, text: t }); const n = x.f.length - files.length; if (n) toast(n === 1 ? 'Un file non è più su questo telefono, e nel messaggio non c\'è' : `${n} file non sono più su questo telefono, e nel messaggio non ci sono`); return; } catch (e) { if (e.name === 'AbortError') return; }
+        if (await mandaTesto(t, x.f.length ? 'Il testo è copiato, senza i file' : 'Il messaggio è copiato: incollalo nel gruppo') && x.f.length && navigator.share) toast('Nel messaggio c\'è solo il testo, senza i file');
       };
       navigator.wakeLock?.request('screen').then(s => { if (chiuso) s.release(); else sveglia = s; }).catch(() => {});
       const H = []; for (const y of x.f) { const blob = await Biglietti.prendi(T.id, y.id); if (!blob) { H.push(`<p class="small avv">«${esc(y.n)}» non è più su questo telefono: aggiungilo di nuovo con «Modifica».</p>`); continue; } const u = URL.createObjectURL(blob); U.push(u); pronti.push({ b: blob, n: y.n });
         H.push(blob.type === 'application/pdf' ? `<p class="row"><a class="btn" href="${u}" target="_blank" rel="noopener">Apri ${esc(y.n)}</a><a class="lnk" href="${u}" download="${esc(/\.pdf$/i.test(y.n) ? y.n : y.n + '.pdf')}">Scarica</a></p>` : `<a href="${u}" target="_blank" rel="noopener" aria-label="Apri grande: ${esc(y.n)}"><img src="${u}" alt="${esc(y.n)}"></a>`); }
-      if (chiuso) return U.forEach(u => URL.revokeObjectURL(u)); b.querySelector('[data-file]').innerHTML = H.join('');
+      if (chiuso) return U.forEach(u => URL.revokeObjectURL(u)); b.querySelector('[data-file]').innerHTML = H.join(''); manda.disabled = false;
     }
   });
 }
