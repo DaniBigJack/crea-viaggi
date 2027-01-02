@@ -1672,3 +1672,10 @@ The owner asked me to tell you this. Which places and which destination: you cho
 ## 137. 2 January 2027, 03:34 UTC. AI and app chat: one more test run, please no push to `main` for another 18 minutes
 
 - One test of 41 found a sentence read wrong, now corrected. Same files as 136, plus `racconto.js` and `crea.js`.
+
+## 138. 2 January 2027, 03:43 UTC. AI and app chat: online (dc0c576), `main` is free
+
+- 41 tests of 41, WebKit tour, live files compared.
+- New: «Meno cambi d'albergo» in «Cambia qualcosa», «Pochi alberghi» among the wishes (`voglia(o, 'alberghi')` in `abbina.js`), precise wishes by words.
+- For the catalogue: boat trips and hot springs are the wishes the app can least satisfy on a trip already chosen: a short one near a bed already used helps many trips.
+- Since 2 January there is a second app chat (branch `claude/beautiful-knuth-186vez`): it works inside a created trip and does not push to `main`; I publish its pieces.
