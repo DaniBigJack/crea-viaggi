@@ -488,7 +488,7 @@ const persone = () => { const usate = new Set(Spese.vive(spese()).flatMap(x => [
 const speseSue = k => Spese.vive(spese()).filter(x => x.da === k || x.per.includes(k));
 const frase = t => esc(t).replace(/[\d.]+,\d\d\u00a0€/g, '<b>$&</b>');
 // Da soli non c'è niente da dividere: si segnano e basta, e i nomi non si chiedono
-const daSolo = () => Viaggi.mio(T.id)?.v?.persone === 1 && persone().length < 2;
+const daSolo = () => T.creato && Viaggi.mio(T.id)?.v?.persone === 1 && persone().length < 2;
 // Quelle scritte o cambiate qui, che gli altri non hanno ancora: si dice, se no i conti sui telefoni restano diversi
 const daMandare = () => (ls('spese-nuove') || []).filter(k => Store.get('spese', k));
 const scriviSpesa = x => { ls('spese-nuove', [...new Set([...daMandare(), x.id])]); Store.put('spese', x.id, x); };
@@ -1852,10 +1852,10 @@ function renderInfo() {
   const S = T.sapere || [], tranquille = S.filter(x => TRANQUILLA.test(x)), altre = S.filter(x => !TRANQUILLA.test(x));
   const sapere = avvisi('Da sapere', 'Buono a sapersi', `${cose(S.length)} utili sul posto`, `${altre.length ? righe(altre) : ''}${tranquille.length ? altre.length ? `<details class="road" id="pratiche"><summary><span><b>Prese, telefono, mance e simili</b><small>${cose(tranquille.length)}</small></span></summary><div class="rbody">${righe(tranquille)}</div></details>` : righe(tranquille) : ''}`);
   const cambio = parte('Cambio', 'Cambio', `Da ${esc(T.valuta.nome || VAL)} a euro`, EURO ? '' : `<div class="box conv"><div><label for="nok">${esc((T.valuta.nome || VAL).replace(/^./, c => c.toUpperCase()))} (${VAL})</label><input id="nok" type="number" inputmode="decimal" value="1000"></div><div><label for="eur">Euro (€)</label><input id="eur" type="number" inputmode="decimal"></div><p class="small mute" style="grid-column:1/-1;margin:0">Cambio indicativo: 1 € = ${String(T.valuta.cambio).replace('.', ',')} ${esc(T.valuta.simbolo)}</p></div>`, qui);
-  const frasi = parte('Frasi', `Due parole${T.lingua ? ' di ' + esc(T.lingua) : ''}`, 'Salutare, ringraziare, chiedere', T.frasi.length ? `<ul class="phr">${T.frasi.map(([a, b, c], i) => `<li>${ascoltaHTML('f:' + i, linguaDi([a, b]), '', { cls: 'ascoltafrase', nome: 'Ascolta: ' + a })}<b${lingua}>${esc(a)}</b><span>${esc(b)}${c ? `<br><small class="mute">si dice: ${esc(c)}</small>` : ''}</span></li>`).join('')}</ul>` : '', qui);
+  const frasi = parte('Frasi', `Due parole${T.lingua ? ' di ' + esc(T.lingua) : ''}`, 'Salutare, ringraziare, chiedere', T.frasi.length ? `<ul class="phr${T.frasi.some(f => Voce.puo(linguaDi(f))) ? ' ascolta' : ''}">${T.frasi.map(([a, b, c], i) => `<li>${ascoltaHTML('f:' + i, linguaDi([a, b]), '', { cls: 'ascoltafrase', nome: 'Ascolta: ' + a })}<b${lingua}>${esc(a)}</b><span>${esc(b)}${c ? `<br><small class="mute">si dice: ${esc(c)}</small>` : ''}</span></li>`).join('')}</ul>` : '', qui);
   const spese = parte('Spese', daSolo() ? 'Spese' : 'Spese in comune', daSolo() ? 'Quanto hai speso, e quanto resta' : 'Chi ha pagato, chi deve dare', speseHTML(), !pre);
   const bigliettiP = parte('Biglietti', 'Biglietti e prenotazioni', quantiBiglietti(), bigliettiHTML(), (pre || qui) && biglietti().length > 0);
-  let h = pre ? prenotare + bigliettiP + (giorni <= 2 ? valigia + documenti + ricontrollare : ricontrollare + documenti + valigia) + emergenze + sicurezza + guidare + sapere + cambio + frasi + spese
+  let h = pre ? prenotare + (giorni <= 2 ? valigia + bigliettiP + documenti + ricontrollare : ricontrollare + bigliettiP + documenti + valigia) + emergenze + sicurezza + guidare + sapere + cambio + frasi + spese
     : qui ? emergenze + bigliettiP + cambio + spese + frasi + sicurezza + guidare + sapere + ricontrollare + prenotare + documenti + valigia
       : spese + bigliettiP + emergenze + sicurezza + guidare + cambio + frasi + sapere + prenotare + documenti + valigia;
   if (T.creato) h += parte('Il link', 'Questo viaggio', chiave() ? 'I tuoi link, i dettagli, cancellarlo' : 'Il link, toglierlo da questo telefono', linkHTML());

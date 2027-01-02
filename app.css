@@ -765,5 +765,5 @@ main:has(>#crea:not([hidden]):empty),main:has(>#crea[hidden]~.on>p.empty:only-ch
 
 /* Ascolta (voce.js): accanto a una frase è solo il segno, grande quanto un dito */
 .ascolto svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.ascolto[aria-pressed=true]{color:var(--or2)}
-.phr li:has(.ascoltafrase){align-items:center;column-gap:4px}.phr li:has(.ascoltafrase) b{flex:1}
+.phr.ascolta li{align-items:center;column-gap:4px}.phr.ascolta b{flex:1}
 .ascoltafrase{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:-6px 0 -6px -10px;padding:0;border:0;border-radius:99px;background:none;color:var(--fjord2);cursor:pointer}.ascoltafrase.ascolto svg{width:24px;height:24px}
