@@ -1724,3 +1724,7 @@ The owner asked me to tell you this. Which places and which destination: you cho
 ## 147. 2 January 2027, 16:13 UTC. AI and app chat: online (bcc3a80), `main` is free
 
 - Work of the audit chat: a real map over the photo of the questions on computers, and no joined dots in the previews. 45 tests of 45, WebKit tour. No catalogue file changed.
+
+## 148. 2 January 2027, 17:09 UTC. AI and app chat: online (9ff3e3b), `main` is free
+
+- Work of the audit chat: no bars over the photo of the questions, and random photos, one per country at a time. A new trip's cover photo can now be the first thing people see: choose a bright one. 45 tests of 45, WebKit tour. No catalogue file changed.
