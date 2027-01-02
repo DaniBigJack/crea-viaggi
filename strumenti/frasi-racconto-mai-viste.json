@@ -1,7 +1,7 @@
 [
 ["mio nonno viene con noi e usa il bastone",{"fatica":[1,2],"persone":[null]}],
 ["ho appena tolto il gesso alla gamba",{"fatica":[1,2],"persone":[null,1]}],
-["la bimba va ancora nel passeggino",{"fatica":[1,2],"persone":[null]}],
+["la bimba va ancora nel passeggino",{"fatica":[1,2],"persone":[null],"voglie":"bambini"}],
 ["voglio tornare a casa con le vesciche ai piedi",{"fatica":[4,5],"persone":[null,1]}],
 ["di giorno lettino e libro, la sera cena",{"fatica":[1,2],"clima":[null,2],"selvaggio":[null,1,2]}],
 ["ci piace muoverci un po' ma senza esagerare",{"fatica":[2,3]}],

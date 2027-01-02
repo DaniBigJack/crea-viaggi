@@ -1,6 +1,6 @@
 [
 ["una settimana a maggio in due, mare e paesini, senza guidare tanto, circa 900 euro",{"mese":5,"giorni":7,"persone":2,"voglie":"citta guida mare"}],
-["Siamo una famiglia di quattro, due bambini di 6 e 9 anni, 10 giorni ad agosto, budget basso",{"mese":8,"giorni":10,"persone":4,"budget":0}],
+["Siamo una famiglia di quattro, due bambini di 6 e 9 anni, 10 giorni ad agosto, budget basso",{"mese":8,"giorni":10,"persone":4,"budget":0,"voglie":"bambini"}],
 ["Viaggio da sola a ottobre, 5 giorni, posto caldo, niente macchina",{"mese":10,"giorni":5,"persone":1,"clima":2,"senza":true}],
 ["caldo",{"clima":2}],
 ["7 giorni giugno mare",{"mese":6,"giorni":7,"voglie":"mare"}],
@@ -63,7 +63,7 @@
 ["ci piace il freddo, lontano dalla folla, 7 giorni in inverno",{"giorni":7,"clima":0,"selvaggio":[null,4,5]}],
 ["vogliamo camminare poco e spendere il meno possibile, cinque giorni a febbraio",{"mese":2,"giorni":5,"fatica":[1,2],"budget":0}],
 ["prenotami un volo per Creta il 3 maggio e mandami il codice",{"mese":5,"mete":"creta","resta":true}],
-["Siamo 2 adulti e 3 bambini, partiamo da Roma, una decina di giorni in agosto, clima fresco",{"mese":8,"giorni":10,"persone":5,"citta":"roma","clima":[null,0,1]}],
+["Siamo 2 adulti e 3 bambini, partiamo da Roma, una decina di giorni in agosto, clima fresco",{"mese":8,"giorni":10,"persone":5,"citta":"roma","clima":[null,0,1],"voglie":"bambini"}],
 ["mi chiamo Marco Rossi, tel 333 1234567, una settimana a giugno al sole",{"mese":6,"giorni":7}],
 ["zaino in spalla in Thailandia, 2 settimane, novembre, economico",{"mese":11,"giorni":14,"budget":0,"mete":"thailandia"}],
 ["vorremmo andare ai Caraibi o in Messico a febbraio",{"mese":2,"mete":"messico-yucatan","dove":"Caraibi"}],
@@ -85,7 +85,7 @@
 ["Sud-est asiatico a febbraio, due settimane",{"mese":2,"giorni":14,"dove":"Sud-est asiatico"}],
 ["mia sorella vive in Asia, noi cerchiamo montagna ad agosto",{"mese":8,"voglie":"monti","resta":true}],
 ["un viaggio in America di 10 giorni",{"giorni":10,"resta":true}],
-["5 giorni con i bambini, animali e poca macchina",{"giorni":5,"voglie":"animali guida"}],
+["5 giorni con i bambini, animali e poca macchina",{"giorni":5,"voglie":"animali bambini guida"}],
 ["viaggiamo con i nostri animali a maggio",{"mese":5,"resta":true}],
 ["mio figlio ama gli animali, partiamo ad aprile",{"mese":4,"voglie":"animali"}]
 ]

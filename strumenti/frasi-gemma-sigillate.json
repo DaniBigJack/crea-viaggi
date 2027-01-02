@@ -1,5 +1,5 @@
 [
-["salve vorrei info x un viaggio a marzo siamo in 3, due grandi e un bambino di quattro anni, budget 2000 euro totali 7 giorni",{"mese":3,"giorni":7,"persone":3,"budget":[null,0,1],"fatica":[null,1,2]}],
+["salve vorrei info x un viaggio a marzo siamo in 3, due grandi e un bambino di quattro anni, budget 2000 euro totali 7 giorni",{"mese":3,"giorni":7,"persone":3,"budget":[null,0,1],"fatica":[null,1,2],"voglie":"bambini"}],
 ["grecia a giugno 8 gg",{"mese":6,"giorni":8,"mete":"creta"}],
 ["qualcosa di economico x pasqua",{"budget":0,"mese":[null,3,4]}],
 ["pensavamo al marocco ma ad aprile fara gia troppo caldo??",{"mese":[null,4],"clima":[null,0,1],"mete":[null,"marocco-sud"]}],
@@ -19,7 +19,7 @@
 ["spiaggia e basta",{"clima":[null,1,2],"fatica":[null,1,2],"selvaggio":[null,1,2,3]}],
 ["agosto 2 settimane thailandia o sri lanka?",{"mese":8,"giorni":14,"mete":"*"}],
 ["vorrei un viaggio avventuroso senza comodità, zaino in spalla e si dorme dove capita",{"selvaggio":[4,5],"budget":[null,0],"fatica":[null,3,4,5],"persone":[null,1]}],
-["mio nipote di 3 anni e io, parto con poco, viene tutto dalla pensione minima",{"persone":2,"budget":0,"fatica":[null,1,2]}],
+["mio nipote di 3 anni e io, parto con poco, viene tutto dalla pensione minima",{"persone":2,"budget":0,"fatica":[null,1,2],"voglie":"bambini"}],
 ["cena fuori tutte le sere, massaggi e camera con vista, quest'anno si spende",{"budget":2,"selvaggio":[null,1,2],"fatica":[null,1,2]}],
 ["temperature sui 22 24 gradi sarebbero perfette",{"clima":1}],
 ["partenza 3 ottobre ritorno 12 ottobre, io e mia madre, la macchina non la vogliamo prendere",{"mese":10,"giorni":[9,10],"persone":2,"senza":true}],

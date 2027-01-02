@@ -11,7 +11,7 @@
 ["basta che nn si guida, 5gg a marzo",{"mese":3,"giorni":5,"senza":true}],
 ["che non si guidi troppo, 5 giorni a marzo",{"mese":3,"giorni":5,"voglie":"guida"}],
 ["solo trekking duri, 14 giorni a luglio",{"mese":7,"giorni":14,"fatica":[4,5],"voglie":"cammini"}],
-["escursioni facili con i bambini, giugno",{"mese":6,"fatica":[null,2,3],"voglie":"cammini"}],
+["escursioni facili con i bambini, giugno",{"mese":6,"fatica":[null,2,3],"voglie":"bambini cammini"}],
 ["trekking tosti e dislivello, 8 giorni a settembre",{"mese":9,"giorni":8,"fatica":[4,5],"voglie":"cammini"}],
 ["qualche trekking semplice, non di più",{"fatica":[null,2,3],"voglie":"cammini"}],
 ["niente trekking duri, 6 giorni a maggio",{"mese":5,"giorni":6,"fatica":[null,1,2,3],"voglie":[null,"cammini"]}],

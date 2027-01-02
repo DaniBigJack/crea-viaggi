@@ -18,7 +18,7 @@
 ["ci piacciono le città d'arte e i musei, ponte dell'Immacolata",{"mese":12,"voglie":"citta"}],
 ["un viaggio avventuroso lontano dal turismo di massa, 2 settimane ad agosto",{"mese":8,"giorni":14,"selvaggio":[null,4,5],"fatica":[null,3,4]}],
 ["una meta poco turistica, a ottobre in due",{"mese":10,"persone":2,"selvaggio":[null,3,4,5]}],
-["vacanza al mare con i bambini, tranquilla, ultima settimana di giugno",{"mese":6,"giorni":[null,7],"voglie":"mare","fatica":[null,1,2],"selvaggio":[null,1,2]}],
+["vacanza al mare con i bambini, tranquilla, ultima settimana di giugno",{"mese":6,"giorni":[null,7],"voglie":"bambini mare","fatica":[null,1,2],"selvaggio":[null,1,2]}],
 ["non troppo caldo, un po' di camminate ma niente di impegnativo, 7 giorni a maggio",{"mese":5,"giorni":7,"clima":[null,0,1],"fatica":[null,2,3],"voglie":"cammini"}],
 ["ci piace camminare ma senza esagerare",{"fatica":[null,2,3],"voglie":"cammini"}],
 ["temperature gradevoli, 8 giorni tra marzo e aprile",{"mese":[null,3,4],"giorni":8,"clima":[null,1]}],

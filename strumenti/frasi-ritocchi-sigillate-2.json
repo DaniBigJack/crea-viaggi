@@ -38,7 +38,7 @@
 ["Che differenza c'è tra il primo e il terzo?", {}],
 ["Fino a quando posso disdire senza penale?", {}],
 ["Cancellate l'Andalusia dalla lista", {"via": [["spagna"], ["andalusia"]]}],
-["la bimba in auto vomita dopo mezz'ora, bisogna stare fermi di più nello stesso posto", {"voglie": ["guida"], "senza": [null, true]}],
+["la bimba in auto vomita dopo mezz'ora, bisogna stare fermi di più nello stesso posto", {"voglie": ["guida", "bambini"], "senza": [null, true]}],
 ["piu musei e mercati, meno boschi, e la patente l'ho scordata nel 98 quindi solo treni e bus", {"voglie": ["citta"], "voglie_no": [["natura"], null], "senza": true}],
 ["Qualcosa di esotico al sole, tipo a febbraio, e chi se ne frega di quanto costa", {"mese": 2, "clima": "su", "budget": ["su", null], "altri": [true, null]}],
 ["carucci eh, però non mi fanno battere il cuore", {"altri": [true, null]}],

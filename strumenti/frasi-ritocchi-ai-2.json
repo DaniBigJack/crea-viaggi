@@ -36,7 +36,7 @@
 ["Macchina non ne ho e non ne voglio, io mi muovo solo sui binari", {"senza": 1, "guida": [1, null]}],
 ["mmm... nessuno mi fa battere il cuore", {"altri": 1}],
 ["acqua, acquissima... fuochino manco per sbaglio", {"altri": 1}],
-["siamo in bolletta e lunedì il bimbo ha scuola", {"budget": -1, "giorni": -1}],
+["siamo in bolletta e lunedì il bimbo ha scuola", {"budget": -1, "giorni": -1, "voglie": ["bambini"]}],
 ["Ho la schiena a pezzi e una gran voglia di salsedine addosso", {"fatica": -1, "mare": 1}],
 ["ciao!! allora qui a Belluno ho i geloni da novembre e il portafoglio che piange, regolatevi voi 😂", {"clima": 1, "budget": -1}],
 ["Che meraviglia, mi sono quasi commossa", {}],

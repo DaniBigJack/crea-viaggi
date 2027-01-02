@@ -7,7 +7,7 @@
 ["non c'è niente di più economico?", {"budget": "giu"}],
 ["non voglio spendere di più", {}],
 ["non è troppo caro", {}],
-["è troppo faticoso per una bambina di 6 anni?", {}],
+["è troppo faticoso per una bambina di 6 anni?", {"voglie":["bambini"]}],
 ["niente Albania, Grecia e Slovenia", {"via": ["albania", "grecia", "slovenia"]}],
 ["non in Albania, meglio la Grecia", {"via": ["albania"]}],
 ["in Portogallo ci andiamo ogni anno", {"via": ["azzorre", "portogallo"]}],

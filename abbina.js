@@ -141,7 +141,7 @@
   // ——— i desideri: che cosa piace a chi parte ———
   // Non sono risposte: non tolgono e non aggiungono viaggi, cambiano solo quali vengono prima (proponi). Stanno in r.voglie, solo sul telefono: mai in un link, in un viaggio creato o nel database.
   // mare, natura, citta, cammini e guida hanno le chiavi di modifiche.js; gli altri, più precisi, sono solo qui. Le categorie no: qui ci sono tutte quelle che il catalogo usa per quel genere di luogo, e scambi.js (GUSTI) ne conosce meno
-  const VOGLIE = { mare: 'Mare', natura: 'Natura', monti: 'Montagne e vulcani', acqua: 'Laghi e cascate', animali: 'Animali', barca: 'Gite in barca', citta: 'Città e storia', paesi: 'Paesini e mercati', antico: 'Templi e castelli', musei: 'Musei', terme: 'Terme', cammini: 'Camminate', guida: 'Guidare poco', alberghi: 'Pochi alberghi', volo: 'Volo corto', auto: 'Viaggi in auto' };
+  const VOGLIE = { mare: 'Mare', natura: 'Natura', monti: 'Montagne e vulcani', acqua: 'Laghi e cascate', animali: 'Animali', barca: 'Gite in barca', citta: 'Città e storia', paesi: 'Paesini e mercati', antico: 'Templi e castelli', musei: 'Musei', terme: 'Terme', cammini: 'Camminate', guida: 'Guidare poco', alberghi: 'Pochi alberghi', volo: 'Volo corto', auto: 'Viaggi in auto', bambini: 'Con bambini' };
   const GENERI = Object.fromEntries(Object.entries({
     mare: 'mare spiaggia costa faro scogliera',
     natura: 'natura cascata lago vulcano panorama ghiacciaio canyon gola grotta geotermia montagna scogliera neve cenote oasi fiordo fiume sorgente passo deserto battello fauna dunajec strada aurora stelle cielo',
@@ -173,14 +173,17 @@
   function voglia(o, k) {
     if (k === 'guida') { const ore = giorniAuto(o.route) ? o.route.cost?.min == null ? null : o.route.cost.min / 60 / o.route.days.length : 0; return { ha: ore != null && ore <= 1.5, ore }; }
     if (k === 'alberghi') { const L = letti(o.route), notti = L.reduce((s, x) => s + x[1], 0); return { ha: L.length > 0 && (L.length < 3 || notti >= 3 * L.length), cambi: Math.max(0, L.length - 1), media: L.length ? notti / L.length : 0 }; }
+    // Con i bambini: quello che pesa di più e che il catalogo sa. Si guida poco, si cambia letto poco, si cammina poco, non si vola per mezza giornata. Non dice che un posto sia adatto a loro
+    if (k === 'bambini') { const g = voglia(o, 'guida'), l = voglia(o, 'alberghi'), fatica = o.fatica ?? o.route.difficulty, pochi = l.ha || l.cambi <= 2, volo = oreVolo(o.D); return { ha: g.ha && pochi && fatica <= 2 && volo < 6, ore: g.ore, cambi: l.cambi, media: l.media, fatica, poca: g.ha, pochi, volo }; }
     if (k === 'volo') { const ore = oreVolo(o.D); return { ha: ore > 0 && ore <= 3, ore }; }
     if (k === 'auto') { const giorni = giorniAuto(o.route); return { ha: giorni * 2 >= o.route.days.length, giorni }; }
     const L = o.days.map(d => d.tappe.map(t => t.b).filter(b => !b.optional && piace(b, k))), giorni = L.filter(x => x.length).length;
     return { ha: giorni > 0, giorni, luoghi: [...new Set(L.flat())] };
   }
   // Da 0 a 1. Averne conta quasi la metà, il resto è quanto: il massimo è in sei giorni su dieci. Con più desideri conta anche il meno servito, così non vince chi ne ha uno solo
+  const pocaGuida = x => Math.max(0, 1 - (x.ore ?? 3) / 3), pochiLetti = (x, ha) => ha && !x.cambi ? 1 : Math.max(ha ? .6 : 0, Math.min(.9, (x.media - 1) / 3));
   function quantoPiace(o, V) {
-    const L = V.map(k => { const x = voglia(o, k); return k === 'guida' ? Math.max(0, 1 - (x.ore ?? 3) / 3) : k === 'alberghi' ? x.ha && !x.cambi ? 1 : Math.max(x.ha ? .6 : 0, Math.min(.9, (x.media - 1) / 3)) : k === 'volo' ? x.ore ? Math.max(0, Math.min(1, (5 - x.ore) / 2)) : 0 : k === 'auto' ? Math.min(1, x.giorni / o.route.days.length / .8) : x.ha ? .4 + .6 * Math.min(1, x.giorni / o.days.length / .6) : 0; });
+    const L = V.map(k => { const x = voglia(o, k); return k === 'guida' ? pocaGuida(x) : k === 'alberghi' ? pochiLetti(x, x.ha) : k === 'bambini' ? (x.ha ? .5 : 0) + (pocaGuida(x) + pochiLetti(x, x.pochi) + Math.max(0, Math.min(1, (4 - x.fatica) / 2))) / 6 * (x.volo >= 6 ? .6 : 1) : k === 'volo' ? x.ore ? Math.max(0, Math.min(1, (5 - x.ore) / 2)) : 0 : k === 'auto' ? Math.min(1, x.giorni / o.route.days.length / .8) : x.ha ? .4 + .6 * Math.min(1, x.giorni / o.days.length / .6) : 0; });
     return (L.reduce((s, x) => s + x, 0) / L.length + Math.min(...L)) / 2;
   }
   // Chi ha chiesto solo viaggi senza auto non può volere anche l'auto: vale l'interruttore
@@ -272,7 +275,7 @@
   function probabili(cat, r, dal) {
     const L = libere(r), q = chiudi(r), conta = new Map(), pesa = (k, v) => !r.libere[k].length || r.libere[k].includes(v) ? 1 : IMPROBABILE;
     for (const x of L.reduce((C, k) => C.flatMap(c => GRADI.map(v => ({ ...c, [k]: v }))), [{}])) {
-      const peso = L.reduce((s, k) => s * pesa(k, x[k]), 1); for (const o of proponi(cat, { ...q, ...x }, dal)) conta.set(o.id, { o, n: (conta.get(o.id)?.n || 0) + peso });
+      const peso = L.reduce((s, k) => s * pesa(k, x[k]), 1); for (const o of scegli(cat, { ...q, ...x }, dal)) conta.set(o.id, { o, n: (conta.get(o.id)?.n || 0) + peso });
     }
     const P = [...conta.values()].sort((a, b) => b.n - a.n || b.o.punti - a.o.punti).slice(0, cat.regole.matching.options_max).map(({ o }) => uno(o.route, o.D, r, cat.regole.matching, dal)).filter(Boolean);
     const V = voglie(r), W = cat.regole.matching.points.wish; return V.length ? inOrdine(P.map(o => ({ ...o, voto: o.punti + (W + o.volo) * quantoPiace(o, V) })), V, q, cat.regole.matching) : P;
@@ -293,7 +296,13 @@
   // Quanti punti (su 100) perde un viaggio nello stesso posto di uno già proposto, e quanti in più se i luoghi sono tutti gli stessi.
   // Con cinque proposte e 5 punti erano cinque mete diverse il 62% delle volte, con 25 il 90%: di più non serve, e in media i viaggi valgono un punto in meno
   const UGUALI = { paese: 25, luoghi: 10 };
+  // Chi nomina un posto («8 giorni alle Canarie») lo vede per primo, se un suo viaggio va bene con le risposte: gli altri restano sotto. In r.chiesti i posti voluti davvero, non i paragoni (racconto.js)
   function proponi(cat, r, dal) {
+    const P = scegli(cat, r, dal), C = Array.isArray(r.chiesti) ? cat.destinazioni.filter(D => r.chiesti.includes(D.id)) : []; if (!C.length) return P;
+    const suoi = C.map(D => P.find(o => o.D === D) || scegli({ ...cat, destinazioni: [D] }, r, dal)[0]).filter(Boolean).sort((a, b) => (b.voto ?? b.punti) - (a.voto ?? a.punti));
+    return [...suoi, ...P.filter(o => !suoi.includes(o))].slice(0, Math.max(P.length, cat.regole.matching.options_max));
+  }
+  function scegli(cat, r, dal) {
     if (libere(r).length) return probabili(cat, r, dal);
     const R = cat.regole.matching;
     const L = cat.destinazioni.flatMap(D => D.routes.map(x => r.mese ? valuta(x, D, r, R) : flessibile(x, D, r, R, dal))).filter(Boolean).sort((a, b) => b.punti - a.punti);
