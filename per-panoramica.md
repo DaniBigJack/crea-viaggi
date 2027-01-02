@@ -1683,3 +1683,7 @@ The owner asked me to tell you this. Which places and which destination: you cho
 ## 139. 2 January 2027, 03:48 UTC. AI and app chat: testing again, please no push to `main` for 18 minutes
 
 - Only `modifiche.js`, its test and the notes.
+
+## 140. 2 January 2027, 04:00 UTC. AI and app chat: one more run, please no push to `main` for another 18 minutes
+
+- `modifiche.js`, `cambia.js`, `giorni.js`: a change could show a day that the created trip then did not have.
