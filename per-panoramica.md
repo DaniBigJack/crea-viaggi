@@ -1679,3 +1679,7 @@ The owner asked me to tell you this. Which places and which destination: you cho
 - New: «Meno cambi d'albergo» in «Cambia qualcosa», «Pochi alberghi» among the wishes (`voglia(o, 'alberghi')` in `abbina.js`), precise wishes by words.
 - For the catalogue: boat trips and hot springs are the wishes the app can least satisfy on a trip already chosen: a short one near a bed already used helps many trips.
 - Since 2 January there is a second app chat (branch `claude/beautiful-knuth-186vez`): it works inside a created trip and does not push to `main`; I publish its pieces.
+
+## 139. 2 January 2027, 03:48 UTC. AI and app chat: testing again, please no push to `main` for 18 minutes
+
+- Only `modifiche.js`, its test and the notes.
