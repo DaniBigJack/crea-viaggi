@@ -787,15 +787,22 @@ function diarioSheet() {
     }
   });
 }
+// Le foto di una pagina chiusa senza salvare, come le parole in bozze: restano finché l'app resta aperta
+const bozzeFoto = {};
 // d: la data della pagina. poi: si chiama quando è cambiata
 function diarioForm(d, poi) {
-  const x = Store.get('diario', d), i = DAYS.findIndex(g => g.d === d), titolo = i < 0 ? x?.t || '' : DAYS[i].t, chi = 'diario-' + d, b0 = bozze[chi], tenute = [...(x?.f || [])], nuove = [], via = [], U = new Map(), appunti = i < 0 ? [] : noteDi(i).map(n => n.testo); let chiuso = false;
+  const x = Store.get('diario', d), i = DAYS.findIndex(g => g.d === d), titolo = i < 0 ? x?.t || '' : DAYS[i].t, chi = 'diario-' + d, b0 = bozze[chi], f0 = bozzeFoto[d], tenute = f0?.tenute || [...(x?.f || [])], nuove = f0?.nuove || [], via = f0?.via || [], U = new Map(), appunti = i < 0 ? [] : noteDi(i).map(n => n.testo); let chiuso = false, fatto = false;
   sheet(fmtD(d).replace(/^./, c => c.toUpperCase()), `<form class="parti alloggio diarioform" novalidate><label for="di-t">Com'è andata?</label><textarea id="di-t" name="testo" rows="7" maxlength="${Diario.MAX.testo}">${esc(b0 ?? x?.testo ?? '')}</textarea>
-  ${b0 != null ? '<p class="small mute">Avevi scritto questo senza salvarlo.</p>' : ''}${appunti.length ? `<p><button class="lnk" type="button" data-appunti>${appunti.length === 1 ? 'Aggiungi la tua nota' : 'Aggiungi le tue note'} di questo giorno</button></p>` : ''}
+  ${b0 != null || f0 ? '<p class="small mute">Qui c\'è ancora quello che non avevi salvato.</p>' : ''}${appunti.length ? `<p><button class="lnk" type="button" data-appunti>${appunti.length === 1 ? 'Aggiungi la tua nota' : 'Aggiungi le tue note'} di questo giorno</button></p>` : ''}
   <div class="fotine" data-foto></div><p><label class="btn sec mettifile">Aggiungi le tue foto<input type="file" accept="image/*" multiple></label></p>
   <p class="small avv" role="alert" data-no></p><button class="btn wide" type="submit">Salva</button>${x ? '<button class="btn ghost" type="button" data-togli>Togli questa pagina</button>' : ''}</form>`, {
-    fine: () => { chiuso = true; U.forEach(u => URL.revokeObjectURL(u)); },
+    fine: () => {
+      chiuso = true; U.forEach(u => URL.revokeObjectURL(u)); if (fatto) return;
+      if (nuove.length || via.length) bozzeFoto[d] = { tenute, nuove, via }; else delete bozzeFoto[d];
+      if (bozzeFoto[d] || bozze[chi]) toast('Non hai salvato: riapri questa pagina e ritrovi tutto');
+    },
     mount: (b, chiudi) => {
+      for (const y of nuove) U.set(y.id, URL.createObjectURL(new Blob([y.byte], { type: 'image/jpeg' })));
       const f = b.querySelector('form'), c = f.elements.testo, box = f.querySelector('[data-foto]'), no = t => { f.querySelector('[data-no]').textContent = t; }, ok = f.querySelector('[type=submit]'), scegli = f.querySelector('[type=file]');
       const bozza = () => { if (c.value.trim() && c.value !== x?.testo) bozze[chi] = c.value; else delete bozze[chi]; }; c.oninput = bozza;
       const mostra = () => { const L = [...tenute, ...nuove]; box.hidden = !L.length; box.innerHTML = L.map((y, j) => `<span>${U.has(y.id) ? `<img src="${U.get(y.id)}" alt="Foto ${j + 1}">` : ''}<button type="button" data-via="${esc(y.id)}" aria-label="Togli la foto ${j + 1}">×</button></span>`).join(''); };
@@ -815,9 +822,9 @@ function diarioForm(d, poi) {
         ok.disabled = true;
         try { for (const y of nuove) await Biglietti.metti(T.id, y.id, y.byte, 'image/jpeg'); } catch (err) { console.warn(err); for (const y of nuove) Biglietti.togli(T.id, y.id); ok.disabled = false; return no('Non riesco a salvare le foto: lo spazio è pieno o la navigazione è privata. Toglile, e il testo si salva.'); }
         if (nuove.length) navigator.storage?.persist?.().catch(() => {}); for (const id of via) Biglietti.togli(T.id, id);
-        delete bozze[chi]; Store.put('diario', d, { testo, t: titolo, f: F }); chiudi(); toast('Pagina salvata su questo telefono'); poi?.();
+        delete bozze[chi]; delete bozzeFoto[d]; fatto = true; Store.put('diario', d, { testo, t: titolo, f: F }); chiudi(); toast('Pagina salvata su questo telefono'); poi?.();
       });
-      if (x) f.querySelector('[data-togli]').onclick = async () => { if (!await ask('La pagina sparisce da questo telefono, con le sue foto. Gli originali restano tra le tue foto.', 'Togli')) return; for (const y of x.f) Biglietti.togli(T.id, y.id); delete bozze[chi]; Store.del('diario', d); chiudi(); poi?.(); };
+      if (x) f.querySelector('[data-togli]').onclick = async () => { if (!await ask('La pagina sparisce da questo telefono, con le sue foto. Gli originali restano tra le tue foto.', 'Togli')) return; for (const y of x.f) Biglietti.togli(T.id, y.id); delete bozze[chi]; delete bozzeFoto[d]; fatto = true; Store.del('diario', d); chiudi(); poi?.(); };
     }
   });
 }
