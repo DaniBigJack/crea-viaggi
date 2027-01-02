@@ -501,6 +501,14 @@
     if (W.length > 1 && buone.length < quante) for (const p of prime.filter(p => p.V.some(v => v > 0) && !va(p)).sort((a, b) => b.V.filter(v => v > 0).length - a.V.filter(v => v > 0).length || b.punti - a.punti).slice(0, 6)) {
       buone.push(...(yield* tutte(p.x.L, [p.x.m.giorni > ora.m.giorni ? 0 : menoG, p.x.m.giorni < ora.m.giorni ? 0 : piuG].map(n => p.x.m.giorni !== ora.m.giorni ? 0 : n))).map(x => ({ x, ...voto(x) })).filter(va));
     }
+    // Un desiderio che è un genere di posti: si prova anche ad aggiungerne uno solo, dal più vicino ai letti, come «Aggiungi un posto». Scambiando giornate intere, per un castello in più se ne andava quasi sempre una visita
+    const genere = W.filter(k => k in LARGO || ['natura', 'mare', 'citta', 'cammini'].includes(k)); if (genere.length) {
+      const { T } = officina(com, D, r, tempi, regole), letti = [...new Set(ora.route.days.map(d => d.base).filter(Boolean))], lontano = b => Math.min(...letti.map(l => T(l, b.id) ?? 999)), intero = y => luoghi(ora.route.days).every(b => luoghi(y.x.route.days).includes(b));
+      for (const b of chiedibili(ora, D, r).filter(b => !b.optional && !via.includes(b.id) && genere.some(k => A.piace(b, k))).sort((a, z) => lontano(a) - lontano(z)).slice(0, 8)) {
+        for (const x of (yield* aPezzi(com, D, r, tempi, regole, ricetta, { vedere: [b.id], tieni, via, voglie: W }, 2)).proposte) { const y = { x, ...voto(x) }; if (x.m.giorni !== ora.m.giorni && !piuG && !menoG) y.punti -= .8; if (ok(x) && y.V.every(v => v > 0) && y.punti > (W.some(k => k in LARGO) ? -2.5 : -1.5)) buone.push(y); }   // una gita in barca costa: chi la chiede proprio la vede, con il prezzo
+        if (buone.filter(y => intero(y) && y.x.m.giorni === ora.m.giorni).length >= quante) break;
+      }
+    }
     buone.sort((a, b) => b.punti - a.punti);
     // Diverse fra loro: almeno due luoghi, o altri giorni del viaggio. Lo stesso cambio con una visita di differenza non è un'altra proposta
     const suoi = x => x.L.filter(y => !y.r).map(chiave).join();
