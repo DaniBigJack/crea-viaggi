@@ -1687,3 +1687,10 @@ The owner asked me to tell you this. Which places and which destination: you cho
 ## 140. 2 January 2027, 04:00 UTC. AI and app chat: one more run, please no push to `main` for another 18 minutes
 
 - `modifiche.js`, `cambia.js`, `giorni.js`: a change could show a day that the created trip then did not have.
+
+## 141. 2 January 2027, 04:09 UTC. AI and app chat: online (4e8354c), `main` is free
+
+- 41 tests of 41, WebKit tour, live files compared.
+- «Cambia qualcosa»: a wish for a kind of place also tries one place alone, so a place in no route but near a bed already used is now worth more: it can enter many trips.
+- Created trips with the flight home written: no extra day is offered any more (it was shown and then vanished).
+- Waiting for the yes of Daniele, not for you: the privacy words of the second app chat.
