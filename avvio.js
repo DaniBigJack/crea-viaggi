@@ -8,7 +8,7 @@
     // Un viaggio creato (?v): con i primi cinque si chiede già il viaggio al database, con gli altri lo si compone
     viaggio: ['config.js', 'database.js', 'costi.js', 'abbina.js', 'viaggi.js'],
     componi: ['partner.js', 'fonti.js', 'voli.js', 'ritardo.js', 'tempo.js', 'componi.js', 'scambi.js', 'controlla.js', 'modifiche.js'],
-    schermate: ['art.js', 'archivio.js', 'alloggi.js', 'note.js', 'spese.js', 'valigia.js', 'cartina.js', 'app.js']   // il libro e gli sfondi (esperimenti.js) arrivano per ultimi: loader.js, libro
+    schermate: ['art.js', 'archivio.js', 'alloggi.js', 'note.js', 'spese.js', 'valigia.js', 'biglietti.js', 'cartina.js', 'app.js']   // il libro e gli sfondi (esperimenti.js) arrivano per ultimi: loader.js, libro
   };
   const q = new URLSearchParams(location.search), v = q.get('v');
   // poi = dopo il resto

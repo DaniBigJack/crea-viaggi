@@ -18,7 +18,7 @@ box.innerHTML = `<div class="privacy">
   'Non serve un account, e l\'app non ti chiede nome, email o numero di telefono.',
   'Non ci sono pubblicità, statistiche sulle visite o cookie.',
   'Se crei un viaggio, il viaggio sta in un database a Milano. Il tuo nome no, perché non lo sappiamo.',
-  'Quello che spunti, timbri e giochi, i viaggi che metti da parte, le note e le spese che scrivi e gli alloggi che salvi restano sul tuo telefono, finché non li mandi tu a qualcuno.',
+  'Quello che spunti, timbri e giochi, i viaggi che metti da parte, le note, le spese e le cose da portare che scrivi, gli alloggi e i biglietti che salvi restano sul tuo telefono, finché non li mandi tu a qualcuno.',
   'Se tocchi un link di Google, WhatsApp o altri, esci dall\'app e valgono le loro regole.'
 ])}</div>
 
@@ -31,14 +31,16 @@ ${lista([
   'I viaggi che metti da parte con il cuore, con le risposte con cui li hai visti. Con «Manda l\'elenco» prepari un messaggio con quei viaggi, e con «Manda la tua scelta» uno con il tuo nome e i viaggi che ti piacciono: decidi tu a chi mandarli, e noi non li riceviamo. Restano sul telefono anche il nome che hai scritto e le risposte degli amici che aggiungi, con i loro nomi.',
   'L\'elenco dei viaggi che hai aperto, con le date, le risposte e i dettagli di ognuno, anche gli orari dei voli, e una copia del programma per leggerlo senza rete. Per quelli creati da te c\'è anche la chiave che serve a ' + (window.CAMBIA ? 'cambiarli e ' : '') + 'cancellarli.',
   'Gli alloggi che salvi in un viaggio: nome, indirizzo e codice della prenotazione. Non vanno nel database, nel PDF o nel calendario. Google Maps riceve l\'indirizzo, o il nome, solo se tocchi «Naviga» o «Portami lì». Con «Manda» prepari un messaggio con gli alloggi che scegli, il codice se lo lasci, e il link del viaggio: decidi tu a chi mandarlo, e noi non lo riceviamo.',
+  'I biglietti e le prenotazioni che salvi: che cosa sono, giorno, ora, codice, nota, e le foto o i PDF che aggiungi. I file restano interi sul telefono, per aprirli senza rete; dalle foto togliamo quello che portano scritto dentro, come il posto dello scatto, dai PDF no. Non vanno nel database, nel PDF o nel calendario. Con «Manda» prepari un messaggio con un biglietto e i suoi file: decidi tu a chi mandarlo, e noi non lo riceviamo. Chi usa il tuo telefono sbloccato li può vedere.',
+  'Le cose da mettere in valigia che aggiungi, e per quelle che servono a tutti il nome di chi ci pensa. Non vanno nel database, nel PDF o nel calendario. Con «Manda agli altri» prepari un messaggio con le sole cose per tutti, i nomi e il link del viaggio: decidi tu a chi mandarlo, e noi non lo riceviamo.',
   'Le note che scrivi nei giorni del viaggio. Non vanno nel database, nel PDF o nel calendario. Con «Manda» prepari un messaggio con le note che scegli e il link del viaggio: decidi tu a chi mandarlo, e noi non lo riceviamo.',
-  'Le spese in comune: i nomi di chi le divide, chi ha pagato, che cosa, quanto e quando. Non vanno nel database, nel PDF o nel calendario. Con «Manda agli altri» prepari un messaggio con tutte le spese, i nomi e il link del viaggio: decidi tu a chi mandarlo, e noi non lo riceviamo.',
+  'Le spese: i nomi di chi le divide, chi ha pagato, che cosa, quanto e quando. Non vanno nel database, nel PDF o nel calendario. Con «Manda agli altri» prepari un messaggio con tutte le spese, i nomi e il link del viaggio: decidi tu a chi mandarlo, e noi non lo riceviamo.',
   'Spunte, scelte, timbri, giochi, le ore nuove di una giornata in ritardo, tema chiaro o scuro e le ultime previsioni del tempo.',
   'Quello che scrivi in «Chiedi al viaggio»: risponde il telefono, anche senza rete. La domanda non parte, e si perde quando chiudi la pagina.',
   'Le risposte di «Com\'è andata?» e «Qualcosa è cambiato?»: quali luoghi valevano la pena, che cosa era diverso o chiuso, e quello che scrivi. Daniele le riceve solo se tocchi «Manda a Daniele» e poi mandi il messaggio.',
   'Il numero WhatsApp di Daniele, e una copia di pagine, foto e mappe già viste, per usare l\'app senza rete.'
 ])}
-<p>Da qui non esce niente da solo: le risposte e i dettagli vanno nel database solo se crei un viaggio, come è scritto più sotto, e il resto parte solo se lo mandi tu. «Togli da questo telefono», in fondo a Info, cancella un viaggio e quello che ci hai fatto. Se invece un viaggio lo cancella per tutti chi l'ha creato, gli alloggi, le note e le spese che avevi scritto restano sul tuo telefono finché non li togli.${GITHUB ? '' : ' Se usavi l\'app al vecchio indirizzo, danibigjack.github.io, quello che avevi salvato è rimasto anche lì: per toglierlo cancella i dati di quel sito.'}</p>
+<p>Da qui non esce niente da solo: le risposte e i dettagli vanno nel database solo se crei un viaggio, come è scritto più sotto, e il resto parte solo se lo mandi tu. «Togli da questo telefono», in fondo a Info, cancella un viaggio e quello che ci hai fatto. Se invece un viaggio lo cancella per tutti chi l'ha creato, gli alloggi, i biglietti con i loro file, le note e le spese che avevi scritto restano sul tuo telefono finché non li togli.${GITHUB ? '' : ' Se usavi l\'app al vecchio indirizzo, danibigjack.github.io, quello che avevi salvato è rimasto anche lì: per toglierlo cancella i dati di quel sito.'}</p>
 <p>Su iPhone l'icona sulla schermata Home ha una memoria sua: quello che hai salvato lì si toglie da lì. Per cancellare tutto, cancella i dati di questo sito nelle impostazioni del browser. Safari può farlo da solo se non apri l'app per sette giorni, salvo che sia nella schermata Home.</p>
 <p>Sono dati tecnici: servono solo a fare quello che chiedi all'app, e nessuno li usa per seguirti. Per questo non trovi un avviso con il consenso.</p>
 
@@ -95,7 +97,7 @@ ${lista([
 <h3>I tuoi diritti</h3>
 <p>Puoi chiedere di vedere, correggere, cancellare o ricevere i tuoi dati, di limitarne l'uso o di opporti. Scrivi a ${scrivi}: la risposta arriva entro un mese. Nel database non c'è il tuo nome: per trovare il tuo viaggio serve il suo link.</p>
 <p>Se pensi che qualcosa non vada, puoi fare reclamo al ${fuori('https://www.garanteprivacy.it/i-miei-diritti', 'Garante per la protezione dei dati personali')}.</p>
-<p class="ver">Aggiornata il 30 dicembre 2026. Se l'app cambia, cambia anche questa pagina.</p>
+<p class="ver">Aggiornata il 2 gennaio 2027. Se l'app cambia, cambia anche questa pagina.</p>
 </div>`;
 
 document.title = 'Privacy · I Viaggi di Daniele';

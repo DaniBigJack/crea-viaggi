@@ -639,6 +639,93 @@ function riceviSpese(R, fine) {
     }
   });
 }
+// ——— I BIGLIETTI (biglietti.js): voli, auto, treni, visite. Solo su questo telefono, con la foto o il PDF da mostrare ———
+const biglietti = () => T.creato ? Store.all('biglietti') : [];
+const bigIcona = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v3.5a1.5 1.5 0 0 0 0 3V17H3v-3.5a1.5 1.5 0 0 0 0-3zM14 7v2M14 11v2M14 15v2"/></svg>';
+const bigQuando = x => [x.d && fmtD(x.d), x.h && `alle ${x.h}`].filter(Boolean).join(', ');
+// giorno: dentro il suo giorno la data non si ripete
+const bigliettoHTML = (x, giorno) => `<button class="biglietto" type="button" data-act="biglietto" data-k="${esc(x.id)}">${bigIcona}<span><b>${giorno && x.h ? `${esc(x.h)} ` : ''}${esc(x.t)}</b><small>${[!giorno && esc(bigQuando(x)), x.codice && `Codice: <span class="cod">${esc(x.codice)}</span>`, x.f.length && (x.f.length === 1 ? 'Un file' : `${x.f.length} file`)].filter(Boolean).join(' · ') || 'Apri'}</small></span></button>`;
+const bigliettiDi = d => Biglietti.delGiorno(biglietti(), d).map(x => bigliettoHTML(x, true)).join('');
+const nuovoBiglietto = (testo, k = '') => `<button class="lnk scrivi" type="button" data-act="biglietto-nuovo" data-k="${esc(k)}">${bigIcona}${testo}</button>`;
+// Sotto una cosa da prenotare, tranne i letti che hanno gli alloggi
+const bigliettoTodo = (k, titolo) => { if (!T.creato || !/^(volo|auto|guida)$|^[pg]-/.test(k)) return ''; const L = Biglietti.diQuesto(biglietti(), titolo); return `<div class="gia">${L.map(x => bigliettoHTML(x)).join('')}<button class="lnk" type="button" data-act="biglietto-nuovo" data-k="${esc(k)}" aria-label="Salva il biglietto: ${esc(titolo.replace(/^Prenotare:? /, ''))}">${L.length ? 'Aggiungi un altro biglietto' : 'Già prenotato? Salva il biglietto'}</button></div>`; };
+function bigliettiHTML() {
+  if (!T.creato) return '';
+  const L = Biglietti.ordina(biglietti()), oggi = today(), passati = phase() === 'post' ? [] : L.filter(x => x.d && x.d < oggi), ora = L.filter(x => !passati.includes(x));
+  return `${L.length ? '' : '<p>Voli, auto, treni, visite: il codice, l\'ora, e la foto o il PDF da mostrare. Si aprono anche senza rete, e nel loro giorno li trovi in cima.</p>'}${ora.map(x => bigliettoHTML(x)).join('')}${nuovoBiglietto(L.length ? 'Aggiungi un altro biglietto' : 'Aggiungi un biglietto')}${passati.length ? `<details class="road" id="big-passati"><summary><span><b>Già usati</b><small>${passati.length === 1 ? 'Uno' : passati.length}</small></span></summary><div class="rbody">${passati.map(x => bigliettoHTML(x)).join('')}</div></details>` : ''}`;
+}
+const quantiBiglietti = () => { const n = biglietti().length; return !n ? 'Codici, foto e PDF, anche senza rete' : n === 1 ? 'Uno salvato' : `${n} salvati`; };
+const pesoMax = () => Math.round(Biglietti.MAX.byte / 1e6);
+// Da un file scelto ai byte da tenere: un PDF com'è, un'immagine ridisegnata. null: non è né l'uno né l'altra
+async function leggiFile(f) {
+  const che = Biglietti.tipo(new Uint8Array(await f.slice(0, 12).arrayBuffer())); if (!che) return null;
+  if (che === 'application/pdf') { if (f.size > Biglietti.MAX.byte) throw new Error('grande'); return { byte: await f.arrayBuffer(), tipo: che }; }
+  const c = await riduci(f, Biglietti.MAX.lato), b = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .92)); return b && { byte: await b.arrayBuffer(), tipo: 'image/jpeg' };
+}
+// k: il biglietto da cambiare. voce: la chiave della cosa da prenotare da cui si parte
+function bigliettoForm(k, voce) {
+  const x = k && Store.get('biglietti', k), todo = !x && voce && T.todo.find(y => y[0] === voce), g = todo ? Math.ceil(serveGiorno(voce)) : -1, d0 = x ? x.d : g >= 0 ? DAYS[Math.min(g, DAYS.length - 1)].d : voce ? T.start : phase() === 'during' ? today() : '', per = x ? x.per : todo ? todo[1] : '';
+  const nome = x?.t || (todo ? voce === 'volo' ? 'Volo' : voce === 'auto' ? 'Auto a noleggio' : todo[1].replace(/^Prenotare(:| la guida:)? ?/, '').replace(/^./, c => c.toUpperCase()) : '');
+  const date = [...new Set([...(T.via?.date || []), ...DAYS.map(d => d.d), d0].filter(Boolean))].sort(), tenuti = [...(x?.f || [])], nuovi = [], via = [];
+  sheet(x ? 'Modifica il biglietto' : 'Nuovo biglietto', `<form class="parti alloggio big" novalidate><label for="bg-t">Che cosa</label><input id="bg-t" name="t" maxlength="${Biglietti.MAX.t}" required autocomplete="off" placeholder="Volo di andata" value="${esc(nome)}">
+  <div class="due"><div><label for="bg-d">Giorno</label><select id="bg-d" name="d"><option value="">Nessuno</option>${date.map(d => `<option value="${d}"${d === d0 ? ' selected' : ''}>${esc(fmtD(d))}</option>`).join('')}</select></div><div><label for="bg-h">Ora</label><input id="bg-h" name="h" type="time" value="${esc(x?.h || '')}"></div></div>
+  <label for="bg-c">Codice della prenotazione</label><input id="bg-c" name="codice" maxlength="${Biglietti.MAX.codice}" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(x?.codice || '')}">
+  <label for="bg-n">Nota</label><textarea id="bg-n" name="nota" rows="2" maxlength="${Biglietti.MAX.nota}" placeholder="Posti 14A e 14B, bagaglio in stiva">${esc(x?.nota || '')}</textarea>
+  <ul class="spesa" data-file></ul><p><label class="btn sec mettifile">Aggiungi una foto o un PDF<input type="file" accept="image/*,application/pdf" multiple></label></p>
+  <p class="small mute">Resta solo su questo telefono, finché non lo mandi tu, e si apre anche senza rete. Chi ha in mano il telefono sbloccato lo vede. Tieni anche l'originale: il browser può cancellare quello che salva.</p>
+  <p class="small avv" role="alert" data-no></p><button class="btn wide" type="submit">Salva</button>${x ? '<button class="btn ghost" type="button" data-togli>Togli da questo telefono</button>' : ''}</form>`, {
+    mount: (b, chiudi) => {
+      const f = b.querySelector('form'), ul = f.querySelector('[data-file]'), no = t => { f.querySelector('[data-no]').textContent = t; }, ok = f.querySelector('[type=submit]'), scegli = f.querySelector('[type=file]');
+      const mostra = () => { ul.innerHTML = [...tenuti, ...nuovi].map(y => `<li><div><b>${esc(y.n)}</b><small>${y.tipo === 'application/pdf' ? 'PDF' : 'Foto'}</small></div><span><button class="lnk" type="button" data-via="${esc(y.id)}" aria-label="Togli il file ${esc(y.n)}">Togli</button></span></li>`).join(''); ul.hidden = !ul.children.length; }; mostra();
+      ul.onclick = e => { const id = e.target.closest('[data-via]')?.dataset.via; if (!id) return; for (const L of [tenuti, nuovi]) { const i = L.findIndex(y => y.id === id); if (i >= 0) { if (L === tenuti) via.push(id); L.splice(i, 1); } } mostra(); scegli.focus(); };
+      scegli.onchange = async () => {
+        no(''); const S = [...scegli.files]; scegli.value = ''; ok.disabled = true;
+        for (const s of S) {
+          if (tenuti.length + nuovi.length >= Biglietti.MAX.file) { no(`Al massimo ${Biglietti.MAX.file} file per biglietto.`); break; }
+          try { const y = await leggiFile(s); if (!y) { no(`«${s.name}» non è una foto o un PDF.`); continue; } nuovi.push({ id: Biglietti.nuovo(), n: Alloggi.riga(s.name, 80) || 'File', ...y }); } catch (e) { no(e?.message === 'grande' ? `«${s.name}» è troppo grande: al massimo ${pesoMax()} MB.` : `Non riesco a leggere «${s.name}». Prova con uno screenshot.`); }
+        }
+        ok.disabled = false; if (f.isConnected) mostra();
+      };
+      f.addEventListener('submit', async e => {
+        e.preventDefault(); const n = Biglietti.pulito({ ...Object.fromEntries(new FormData(f)), per, f: [...tenuti, ...nuovi] }); if (!n.t) { f.elements.t.value = ''; return f.reportValidity(); }
+        ok.disabled = true;
+        try { for (const y of nuovi) await Biglietti.metti(T.id, y.id, y.byte, y.tipo); } catch (err) { console.warn(err); for (const y of nuovi) Biglietti.togli(T.id, y.id); ok.disabled = false; return no('Non riesco a salvare il file: lo spazio è pieno o la navigazione è privata. Toglilo, e il resto si salva.'); }
+        if (nuovi.length) navigator.storage?.persist?.().catch(() => {});   // si chiede al browser di non buttarli via da solo
+        for (const id of via) Biglietti.togli(T.id, id);
+        chiudi(); toast('Biglietto salvato su questo telefono'); if (todo) { const s = ls('todo') || {}; s[voce] = true; ls('todo', s); }
+        Store.put('biglietti', x ? k : Biglietti.nuovo(), n);
+      });
+      if (x) f.querySelector('[data-togli]').onclick = async () => {
+        if (!await ask(`«${x.t}» sparisce da questo telefono, con i suoi file. La prenotazione resta.`, 'Togli')) return;
+        for (const y of x.f) Biglietti.togli(T.id, y.id); const altri = biglietti().filter(y => y.id !== k && y.per === x.per).length, voce = x.per && !altri && T.todo.find(y => Alloggi.riga(y[1], Biglietti.MAX.per) === x.per); if (voce) { const s = ls('todo') || {}; s[voce[0]] = false; ls('todo', s); }
+        chiudi(); Store.del('biglietti', k);
+      };
+    }
+  });
+}
+// Il giorno in cui serve una cosa da prenotare, per scriverlo già nel modulo. -1: non si sa
+const serveGiorno = k => k === 'auto' ? Math.max(0, DAYS.findIndex(d => d.drive || d.km)) : /^p-/.test(k) ? parseInt(k.slice(2)) : /^g-/.test(k) ? DAYS.findIndex(d => d.stops.some(s => s.id === k.slice(2))) : -1;
+// Da mostrare al banco: il codice grande, le foto intere, e lo schermo resta acceso finché il foglio è aperto
+function bigliettoSheet(k) {
+  const x = Store.get('biglietti', k); if (!x) return; const U = []; let sveglia, chiuso = false;
+  sheet(x.t, `<div class="bigvedi">${bigQuando(x) ? `<p>${esc(bigQuando(x).replace(/^./, c => c.toUpperCase()))}</p>` : ''}${x.codice ? `<p><small class="mute">Codice</small><b class="codone cod">${esc(x.codice)}</b></p>` : ''}${x.nota ? `<p class="acapo">${esc(x.nota)}</p>` : ''}<div data-file>${x.f.length ? '<p class="mute">Apro i file…</p>' : ''}</div>
+  <div class="row"><button class="btn sec" type="button" data-manda>Manda</button><button class="btn ghost" type="button" data-cambia>Modifica</button></div><p class="small mute">Con il codice a volte si può cambiare o disdire tutto: mandalo solo a chi parte con te.</p></div>`, {
+    fine: () => { chiuso = true; U.forEach(u => URL.revokeObjectURL(u)); sveglia?.release?.().catch(() => {}); },
+    mount: async (b, chiudi) => {
+      b.querySelector('[data-cambia]').onclick = () => { chiudi(); bigliettoForm(k); };
+      const pronti = [];
+      b.querySelector('[data-manda]').onclick = async () => {
+        const t = Biglietti.testo(x, T.titolo, x.d ? fmtD(x.d) : ''), files = pronti.map(y => new File([y.b], y.n.replace(/\.(heic|heif|png|webp|jpe?g|gif|avif)$/i, '') + (y.b.type === 'application/pdf' && !/\.pdf$/i.test(y.n) ? '.pdf' : y.b.type === 'image/jpeg' ? '.jpg' : ''), { type: y.b.type }));
+        if (files.length && navigator.canShare?.({ files })) try { await navigator.share({ files, text: t }); return; } catch (e) { if (e.name === 'AbortError') return; }
+        mandaTesto(t, files.length ? 'Il testo è copiato. I file vanno mandati a parte' : 'Il messaggio è copiato: incollalo nel gruppo');
+      };
+      navigator.wakeLock?.request('screen').then(s => { if (chiuso) s.release(); else sveglia = s; }).catch(() => {});
+      const H = []; for (const y of x.f) { const blob = await Biglietti.prendi(T.id, y.id); if (!blob) { H.push(`<p class="small avv">«${esc(y.n)}» non è più su questo telefono: aggiungilo di nuovo con «Modifica».</p>`); continue; } const u = URL.createObjectURL(blob); U.push(u); pronti.push({ b: blob, n: y.n });
+        H.push(blob.type === 'application/pdf' ? `<p class="row"><a class="btn" href="${u}" target="_blank" rel="noopener">Apri ${esc(y.n)}</a><a class="lnk" href="${u}" download="${esc(/\.pdf$/i.test(y.n) ? y.n : y.n + '.pdf')}">Scarica</a></p>` : `<a href="${u}" target="_blank" rel="noopener" aria-label="Apri grande: ${esc(y.n)}"><img src="${u}" alt="${esc(y.n)}"></a>`); }
+      if (chiuso) return U.forEach(u => URL.revokeObjectURL(u)); b.querySelector('[data-file]').innerHTML = H.join('');
+    }
+  });
+}
 // ——— LA VALIGIA (valigia.js): quelle consigliate per il viaggio, le proprie, e quelle per tutti con scritto chi le porta ———
 const daPortare = () => T.creato ? Store.all('valigia') : [], inSieme = () => Viaggi.mio(T.id)?.v?.persone !== 1 || Valigia.comuni(daPortare()).length > 0;
 // Il nome di chi usa questo telefono, se l'ha già detto qui o nelle spese
@@ -732,7 +819,7 @@ function dayHTML(d, i, sotto) {
   ${d.lungo ? `<p class="small avv"><b>Giornata lunga:</b> ${esc(d.lungo)}</p>` : ''}
   ${meteoSlot(i)}
   ${d.strada === false ? '' : `<a class="btn sec wide route" href="${routeURL(i)}" target="_blank" rel="noopener">Percorso in Google Maps</a>`}
-  ${conNote ? noteHTML(i) : ''}
+  ${bigliettiDi(d.d)}${conNote ? noteHTML(i) : ''}
   <ol class="stops">${d.stops.map(li).join('')}
   ${d.base ? `<li class="base"><span class="n">Notte ${prepA(d.base)} ${esc(d.base)}</span><p>${l.alba}${corto && l.box[1]?.[0] === 'Luce' && l.box[0][0] === 'Tramonto' ? `, ${esc(l.box[1][1])} di luce` : ''}</p>${d.letto ? lettoHTML(d.letto, i) : ''}</li>` : ''}</ol>
   ${d.b ? `<div class="planb"><b>Piano B.</b> ${esc(d.b)}</div>` : ''}${conNote ? '' : scriviNota(i)}
@@ -887,13 +974,13 @@ function oggiHTML(i) {
     if (no.includes(j) && !st) return `<li class="tolta"><a class="che" href="#programma" data-act="open-day" data-i="${i}" data-j="${j}"><span><b>${esc(s.n)}</b></span><small class="orari">Oggi la saltate</small></a></li>`;
     return `<li class="${j < a ? 'via' : j === a ? 'ora' : ''}"><a class="che" href="#programma" data-act="open-day" data-i="${i}" data-j="${j}">${j === a ? `<small class="tag">${adesso ? 'Adesso' : 'Prossima tappa' + (M[j] >= 1440 && ora < 1440 ? ', dopo mezzanotte' : '')}</small>` : ''}<span>${R?.o[j] != null || s.h ? `<time>${R?.o[j] != null ? Ritardo.ora(R.o[j]) : esc(s.h)}</time>` : ''}<b>${esc(s.n)}${st ? ' <span class="ink" aria-label="vista">✓</span>' : ''}</b></span>${j > a && volo(s) ? nota(s) : ''}${j >= a && s.tip ? '<small class="dritta">Un consiglio di Daniele</small>' : ''}</a><a class="btn sec" href="${gnav(dove(s), d)}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(s.n)}">Naviga</a>${j === a && sotto(s) ? `<div class="dice">${sotto(s)}</div>` : ''}</li>`; };
   // La sera, a tappe finite, quello che serve è domani: viene prima delle note e delle spese
-  const domani = dopo && (finite || ora >= 17 * 60) ? `<div class="domani"><a href="#programma" data-act="open-day" data-i="${i + 1}"><small>Domani</small><b>${esc(dopo.t)}</b><span>${[primo && `${primo.h ? `alle ${esc(primo.h)}, ` : ''}${esc(primo.n)}`, dopo.drive && `guida ${esc(dopo.drive)}`].filter(Boolean).join(' · ')}</span>${volo(primo) ? nota(primo) : ''}</a>${noteDi(i + 1).map(x => `<div class="appunto"><p>${esc(x.testo)}</p></div>`).join('')}${meteoSlot(i + 1)}${pianoB(i + 1, 'Il piano B per domani')}</div>` : '', annota = `${conNote ? '' : scriviNota(i)}${nuovaSpesaHTML()}`;
+  const domani = dopo && (finite || ora >= 17 * 60) ? `<div class="domani"><a href="#programma" data-act="open-day" data-i="${i + 1}"><small>Domani</small><b>${esc(dopo.t)}</b><span>${[primo && `${primo.h ? `alle ${esc(primo.h)}, ` : ''}${esc(primo.n)}`, dopo.drive && `guida ${esc(dopo.drive)}`].filter(Boolean).join(' · ')}</span>${volo(primo) ? nota(primo) : ''}</a>${bigliettiDi(dopo.d)}${noteDi(i + 1).map(x => `<div class="appunto"><p>${esc(x.testo)}</p></div>`).join('')}${meteoSlot(i + 1)}${pianoB(i + 1, 'Il piano B per domani')}</div>` : '', annota = `${conNote ? '' : scriviNota(i)}${nuovaSpesaHTML()}`;
   return `<div class="vcover oggi">${pic ? `<img src="${imgURL(pic.k)}" alt="${esc(pic.n)}">` : ''}${stradaFatta(i)}<div class="vtx"><span class="hand">Oggi, giorno ${i + 1} di ${DAYS.length}</span><h2>${esc(d.t)}</h2><p>${fmtD(d.d)}</p></div></div>
   <div class="facts">${d.drive ? `<div><small>Guida</small><b>${esc(d.drive)}</b></div>` : ''}${d.km ? `<div><small>In auto</small><b>${kmFmt(d.km)} km</b></div>` : ''}${luceBox(luce(d).box.slice(0, 1))}${d.drive || d.km ? '' : d.base ? `<div><small>Stanotte</small><b>${esc(d.base)}</b></div>` : d.notte ? '<div><small>Stanotte</small><b>In viaggio</b></div>' : ''}</div>
   ${luceFrase(luce(d))}
   ${pic ? `<p class="credit">${credit(pic)}</p>` : ''}
   ${festaHTML(d, true)}${d.orologio ? `<p class="small"><b>Orologio:</b> ${esc(d.orologio)}</p>` : ''}${finite ? '' : meteoSlot(i)}
-  ${conNote ? noteHTML(i) : ''}
+  ${bigliettiDi(d.d)}${conNote ? noteHTML(i) : ''}
   ${aBordoHTML(i)}
   ${R ? `<div class="box" id="rifatte"><b>Ore nuove, dalle ${esc(R.alle)}</b><p class="small">Valgono solo su questo telefono. Nei giorni qui sotto restano quelle del programma.</p><button class="lnk" type="button" data-act="ritardo-via">Torna alle ore del programma</button></div>` : ''}
   ${d.stops.length ? `<ol class="adesso">${d.stops.map(riga).join('')}</ol>` : ''}${siRifa(i) ? rifaiHTML(i, finite) : ''}${avanzaHTML(i)}${domandaHTML()}
@@ -1593,7 +1680,7 @@ const daFare = tutte => { const R = daRicontrollare(); return [...gruppiTodo().f
 // Quello che si prenota, e non quello che si controlla o si fa prima di uscire di casa
 const siPrenota = x => x[3]?.q !== 'fine';
 const mancaTodo = tutte => { const s = ls('todo') || {}; return daFare(tutte).filter(x => !s[x[0]]); };
-const listaTodo = (id, L) => { const s = ls(id) || {}; return `<ul class="todo">${L.map(([k, a, b, c]) => `<li class="${s[k] ? 'done' : ''}"><input type="checkbox" data-lista="${id}" data-k="${esc(k)}" id="${id}-${esc(k)}" ${s[k] ? 'checked' : ''}><label for="${id}-${esc(k)}"><b>${esc(a)}</b>${b && !c?.ric?.voci && !c?.ric?.fonte ? `<small>${esc(b)}</small>` : ''}</label>${c?.volo ? voloHTML(c.volo) : ''}${id === 'todo' ? fonteTodo(c, b) + casaTodo(k) : ''}</li>`).join('')}</ul>`; };
+const listaTodo = (id, L) => { const s = ls(id) || {}; return `<ul class="todo">${L.map(([k, a, b, c]) => `<li class="${s[k] ? 'done' : ''}"><input type="checkbox" data-lista="${id}" data-k="${esc(k)}" id="${id}-${esc(k)}" ${s[k] ? 'checked' : ''}><label for="${id}-${esc(k)}"><b>${esc(a)}</b>${b && !c?.ric?.voci && !c?.ric?.fonte ? `<small>${esc(b)}</small>` : ''}</label>${c?.volo ? voloHTML(c.volo) : ''}${id === 'todo' ? fonteTodo(c, b) + casaTodo(k) + bigliettoTodo(k, a) : ''}</li>`).join('')}</ul>`; };
 // Sotto "Dormire a …": l'alloggio salvato, o il pulsante per salvarlo
 const casaTodo = k => { const s = /^notte-/.test(k) && sosta(+k.slice(6)); return s ? `<div class="gia">${s.x ? `<span>${esc(s.x.nome)}</span>${s.x.codice ? `<small>${codiceHTML(s.x)}</small>` : ''}` : ''}${salvaCasa(s, 'Già prenotato? Salva l\'alloggio')}</div>` : ''; };
 const telHref = n => 'tel:' + String(n).replace(/[^\d+]/g, '');
@@ -1719,13 +1806,14 @@ function renderInfo() {
   const cambio = parte('Cambio', 'Cambio', `Da ${esc(T.valuta.nome || VAL)} a euro`, EURO ? '' : `<div class="box conv"><div><label for="nok">${esc((T.valuta.nome || VAL).replace(/^./, c => c.toUpperCase()))} (${VAL})</label><input id="nok" type="number" inputmode="decimal" value="1000"></div><div><label for="eur">Euro (€)</label><input id="eur" type="number" inputmode="decimal"></div><p class="small mute" style="grid-column:1/-1;margin:0">Cambio indicativo: 1 € = ${String(T.valuta.cambio).replace('.', ',')} ${esc(T.valuta.simbolo)}</p></div>`, qui);
   const frasi = parte('Frasi', `Due parole${T.lingua ? ' di ' + esc(T.lingua) : ''}`, 'Salutare, ringraziare, chiedere', T.frasi.length ? `<ul class="phr">${T.frasi.map(([a, b, c]) => `<li><b${lingua}>${esc(a)}</b><span>${esc(b)}${c ? `<br><small class="mute">si dice: ${esc(c)}</small>` : ''}</span></li>`).join('')}</ul>` : '', qui);
   const spese = parte('Spese', 'Spese in comune', 'Chi ha pagato, chi deve dare', speseHTML(), !pre);
-  let h = pre ? prenotare + (giorni <= 2 ? valigia + documenti + ricontrollare : ricontrollare + documenti + valigia) + emergenze + sicurezza + guidare + sapere + cambio + frasi + spese
-    : qui ? emergenze + cambio + spese + frasi + sicurezza + guidare + sapere + ricontrollare + prenotare + documenti + valigia
-      : spese + emergenze + sicurezza + guidare + cambio + frasi + sapere + prenotare + documenti + valigia;
+  const bigliettiP = parte('Biglietti', 'Biglietti e prenotazioni', quantiBiglietti(), bigliettiHTML(), (pre || qui) && biglietti().length > 0);
+  let h = pre ? prenotare + bigliettiP + (giorni <= 2 ? valigia + documenti + ricontrollare : ricontrollare + documenti + valigia) + emergenze + sicurezza + guidare + sapere + cambio + frasi + spese
+    : qui ? emergenze + bigliettiP + cambio + spese + frasi + sicurezza + guidare + sapere + ricontrollare + prenotare + documenti + valigia
+      : spese + bigliettiP + emergenze + sicurezza + guidare + cambio + frasi + sapere + prenotare + documenti + valigia;
   if (T.creato) h += parte('Il link', 'Questo viaggio', chiave() ? 'I tuoi link, i dettagli, cancellarlo' : 'Il link, toglierlo da questo telefono', linkHTML());
   h += parte('App e dati', 'App e dati', 'Aspetto, senza rete, privacy', `<h3>Aspetto</h3><div class="seg tema" role="group" aria-label="Tema dell'app">${[['auto', 'Automatico'], ['chiaro', 'Chiaro'], ['scuro', 'Scuro']].map(([k, n]) => `<button type="button" data-act="tema" data-k="${k}" aria-pressed="${k === tm}">${n}</button>`).join('')}</div><p class="small mute" style="margin:4px 0 0">Automatico segue l'impostazione del telefono.</p>
     <h3>Senza rete</h3><div class="box" id="rete">${reteHTML()}</div>${installHTML()}
-    <h3>I tuoi dati</h3><p class="small mute">Spunte, giochi, timbri, note, spese, cose da portare e alloggi salvati restano solo su questo telefono, finché non li mandi tu. Non servono nome, email o numero. <a href="?privacy">Privacy: che cosa si salva e dove</a></p>`);
+    <h3>I tuoi dati</h3><p class="small mute">Spunte, giochi, timbri, note, spese, cose da portare, biglietti e alloggi salvati restano solo su questo telefono, finché non li mandi tu. Non servono nome, email o numero. <a href="?privacy">Privacy: che cosa si salva e dove</a></p>`);
   h += chiediHTML();
   h += `<p class="ver">${T.creato ? '' : 'Prezzi e orari vanno ricontrollati prima di partire. '}Previsioni meteo: <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>, licenza CC BY 4.0.</p><p class="ver" style="margin-top:8px">App <span data-appver>—</span> · <button type="button" class="lnk" data-agg>Controlla aggiornamenti</button></p>`;
   const voci = [...h.matchAll(/<h2 data-s="([^"]+)"/g)].map(x => x[1]);
@@ -1894,6 +1982,8 @@ document.addEventListener('click', async e => {
     case 'spesa-pari': { const [da, a2, c] = a.dataset.k.split(' '); pariSheet(da, a2, +c); break; }
     case 'spese-chi': gruppoSheet(); break;
     case 'spese-manda': mandaSpese(); break;
+    case 'biglietto': bigliettoSheet(a.dataset.k); break;
+    case 'biglietto-nuovo': bigliettoForm(null, a.dataset.k); break;
     case 'cosa': cosaSheet(a.dataset.k, a.dataset.tutti); break;
     case 'cosa-su': cosaSu(a.dataset.k, !!a.dataset.tutti); break;
     case 'cosa-io': cosaIo(a.dataset.k); break;
@@ -1906,12 +1996,12 @@ document.addEventListener('click', async e => {
     case 'scelte': mandaTesto(scelteTesto(), 'Le tue scelte sono copiate: incollale nel gruppo'); break;
     case 'todo-manda': mandaTesto(todoTesto(), 'L\'elenco è copiato: incollalo nel gruppo'); break;
     case 'cancella': {
-      if (!await ask('Il viaggio si cancella per tutti: il link smette di funzionare, anche per chi l\'ha già ricevuto.' + (L => L.length ? ` Spariscono anche ${L.join(' e ')} che hai salvato.` : '')([Store.all('alloggi').length && 'gli alloggi', Store.all('note').length && 'le note', Spese.vive(spese()).length && 'le spese'].filter(Boolean)) + ' Non si può tornare indietro.', 'Cancella per tutti')) break;
+      if (!await ask('Il viaggio si cancella per tutti: il link smette di funzionare, anche per chi l\'ha già ricevuto.' + (L => L.length ? ` Spariscono anche ${L.join(' e ')} che hai salvato.` : '')([Store.all('alloggi').length && 'gli alloggi', Store.all('note').length && 'le note', Spese.vive(spese()).length && 'le spese', biglietti().length && 'i biglietti'].filter(Boolean)) + ' Non si può tornare indietro.', 'Cancella per tutti')) break;
       a.disabled = true;
       try { await Database.cancella(T.id, chiave()); } catch (e) { console.error(e); a.disabled = false; toast('Non riesco a cancellarlo: controlla la connessione e riprova'); break; }
       await Viaggi.dimentica(T.id); location.href = './'; break;
     }
-    case 'togli': if (await ask('Il viaggio sparisce dall\'elenco e si cancellano timbri, giochi, spunte, note, spese e alloggi salvati su questo telefono. Con il link si può riaprire.' + (chiave() ? ' Senza il tuo link personale, però, non potrai più ' + (window.CAMBIA ? 'cambiarlo o ' : '') + 'cancellarlo per tutti.' : ''), 'Togli')) { await Viaggi.dimentica(T.id); location.href = './'; } break;
+    case 'togli': if (await ask('Il viaggio sparisce dall\'elenco e si cancellano timbri, giochi, spunte, note, spese, cose da portare, biglietti e alloggi salvati su questo telefono. Con il link si può riaprire.' + (chiave() ? ' Senza il tuo link personale, però, non potrai più ' + (window.CAMBIA ? 'cambiarlo o ' : '') + 'cancellarlo per tutti.' : ''), 'Togli')) { await Viaggi.dimentica(T.id); location.href = './'; } break;
     case 'sos': sosSheet(); break;
     case 'foto-salva': salvaTutto(); break;
     case 'install': if (installEvt) { installEvt.prompt(); installEvt = null; } break;
