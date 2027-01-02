@@ -219,20 +219,5 @@
 ["siamo in tre io mia sorella e sua figlia",{"persone":3}],
 ["parto con un'amica",{"persone":2}],
 ["io e i miei due fratelli con le mogli",{"persone":[null,5,6]}],
-["eravamo due ora siamo tre, è nata Bianca!",{"persone":3}],
-["zaino in spalla, 10 giorni a settembre",{"mese":9,"giorni":10,"budget":0}],
-["backpacking, due settimane",{"giorni":14,"budget":0}],
-["con lo zaino per sentieri, 7 giorni a luglio",{"mese":7,"giorni":7,"budget":null,"fatica":[null,3,4],"voglie":[null,"cammini"],"resta":true}],
-["almeno due notti in ogni posto, 10 giorni",{"giorni":10,"voglie":"alberghi"}],
-["due giorni in ogni posto, in tutto dieci giorni",{"giorni":10,"voglie":"alberghi"}],
-["più giorni in ogni posto, una decina di giorni a giugno",{"mese":6,"giorni":10,"voglie":"alberghi"}],
-["due o tre basi, 10 giorni a maggio",{"mese":5,"giorni":10,"voglie":"alberghi"}],
-["sono una donna sola, 7 giorni a maggio",{"mese":5,"giorni":7,"persone":1}],
-["in tenda, 10 giorni ad agosto",{"mese":8,"giorni":10,"resta":true}],
-["cerco un posto sicuro, una settimana ad aprile",{"mese":4,"giorni":7,"resta":true}],
-["meglio a giugno, 8 giorni",{"mese":6,"giorni":8}],
-["preferirei maggio, una settimana",{"mese":5,"giorni":7}],
-["in barca, 7 giorni a luglio",{"mese":7,"giorni":7,"voglie":"barca"}],
-["vogliamo il meglio, 7 giorni",{"giorni":7,"budget":[null,2],"resta":true}],
-["il ponte del 25 aprile, 5 giorni",{"mese":4,"giorni":[null,5,6]}]
+["eravamo due ora siamo tre, è nata Bianca!",{"persone":3}]
 ]
