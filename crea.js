@@ -88,13 +88,14 @@ const TEMPO = {
 const profilo = n => { const y = [.3, .85, .45, 1, .55].map(h => (24 - h * n * 4.2).toFixed(1)); return `<svg class="monte" viewBox="0 0 48 26" aria-hidden="true"><path d="M0 25 8 ${y[0]} 17 ${y[1]} 24 ${y[2]} 34 ${y[3]} 41 ${y[4]} 48 25z"/></svg>`; };
 const segno = (k, v) => k === 'budget' ? `<i class="segno">${'€'.repeat(v + 1)}</i>` : k === 'clima' ? `<i class="segno t${v}"><svg viewBox="0 0 24 24" aria-hidden="true">${TEMPO[v]}</svg></i>` : k === 'fatica' ? `<i class="segno">${profilo(v)}</i>` : '';
 
-// Le copertine di tutti i viaggi, ogni volta in un ordine diverso. Si apre con una di queste, le più luminose
-const APRE = ['erg-chebbi', 'geirangerfjord', 'nachi', 'plit', 'fushimi-inari', 'jokulsarlon', 'skogafoss', 'berat'];
+// Le copertine di tutti i viaggi, ogni volta in un ordine diverso: a caso, anche la prima
 let copertine;
 const mescola = L => { for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } return L; };
+// Prima una foto per paese, poi la seconda di ognuno: a caso e basta, i paesi con tanti viaggi tornerebbero di continuo
+const sparse = L => { const n = {}; return L.map(x => [x, n[x.meta] = (n[x.meta] || 0) + 1]).sort((a, b) => a[1] - b[1]).map(x => x[0]); };
 // Dietro ogni domanda ci sono i viaggi che vanno ancora bene con le risposte date prima. Dietro all'ultima, quelli che si stanno per proporre
 function possibili(i) {
-  copertine ||= mescola(cat.destinazioni.flatMap(D => D.routes.map(route => ({ D, route, url: foto({ D }, route.photo), nome: D.dest.name, credito: credito({ D }, route.photo), meta: D.id, letti: letti(route, D), giorni: route.days.length })))).sort((a, b) => APRE.includes(b.route.photo) - APRE.includes(a.route.photo));
+  copertine ||= mescola(cat.destinazioni.flatMap(D => D.routes.map(route => ({ D, route, url: foto({ D }, route.photo), nome: D.dest.name, credito: credito({ D }, route.photo), meta: D.id, letti: letti(route, D), giorni: route.days.length }))));
   const tutti = r.senza ? copertine.filter(x => !A.giorniAuto(x.route)) : copertine, mese = i > 0 && r.mese ? tutti.filter(x => x.route.months.includes(r.mese)) : tutti;
   const giorni = i > 1 ? mese.filter(x => Math.abs(x.route.days.length - r.giorni) <= R().days_shift) : mese;
   const ultimi = i === 5 ? A.proponi(cat, { ...A.chiudi(r, 'fatica'), fatica: 5 }, mese0()).map(o => copertine.find(x => x.route.id === o.id)) : [];
@@ -116,7 +117,7 @@ function domanda(i) {
     : `<div class="scelte ${q.forma}">${q.v.map(([v, n, d, intero], j) => `<button type="button"${intero || q.forma === 'quattro' && no(v) ? ` aria-label="${esc(intero || n)}${no(v) ? ': ' + NIENTE.toLowerCase() : ''}"` : ''} style="--n:${j}" class="${[q.k === 'mese' && !v && 'largo', no(v) && 'niente'].filter(Boolean).join(' ')}" data-v="${v}" aria-pressed="${v === ora}">${segno(q.k, v)}<b>${esc(n)}${no(v) && q.forma === 'una' ? `<small>${NIENTE}</small>` : ''}</b>${d ? `<small>${esc(d)}</small>` : ''}</button>`).join('')}</div>${vuote.size && q.forma === 'quattro' ? '<p class="small mute legenda">Tratteggiati: ancora nessun viaggio con le altre risposte.</p>' : ''}`;
   // Il titolo della prima pagina (INIZIO) sta in loader.js, che lo fa vedere prima ancora che arrivi questo file. La prima pagina chiede una cosa sola, "che viaggio vuoi fare?": si racconta, oppure si comincia dalla prima domanda, che allora sta sotto al riquadro
   const inizio = !i && mancante() >= 0 && window.RACCONTA && window.Verifica, quale = `<p class="quale" id="quale">Domanda ${i + 1} di ${Q.length}</p>`;
-  mostra(`<div class="testa"><div class="passi" aria-hidden="true">${Q.map((_, n) => `<i${n < i ? ' class="fatto"' : n === i ? ' class="ora"' : ''}></i>`).join('')}</div><div class="scritta">
+  mostra(`<div class="testa"><div class="scritta">
       ${inizio ? window.INIZIO
         : `${i || valida(q) ? '' : '<p class="intro">Sei domande, e ti proponiamo fino a cinque viaggi già pronti, giorno per giorno.</p>'}${quale}<h2 aria-describedby="quale spiega">${esc(q.t)}</h2><p id="spiega">${esc(q.p)}</p>`}</div></div>
     <div class="foglio">${inizio ? `${Verifica.box()}<div class="prima">${quale}<h3>${esc(q.t)}</h3><p class="mute small">${esc(q.p)}</p></div>` : ''}${scelte}${chiuso ? '<p class="small mute legenda">Con le altre risposte non c\'è ancora un viaggio: poi ti diciamo che cosa cambiare.</p>' : ''}${r.senza ? '<p class="small mute legenda">Cerchi solo viaggi senza auto.</p>' : ''}
@@ -125,7 +126,7 @@ function domanda(i) {
       <p class="credit" data-credito></p></div>`, 'domanda');
   box.querySelector('.testa').prepend(Scena.el);
   const range = box.querySelector('input[type=range]');
-  if (!range) return Scena.gira(possibili(i));
+  if (!range) return Scena.gira(sparse(possibili(i)));
   Scena.smetti();
   const segui = () => { range.style.setProperty('--p', (range.value - 1) * 25 + '%'); Scena.metti(quanto(Number(range.value))); };
   const dice = () => { const v = Number(range.value), n = SELVAGGIO[v - 1], c = box.querySelector('.cno'); box.querySelector('#cval').textContent = n; if (c) c.textContent = no(v) ? NIENTE : ''; range.setAttribute('aria-valuetext', n + (no(v) ? ': ' + NIENTE.toLowerCase() : '')); segui(); };

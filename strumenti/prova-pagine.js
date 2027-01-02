@@ -1158,6 +1158,12 @@ const server = http.createServer((q, r) => {
       await p.waitForTimeout(1000); a = await foto(); if (await cambia(a, 6500)) visto.ferma = 'cambia ancora';
       await f.focus(); await p.keyboard.press('Enter'); if (!await cambia(a, 4000) || await f.getAttribute('aria-label') !== 'Ferma le foto') visto.riparte = 'non riparte';
     } }),
+    // A caso davvero: aprendo sei volte non torna sempre la stessa, e di fila non ci sono due foto dello stesso paese. Niente righe sopra la foto: sembravano la barra delle foto
+    pagina('Le foto delle domande sono a caso, un paese alla volta', '#1', '.testa .dove span', { memoria: { [K]: RISPOSTE }, async poi(p, visto) {
+      const prime = new Set; for (let i = 0; i < 6; i++) { await p.reload(); await p.locator('.scena img').first().waitFor(); prime.add(await p.locator('.scena img').last().getAttribute('src')); } if (prime.size < 3) visto.prime = [...prime];
+      const L = await p.evaluate(() => new Promise(f => { const g = Scena.gira; Scena.gira = L => { Scena.gira = g; g(L); f(L.map(x => x.meta)); }; location.hash = '#2'; })), paesi = new Set(L).size; if (paesi < 5 || new Set(L.slice(0, paesi)).size !== paesi) visto.paesi = L;
+      if (await p.locator('.passi').count() || !/^Domanda 2 di 6$/.test(await p.locator('#quale').innerText())) visto.righe = true;
+    } }),
     // Due viaggi con la stessa copertina uno dopo l'altro: la foto dopo è comunque un'altra (prima si restava fermi lì, una volta su sette)
     pagina('Le foto della prima pagina non si inceppano su due copertine uguali', '#1', '.testa .dove span', { altro: { reducedMotion: 'no-preference' }, async poi(p, visto) {
       await p.evaluate(() => { const uno = (nome, x) => ({ url: Foto.url('islanda', x), nome, credito: '', giorni: 1 }); Scena.gira([uno('A', 'jokulsarlon'), uno('B', 'jokulsarlon'), uno('C', 'skogafoss')]); });
