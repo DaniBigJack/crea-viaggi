@@ -7,17 +7,26 @@
   const dove = el.firstChild, traccia = el.lastChild, nome = dove.querySelector('span'), tasto = dove.lastChild;
   let coda = [], ora = null, volta = 0, orologio, fermata = false;   // fermata: l'ha detto chi guarda, e vale per tutte le domande
 
-  // La strada vera del viaggio della foto, che si disegna una volta sola. Una linea a puntini non si può allungare: si scopre con una linea piena che le passa sopra (mask)
-  const disegna = svg => { const d = svg.match(/<path d="([^"]+)"\/>/)?.[1]; return !d ? '' : svg.replace(/<path [^>]*>/, `<mask id="tr-m" maskUnits="userSpaceOnUse" x="-20" y="-20" width="400" height="400"><path class="svela" pathLength="1" d="${d}"/></mask><g mask="url(#tr-m)"><path d="${d}"/></g>`); };
+  // La mappa del viaggio della foto: la terra, la strada e i nomi dei posti dove si dorme. Solo i puntini uniti, senza terra né nomi, nessuno capiva che cosa fossero.
+  // La terra (mappa.js, circa 3 KB) si legge come testo: caricata come script cambierebbe window.MAPDATA, che nell'anteprima è di un altro viaggio. Se non arriva, niente mappa
+  const terre = {}, terra = id => terre[id] ||= fetch(`catalogo/${id}/mappa.js`).then(r => r.ok ? r.text() : Promise.reject()).then(t => JSON.parse(t.slice(t.indexOf('{', t.indexOf('MAPDATA')), t.lastIndexOf('}') + 1))).catch(() => { delete terre[id]; return null; });
+  async function mappa(x) {
+    if (traccia.dataset.di === x.url) return; traccia.dataset.di = x.url; traccia.innerHTML = '';
+    if (!x.letti?.length || getComputedStyle(traccia).display === 'none') return;   // nascosta: non si scarica niente
+    const M = await terra(x.meta); if (!M || ora !== x) { if (ora === x) delete traccia.dataset.di; return; }
+    // Un viaggio lungo e stretto (i fiordi norvegesi) farebbe una mappa alta quanto la foto, sopra il titolo: si fa più stretta
+    const C = Cartina(x.letti.map(l => ({ base: l.nome, ll: l.ll, stops: [] })), M), largo = Math.min(innerWidth * .24, 340), svg = C.svg(null, 'ricordo', largo), [, , w, h] = svg.match(/viewBox="([^"]+)"/)[1].split(' ').map(Number), stretto = Math.min(largo, innerHeight * .4 * w / h);
+    traccia.style.width = Math.round(stretto) + 'px'; traccia.innerHTML = stretto < largo ? C.svg(null, 'ricordo', stretto) : svg;
+  }
 
   // Il credito sta in fondo alla pagina, che si riscrive a ogni domanda
   function firma() {
     dove.hidden = !ora; if (!ora) return;
     nome.textContent = ora.nome + (ora.giorni ? `, ${ora.giorni} giorni` : '');
-    if (traccia.dataset.di !== ora.url) { traccia.dataset.di = ora.url; traccia.innerHTML = disegna(ora.strada || ''); }
+    mappa(ora);
     const c = document.querySelector('[data-credito]'); if (c) c.innerHTML = ora.credito;
   }
-  // x = { url, nome, credito }. Senza rete resta la foto di prima, o il fondo blu
+  // x = { url, nome, credito, giorni, meta, letti }. Senza rete resta la foto di prima, o il fondo blu
   async function metti(x) {
     const n = ++volta;
     if (ora?.url === x.url) return firma();

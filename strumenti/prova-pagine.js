@@ -272,7 +272,7 @@ const server = http.createServer((q, r) => {
       const buone = POSTI.filter(y => y.routes.some(z => z.months.includes(m))).length; if (await p.locator('.tessera').count() !== buone || !/altri mesi/.test(await p.locator('#mete-n').innerText()) && buone < POSTI.length) visto.delMese = await p.locator('#mete-n').innerText();
       await p.locator('#cm-t').fill(D.dest.name); if (await p.locator('.tessera:visible').count() !== await p.locator('.dellefoto [data-foto]:visible').count() || !await p.locator('.tessera:visible').count()) visto.cerca = 'autori e foto diversi';
       await p.locator('#cm-t').fill(''); await p.locator(`.posti a[href="#mete-${D.id}"]`).click();
-      await p.locator(`.via-di a[href="#scheda-${x.id}"]`).waitFor(); if (await p.locator('.via-di .strada').count() !== D.routes.length) visto.strade = 'non tutte'; if (await p.locator('#cm-q').inputValue() !== String(m)) visto.meseDetto = await p.locator('#cm-q').inputValue();
+      await p.locator(`.via-di a[href="#scheda-${x.id}"]`).waitFor(); if (await p.locator('.via-di .percorso').count() !== D.routes.length) visto.strade = 'non tutte'; if (await p.locator('#cm-q').inputValue() !== String(m)) visto.meseDetto = await p.locator('#cm-q').inputValue();
       // Il mese si cambia anche qui, e il confronto apre gli stessi viaggi
       await p.locator('#cm-q').selectOption('0'); if (await p.locator('.confronto thead a[href^="#scheda-"]').count() !== D.routes.length) visto.confronto = await p.locator('.confronto thead a').count(); if (await largo(p)) visto.largo = 'confronto'; await p.locator('#cm-q').selectOption(String(m)); if (await p.locator('.prop').count() !== D.routes.length) visto.viaggi = 'non tutti'; if (await largo(p)) visto.largo = 'meta';
       await p.locator(`.via-di a[href="#scheda-${x.id}"]`).click(); await p.locator('[data-parti]').waitFor();
@@ -732,9 +732,16 @@ const server = http.createServer((q, r) => {
       await p.keyboard.press('Tab'); await p.locator('.sc button').first().focus(); await p.waitForTimeout(300); const b = await p.locator('.sc').first().boundingBox(), png = await p.screenshot({ clip: { x: b.x + 40, y: b.y, width: 1, height: 2 } });
       const [r, g, bl] = await p.evaluate(async u => { const i = new Image(); i.src = u; await i.decode(); const c = document.createElement('canvas').getContext('2d'); c.drawImage(i, 0, 0); return [...c.getImageData(0, 1, 1, 1).data]; }, 'data:image/png;base64,' + png.toString('base64')); if (Math.abs(r - 228) + Math.abs(g - 104) + Math.abs(bl - 43) > 30) visto.contorno = [r, g, bl];
     } }),
-    pagina('La strada sulla prima foto non passa sul titolo, neanche sui telefoni larghi', '', '.traccia svg', { async poi(p, visto) {
-      for (const w of [390, 414, 430, 480]) { await p.setViewportSize({ width: w, height: 840 }); const x = await p.evaluate(() => { const a = document.querySelector('.traccia').getBoundingClientRect(), r = document.createRange(); r.selectNodeContents(document.querySelector('.testa h2')); return [...r.getClientRects()].some(b => b.right > a.left && b.bottom > a.top && b.top < a.bottom); }); if (x) (visto.sopra ||= []).push(w); }
+    // Sul computer la foto ha la mappa del suo viaggio, con la terra e i nomi, che non tocca il titolo. Sul telefono non c'è, e la terra non si scarica
+    pagina('La mappa del viaggio sulla prima foto', '', '.testa .dove span', { async poi(p, visto) {
+      const terre = []; p.on('request', q => { if (/mappa\.js/.test(q.url())) terre.push(q.url()); }); await p.waitForTimeout(300); if (await p.locator('.scena .traccia svg').count() || terre.length) visto.telefono = terre;
+      for (const [w, h] of [[900, 640], [1440, 700], [1900, 930]]) {
+        await p.setViewportSize({ width: w, height: h }); await p.reload(); await p.locator('.scena .traccia .land').waitFor({ state: 'attached' });
+        const x = await p.evaluate(() => { const S = document.querySelector('.scena .traccia'), a = S.getBoundingClientRect(), r = document.createRange(); r.selectNodeContents(document.querySelector('.testa h2')); const tocca = b => b.right > a.left && b.left < a.right && b.bottom > a.top && b.top < a.bottom; return { nomi: S.querySelectorAll('text').length, posti: S.querySelectorAll('circle[fill="#fff"]').length, sopra: [...r.getClientRects(), document.querySelector('.testa .dove').getBoundingClientRect()].some(tocca), alta: Math.round(a.height / innerHeight * 100), mappa: 'MAPDATA' in window }; });
+        if (!x.nomi || x.sopra || x.alta > 41 || x.mappa) visto[w] = x;
+      }
     } }),
+    pagina('Nelle proposte e nelle mete niente puntini uniti', '#proposte', '.prop', { memoria: { [K]: RISPOSTE }, async poi(p, visto) { if (await p.locator('.strada').count() || !await p.locator('.percorso b').count()) visto.puntini = true; } }),
     // Niente si sposta quando la pagina prende il posto di «Caricamento…»
     pagina('La pagina di un viaggio si apre senza salti', '#scheda-is-ring-road', '.giorni', { async poi(p, visto) {
       if (SAFARI) return; const s = await p.evaluate(() => new Promise(ok => { new PerformanceObserver(l => ok(l.getEntries().filter(e => e.sources.some(x => x.node?.tagName === 'MAIN')).map(e => e.value))).observe({ type: 'layout-shift', buffered: true }); setTimeout(() => ok([]), 400); })); if (s.length) visto.salti = s;

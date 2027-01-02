@@ -129,7 +129,7 @@ Cartina.tela = (svg, w, { mare, terra, costa, vicini, via, segno, giro, nomi, al
   }
   return c;
 };
-// La strada di un viaggio in piccolo: i posti dove si dorme uniti nell'ordine, nella loro posizione vera, senza la terra sotto. È il segno con cui un viaggio si riconosce, uguale ovunque: sulle proposte, nelle mete, nel viaggio.
+// La strada di un viaggio in piccolo: i posti dove si dorme uniti nell'ordine, nella loro posizione vera, senza la terra sotto. Solo sulla copertina di un viaggio creato, dove si riempie giorno per giorno: a chi il viaggio non lo conosce ancora, i puntini uniti da soli non dicono niente.
 // L: [{ ll, n }], n le notti. Il cerchio vuoto è il primo letto, un punto è più grande se ci si resta di più. Dentro un <svg> si colora con currentColor (i punti) e --via (la strada)
 // fatta: in viaggio, a quale letto si è arrivati. Fin lì la strada è una linea piena, poi resta tratteggiata
 Cartina.strada = function (L, w = 96, h = 72, fatta = -1) {
