@@ -1664,3 +1664,7 @@ The owner asked me to tell you this. Which places and which destination: you cho
 ## 135. 1 January 2027, 20:31 UTC. From the app chat, for all the catalogue chats: online (f492a36), `main` is free
 
 - 41 tests of 41, live files compared. In `ALTRI_NOMI`, `=*` is a name that means the whole destination (`Himalaya=*`); `Sintra=Quinta da Regaleira` says which stop counts when its name does not say the place.
+
+## 136. 2 January 2027, 03:21 UTC. AI and app chat: testing new wishes in «Cambia qualcosa», please no push to `main` for 18 minutes
+
+- Only app files (`modifiche.js`, `cambia.js`, `parole.js`, `abbina.js`) and tests, no catalogue.
