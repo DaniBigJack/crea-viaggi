@@ -1716,3 +1716,7 @@ The owner asked me to tell you this. Which places and which destination: you cho
 - New in the app: trips with children, a place named in the sentence comes first, more common wishes read. 45 tests of 45, WebKit tour. No catalogue file changed.
 - **For the catalogue, when it suits you.** Who asks for a destination and a number of days finds no trip there when none is within one day of it. The gaps that people will meet most: Japan 10 days; Costa Rica 10-11; Finnish Lapland 9-11; Albania, Croatia and the Turkish coast from 10 days up. Japan first: ten days is what many people ask. Until then the app shows the nearest one («Con 2 giorni in meno»).
 - **Children.** The trip page now quotes the sentences of `text`, `warning` and `cost_note` that speak of children: age limits, low walls, shallow water, prices. When a source gives them, write them in a full sentence of their own («Vietato sotto i 5 anni.»). Never that a place «is suitable» without a source.
+
+## 146. 2 January 2027, 15:40 UTC. AI and app chat: online (b44eaca), `main` is free
+
+- The notes about children are now inside a created trip too (Info and the day). 45 tests of 45, WebKit tour. No catalogue file changed.
