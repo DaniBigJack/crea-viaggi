@@ -1,7 +1,7 @@
 [
 ["Ciao! Siamo io e mio marito, vorremmo partire a fine aprile per 8 giorni, ci piacciono i borghi e il buon cibo",{"mese":4,"giorni":8,"persone":2,"voglie":"citta","resta":true}],
 ["quest'estate con gli amici, siamo in 5, budget ridotto, spiagge",{"persone":5,"budget":0,"voglie":"mare"}],
-["12 giorni on the road in Islanda",{"giorni":12,"mete":"islanda"}],
+["12 giorni on the road in Islanda",{"giorni":12,"mete":"islanda","voglie":"auto"}],
 ["vacanza rilassante a giugno, non più di sei giorni, max 600 euro a persona",{"mese":6,"giorni":6,"budget":1,"selvaggio":[null,1,2],"fatica":[1,2]}],
 ["Vorrei andare alle Canarie a dicembre per 7 giorni",{"mese":12,"giorni":7,"mete":"canarie-tenerife-gomera"}],
 ["Tailandia, tre settimane a gennaio, zaino in spalla",{"mese":1,"giorni":[null,14],"mete":"thailandia","resta":true}],

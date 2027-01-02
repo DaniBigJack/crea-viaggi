@@ -61,8 +61,8 @@
   }
   // I desideri: quelli detti nella frase sono già accesi, e si tolgono o si aggiungono con un tocco. Decidono quali viaggi vengono prima (abbina.js)
   function gusti() {
-    const V = s.voglie, per = s.x.altro.filter(y => y.voglie?.some(k => V.includes(k))).map(y => y.per);
-    return `<section class="rc" data-riga="voglie"><h4>Che cosa ti piace</h4>${V.length ? `<p class="val">${esc(maiu(V.map(k => A.VOGLIE[k].toLowerCase()).join(', ')))}</p>` : ''}<p class="small mute">${per.length ? `Da ${citate(per)}. ` : ''}${V.length ? 'Vengono prima i viaggi che ne hanno di più. Tocca per togliere.' : 'Se vuoi, tocca: vengono prima i viaggi che ne hanno di più.'}</p><div class="chips wrap" role="group" aria-label="Che cosa ti piace">${Object.entries(A.VOGLIE).map(([k, n]) => `<button type="button" data-rc="voglia" data-val="${k}" aria-pressed="${V.includes(k)}">${esc(n)}</button>`).join('')}</div></section>`;
+    const senza = !!presa('senza')?.v, V = A.voglie({ voglie: s.voglie, senza }), per = s.x.altro.filter(y => y.voglie?.some(k => V.includes(k))).map(y => y.per);
+    return `<section class="rc" data-riga="voglie"><h4>Che cosa ti piace</h4>${V.length ? `<p class="val">${esc(maiu(V.map(k => A.VOGLIE[k].toLowerCase()).join(', ')))}</p>` : ''}<p class="small mute">${per.length ? `Da ${citate(per)}. ` : ''}${V.length ? 'Vengono prima i viaggi che ne hanno di più. Tocca per togliere.' : 'Se vuoi, tocca: vengono prima i viaggi che ne hanno di più.'}</p><div class="chips wrap" role="group" aria-label="Che cosa ti piace">${Object.entries(A.VOGLIE).filter(([k]) => k !== 'auto' || !senza).map(([k, n]) => `<button type="button" data-rc="voglia" data-val="${k}" aria-pressed="${V.includes(k)}">${esc(n)}</button>`).join('')}</div></section>`;
   }
   function resto() {
     const di = che => s.x.altro.filter(y => y.che === che), detti = che => citate(di(che).map(y => y.per)), R = [];

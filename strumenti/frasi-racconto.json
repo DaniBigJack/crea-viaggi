@@ -34,7 +34,7 @@
 ["io, mio marito e i nostri due figli, 8 giorni a Pasqua",{"giorni":8,"persone":4}],
 ["io e la mia ragazza, budget 1200 euro in tutto, 6 giorni ad aprile",{"mese":4,"giorni":6,"persone":2,"budget":1}],
 ["non abbiamo la patente, vorremmo girare in treno",{"senza":true}],
-["viaggio on the road con macchina a noleggio, 14 giorni, luglio",{"mese":7,"giorni":14}],
+["viaggio on the road con macchina a noleggio, 14 giorni, luglio",{"mese":7,"giorni":14,"voglie":"auto"}],
 ["in Grecia a settembre",{"mese":9,"mete":"creta"}],
 ["Santorini a settembre",{"mese":9,"fuori":"Santorini"}],
 ["aurora boreale, 5 giorni a gennaio",{"mese":1,"giorni":5,"clima":[null,0],"mete":"norvegia-nord"}],

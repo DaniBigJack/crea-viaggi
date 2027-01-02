@@ -33,7 +33,8 @@ if (!isMainThread) (async () => {
     // I desideri si provano su una parte delle risposte: uno alla volta, due e tutti
     if (x.n % 37 || !T.length) continue;
     const L = cat.destinazioni.flatMap(D => D.routes.map(y => mese ? A.valuta(y, D, r, R) : A.flessibile(y, D, r, R, 12))).filter(Boolean);
-    for (const voglie of [...K.map(k => [k]), [K[x.n % K.length], K[(x.n + 1 + x.n % 3) % K.length]], K]) {
+    const K_ = senza ? K.filter(k => k !== 'auto') : K;   // con «solo senza auto» l'altro desiderio non conta: si prova più sotto
+    for (const voglie of [...K_.map(k => [k]), [K_[x.n % K_.length], K_[(x.n + 1 + x.n % 3) % K_.length]], K_]) {
       const q = { ...r, voglie }, ora = performance.now(), W = A.proponi(cat, q, 12); x.ms = Math.max(x.ms, performance.now() - ora); x.desideri++;
       no(W.length === T.length && new Set(W.map(o => o.id)).size === W.length, 'quante', q);
       no(W.every(o => L.some(y => y.id === o.id)), 'un viaggio che non andava bene', q); no(abbinati(W, T), 'budget o giorni peggio di prima', q);
@@ -69,6 +70,9 @@ else (async () => {
   const ore = (cost, k = 'guida') => A.voglia(giro([[], [], [], []], cost), k);
   prova('la guida è la media di ogni giorno: fino a un\'ora e mezza è poca, senza auto è zero, e se non si sa non si promette', ore({ car_days: 4, min: 360 }).ha && !ore({ car_days: 4, min: 364 }).ha && ore({ car_days: 0, min: 0 }).ore === 0 && !ore({ car_days: 4 }).ha, [ore({ car_days: 4, min: 360 }), ore({ car_days: 4 })]);
 
+  const auto = (car_days, n = 8) => A.voglia({ route: { days: Array(n).fill([]), cost: { car_days } }, days: [] }, 'auto').ha, volo = id => A.voglia({ D: cat.destinazioni.find(D => D.id === id) }, 'volo');
+  prova('in auto: almeno metà dei giorni. Volo corto: fino a tre ore da Roma', auto(4) && !auto(3) && !auto(0) && ['creta', 'slovenia', 'portogallo'].every(id => volo(id).ha) && !['islanda', 'sri-lanka', 'nuova-zelanda-sud'].some(id => volo(id).ha), [volo('islanda')]);
+  prova('«solo senza auto» e «in auto» insieme: vale l\'interruttore', A.voglie({ voglie: ['mare', 'auto'], senza: true }).join() === 'mare' && A.voglie({ voglie: ['mare', 'auto'] }).join() === 'mare,auto');
   const notti = (...L) => A.voglia({ route: { beds: L.map((n, i) => ['b' + i, n]), days: [] }, days: [] }, 'alberghi');
   prova('pochi alberghi: uno o due, o almeno tre notti per letto in media', [[4], [3, 1], [3, 3, 3]].every(L => notti(...L).ha) && ![[3, 3, 2], [1, 1, 1], []].some(L => notti(...L).ha) && notti(3, 3, 3).cambi === 2, [notti(4), notti(3, 3, 2)]);
 
