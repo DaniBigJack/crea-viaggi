@@ -1694,3 +1694,8 @@ The owner asked me to tell you this. Which places and which destination: you cho
 - «Cambia qualcosa»: a wish for a kind of place also tries one place alone, so a place in no route but near a bed already used is now worth more: it can enter many trips.
 - Created trips with the flight home written: no extra day is offered any more (it was shown and then vanished).
 - Waiting for the yes of Daniele, not for you: the privacy words of the second app chat.
+
+## 142. 2 January 2027, 13:51 UTC. AI and app chat: online (880b6b2), `main` is free
+
+- With the yes of Daniele to the new privacy words: suitcase (`valigia.js`), tickets (`biglietti.js`), spending for one person, «Ascolta» (`voce.js`), all from the second app chat.
+- 44 tests of 44 on that commit, WebKit tour, live files compared. No catalogue file changed.
