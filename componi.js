@@ -123,10 +123,12 @@
     const x = Costi.calcola(route, D, { mese: m, persone: n, biglietti: cose.reduce((s, y) => s + (y.cost_eur || 0), 0) }, K); if (!x) return null;
     const facolt = cose.reduce((s, y) => s + (y.optional && y.cost_eur || 0), 0);   // il conto le tiene dentro: si dice, e si dice quanto pesano
     const [anno, quando] = x.data.split('-'), fuori = fuoriConto(days), voi = n === 1 ? 'una persona' : n + ' persone';
+    // Il carburante al litro, per chi lo chiede nel viaggio (domande.js)
+    const F = route.cost.car_days && D.dest.prices?.fuel, lit = F && [F.eur].flat(), [fa, fm] = (F?.checked_at || '').split('-'), litro = lit?.[0] && { eur: lit.reduce((p, y) => p + y, 0) / lit.length, ...(fm && { quando: `a ${A.MESI[fm - 1].toLowerCase()} ${fa}` }) };
     return {
       testa: Math.round(x.persona), giorno: `Circa ${eur(x.giorno)} al giorno a persona`, tutto: `In tutto circa ${eur(x.persona)}${n > 1 ? ` a testa, ${eur(x.tutti)} per ${voi}` : ''}, senza il volo.`,
       parti: Object.entries(x.parti).filter(([, v]) => v).map(([k, v]) => [k === 'strada' && !route.cost.car_days ? cose.some(y => y.by && y.by !== 'transfer' && y.cost_eur === 0 && !y.takes_car) ? 'Mezzi pubblici, con la tessera' : OGNI_GIORNO : k === 'biglietti' && facolt ? 'Ingressi, biglietti e attività facoltative' : PARTI[k], eur(v)]),
-      nota: `I prezzi li abbiamo letti in rete: non è un preventivo. Euro al giorno a persona, con i prezzi ${x.alta ? 'dei mesi più cari' : 'fuori dai mesi più cari'}; il prezzo più vecchio è di ${A.MESI[quando - 1]} ${anno}. Camera doppia semplice${n % 2 ? n === 1 ? ' tutta per te' : ', una persona dorme da sola' : ''}, e una cena al ristorante al giorno.${facolt ? ` Le attività facoltative sono già nel conto, circa ${eur(facolt)} a testa in tutto: chi non le fa spende meno.` : ''} Non ci sono l'assicurazione di viaggio e gli acquisti${fuori ? ', e quello che è scritto fuori dal conto' : ''}.`, ...(fuori && { fuori })
+      nota: `I prezzi li abbiamo letti in rete: non è un preventivo. Euro al giorno a persona, con i prezzi ${x.alta ? 'dei mesi più cari' : 'fuori dai mesi più cari'}; il prezzo più vecchio è di ${A.MESI[quando - 1]} ${anno}. Camera doppia semplice${n % 2 ? n === 1 ? ' tutta per te' : ', una persona dorme da sola' : ''}, e una cena al ristorante al giorno.${facolt ? ` Le attività facoltative sono già nel conto, circa ${eur(facolt)} a testa in tutto: chi non le fa spende meno.` : ''} Non ci sono l'assicurazione di viaggio e gli acquisti${fuori ? ', e quello che è scritto fuori dal conto' : ''}.`, ...(fuori && { fuori }), ...(litro && { litro })
     };
   }
   // Nel viaggio valgono i letti e i giorni veri; i km restano quelli del percorso. Un letto accanto all'aeroporto costa come nella base più vicina
