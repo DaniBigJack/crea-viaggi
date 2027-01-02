@@ -1283,6 +1283,21 @@ const server = http.createServer((q, r) => {
         await S.locator('.box', { hasText: 'Siete pari' }).waitFor(); const G = await p.evaluate(C => [Object.values(JSON.parse(localStorage.getItem(`trip:${C}:gruppo`))).filter(x => !x.via).map(x => x.n).sort().join(), Object.values(JSON.parse(localStorage.getItem(`trip:${C}:spese`))).map(x => x.da + x.per).join(), localStorage.getItem(`trip:${C}:ui:io`)], CODICE); if (G.join() !== 'Anna,Bartolo,p-annap-anna,"p-anna"' || !/comune/.test(await t())) visto.insieme = G;
       }
     }),
+    // La voce del telefono legge le frasi, i luoghi e la giornata. Con le voci solo in rete, o senza, i pulsanti non ci sono. Un tocco in più, o un altro foglio, e smette
+    pagina('Ascolta', '?v=' + CODICE + '#info', '#v-info h2', {
+      database: DOC, ora: `${anno}-07-04T12:00:00Z`, async poi(p, visto) {
+        if (await p.locator('.ascolto').count()) visto.senzaVoci = await p.locator('.ascolto').count(); const S = () => p.evaluate(() => detto.splice(0)), finta = rete => p.addInitScript(rete => {
+          window.detto = []; window.SpeechSynthesisUtterance = function (t) { this.text = t; }; const E = new EventTarget(); let V = [];
+          Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: Object.assign(E, { getVoices: () => V, cancel() { const u = E.u; E.u = null; if (u) setTimeout(() => u.onerror?.({ error: 'canceled' })); }, speak(u) { E.u = u; detto.push(u.lang + ' ' + u.text); }, finita() { const u = E.u; E.u = null; u.onend(); } }) });
+          setTimeout(() => { V = ['it-IT', 'is-IS'].map(lang => ({ lang, localService: !rete })); E.dispatchEvent(new Event('voiceschanged')); }, 300);
+        }, rete);
+        await finta(true); await p.reload(); await p.locator('#v-info h2').first().waitFor(); await p.waitForTimeout(700); if (await p.locator('.ascolto').count()) visto.inRete = await p.locator('.ascolto').count();
+        await finta(false); await p.reload(); const f = p.locator('.phr .ascolto').first(); await f.waitFor(); await f.click(); const a = await S(); if (a.join() !== 'is-IS Halló, Hæ' || await f.getAttribute('aria-pressed') !== 'true' || await largo(p)) visto.frase = a; await p.evaluate(() => speechSynthesis.finita()); if (await f.getAttribute('aria-pressed') !== 'false') visto.finita = 'resta premuto';
+        await p.locator('nav.tabs a[href="#programma"]').click(); const g = p.locator('#v-programma .ascolto').first(); await g.click(); await p.evaluate(() => { for (let i = 0; i < 400 && speechSynthesis.u; i++) speechSynthesis.finita(); }); const G = await S(); if (!/^it-IT Giorno 2\. /.test(G[0]) || !/Si dorme a/.test(G.at(-1)) || G.some(x => x.length > 190 || /undefined|null|<|\[object/.test(x))) visto.giorno = G; if (await g.innerText() !== 'Ascolta la giornata') visto.dopo = await g.innerText();
+        await g.click(); await p.locator('#v-programma .ascolto', { hasText: 'Ferma' }).first().click(); if (await p.evaluate(() => Voce.chi() || speechSynthesis.u)) visto.ferma = 'legge ancora';
+        await p.locator('nav.tabs a[href="#scopri"]').click(); await p.locator('#v-scopri .sc button').first().click(); const l = p.locator('.sheet .ascolto'); await S(); await l.click(); if (!(await S())[0]?.startsWith('it-IT ') || await l.innerText() !== 'Ferma' || await largo(p)) visto.luogo = await l.innerText(); await p.locator('.sheet .sf-dopo').click(); if (await p.evaluate(() => Voce.chi()) || await l.innerText() !== 'Ascolta') visto.sfoglia = 'legge ancora quello di prima'; await l.click(); await p.keyboard.press('Escape'); await p.locator('.sheet').waitFor({ state: 'detached' }); if (await p.evaluate(() => Voce.chi())) visto.chiuso = 'legge ancora';
+      }
+    }),
     // La valigia su due telefoni: le proprie cose non partono, quelle per tutti sì, con chi ci pensa. Alla fine le due liste sono uguali
     pagina('La valigia, e chi ci pensa', '?v=' + CODICE + '#info', '#p-valigia', {
       database: DOC, async poi(p, visto) {

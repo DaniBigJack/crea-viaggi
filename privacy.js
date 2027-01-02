@@ -36,6 +36,7 @@ ${lista([
   'Le note che scrivi nei giorni del viaggio. Non vanno nel database, nel PDF o nel calendario. Con «Manda» prepari un messaggio con le note che scegli e il link del viaggio: decidi tu a chi mandarlo, e noi non lo riceviamo.',
   'Le spese: i nomi di chi le divide, chi ha pagato, che cosa, quanto e quando. E quanto vuoi spendere, se lo scrivi: questo non parte nemmeno con «Manda». Non vanno nel database, nel PDF o nel calendario. Con «Manda agli altri» prepari un messaggio con tutte le spese, i nomi e il link del viaggio: decidi tu a chi mandarlo, e noi non lo riceviamo.',
   'Spunte, scelte, timbri, giochi, le ore nuove di una giornata in ritardo, tema chiaro o scuro e le ultime previsioni del tempo.',
+  'Quello che senti con «Ascolta»: legge la voce del telefono, anche senza rete, e il testo non parte. Le voci che lavorano in rete non le usiamo.',
   'Quello che scrivi in «Chiedi al viaggio»: risponde il telefono, anche senza rete. La domanda non parte, e si perde quando chiudi la pagina.',
   'Le risposte di «Com\'è andata?» e «Qualcosa è cambiato?»: quali luoghi valevano la pena, che cosa era diverso o chiuso, e quello che scrivi. Daniele le riceve solo se tocchi «Manda a Daniele» e poi mandi il messaggio.',
   'Il numero WhatsApp di Daniele, e una copia di pagine, foto e mappe già viste, per usare l\'app senza rete.'
