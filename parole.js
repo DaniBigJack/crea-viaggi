@@ -25,7 +25,7 @@
   // «Troppi alberghi», «non voglio cambiare hotel ogni notte», «fare e disfare le valigie», «dormire sempre nello stesso posto». «Posso cambiare hotel?» no: è un'altra domanda
   const LETTO = '(?:alberg\\w*|hotel|alloggi\\w*|lett[oi]|valig\\w*|post[oi] (?:dove|in cui|per) dormire)';
   const ALBERGHI = [new RegExp(`\\b(?:meno|tropp[oaie]|poch[ie]|evit\\w+|ridu\\w+|limit\\w+)\\b.*\\b${LETTO}\\b`), new RegExp(`\\b(?:non|senza|sempre|spesso|tropp\\w*|continu\\w*|ogni)\\b.*\\bcambi\\w*\\b.*\\b${LETTO}\\b|\\bcambi\\w*\\b.*\\b${LETTO}\\b.*\\b(?:sempre|spesso|ogni|tropp\\w*|continu\\w*)\\b|\\bcambi\\w*\\b.*\\b(?:ogni|tutte le) (?:nott[ei]|ser[ae]|giorn[oi])\\b`),
-    /\b(?:disfare|rifare)\b.*\bvalig\w*/, /\b(?:(?:base|posto|albergo|hotel|alloggio) fiss[oa]|(?:un|una) (?:posto|base|citta) (?:solo|sola|unic[oa]))\b/, /\bgite (?:in giornata|intorno|nei dintorni)\b/, /\b(?:stess[oa]|unic[oa]|un solo|una sola) (?:alberg\w*|hotel|letto|alloggio|casa|base)\b/, /\b(?:dorm\w*|nott[ei])\b.*\bstess[oa] (?:post[oi]|citta|paese)\b/];
+    /\b(?:disfare|rifare)\b.*\bvalig\w*/, /\b(?:(?:base|posto|albergo|hotel|alloggio) fiss[oa]|(?:un|una) (?:posto|base|citta) (?:solo|sola|unic[oa]))\b/, /\bgite (?:in giornata|intorno|nei dintorni)\b/, new RegExp(`\\bcambi\\w*\\b.*\\b${LETTO}\\b.*\\b(?:una volta|una sola volta|poche volte|(?:al )?massimo)\\b`), /^(?!.*\b(?:una|1) notte\b|.*\bun giorno\b).*\b(?:ferm\w*|rest\w*|star[ei]\w*|riman\w*|notti|giorni)\b.*\b(?:ogni|ciascun\w*) (?:posto|citta|tappa|luogo|paese)\b/, /\b(?:stess[oa]|unic[oa]|un solo|una sola) (?:alberg\w*|hotel|letto|alloggio|casa|base)\b/, /\b(?:dorm\w*|nott[ei])\b.*\bstess[oa] (?:post[oi]|citta|paese)\b/];
   const MEZZI = '(?:tren[oi]|autobus|pullman|bus|nav[ei]|traghett[oi])', NOTTE = new RegExp(`\\b${MEZZI}\\b.*\\b(?:notte|notti|notturn\\w+)\\b|\\bnott[ei]\\b.*\\b(?:in|sul|su un) (?:${MEZZI}|viaggio)\\b|\\bdorm\\w*\\b.*\\b(?:in|sul|su un) ${MEZZI}\\b|\\bviaggi\\w* di notte\\b`);
   const PERSONA = /\b(guid[ae] (turistic\w*|local\w*|espert\w*|alpin\w*|italian\w*)|(una|con|con la|la nostra) guida\b(?! ?(piu|meno))|visit[ae] guidat[ae]|bagn[oi] (privat\w*|in camera|in comune))/;
   const GIORNO = '(giorn[oi]|giornat[ae]|nott[ei]|settiman[ae])';
@@ -69,7 +69,7 @@
     musei: [/\bmuse[oi]\b|\bgalleri[ae]\b/, /^muse[oi]$/, /\bmuse[oi]\b|\bgalleria\b/], chiese: [/\bchies[ae]\b|\bcattedral[ei]\b|\babbazi[ae]\b|\bmonaster[oi]\b/, /^(chiesa|abbazia)$/, /\b(chiesa|chiese|cattedrale|abbazia|monastero|monasteri)\b/],
     templi: [/\btemp(?:io|li)\b/, /^(templi|tempio)$/, /\b(tempio|templi)\b/], castelli: [/\bcastell[oi]\b/, /^castello$/, /\bcastell[oi]\b/], 'città e paesi': [/\bcitta\b|\bpaesi\b|\bborghi\b/, /^(citta|paese|villaggio)$/],
     spiagge: [/\bspiagg(?:ia|e)\b/, /^spiaggia$/, /\bspiagg(?:ia|e)\b/], camminate: [/\bcammin\w*|\btrekking\b|\bescursion[ei]\b|\bsentier[oi]\b/, /^(cammino|passeggiate|trekking|escursione)$/], 'gite in barca': [/\bbarc(?:a|he)\b|\bbattell[oi]\b|\bcrocier[ae]\b|\bmal di mare\b/, /^battello$/, /\b(barca|battello|crociera)\b/] };
-  const PIANO = /\bfaticos\w*|\bstancant\w*|\bcalma\b|\brelax\b|\brilass\w*|\brallent\w*|\bpiu (?:lent|tranquill)\w*|\b(?:troppe|meno) (?:cose|tappe|visite)\b|\bcorsa continua\b/;
+  const PIANO = /\bfaticos\w*|\bstancant\w*|\bcalma\b|\brelax\b|\brilass\w*|\brallent\w*|\bpiu (?:lent|tranquill)\w*|\b(?:troppe|meno) (?:cose|tappe|visite)\b|\bcorsa continua\b|\bdi corsa\b|\btroppo (?:pien|fitt|intens)\w*/;
   const temi = c0 => { const c = c0.replace(/\bmal di mare\b/g, ' '); return PERSONA.test(c) || LIMITE(c) ? [] : Object.keys(TEMI).filter(k => TEMI[k].test(k === 'costo' ? c.replace(/\b(la|le|sulla|lungo la) cost[ae]\b/g, '') : k === 'cammini' ? c : c.replace(/\ba piedi\b/g, ''))); };
 
   // Oltre al tema e a quanto se ne vuole, il pezzo dice altro? "Guidare meno" no; "un bagno caldo", "una vecchia chiesa di legno" sì: lì il tema da solo non basta a capire
@@ -82,9 +82,11 @@
     for (let m; (m = R.exec(s));) { if (!m[0]) R.lastIndex++; L.push([da, m.index, come]); da = m.index + m[0].length; come = /^(anziche|invece |al posto|piuttosto)/.test(m[0]) ? 'invece' : /^(perche|poiche|siccome|visto|dato)/.test(m[0]) ? 'motivo' : ''; }
     L.push([da, t.length, come]);
     // "meno guida più mare", senza virgole: si taglia davanti al secondo più o meno
-    return L.flatMap(([a, z, come]) => {
+    // "Preferiamo i laghi ai musei": di quello che viene dopo se ne vuole meno
+    const P = L.flatMap(([a, z, come]) => { const c = t.slice(a, z), m = come ? null : /\bpreferi\w*\b.*?\s(?=(?:ai|agli|alle|alla|allo|al|all')(?:\b|$))/.exec(c), i = m ? m.index + m[0].length : 0; return m && temi(c.slice(0, i)).length && temi(c.slice(i)).length ? [[a, a + i, ''], [a + i, z, 'invece']] : [[a, z, come]]; });
+    return P.flatMap(([a, z, come]) => {
       const X = []; let da = a;
-      for (const m of t.slice(a, z).matchAll(/\b(piu|meno)\b/g)) { const i = a + m.index, c = t.slice(da, i); if ((temi(c).length || PIU_G.test(c) || MENO_G.test(c)) && (/\b(piu|meno)\b/.test(c) || PIU_G.test(c) || MENO_G.test(c))) { X.push([da, i, come]); da = i; } }
+      for (const m of t.slice(a, z).matchAll(come === 'invece' ? /\b(piu|meno|vorre\w*|vogl\w*|preferi\w*)\b/g : /\b(piu|meno)\b/g)) { const i = a + m.index, c = t.slice(da, i); if ((temi(c).length || PIU_G.test(c) || MENO_G.test(c)) && (come === 'invece' || /\b(piu|meno)\b/.test(c) || PIU_G.test(c) || MENO_G.test(c))) { X.push([da, i, come]); da = i; come = ''; } }
       return [...X, [da, z, come]];
     }).filter(([a, z]) => t.slice(a, z).trim());
   }
@@ -111,7 +113,7 @@
       // «Non voglio andare a Bran», «togliete il museo di Cnosso»: un posto che nel viaggio c'è, detto per nome
       const no = !come && TOGLI.test(c) && suo(c, luoghi); if (no) { via.add(no.id); continue; }
       // Un genere di posti di troppo, o giornate troppo piene: si dice quali posti si possono togliere (quali)
-      const G = luoghi.some(b => b.category) && come !== 'motivo' && !PIU.test(c) && !POCO.test(c) && !(NON.test(c) && /\bmeno\b/.test(c)) ? Object.keys(GENERI).filter(k => GENERI[k][0].test(c) && (pochi || come === 'invece' || /\bmeno\b|\btropp[oaie]\b|\bmal di mare\b/.test(c) || TOGLI.test(c))) : [];
+      const G = luoghi.some(b => b.category) && come !== 'motivo' && !PIU.test(c) && !POCO.test(c) && !(NON.test(c) && /\bmeno\b/.test(c)) ? Object.keys(GENERI).filter(k => GENERI[k][0].test(c) && (pochi || come === 'invece' || /\bmeno\b|\btropp[oaie]\b|\bmal di mare\b|^basta\b(?! (?:un|una|uno|solo|il|lo|la)\b)/.test(c) || TOGLI.test(c) || !NON.test(c) && /\b(?:annoi|stanc|stuf)\w*/.test(c))) : [];
       if (G.length) { pochi = true; prima = -1; for (const k of G) { generi.add(k); for (const b of luoghi) if (GENERI[k][1].test(b.category) || GENERI[k][2]?.test(liscio(b.name)) || k === 'camminate' && b.walk) quali.add(b.id); } continue; }
       pochi = false; if (luoghi.some(b => b.category) && PIANO.test(c) && !/\bnon\b.*\b(?:calma|relax|rilass|rallent|piu )/.test(c)) { piano = true; continue; }
       const b = altri.length && !come && !NON.test(c) && !MENO.test(c) && suo(c, tutti);
