@@ -141,7 +141,7 @@
   // ——— i desideri: che cosa piace a chi parte ———
   // Non sono risposte: non tolgono e non aggiungono viaggi, cambiano solo quali vengono prima (proponi). Stanno in r.voglie, solo sul telefono: mai in un link, in un viaggio creato o nel database.
   // mare, natura, citta, cammini e guida hanno le chiavi di modifiche.js; gli altri, più precisi, sono solo qui. Le categorie no: qui ci sono tutte quelle che il catalogo usa per quel genere di luogo, e scambi.js (GUSTI) ne conosce meno
-  const VOGLIE = { mare: 'Mare', natura: 'Natura', monti: 'Montagne e vulcani', acqua: 'Laghi e cascate', animali: 'Animali', barca: 'Gite in barca', citta: 'Città e storia', paesi: 'Paesini e mercati', antico: 'Templi e castelli', musei: 'Musei', terme: 'Terme', cammini: 'Camminate', guida: 'Guidare poco' };
+  const VOGLIE = { mare: 'Mare', natura: 'Natura', monti: 'Montagne e vulcani', acqua: 'Laghi e cascate', animali: 'Animali', barca: 'Gite in barca', citta: 'Città e storia', paesi: 'Paesini e mercati', antico: 'Templi e castelli', musei: 'Musei', terme: 'Terme', cammini: 'Camminate', guida: 'Guidare poco', alberghi: 'Pochi alberghi' };
   const GENERI = Object.fromEntries(Object.entries({
     mare: 'mare spiaggia costa faro scogliera',
     natura: 'natura cascata lago vulcano panorama ghiacciaio canyon gola grotta geotermia montagna scogliera neve cenote oasi fiordo fiume sorgente passo deserto battello fauna dunajec strada aurora stelle cielo',
@@ -166,16 +166,19 @@
   // Una camminata è almeno 4 km, o 2 ore se i km non si sanno. In miniera si cammina, ma non è quello che si cerca
   const lunga = w => !!w && (w.km == null ? w.hours >= 2 : w.km >= 4);
   const piace = (b, k) => k === 'mare' && DOLCE.has(b.id) ? false : GENERI[k].has(b.category) || !!ANCHE[k]?.has(b.id) || k === 'cammini' && b.category !== 'miniera' && lunga(b.walk);
+  // Le tappe dove si dorme, in ordine: [[letto, notti]]. Il sommario le ha già contate (build.ps1)
+  const letti = route => route.beds || route.days.reduce((L, d) => { if (d.base) L.at(-1)?.[0] === d.base ? L.at(-1)[1]++ : L.push([d.base, 1]); return L; }, []);
   // Quello che un viaggio dà di un desiderio, con le tappe che restano in quel mese e con quella fatica. Le facoltative non contano: non si promette quello che forse non si fa.
-  // { ha, giorni, luoghi } o, per la guida, { ha, ore }: ore al volante al giorno, in media. Fino a un'ora e mezza è poco
+  // { ha, giorni, luoghi } o, per la guida, { ha, ore }: ore al volante al giorno, in media. Fino a un'ora e mezza è poco. Per gli alberghi { ha, cambi }: pochi è uno solo, o almeno tre notti per letto in media
   function voglia(o, k) {
     if (k === 'guida') { const ore = giorniAuto(o.route) ? o.route.cost?.min == null ? null : o.route.cost.min / 60 / o.route.days.length : 0; return { ha: ore != null && ore <= 1.5, ore }; }
+    if (k === 'alberghi') { const L = letti(o.route), notti = L.reduce((s, x) => s + x[1], 0); return { ha: L.length > 0 && (L.length < 3 || notti >= 3 * L.length), cambi: Math.max(0, L.length - 1), media: L.length ? notti / L.length : 0 }; }
     const L = o.days.map(d => d.tappe.map(t => t.b).filter(b => !b.optional && piace(b, k))), giorni = L.filter(x => x.length).length;
     return { ha: giorni > 0, giorni, luoghi: [...new Set(L.flat())] };
   }
   // Da 0 a 1. Averne conta quasi la metà, il resto è quanto: il massimo è in sei giorni su dieci. Con più desideri conta anche il meno servito, così non vince chi ne ha uno solo
   function quantoPiace(o, V) {
-    const L = V.map(k => { const x = voglia(o, k); return k === 'guida' ? Math.max(0, 1 - (x.ore ?? 3) / 3) : x.ha ? .4 + .6 * Math.min(1, x.giorni / o.days.length / .6) : 0; });
+    const L = V.map(k => { const x = voglia(o, k); return k === 'guida' ? Math.max(0, 1 - (x.ore ?? 3) / 3) : k === 'alberghi' ? x.ha && !x.cambi ? 1 : Math.max(x.ha ? .6 : 0, Math.min(.9, (x.media - 1) / 3)) : x.ha ? .4 + .6 * Math.min(1, x.giorni / o.days.length / .6) : 0; });
     return (L.reduce((s, x) => s + x, 0) / L.length + Math.min(...L)) / 2;
   }
   const voglie = r => Array.isArray(r.voglie) ? Object.keys(VOGLIE).filter(k => r.voglie.includes(k)) : [];
@@ -412,6 +415,6 @@
       places: Object.fromEntries(luoghi.map(p => [p.id, p.name])), ll: Object.fromEntries(luoghi.map(p => [p.id, p.ll])) };
   }
 
-  const api = { ALTRI_NOMI, altriNomi, km, oreVolo, piu, data, con, elenco, MESI, aMese, prepA, clima, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, visitato, conosciuti, variante, giorniAuto, VOGLIE, GENERI, NESSUNO, ANCHE, voglie, voglia, piace, senzaVoglia, valuta, riga, adatta, flessibile, uno, libere, chiudi, lascia, proponi, risposte, esce, quasi, cambi, carica, completa, nomePassaggio, conRitorno, tieni, figure };
+  const api = { ALTRI_NOMI, altriNomi, km, oreVolo, piu, data, con, elenco, MESI, aMese, prepA, clima, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, visitato, conosciuti, variante, giorniAuto, VOGLIE, GENERI, NESSUNO, ANCHE, voglie, voglia, letti, piace, senzaVoglia, valuta, riga, adatta, flessibile, uno, libere, chiudi, lascia, proponi, risposte, esce, quasi, cambi, carica, completa, nomePassaggio, conRitorno, tieni, figure };
   if (typeof module === 'object') module.exports = api; else root.Abbina = api;
 })(this);

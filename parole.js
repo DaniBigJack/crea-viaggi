@@ -25,7 +25,7 @@
   // «Troppi alberghi», «non voglio cambiare hotel ogni notte», «fare e disfare le valigie», «dormire sempre nello stesso posto». «Posso cambiare hotel?» no: è un'altra domanda
   const LETTO = '(?:alberg\\w*|hotel|alloggi\\w*|lett[oi]|valig\\w*|post[oi] (?:dove|in cui|per) dormire)';
   const ALBERGHI = [new RegExp(`\\b(?:meno|tropp[oaie]|poch[ie]|evit\\w+|ridu\\w+|limit\\w+)\\b.*\\b${LETTO}\\b`), new RegExp(`\\b(?:non|senza|sempre|spesso|tropp\\w*|continu\\w*|ogni)\\b.*\\bcambi\\w*\\b.*\\b${LETTO}\\b|\\bcambi\\w*\\b.*\\b${LETTO}\\b.*\\b(?:sempre|spesso|ogni|tropp\\w*|continu\\w*)\\b|\\bcambi\\w*\\b.*\\b(?:ogni|tutte le) (?:nott[ei]|ser[ae]|giorn[oi])\\b`),
-    /\b(?:disfare|rifare)\b.*\bvalig\w*/, /\b(?:stess[oa]|unic[oa]|un solo|una sola) (?:alberg\w*|hotel|letto|alloggio|casa|base)\b/, /\b(?:dorm\w*|nott[ei])\b.*\bstess[oa] (?:post[oi]|citta|paese)\b/];
+    /\b(?:disfare|rifare)\b.*\bvalig\w*/, /\b(?:(?:base|posto|albergo|hotel|alloggio) fiss[oa]|(?:un|una) (?:posto|base|citta) (?:solo|sola|unic[oa]))\b/, /\bgite (?:in giornata|intorno|nei dintorni)\b/, /\b(?:stess[oa]|unic[oa]|un solo|una sola) (?:alberg\w*|hotel|letto|alloggio|casa|base)\b/, /\b(?:dorm\w*|nott[ei])\b.*\bstess[oa] (?:post[oi]|citta|paese)\b/];
   const MEZZI = '(?:tren[oi]|autobus|pullman|bus|nav[ei]|traghett[oi])', NOTTE = new RegExp(`\\b${MEZZI}\\b.*\\b(?:notte|notti|notturn\\w+)\\b|\\bnott[ei]\\b.*\\b(?:in|sul|su un) (?:${MEZZI}|viaggio)\\b|\\bdorm\\w*\\b.*\\b(?:in|sul|su un) ${MEZZI}\\b|\\bviaggi\\w* di notte\\b`);
   const PERSONA = /\b(guid[ae] (turistic\w*|local\w*|espert\w*|alpin\w*|italian\w*)|(una|con|con la|la nostra) guida\b(?! ?(piu|meno))|visit[ae] guidat[ae]|bagn[oi] (privat\w*|in camera|in comune))/;
   const GIORNO = '(giorn[oi]|giornat[ae]|nott[ei]|settiman[ae])';
@@ -102,7 +102,7 @@
     for (const [a, z, come] of pezzi(t, senzaVerbo(vero, t))) {
       const c = t.slice(a, z).trim(), scritto = vero.slice(a, z).trim(), dubbio = () => { if (come !== 'motivo') dubbi.push(scritto); };
       let T = temi(c);
-      if (come !== 'motivo' && !T.includes('costo') && ALBERGHI.some(q => q.test(c)) && !/\bpiu (?:alberg|hotel)/.test(c)) { voglie.add('alberghi'); certe.add('alberghi'); prima = -1; continue; }
+      if (come !== 'motivo' && !T.includes('costo') && ALBERGHI.some(q => q.test(c)) && !/\bpiu (?:alberg|hotel)/.test(c) && !(/\bcambi/.test(c) && /\b(?:piac\w*|am[oi]|amiamo|ador\w+|diverte\w*|bello)\b/.test(c) && !/\b(?:non|senza|meno)\b/.test(c))) { voglie.add('alberghi'); certe.add('alberghi'); prima = -1; continue; }
       if (come !== 'motivo' && NOTTE.test(c) && (come === 'invece' || MENO.test(c) || NON.test(c))) { voglie.add('notte'); certe.add('notte'); prima = -1; continue; }
       // Quelli precisi prendono il posto del largo, se la frase non dice anche altro: «più laghi» sì, «natura e laghi» tutti e due
       const Z = PERSONA.test(c) ? [] : precisi.filter(k => PRECISI[k]?.test(c)); if (Z.length) { const resto = temi(Z.reduce((s, k) => s.replace(new RegExp(PRECISI[k].source, 'g'), ' '), c)); T = [...T.filter(k => !['natura', 'citta', 'mare'].includes(k) || resto.includes(k)), ...Z]; }

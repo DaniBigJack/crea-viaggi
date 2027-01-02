@@ -69,6 +69,9 @@ else (async () => {
   const ore = (cost, k = 'guida') => A.voglia(giro([[], [], [], []], cost), k);
   prova('la guida è la media di ogni giorno: fino a un\'ora e mezza è poca, senza auto è zero, e se non si sa non si promette', ore({ car_days: 4, min: 360 }).ha && !ore({ car_days: 4, min: 364 }).ha && ore({ car_days: 0, min: 0 }).ore === 0 && !ore({ car_days: 4 }).ha, [ore({ car_days: 4, min: 360 }), ore({ car_days: 4 })]);
 
+  const notti = (...L) => A.voglia({ route: { beds: L.map((n, i) => ['b' + i, n]), days: [] }, days: [] }, 'alberghi');
+  prova('pochi alberghi: uno o due, o almeno tre notti per letto in media', [[4], [3, 1], [3, 3, 3]].every(L => notti(...L).ha) && ![[3, 3, 2], [1, 1, 1], []].some(L => notti(...L).ha) && notti(3, 3, 3).cambi === 2, [notti(4), notti(3, 3, 2)]);
+
   // ——— le combinazioni, divise fra quattro ———
   const pezzi = [[0], [1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]], X = await Promise.all(pezzi.map(mesi => new Promise((si, no) => { const w = new Worker(__filename, { workerData: { mesi, vecchio } }); w.on('message', si); w.on('error', no); })));
   const somma = k => X.reduce((s, x) => s + x[k], 0), unisci = k => Object.fromEntries(K.map(v => [v, X.reduce((s, x) => s + (x[k][v] || 0), 0)])), tutte = k => X.flatMap(x => x[k]);
