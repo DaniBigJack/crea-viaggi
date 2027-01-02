@@ -12,12 +12,14 @@ const pulisci = s => Object.assign(s, { voglie: new Set(), tieni: new Set(), ved
 // ——— le differenze, a parole ———
 const giorni = n => n === 1 ? 'un giorno' : n + ' giorni', cinque = n => Math.round(n / 5) * 5;
 const guida = h => C.guidaTesto(h).replace('~', 'circa ').replace(/(\d+)h(\d\d)/, '$1 h $2 min').replace(/(\d+)h/, '$1 h');
+const volte = (n, uno, tanti) => n ? `${Math.abs(n) === 1 ? uno : Math.abs(n) + ' ' + tanti} ${n > 0 ? 'in più' : 'in meno'}` : '';
 // voglie: quello che si è chiesto sta davanti, nel titolo; il resto dopo. Restituisce [titolo, resto]
 function delta(p, q, voglie = []) {
   const g = q.m.giorni - p.m.giorni, h = q.m.guida - p.m.guida, e = p.m.costo == null || q.m.costo == null ? null : cinque(q.m.costo - p.m.costo), come = n => n > 0 ? 'in più' : 'in meno', altri = q.m.ignoti.filter(i => !p.m.ignoti.includes(i)).length;
   const L = [[['piu', 'meno'], g ? `${giorni(Math.abs(g))} ${come(g)}` : 'gli stessi giorni'], [['guida'], Math.abs(h) >= .25 ? `${guida(Math.abs(h))} di guida ${come(h)}` : p.m.guida || q.m.guida ? 'la stessa guida' : ''],
+    [['alberghi'], volte(q.m.cambi - p.m.cambi, 'un cambio d\'albergo', 'cambi d\'albergo')], [['notte'], volte(q.m.notti - p.m.notti, 'una notte in viaggio', 'notti in viaggio')],
     [['costo'], e == null ? 'costo da calcolare' : e ? `circa ${Math.abs(e)} € ${come(e)} a testa` : 'costo quasi uguale'], [[], altri ? (altri === 1 ? 'un prezzo ancora da verificare' : altri + ' prezzi ancora da verificare') : '']].filter(x => x[1]);
-  const mia = x => x[0].some(k => voglie.includes(k)), temi = voglie.filter(k => !['piu', 'meno', 'guida', 'costo'].includes(k)).map(k => M.VOGLIE[k][0].toLowerCase());
+  const mia = x => x[0].some(k => voglie.includes(k)), temi = voglie.filter(k => !['piu', 'meno', 'guida', 'costo', 'alberghi', 'notte'].includes(k)).map(k => M.VOGLIE[k][0].toLowerCase());
   return [[...L.filter(mia).map(x => x[1]), ...temi], L.filter(x => !mia(x)).map(x => x[1])];
 }
 // "il giorno 4", "i giorni 4, 5 e 6"
@@ -70,10 +72,17 @@ function* idee(p, s) {
 
 // ——— il riquadro ———
 const tocco = (che, valore, testo, classe = 'btn ghost', altro = '') => `<button class="${classe}" type="button" data-cb="${che}" data-val="${esc(valore)}"${altro}>${testo}</button>`;
+// Quello che si chiede, e il viaggio ce l'ha già
+const GIA = { alberghi: 'Qui si dorme già sempre nello stesso posto.', notte: 'In questo viaggio non si viaggia mai di notte.' };
+// I desideri che il servizio conosce (DESIDERI in worker.js): uno in più, e rifiuta la domanda
+const PER_AI = ['guida', 'costo', 'piu', 'meno', 'natura', 'mare', 'citta', 'cammini'];
 // Quello che si è scritto diventa desideri accesi, che si vedono e si possono spegnere, e una frase che dice che cosa si è capito e che cosa no. Nessun cambio parte da qui
 function ascolta(p, s) {
-  const qui = new Set(voglieDi(p)), nomeV = k => `«${M.VOGLIE[k][0]}»`, ci = new Set(p.ora.o.days.flatMap(d => d.tappe.map(t => t.b.id))), posti = [...ci].map(id => p.D.blocks[id]), altri = Object.values(p.D.blocks).filter(b => !ci.has(b.id));
-  const x = P.capisci(s.testo, { giorni: p.ora.m.giorni, luoghi: posti, altri }), si = x.voglie.filter(k => qui.has(k)), no = x.voglie.filter(k => !qui.has(k));
+  const precisi = M.precise(p.D), qui = new Set([...voglieDi(p), ...precisi]), nomeV = k => `«${M.VOGLIE[k][0]}»`, ci = new Set(p.ora.o.days.flatMap(d => d.tappe.map(t => t.b.id))), posti = [...ci].map(id => p.D.blocks[id]), altri = Object.values(p.D.blocks).filter(b => !ci.has(b.id));
+  const x = P.capisci(s.testo, { giorni: p.ora.m.giorni, luoghi: posti, altri, precisi });
+  // Dove non si guida, «meno spostamenti» vuol dire meno letti
+  if (x.voglie.includes('guida') && !qui.has('guida') && qui.has('alberghi') && /spostament|trasferiment/i.test(s.testo)) x.voglie.splice(x.voglie.indexOf('guida'), 1, 'alberghi');
+  const si = [...new Set(x.voglie)].filter(k => qui.has(k)), gia = x.voglie.filter(k => !qui.has(k) && GIA[k]), no = x.voglie.filter(k => !qui.has(k) && !GIA[k]);
   s.voglie = new Set(si); s.tieni = new Set(x.tieni); s.vedere = new Set(x.vedere); s.via = new Set(x.via); s.idee = [];
   // «Meno musei», «più calma»: quale posto togliere lo sceglie chi legge (scegliete())
   const che = [x.generi.length ? 'meno ' + elenco(x.generi) : '', x.piano ? 'giornate più tranquille' : ''].filter(Boolean), L = x.piano ? posti.map(b => b.id).filter(b => !x.via.includes(b) && !x.tieni.includes(b)) : x.quali;
@@ -81,15 +90,15 @@ function ascolta(p, s) {
   s.capito = [
     si.length || x.tieni.length || x.vedere.length || x.via.length || che.length ? `Abbiamo capito: ${elenco([...che, ...x.via.map(b => `togliere «${p.D.blocks[b].name}»`), ...x.vedere.map(b => `vedere «${p.D.blocks[b].name}»`), ...si.map(nomeV), ...x.tieni.map(b => `tenere «${p.D.blocks[b].name}»`)])}. ${che.length ? s.quali.dice : `Se non è così, ${si.length || x.vedere.length || x.via.length ? 'toccate qui sotto per cambiare' : 'riscrivetelo'}.`}` : '',
     !si.length && !x.vedere.length && !x.via.length && !che.length && x.tieni.length ? 'E che cosa vorreste diverso?' : '', x.molti && (si.includes('piu') || si.includes('meno')) ? 'Si cambia un giorno alla volta: accettato il primo, si può continuare.' : '',
-    no.length ? `Per questo viaggio non si può chiedere: ${elenco(no.map(nomeV))}.${p.fissi && no.some(k => k === 'piu' || k === 'meno') ? ' Avete scritto il volo di ritorno.' : ''}` : '', x.dubbi.length ? `Questo non l'abbiamo capito, o qui non si può ancora chiedere: ${elenco(x.dubbi.map(d => `«${d}»`))}.` : '',
-    !si.length && !x.tieni.length && !x.vedere.length && !x.via.length && !che.length ? 'Provate con parole semplici, come «guidare meno» o «togliere» e il nome di un posto, oppure toccate qui sotto.' : ''
+    ...gia.map(k => GIA[k]), no.length ? `Per questo viaggio non si può chiedere: ${elenco(no.map(nomeV))}.${p.fissi && no.some(k => k === 'piu' || k === 'meno') ? ' Avete scritto il volo di ritorno.' : ''}` : '', x.dubbi.length ? `Questo non l'abbiamo capito, o qui non si può ancora chiedere: ${elenco(x.dubbi.map(d => `«${d}»`))}.` : '',
+    !si.length && !x.tieni.length && !x.vedere.length && !x.via.length && !che.length && !gia.length ? 'Provate con parole semplici, come «guidare meno» o «togliere» e il nome di un posto, oppure toccate qui sotto.' : ''
   ].filter(Boolean).join(' ');
-  return x.dubbi.length || x.resta || !si.length && !che.length && !x.via.length && !x.vedere.length && !x.tieni.length && !no.length ? { capito: s.capito, certe: x.certe } : null;   // resta qualcosa da capire
+  return x.dubbi.length || x.resta || !si.length && !che.length && !x.via.length && !x.vedere.length && !x.tieni.length && !no.length && !gia.length ? { capito: s.capito, certe: x.certe } : null;   // resta qualcosa da capire
 }
 // Le parole che non si capiscono da soli le legge un'AI (servizio/parole/). Partono la frase e i posti fra cui scegliere, che sono quelli pubblicati nel catalogo: niente nomi, date o codici
 async function chiediAI(p, frase) {
   const posti = daAggiungere(p).slice(0, 60), nome = b => p.D.blocks[b].name;
-  const x = await fetch(window.PAROLE_AI, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(15000), body: JSON.stringify({ frase, meta: p.D.name || p.D.id, desideri: voglieDi(p),
+  const x = await fetch(window.PAROLE_AI, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(15000), body: JSON.stringify({ frase, meta: p.D.name || p.D.id, desideri: voglieDi(p).filter(k => PER_AI.includes(k)),
     dentro: [...new Set(p.ora.o.days.flatMap(d => d.tappe.map(t => t.b.id)))].slice(0, 40).map(nome), posti: posti.map(b => [b.name, b.category, b.difficulty || 0, b.duration_h || 0, String(b.text || '').slice(0, 260)]) }) });
   if (!x.ok) throw new Error('AI ' + x.status);
   const r = await x.json(); return { ...r, posti: r.posti.filter(i => posti[i.n]).map(i => ({ b: posti[i.n].id, per: i.per })) };
@@ -107,7 +116,7 @@ function ascoltaAI(p, s, x, { capito, certe }) {
 const scrivi = s => `<form class="aparole"><label for="cambia-t">Scrivetelo con parole vostre</label><div><input id="cambia-t" type="text" maxlength="${P.LUNGO}" autocomplete="off" enterkeyhint="search" placeholder="Togliere un posto" value="${esc(s.testo)}"><button class="btn sec" type="submit">Cerca</button></div></form>${window.PAROLE_AI ? '<p class="small mute">Quello che l\'app non capisce da sola lo legge un\'intelligenza artificiale: non scriveteci nomi o dati personali.</p>' : ''}${s.capito ? `<p class="nota capito" role="status" tabindex="-1">${esc(s.capito)}</p>` : ''}`;
 function chips(p, s) {
   // Quello che si è provato prima (sonda()) e non porta a niente non è un bottone: si dice in una riga. Chi l'ha scritto lo vede acceso, e lo può spegnere
-  const tutte = voglieDi(p), L = tutte.filter(k => !p.puo || p.puo.has(k) || s.voglie.has(k)), no = tutte.filter(k => !L.includes(k)), lista = posti(p, s);
+  const tutte = [...new Set([...voglieDi(p), ...s.voglie])], L = tutte.filter(k => !p.puo || p.puo.has(k) || s.voglie.has(k)), no = tutte.filter(k => !L.includes(k)), lista = posti(p, s);
   return `${L.length || lista ? `<p class="small oppure">${L.length > 1 ? 'Oppure toccate, anche più di uno:' : L.length ? 'Oppure toccate:' : 'Oppure scegliete un posto:'}</p>` : ''}${p.fissi ? '<p class="small mute">Il volo di ritorno è scritto, quindi i giorni restano quanti sono.</p>' : ''}<div class="chips wrap" role="group" aria-label="Che cosa vorreste"${L.length ? '' : ' hidden'}>${L.map(k => tocco('voglia', k, esc(M.VOGLIE[k][0]), '', ` aria-pressed="${s.voglie.has(k)}"`)).join('')}</div>${no.length ? `<p class="small mute nonqui">Qui non troviamo un cambio per: ${esc(elenco(no.map(k => M.VOGLIE[k][0].toLowerCase())))}.</p>` : ''}${lista}${togliere(p, s)}`;
 }
 const scegliete = (p, s) => s.quali?.L.length ? `<div class="togliere"><div class="chips wrap" role="group" aria-label="Che cosa togliere">${s.quali.L.map(b => tocco('togli', b, esc(p.D.blocks[b].name), '')).join('')}</div></div>` : '';

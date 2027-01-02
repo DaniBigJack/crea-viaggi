@@ -13,7 +13,7 @@
   const delGiorno = (L, d) => ordina(L.filter(x => x.d === d)), diQuesto = (L, titolo) => ordina(L.filter(x => x.per && x.per === A.riga(titolo, MAX.per)));
 
   // Che file è, dai suoi primi byte: il nome e il tipo che dichiara possono dire il falso, e qui dentro non deve entrare una pagina che si esegue. Le immagini si ridisegnano sempre (app.js), e così perdono anche il luogo dello scatto
-  const tipo = u8 => { const s = String.fromCharCode(...u8.slice(0, 12)); return s.startsWith('%PDF-') ? 'application/pdf' : s.startsWith('\xff\xd8\xff') || s.startsWith('\x89PNG') || /^RIFF.{4}WEBP/s.test(s) || /^.{4}ftyp(hei|hev|mif|avif)/s.test(s) || s.startsWith('GIF8') ? 'image' : ''; };
+  const tipo = u8 => { const s = String.fromCharCode(...u8.slice(0, 12)); return s.startsWith('%PDF-') ? 'application/pdf' : s.startsWith('\xff\xd8\xff') || s.startsWith('\x89PNG') || /^RIFF.{4}WEBP/s.test(s) || s.slice(4, 8) === 'ftyp' && /^(hei|hev|mif|avif)/.test(s.slice(8)) || s.startsWith('GIF8') ? 'image' : ''; };
 
   // ——— il deposito dei file: la chiave è viaggio/file, così si tolgono tutti insieme con il viaggio ———
   const passa = (modo, fai) => root.Viaggi.deposito().then(db => new Promise((ok, ko) => { const t = db.transaction('file', modo), r = fai(t.objectStore('file')); t.oncomplete = () => { db.close(); ok(r.result); }; t.onerror = t.onabort = () => { db.close(); ko(t.error); }; }));

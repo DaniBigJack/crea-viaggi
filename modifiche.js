@@ -412,22 +412,32 @@
 
   // ——— che cosa si vuole ———
   const genere = (o, ...G) => o.days.flatMap(d => d.tappe).filter(t => !t.b.optional && G.some(g => S.GUSTI[g][1].includes(t.b.category))).length;
+  // Quante volte si cambia albergo: la prima sera non conta
+  const cambiLetto = days => days.map(d => d.base).filter(Boolean).filter((b, i, L) => i && b !== L[i - 1]).length;
   // Quello che si misura di un viaggio: ore al volante, euro a testa in tutto, giorni, luoghi
   // Con i luoghi e le corse di cui manca il prezzo: un viaggio non costa meno solo perché non si sa quanto costa
   const ignoti = x => [...x.o.senzaPrezzo.map(b => b.id), ...x.o.passaggiSenzaPrezzo.map(y => y.l.id)];
-  const misure = x => ({ ignoti: ignoti(x), guida: x.giorni.reduce((s, g) => s + g.guida, 0), costo: x.o.costo ? x.o.costo.esatto * x.route.days.length : null, giorni: x.route.days.length, luoghi: x.o.days.flatMap(d => d.tappe).length });
+  const misure = x => ({ ignoti: ignoti(x), guida: x.giorni.reduce((s, g) => s + g.guida, 0), costo: x.o.costo ? x.o.costo.esatto * x.route.days.length : null, giorni: x.route.days.length, luoghi: x.o.days.flatMap(d => d.tappe).length, cambi: cambiLetto(x.route.days), notti: x.route.days.flatMap(d => d.stops).filter(s => s.link && x.o.passaggi.some(y => y.l.id === s.link && y.l.overnight)).length });
   // ogni desiderio: il nome sul bottone, e quanto un viaggio (dopo) lo soddisfa rispetto a un altro (prima): 0 o meno = no, 1 = abbastanza, di più = meglio
   const piu = (...G) => (p, d) => genere(d.o, ...G) - genere(p.o, ...G);
+  const preciso = k => (p, d) => A.voglia(d.o, k).luoghi.length - A.voglia(p.o, k).luoghi.length;
   const VOGLIE = {
     guida: ['Meno guida', (p, d) => { const x = p.m.guida - d.m.guida; return x >= .5 ? x : 0; }],
     costo: ['Spendere meno', (p, d) => { const x = p.m.costo == null || d.m.costo == null || d.m.ignoti.some(i => !p.m.ignoti.includes(i)) ? 0 : p.m.costo - d.m.costo; return x >= 20 ? x / 40 : 0; }],
     piu: ['Un giorno in più', (p, d) => d.m.giorni - p.m.giorni === 1 ? 1 : 0],
     meno: ['Un giorno in meno', (p, d) => p.m.giorni - d.m.giorni === 1 ? 1 : 0],
     // Chi perde le scogliere e le balene per un vulcano non ha più natura: insieme a mare, cammini e animali non deve calare
-    natura: ['Più natura', (p, d) => piu('natura', 'mare', 'cammini', 'animali')(p, d) < 0 ? 0 : piu('natura')(p, d)], mare: ['Più mare', piu('mare')], cammini: ['Più camminate', piu('cammini')], citta: ['Più città e storia', piu('paesi', 'storia')]
+    natura: ['Più natura', (p, d) => piu('natura', 'mare', 'cammini', 'animali')(p, d) < 0 ? 0 : piu('natura')(p, d)], mare: ['Più mare', piu('mare')], cammini: ['Più camminate', piu('cammini')], citta: ['Più città e storia', piu('paesi', 'storia')],
+    alberghi: ['Meno cambi d\'albergo', (p, d) => p.m.cambi - d.m.cambi], notte: ['Niente notti in viaggio', (p, d) => p.m.notti - d.m.notti],
+    // Questi non hanno un bottone: li si scrive («più castelli»), e contano gli stessi luoghi dei desideri delle domande (abbina.js)
+    monti: ['Più montagne', preciso('monti')], acqua: ['Più laghi e cascate', preciso('acqua')], animali: ['Più animali', preciso('animali')], barca: ['Una gita in barca', preciso('barca')],
+    paesi: ['Più paesini e mercati', preciso('paesi')], antico: ['Più templi e castelli', preciso('antico')], musei: ['Più musei', preciso('musei')], terme: ['Le terme', preciso('terme')]
   };
+  // Il desiderio largo in cui sta uno preciso: dove quello preciso non c'è, si cerca questo
+  const LARGO = { monti: 'natura', acqua: 'natura', animali: 'natura', barca: 'mare', paesi: 'citta', antico: 'citta', musei: 'citta', terme: 'natura' };
   // I desideri che per questo viaggio hanno un senso: chi non guida non può guidare meno, e dove non c'è mare non lo si promette
-  const voglie = (x, D) => Object.keys(VOGLIE).filter(k => k === 'guida' ? x.giorni.some(g => g.guida) : k === 'costo' ? x.o.costo : ['piu', 'meno'].includes(k) || Object.values(D.blocks).some(b => (k === 'citta' ? ['paesi', 'storia'] : [k]).some(g => S.GUSTI[g][1].includes(b.category))));
+  const precise = D => Object.keys(LARGO).filter(k => Object.values(D.blocks).some(b => A.piace(b, k)));
+  const voglie = (x, D) => Object.keys(VOGLIE).filter(k => k in LARGO ? false : k === 'alberghi' ? x.m.cambi > 0 : k === 'notte' ? x.m.notti > 0 : k === 'guida' ? x.giorni.some(g => g.guida) : k === 'costo' ? x.o.costo : ['piu', 'meno'].includes(k) || Object.values(D.blocks).some(b => (k === 'citta' ? ['paesi', 'storia'] : [k]).some(g => S.GUSTI[g][1].includes(b.category))));
 
   // Quanto costa un cambio a chi viaggia, a parte quello che voleva: posti persi, giorni toccati, più strada o più soldi
   function peso(p, d, D) {
@@ -435,6 +445,39 @@
     const giorni = d.L.filter(x => !p.L.some(y => chiave(y) === chiave(x))).length + p.L.filter(y => !d.L.some(x => chi(x) === chi(y))).length, vuoti = d.o.days.filter((g, i) => i && i < d.o.days.length - 1 && !g.tappe.length).length;
     return veri(via).length * .6 - veri(nuovi).length * .4 + (via.filter(b => b.level === 'visited').length - nuovi.filter(b => b.level === 'visited').length) * .3 + (via.some(b => b.photo === p.route.photo) ? 1 : 0) + giorni * .25 + vuoti * .8
       + Math.max(0, d.m.guida - p.m.guida) * .5 + (p.m.costo != null && d.m.costo != null ? Math.max(0, d.m.costo / d.m.giorni - p.m.costo / p.m.giorni) / 10 : .5);
+  }
+
+  // Una giornata nuova non passa più tempo in strada che a vedere qualcosa: un'ora in più al massimo, oltre a quella che si faceva già nei giorni che se ne vanno
+  // E in tutto il viaggio, la strada in più è ripagata da quello che si vede in più
+  const viaggia = g => g.guida + g.corse, T3 = (x, f) => x.giorni.reduce((t, g) => t + f(g), 0), sensate = ora => x => {
+    const S = f => (t, g, i) => t + f(g, i), restano = new Set(x.L.map(chiave)), N = x.giorni.filter((_, i) => x.route.days[i].nuova && !ora.L.some(y => chiave(y) === chiave(x.L[i]))); return N.reduce(S(viaggia), 0) <= N.reduce(S(g => g.visite), 0) + 1 + ora.giorni.reduce(S((g, i) => restano.has(chiave(ora.L[i])) ? 0 : viaggia(g)), 0)
+      && T3(x, viaggia) - T3(ora, viaggia) <= Math.max(2.5, T3(x, g => g.visite) - T3(ora, g => g.visite) + 1.5 + Math.max(0, x.m.giorni - ora.m.giorni));
+  };
+  // Un cambio d'albergo in meno: una tappa dove si dorme sparisce, e si resta nel letto di prima o si arriva già in quello dopo. Le giornate si montano di nuovo con le stesse visite; quelle a cui da lì non si arriva si perdono, e se una giornata resta vuota ci va qualcosa di vicino
+  // La prima sera e l'ultima restano dove sono: lì ci sono i voli
+  function* unisci(com, D, r, tempi, regole, q, tieni, via) {
+    const days = q.route.days, N = days.length, modo = i => K.modo(days[i], q.route), o = officina(com, D, r, tempi, regole), max = regole.limits.stops_day, dentro = new Set(luoghi(days)), fuori = [];
+    const libero = i => !days[i].keep && !!days[i].base && !(modo(i) !== 'public' && days[i].stops.some(s => s.link)) && !days[i].stops.some(s => D.links[s.link]?.overnight), peso = b => (D.blocks[b].optional ? .5 : 1) + D.blocks[b].duration_h / 4;
+    const scelte = L => Array.from({ length: 1 << L.length }, (_, n) => L.filter((_, i) => n >> i & 1)).filter(S => S.length <= max).map(S => ({ S, perso: L.filter(b => !S.includes(b)).reduce((s, b) => s + peso(b), 0) })).sort((a, b) => a.perso - b.perso);
+    for (let a = vuole(0, com, regole, D) ? 2 : 1; a < N - 2; a++) {
+      const P = days[a - 1].base, X = days[a].base; if (!P || !X || P === X) continue;
+      let e = a; while (e + 1 < N - 1 && days[e + 1].base === X) e++;
+      const Z = days[e + 1].base, tratto = days.slice(a, e + 2).map((_, k) => a + k); if (e + 1 > N - 2 || !Z || tratto.length > 4 || !tratto.every(libero)) continue;
+      for (const resto of new Set([P, Z])) {
+        const vanno = tratto.map(i => ({ da: i === a ? P : resto, al: i === e + 1 ? Z : resto, m: modo(i), suoi: luoghi([days[i]]).filter(b => !via.includes(b)).slice(0, 6) })), persi = new Set(), usati = new Set(), R = []; let ok = true;
+        for (const g of vanno) {
+          const bene = scelte(g.suoi).filter(x => x.S.length).find(x => monta(o, g.da, g.al, x.S, g.m)); yield;
+          g.ha = bene ? bene.S : []; for (const b of g.suoi) if (!g.ha.includes(b)) persi.add(b);
+        }
+        // Chi non ci sta nel suo giorno si prova in un altro; un giorno vuoto prende prima i persi, poi i posti vicini
+        for (const g of [...vanno].sort((x, y) => x.ha.length - y.ha.length)) for (const b of [...persi]) if (g.ha.length < max && monta(o, g.da, g.al, [...g.ha, b], g.m)) { g.ha = [...g.ha, b]; persi.delete(b); }
+        yield;
+        for (const g of vanno) if (!g.ha.length) { for (const b of chiedibili(q, D, r).filter(y => !dentro.has(y.id) && !usati.has(y.id) && !via.includes(y.id) && semplice(y, r, com) && Math.min(o.T(g.da, y.id) ?? 999, o.T(g.al, y.id) ?? 999) <= 60).sort((x, y) => y.duration_h - x.duration_h).map(y => y.id)) if (g.ha.length < 3 && monta(o, g.da, g.al, [...g.ha, b], g.m)) { g.ha = [...g.ha, b]; usati.add(b); } yield; }
+        for (const g of vanno) { const y = g.ha.length && monta(o, g.da, g.al, g.ha, g.m); if (!y) ok = false; else R.push(y.x); }
+        if (ok && ![...persi].some(b => tieni.includes(b))) fuori.push([...q.L.slice(0, a), ...R, ...q.L.slice(e + 2)]);
+      }
+    }
+    return fuori;
   }
 
   // vuoi: { voglie: ['guida', 'mare'…], tieni: [luoghi che devono restare] }. Al massimo tre proposte, la migliore per prima, diverse fra loro.
@@ -451,7 +494,8 @@
     const voto = x => { const V = W.map(k => VOGLIE[k][1](ora, x)); V.forEach((v, i) => { if (v > 0) sole.add(W[i]); }); if (via.length) V.push(1); return { V, punti: V.reduce((s, v) => s + Math.min(v, 4), 0) + via.length * .6 - peso(ora, x, D) }; };
     // Togliere un posto: la sua giornata con gli altri che restano, montata di nuovo; o un'altra al posto suo; o un giorno in meno
     const prive = []; if (via.length) { const o = officina(com, D, r, tempi, regole), days = ora.route.days; for (let i = 1; i < days.length - 1; i++) { const d = days[i], c = luoghi([d]), L = c.filter(b => !via.includes(b)), m = K.modo(d, ora.route); if (!L.length || L.length === c.length || d.keep || !d.base || !days[i - 1].base || d.stops.some(s => s.link && (m !== 'public' || D.links[s.link]?.overnight))) continue; const y = monta(o, days[i - 1].base, d.base, L, m), x = y && conta(prova(com, D, r, tempi, regole, [...L0.slice(0, i), y.x, ...L0.slice(i + 1)], tolte)); if (ok(x)) prive.push(x); yield; } }
-    const prime = [...prive, ...(yield* tutte(L0, [via.length && !piuG ? -1 : menoG, piuG]))].filter(x => !uno || x.L.length !== L0.length).map(x => ({ x, ...voto(x) })), va = ({ V, punti }) => V.every(v => v > 0) && punti > -1.5;
+    const unite = function* (q) { const R = [], va = sensate(ora); for (const M of yield* unisci(com, D, r, tempi, regole, q, tieni, via)) { const x = conta(prova(com, D, r, tempi, regole, M, tolte)); if (ok(x) && va(x) && x.route.days.every((d, i) => !d.nuova || x.giorni[i].visite >= 1.5)) R.push(x); yield; } return R; };
+    const prime = [...prive, ...(W.includes('alberghi') ? yield* unite(ora) : []), ...(yield* tutte(L0, [via.length && !piuG ? -1 : menoG, piuG]))].filter(x => !uno || x.L.length !== L0.length).map(x => ({ x, ...voto(x) })), va = ({ V, punti }) => V.every(v => v > 0) && punti > -1.5;
     buone.push(...prime.filter(va));
     // Due desideri insieme spesso vogliono due cambi: si parte dai migliori che ne danno uno senza rovinare l'altro
     if (W.length > 1 && buone.length < quante) for (const p of prime.filter(p => p.V.some(v => v > 0) && !va(p)).sort((a, b) => b.V.filter(v => v > 0).length - a.V.filter(v => v > 0).length || b.punti - a.punti).slice(0, 6)) {
@@ -478,10 +522,7 @@
     if (!ora) return { ora: null, proposte: [], sole: [], senza: [] };
     const W = (vuoi.voglie || []).filter(k => VOGLIE[k]), tieni = vuoi.tieni || [], via = vuoi.via || [], max = regole.limits.stops_day, c0 = new Set(luoghi(ora.route.days)), vedere = vuoi.vedere.filter(b => D.blocks[b] && !c0.has(b));
     const o = officina(com, D, r, tempi, regole), T = o.T, visita = x => new Set(x.o.days.flatMap(d => d.tappe.map(t => t.b.id)));
-    // Una giornata nuova non passa più tempo in strada che a vedere qualcosa: un'ora in più al massimo, oltre a quella che si faceva già nei giorni che se ne vanno
-    // E in tutto il viaggio, la strada in più è ripagata da quello che si vede in più
-    const viaggia = g => g.guida + g.corse, T3 = (x, f) => x.giorni.reduce((t, g) => t + f(g), 0), sensata = x => { const S = f => (t, g, i) => t + f(g, i), restano = new Set(x.L.map(chiave)), N = x.giorni.filter((_, i) => x.route.days[i].nuova && !ora.L.some(y => chiave(y) === chiave(x.L[i]))); return N.reduce(S(viaggia), 0) <= N.reduce(S(g => g.visite), 0) + 1 + ora.giorni.reduce(S((g, i) => restano.has(chiave(ora.L[i])) ? 0 : viaggia(g)), 0)
-      && T3(x, viaggia) - T3(ora, viaggia) <= Math.max(2.5, T3(x, g => g.visite) - T3(ora, g => g.visite) + 1.5 + Math.max(0, x.m.giorni - ora.m.giorni)); };
+    const sensata = sensate(ora);
     // Tutti i modi di mettere b in un viaggio
     const modi = function* (q, b, chiesti) {
       const days = q.route.days, N = days.length, primo = vuole(0, com, regole, D) ? 2 : 1, fuori = [], visti = new Set(), fissi = new Set([...tieni, ...chiesti]), piuUno = q.m.giorni <= ora.m.giorni && !W.includes('meno'), modo = i => K.modo(days[i], q.route);
@@ -574,6 +615,6 @@
     return { via: [...a.values()].filter(x => !b.has(x.id)), nuovi: [...b.values()].filter(x => !a.has(x.id)) };
   }
 
-  const api = { VOGLIE, leggi, scrivi, diPartenza, rifai, cambiato, valida, voglie, cerca, cercaPezzi, altri, prova, misure, confronta, differenze, chiedibili, aggiungi, aPezzi };
+  const api = { VOGLIE, LARGO, precise, leggi, scrivi, diPartenza, rifai, cambiato, valida, voglie, cerca, cercaPezzi, altri, prova, misure, confronta, differenze, chiedibili, aggiungi, aPezzi };
   if (nodo) module.exports = api; else root.Modifiche = api;
 })(this);
