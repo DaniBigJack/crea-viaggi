@@ -154,6 +154,7 @@ The full history, with the measurements, is in `stato/app-storia.md`: search it,
 - 1 January 2027: short trips no longer start from a ten-hour flight, and the cards say how long it is.
 - 1 January 2027: cards of the proposals, lighter photos and shorter words.
 - 1 January 2027: before leaving, what to book first and the day one leaves Italy; the evening before is not day 1 yet.
+- 2 January 2027: «Cambia qualcosa» can take away a hotel change, and understands «più castelli», «paesini», «niente notti in treno».
 - 1 January 2027: «Cambia qualcosa» offers only what works, and a place can be taken out.
 - 1 January 2027: during the trip, trouble gets the numbers first, and the ride of now reads better.
 - 31 December 2026: the page of a trip opens on a day with a photo, and warnings stay inside the days.

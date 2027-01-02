@@ -412,6 +412,6 @@
       places: Object.fromEntries(luoghi.map(p => [p.id, p.name])), ll: Object.fromEntries(luoghi.map(p => [p.id, p.ll])) };
   }
 
-  const api = { ALTRI_NOMI, altriNomi, km, oreVolo, piu, data, con, elenco, MESI, aMese, prepA, clima, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, visitato, conosciuti, variante, giorniAuto, VOGLIE, GENERI, NESSUNO, ANCHE, voglie, voglia, senzaVoglia, valuta, riga, adatta, flessibile, uno, libere, chiudi, lascia, proponi, risposte, esce, quasi, cambi, carica, completa, nomePassaggio, conRitorno, tieni, figure };
+  const api = { ALTRI_NOMI, altriNomi, km, oreVolo, piu, data, con, elenco, MESI, aMese, prepA, clima, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, visitato, conosciuti, variante, giorniAuto, VOGLIE, GENERI, NESSUNO, ANCHE, voglie, voglia, piace, senzaVoglia, valuta, riga, adatta, flessibile, uno, libere, chiudi, lascia, proponi, risposte, esce, quasi, cambi, carica, completa, nomePassaggio, conRitorno, tieni, figure };
   if (typeof module === 'object') module.exports = api; else root.Abbina = api;
 })(this);

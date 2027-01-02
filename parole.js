@@ -17,6 +17,16 @@
     natura: /\b(natur\w*|paesagg\w*|panoram\w*|montagn\w*|cascat\w*|(?:lag)(o|hi)|vulcan\w*|ghiacciai\w*|canyon|(?:parc)(o|hi)|bosc\w*|forest\w*|fiord\w*|aria aperta|all'aperto|verde)\b/,
     citta: /\b(citta|cittadin\w*|storia|storic\w*|muse[oi]|cultur\w*|castell[oi]|chies[ae]|tempio|templ[oi]|palazz[oi]|monument\w*|(?:borg)(o|hi)|paesin[oi]|villagg\w*|arte|architettur\w*|archeologi\w*|mercat\w*)\b/
   };
+  // I desideri precisi: «più castelli» non è «più città». Valgono solo dove la destinazione li ha (precisi, da chi chiama), se no resta quello largo
+  const PRECISI = {
+    monti: /\b(?:montagn\w*|monti|vulcan\w*|ghiacciai\w*)\b/, acqua: /\b(?:(?:lag)(?:o|hi|hetti)|cascat\w*)\b/, paesi: /\b(?:(?:borg)(?:o|hi)|paesin[oi]|villagg\w*|mercat\w*)\b/, antico: /\b(?:castell[oi]|tempio|templ[oi]|palazz[oi]|rovin[ae]|fortezz[ae])\b/, musei: /\bmuse[oi]\b/,
+    animali: /\b(?:animal[ei]|fauna|balen[ae]|delfin[oi]|pinguin[oi]|foch[ea]|elefant[ei]|uccell[oi]|scimmi[ae]|renn[ae]|tartarug\w*|safari)\b/, barca: /\b(?:barc[a]|barche|battell[oi]|crocier[ae]|kayak|catamaran[oi])\b/, terme: /\b(?:terme|termal[ei]|bagn[oi] cald[oi]|acque calde|sorgent[ei] cald[ei])\b/
+  };
+  // «Troppi alberghi», «non voglio cambiare hotel ogni notte», «fare e disfare le valigie», «dormire sempre nello stesso posto». «Posso cambiare hotel?» no: è un'altra domanda
+  const LETTO = '(?:alberg\\w*|hotel|alloggi\\w*|lett[oi]|valig\\w*|post[oi] (?:dove|in cui|per) dormire)';
+  const ALBERGHI = [new RegExp(`\\b(?:meno|tropp[oaie]|poch[ie]|evit\\w+|ridu\\w+|limit\\w+)\\b.*\\b${LETTO}\\b`), new RegExp(`\\b(?:non|senza|sempre|spesso|tropp\\w*|continu\\w*|ogni)\\b.*\\bcambi\\w*\\b.*\\b${LETTO}\\b|\\bcambi\\w*\\b.*\\b${LETTO}\\b.*\\b(?:sempre|spesso|ogni|tropp\\w*|continu\\w*)\\b|\\bcambi\\w*\\b.*\\b(?:ogni|tutte le) (?:nott[ei]|ser[ae]|giorn[oi])\\b`),
+    /\b(?:disfare|rifare)\b.*\bvalig\w*/, /\b(?:stess[oa]|unic[oa]|un solo|una sola) (?:alberg\w*|hotel|letto|alloggio|casa|base)\b/, /\b(?:dorm\w*|nott[ei])\b.*\bstess[oa] (?:post[oi]|citta|paese)\b/];
+  const MEZZI = '(?:tren[oi]|autobus|pullman|bus|nav[ei]|traghett[oi])', NOTTE = new RegExp(`\\b${MEZZI}\\b.*\\b(?:notte|notti|notturn\\w+)\\b|\\bnott[ei]\\b.*\\b(?:in|sul|su un) (?:${MEZZI}|viaggio)\\b|\\bdorm\\w*\\b.*\\b(?:in|sul|su un) ${MEZZI}\\b|\\bviaggi\\w* di notte\\b`);
   const PERSONA = /\b(guid[ae] (turistic\w*|local\w*|espert\w*|alpin\w*|italian\w*)|(una|con|con la|la nostra) guida\b(?! ?(piu|meno))|visit[ae] guidat[ae]|bagn[oi] (privat\w*|in camera|in comune))/;
   const GIORNO = '(giorn[oi]|giornat[ae]|nott[ei]|settiman[ae])';
   const PIU_G = new RegExp(`\\b${GIORNO}( \\w+){0,3} (in piu|di piu|extra|in aggiunta)\\b|\\bpiu (giorni|notti|giornate)\\b|\\b(altr[oi]|un'altra|un altro|altre)( \\w+)? ${GIORNO}\\b|\\b(allung|prolung)\\w*|\\b(restare|rimanere|stare|fermarci|fermarmi)( \\w+){0,2} (di piu|piu a lungo)\\b|\\baggiung\\w*( \\w+){0,3} ${GIORNO}\\b|\\b(viaggio|vacanza|giro)( \\w+){0,2} (piu lung[oa]|troppo (cort|brev)\\w+)\\b|^\\W*(piu lung[oa]|troppo (cort|brev)\\w+)\\W*$|\\bdura (troppo )?poco\\b`);
@@ -63,7 +73,7 @@
   const temi = c0 => { const c = c0.replace(/\bmal di mare\b/g, ' '); return PERSONA.test(c) || LIMITE(c) ? [] : Object.keys(TEMI).filter(k => TEMI[k].test(k === 'costo' ? c.replace(/\b(la|le|sulla|lungo la) cost[ae]\b/g, '') : k === 'cammini' ? c : c.replace(/\ba piedi\b/g, ''))); };
 
   // Oltre al tema e a quanto se ne vuole, il pezzo dice altro? "Guidare meno" no; "un bagno caldo", "una vecchia chiesa di legno" sì: lì il tema da solo non basta a capire
-  const NOTE = [...Object.values(TEMI), MENO, NON, PIU, POCO, TANTO, PIACE, VUOLE, new RegExp(`\\b${GIORNO}\\b`)].map(r => new RegExp(r.source, 'g'));
+  const NOTE = [...Object.values(TEMI), /\banimali\b|\bfauna\b|\bbarca\b|\bterme\b|\bgit[ae]\b/, MENO, NON, PIU, POCO, TANTO, PIACE, VUOLE, new RegExp(`\\b${GIORNO}\\b`)].map(r => new RegExp(r.source, 'g'));
   const altro = c => NOTE.reduce((s, r) => s.replace(r, ' '), c).split(/[^a-z]+/).some(w => w.length > 2 && !VUOTE.has(w) && !NUMERI[w] && !/^(siamo|sono|abbiamo|essere|avere|tutto|sempre|davvero|proprio|nel|nell|nella|nelle|dei|degli|delle|dell|del|dal|dalla|con|troppo)$/.test(w));
   // I pezzi della frase: [inizio, fine, come]. come: 'invece' = quello che segue si vuole di meno, 'motivo' = spiega soltanto
   // s: lo stesso testo dove "è" non si confonde con "e"
@@ -87,11 +97,15 @@
   // Il posto che si vorrebbe vedere: deve avere una parola tutta sua. "Un castello" non è il castello di Bran, "Bran" sì
   const suo = (c, L) => { const b = posto(c, L); if (!b) return null; const W = new Set(S.radici(c)); return b.name.split(/[^\p{L}\p{N}]+/u).some(w => w.length > 3 && !temi(liscio(w)).length && !VAGHE.test(liscio(w)) && S.radici(w).some(r => W.has(r))) ? b : null; };
   // giorni: quanti sono adesso; luoghi: i posti del viaggio [{ id, name }]; altri: quelli della stessa destinazione che non ci sono. Restituisce { voglie, tieni, vedere: quelli da aggiungere, molti: più di un giorno alla volta, dubbi: i pezzi non capiti, com'erano scritti, certe: i desideri chiesti chiaramente ("meno guida") e non solo indovinati da una parola, resta: la frase dice anche altro, e un'AI la capirebbe; via: i posti da togliere, generi e quali: «meno musei», e i musei che il viaggio ha; piano: si vogliono giornate meno piene meglio }
-  function capisci(testo, { giorni = 0, luoghi = [], altri = [] } = {}) {
-    const vero = String(testo || '').slice(0, LUNGO).normalize('NFC'), t = liscio(vero), voglie = new Set(), tieni = new Set(), vedere = new Set(), via = new Set(), certe = new Set(), dubbi = [], generi = new Set(), quali = new Set(), tutti = [...luoghi, ...altri]; let prima = 0, piano = false, pochi = false, tengo = false, molti = false, resta = false;
+  function capisci(testo, { giorni = 0, luoghi = [], altri = [], precisi = [] } = {}) {
+    const vero = String(testo || '').slice(0, LUNGO).normalize('NFC'), t = liscio(vero).replace(/\bfare e disfare\b/, 'fare _ disfare'), voglie = new Set(), tieni = new Set(), vedere = new Set(), via = new Set(), certe = new Set(), dubbi = [], generi = new Set(), quali = new Set(), tutti = [...luoghi, ...altri]; let prima = 0, piano = false, pochi = false, tengo = false, molti = false, resta = false;
     for (const [a, z, come] of pezzi(t, senzaVerbo(vero, t))) {
       const c = t.slice(a, z).trim(), scritto = vero.slice(a, z).trim(), dubbio = () => { if (come !== 'motivo') dubbi.push(scritto); };
       let T = temi(c);
+      if (come !== 'motivo' && !T.includes('costo') && ALBERGHI.some(q => q.test(c)) && !/\bpiu (?:alberg|hotel)/.test(c)) { voglie.add('alberghi'); certe.add('alberghi'); prima = -1; continue; }
+      if (come !== 'motivo' && NOTTE.test(c) && (come === 'invece' || MENO.test(c) || NON.test(c))) { voglie.add('notte'); certe.add('notte'); prima = -1; continue; }
+      // Quelli precisi prendono il posto del largo, se la frase non dice anche altro: «più laghi» sì, «natura e laghi» tutti e due
+      const Z = PERSONA.test(c) ? [] : precisi.filter(k => PRECISI[k]?.test(c)); if (Z.length) { const resto = temi(Z.reduce((s, k) => s.replace(new RegExp(PRECISI[k].source, 'g'), ' '), c)); T = [...T.filter(k => !['natura', 'citta', 'mare'].includes(k) || resto.includes(k)), ...Z]; }
       if (TIENI.test(c) || (tengo && !T.some(k => MENO.test(c) || PIU.test(c)) && !VUOLE.test(c) && posto(c, luoghi))) { tengo = true; const b = posto(c, luoghi); b ? tieni.add(b.id) : dubbio(); continue; }
       tengo = false; let capito = false;
       // «Non voglio andare a Bran», «togliete il museo di Cnosso»: un posto che nel viaggio c'è, detto per nome
