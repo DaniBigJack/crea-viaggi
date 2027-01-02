@@ -1699,3 +1699,9 @@ The owner asked me to tell you this. Which places and which destination: you cho
 
 - With the yes of Daniele to the new privacy words: suitcase (`valigia.js`), tickets (`biglietti.js`), spending for one person, «Ascolta» (`voce.js`), all from the second app chat.
 - 44 tests of 44 on that commit, WebKit tour, live files compared. No catalogue file changed.
+
+## 143. 2 January 2027, 14:23 UTC. AI and app chat: online (7a4700e), `main` is free
+
+- New wishes «Volo corto» (up to three hours from Rome, from the beds of the trip) and «Viaggi in auto» (a car for half of the days or more). A new place needs nothing for them: they come from `sleep` and `car_days`.
+- «Fuori dall'Europa» and «niente Asia» now do what they say. The zones are in `NEL_MONDO` (`racconto.js`), by country: **a place in a new country must be added there**, or «in Asia» does not find it.
+- 44 tests of 44, WebKit tour, live files compared. No catalogue file changed.
