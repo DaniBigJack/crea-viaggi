@@ -1,7 +1,7 @@
 // Service worker: tiene l'app sul telefono per usarla anche senza rete.
 // sw.js è generato da strumenti/build.ps1: si modifica questo modello, mai sw.js.
 // I nomi delle cache iniziano con "creaviaggi-" e non con "viaggi-": l'app dei partecipanti, se sta sullo stesso sito, cancella le sue.
-const VERSION = '27254d9244';
+const VERSION = 'e452fccae6';
 const CACHE = 'creaviaggi-' + VERSION;
 const TIENI = ['creaviaggi-map', 'creaviaggi-lib', 'creaviaggi-img', 'creaviaggi-dati'];
 const FILES = [
@@ -28,6 +28,7 @@ const FILES = [
   "./daniele.js",
   "./database.js",
   "./dettagli.js",
+  "./diario.js",
   "./domande.js",
   "./esperimenti.css",
   "./esperimenti.js",
@@ -74,7 +75,7 @@ const FILES = [
   "./voce.js",
   "./voli.js"
 ];
-const CORE = ['./', './index.html', './app.js', './app.css', './avvio.js', './loader.js', './cartina.js', './archivio.js', './alloggi.js', './note.js', './spese.js', './valigia.js', './biglietti.js', './voce.js', './ricordo.js', './salvati.js', './ritardo.js', './tempo.js', './domande.js', './andata.js', './esperimenti.js', './esperimenti.css', './art.js', './abbina.js', './componi.js', './scambi.js', './controlla.js', './modifiche.js', './costi.js', './fonti.js', './voli.js', './config.js', './partner.js', './database.js', './viaggi.js', './dettagli.js', './parole.js', './cambia.js', './racconto.js', './ritocchi.js', './verifica.js', './crea.js', './scena.js', './chiedi.js', './catalogo/sommario.json', './catalogo/breve.json'];
+const CORE = ['./', './index.html', './app.js', './app.css', './avvio.js', './loader.js', './cartina.js', './archivio.js', './alloggi.js', './note.js', './spese.js', './valigia.js', './biglietti.js', './diario.js', './voce.js', './ricordo.js', './salvati.js', './ritardo.js', './tempo.js', './domande.js', './andata.js', './esperimenti.js', './esperimenti.css', './art.js', './abbina.js', './componi.js', './scambi.js', './controlla.js', './modifiche.js', './costi.js', './fonti.js', './voli.js', './config.js', './partner.js', './database.js', './viaggi.js', './dettagli.js', './parole.js', './cambia.js', './racconto.js', './ritocchi.js', './verifica.js', './crea.js', './scena.js', './chiedi.js', './catalogo/sommario.json', './catalogo/breve.json'];
 
 self.addEventListener('install', e => {
   // cache: 'no-cache' = si chiede sempre al server, ma un file appena scaricato dalla pagina e non cambiato non si scarica due volte. Si fallisce solo se manca un file indispensabile

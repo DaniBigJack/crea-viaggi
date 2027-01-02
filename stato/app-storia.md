@@ -2,6 +2,7 @@
 
 Every change with its measurements, newest first. **Do not read it at the start of a chat.** Search it when you need the reason for something: `grep -n -i 'word' stato/app-storia.md | cut -c1-300`. What is true today: `STATO-APP.md` and `APP-COME-FUNZIONA.md`.
 
+- 2 January 2027: **the diary** (`diario.js`), the first of the missing things in `stato/confronto.md`. On the phone, no server, no cost. `trasloco.js` now carries texts of 2,000 letters (500 before), or a page of the diary would be left behind. In the booklet a day of one line took a whole white page: now a short day goes under the one before.
 - 2 January 2027: **what the other apps have and ours did not** (comparison in `stato/confronto.md`). Four things, all on the phone, without a server, a cost or a new service:
   - **Tickets** (`biglietti.js`): only beds could be saved. Files in IndexedDB as bytes, because localStorage holds about 5 MB and some iPhones lose a Blob.
   - **Suitcase** (`valigia.js`): the list was fixed. Own things, and one for everybody with who brings it.

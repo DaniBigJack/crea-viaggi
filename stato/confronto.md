@@ -29,12 +29,12 @@
 2. Own things in the suitcase, and who brings what.
 3. Expenses for who travels alone, and what is left of the estimate.
 4. «Ascolta»: phrases, places and the day read aloud.
+5. The diary with own photos, and a booklet in PDF to keep or send (Polarsteps).
 
 ## Missing, and not made
 
 | What | Why not now |
 |---|---|
-| A diary with photos, and something to keep after the trip (Polarsteps) | Can be made on the phone. The next one to do: notes, stamps and photos already have their place |
 | Votes of the group on the days | Partly there («Scegliere insieme», «Manda le mie scelte»). Without a server each answer is a message |
 | Editing together, live | Needs a server that writes, and rules about who may |
 | Flight late or moved, notices on the phone | Needs a paid service and a server |

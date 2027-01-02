@@ -22,17 +22,21 @@ async function ritaglio(src, w, h, disegna) {
 const STAMPA = { mare: '#dcebf2', terra: '#f7f4ee', costa: '#b9cbd5', vicini: '#e6e6e1', via: '#e4682b', segno: '#fff', giro: BLU, nomi: INK, alone: '#fff' };
 const mappa = (svg, w) => { const [, , vw, vh] = svg.match(/viewBox="([^"]+)"/)[1].split(' ').map(Number); return { url: Cartina.tela(svg, w, STAMPA).toDataURL('image/jpeg', .88), ratio: vh / vw }; };
 
-// d: quello che serve da app.js (vedi pdfSheet)
-window.creaPDF = async function ({ T, SC, link, img, mapSVG, percorso, letto, todo, prepA, data, date, km, kmTot }) {
+// I caratteri, già pronti per un documento nuovo
+async function caratteri() {
   const font = await Promise.all(FONT.map(async ([f]) => {
     const r = await fetch(LIB + f + '.ttf'); if (!r.ok) throw new Error(f + ' ' + r.status);
     let s = ''; const b = new Uint8Array(await r.arrayBuffer()); for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192));
     return btoa(s);
   }));
   await document.fonts.load('800 20px Montserrat').catch(() => {});   // per i nomi sulla mappa
-  const doc = new jspdf.jsPDF({ unit: 'mm', format: 'a4', compress: true });
-  FONT.forEach(([f, nome, stile], i) => { doc.addFileToVFS(f + '.ttf', font[i]); doc.addFont(f + '.ttf', nome, stile); });
-  doc.setProperties({ title: pulito(T.titolo), author: 'I Viaggi di Daniele' }); doc.setLanguage('it');
+  return doc => { FONT.forEach(([f, nome, stile], i) => { doc.addFileToVFS(f + '.ttf', font[i]); doc.addFont(f + '.ttf', nome, stile); }); doc.setLanguage('it'); return doc; };
+}
+
+// d: quello che serve da app.js (vedi pdfSheet)
+window.creaPDF = async function ({ T, SC, link, img, mapSVG, percorso, letto, todo, prepA, data, date, km, kmTot }) {
+  const doc = (await caratteri())(new jspdf.jsPDF({ unit: 'mm', format: 'a4', compress: true }));
+  doc.setProperties({ title: pulito(T.titolo), author: 'I Viaggi di Daniele' });
   let y = MX, prova = false;   // prova: si misura soltanto, senza scrivere
   const pagina = () => { doc.addPage(); y = MX + 2; }, posto = h => { if (!prova && y + h > FONDO) pagina(); };
   // Quello che sta in una pagina non si spezza su due
@@ -174,4 +178,42 @@ window.creaPDF = async function ({ T, SC, link, img, mapSVG, percorso, letto, to
   for (let p = 1; p <= tot; p++) { doc.setPage(p); scrivi({}, 8, GRIGIO); doc.text('I Viaggi di Daniele · ' + pulito(T.titolo), MX, H - 9); doc.text(`${p} di ${tot}`, W - MX, H - 9, { align: 'right' }); }
   return doc.output('blob');
 };
+
+// ——— Il libretto del diario (diario.js): un A5, che si legge bene sul telefono e si stampa. Solo i giorni che si sono scritti ———
+// pagine: [{ sopra: 'Giorno 3, lunedì 5 luglio', t: il titolo, testo, visti: [nomi], foto: [Blob] }]. La copertina è la prima foto: è di chi viaggia, e non ha un autore da citare
+window.creaDiario = async function ({ T, date, pagine, mapSVG }) {
+  const W = 148, H = 210, MX = 13, LARGO = W - MX * 2, FONDO = H - 17, doc = (await caratteri())(new jspdf.jsPDF({ unit: 'mm', format: 'a5', compress: true })); let y = MX, mancano = 0;
+  doc.setProperties({ title: 'Diario: ' + pulito(T.titolo) });
+  const scrivi = (f, b, dim, col) => { doc.setFont(f, b ? 'bold' : 'normal'); doc.setFontSize(dim); doc.setTextColor(col); };
+  const par = (t, { f = 'testo', b, dim = 10.5, col = INK, riga = dim * .53, dopo = 2.5 } = {}) => { const s = pulito(t); if (!s) return; scrivi(f, b, dim, col); for (const r of doc.splitTextToSize(s, LARGO)) { if (y + riga > FONDO) { doc.addPage(); y = MX; scrivi(f, b, dim, col); } y += riga; doc.text(r, MX, y - riga * .25); } y += dopo; };
+  // Una foto alla volta, più piccola: un libretto si deve poter mandare
+  const piccola = async (blob, lato) => { const u = URL.createObjectURL(blob), p = await immagine(u); URL.revokeObjectURL(u); if (!p?.width) { mancano++; return null; } const q = Math.min(1, lato / Math.max(p.width, p.height)), c = document.createElement('canvas'); c.width = Math.round(p.width * q); c.height = Math.round(p.height * q); c.getContext('2d').drawImage(p, 0, 0, c.width, c.height); return { url: c.toDataURL('image/jpeg', .8), r: c.width / c.height, p }; };
+
+  const capo = pagine.flatMap(p => p.foto)[0], alta = 104, prima = capo && await piccola(capo, 100);
+  if (prima) {
+    const { p } = prima, c = document.createElement('canvas'), x = c.getContext('2d'); c.width = 1184; c.height = Math.round(1184 * alta / W); const k = Math.max(c.width / p.width, c.height / p.height);
+    x.drawImage(p, (c.width - p.width * k) / 2, (c.height - p.height * k) * .4, p.width * k, p.height * k); doc.addImage(c.toDataURL('image/jpeg', .84), 'JPEG', 0, 0, W, alta);
+  } else { doc.setFillColor(BLU); doc.rect(0, 0, W, alta, 'F'); }
+  y = alta + 7; par('Diario di viaggio', { b: 1, dim: 10, col: ARANCIO, dopo: 1 }); par(T.titolo, { f: 'titoli', dim: 22, col: BLU, dopo: 1.5 }); par(date, { col: GRIGIO, dopo: 4 });
+  const forma = mappa(mapSVG(), 10).ratio, mh = Math.min(FONDO - y, LARGO * forma), mw = mh / forma; if (mh > 30) doc.addImage(mappa(mapSVG(Math.max(300, mw * 4.3)), 1200).url, 'JPEG', (W - mw) / 2, y, mw, mh);
+
+  const alto = (t, f, b, dim) => { const s = pulito(t); scrivi(f, b, dim, INK); return s ? doc.splitTextToSize(s, LARGO).length * dim * .53 : 0; };
+  for (const [n, g] of pagine.entries()) {
+    const F = []; for (const b of g.foto) { const p = await piccola(b, g.foto.length > 1 ? 1100 : 1400); if (p) F.push(p); }
+    const R = Diario.righe(F.map(p => p.r), LARGO, 3, 100), serve = 14 + alto(g.t, 'titoli', 0, 16) + R.reduce((s, r) => s + r[0].h + 3, 0) + g.testo.split('\n').reduce((s, t) => s + alto(t, 'testo', 0, 10.5) + 2.5, 0) + (g.visti.length ? 4 + alto('Luoghi visti: ' + g.visti.join(', '), 'testo', 0, 9) : 0);
+    // Un giorno breve sta sotto quello prima, se ci entra tutto: una riga sola in una pagina bianca sembrava un errore
+    if (n && y + 9 + serve <= FONDO) { y += 4; doc.setDrawColor(LINEA); doc.setLineWidth(.3); doc.line(MX, y, W - MX, y); y += 5; } else { doc.addPage(); y = MX; }
+    par(g.sopra, { b: 1, dim: 9.5, col: ARANCIO, dopo: .5 }); par(g.t, { f: 'titoli', dim: 16, col: BLU, dopo: 3 });
+    for (const r of R) {
+      const h = r[0].h; if (y + h > FONDO) { doc.addPage(); y = MX; } let x = MX + (LARGO - r.reduce((s, q) => s + q.w, 3 * (r.length - 1))) / 2;
+      for (const q of r) { doc.addImage(F[q.i].url, 'JPEG', x, y, q.w, h); x += q.w + 3; } y += h + 3;
+    }
+    if (F.length) y += 2; for (const t of g.testo.split('\n')) par(t);
+    if (g.visti.length) { y += 1; par((g.visti.length > 1 ? 'Luoghi visti: ' : 'Luogo visto: ') + g.visti.join(', ') + '.', { dim: 9, col: GRIGIO }); }
+  }
+  const tot = doc.getNumberOfPages(); for (let p = 2; p <= tot; p++) { doc.setPage(p); scrivi('testo', 0, 8, GRIGIO); doc.text(pulito(T.titolo), MX, H - 8); doc.text(String(p), W - MX, H - 8, { align: 'right' }); }
+  return { blob: doc.output('blob'), mancano };
+};
+// I segni che i caratteri del PDF non hanno, come le faccine: chi li ha scritti lo deve sapere
+window.nonInPDF = s => pulito(s) !== String(s ?? '').replace(/\s+/g, ' ').replace(/ʹ/g, '′').trim();
 })();

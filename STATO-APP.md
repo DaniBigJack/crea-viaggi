@@ -72,6 +72,7 @@ Write down the link, the phone and what is on the screen. Then run the tests of 
 | Saved trips: a heart that does not stay, a list or an answer that does not open | `salvati.js`, "messi da parte" in `crea.js`; Safari may have deleted them, or a chat cut the link | `prova-salvati`, `prova-pagine 'Messi da parte'` | 1 |
 | Shared expenses: wrong accounts, or two phones that disagree | `spese.js`, the sheets in `app.js`; perhaps a message not opened by everybody | `prova-spese`, `prova-pagine spese` | 6 |
 | A ticket without its file, or a file that does not open | `biglietti.js`, `Viaggi.deposito()`; the browser may have thrown it away, or it was saved in Safari and not in the icon | `prova-biglietti`, `prova-pagine biglietto` | 6 |
+| Diary: a page or a photo lost, a booklet that is not made | `diario.js`, `creaDiario()` in `pdf.js`, `Viaggi.deposito()`; the first time the booklet needs the connection | `prova-diario`, `prova-pagine 'diario con'`, `prova-privacy` | 6 |
 | Suitcase: two phones with different lists | `valigia.js`; perhaps a message not opened by everybody | `prova-valigia`, `prova-pagine valigia` | 6 |
 | «Ascolta» is not there, or reads badly | `voce.js`; the phone has no voice of its own for that language | `prova-voce`, `prova-pagine Ascolta` | 6 |
 | Ticks or stamps lost | `archivio.js`, `riporta()` in `viaggi.js` | `prova-componi` | 6 |
@@ -115,7 +116,7 @@ The steps are in `LAVORO.md`. For this app:
 
 ## Not tried
 
-A real iPhone (list above, 4). Tickets (a HEIC photo, opening a PDF from the icon, sending files) and «Ascolta» on any real phone: tried only in Chromium, the voices with a fake one. The poster of a trip (31 December 2026) on real paper, and saved or sent from a real phone. The shorter form with a trip really created on the published site. `?daniele` on a phone, and its sign-in with the real Google after the security rule of 24 December 2026. The build in Windows PowerShell 5.1 after the cost per day. The real Firebase Hosting. What Google shows from the search links, from a cloud chat.
+A real iPhone (list above, 4). Tickets and diary (a HEIC photo, opening a PDF from the icon, sending files) and «Ascolta» on any real phone: tried only in Chromium, the voices with a fake one. The poster of a trip (31 December 2026) on real paper, and saved or sent from a real phone. The shorter form with a trip really created on the published site. `?daniele` on a phone, and its sign-in with the real Google after the security rule of 24 December 2026. The build in Windows PowerShell 5.1 after the cost per day. The real Firebase Hosting. What Google shows from the search links, from a cloud chat.
 
 ## Requests to the catalogue chat
 
@@ -148,6 +149,7 @@ Phone screen, processor 4 times slower, network 1.6 Mbps and 150 ms, 15 destinat
 
 The full history, with the measurements, is in `stato/app-storia.md`: search it, do not read it all. Before each publication add the new entry at the top **there**, and here change only the lines that are no longer true. Here: one line each, the last five at most.
 
+- 2 January 2027: the diary, with own photos and a booklet in PDF.
 - 2 January 2027: tickets with photo and PDF, own things and who brings what in the suitcase, expenses for who travels alone and how much is left, «Ascolta». Why these: `stato/confronto.md`.
 - 31 December 2026: a new look on every page, with the road of the trip drawn from its real places; the rules are in `stato/design.md`. A shorter form (only the day is needed), a poster to send or print, a link that says how many people.
 - 31 December 2026: **each page asks first for what it needs** (`avvio.js`): title of the first page after 0.6 s, first question 1.9 (was 2.8). In a trip the book comes after the days: a trip after 2.9 (was 3.6), a friend's link 3.1 (was 5.1).

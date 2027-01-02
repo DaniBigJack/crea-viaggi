@@ -688,11 +688,11 @@ function bigliettiHTML() {
 const quantiBiglietti = () => { const n = biglietti().length; return !n ? 'Codici, foto e PDF, anche senza rete' : n === 1 ? 'Uno salvato' : `${n} salvati`; };
 const pesoMax = () => Math.round(Biglietti.MAX.byte / 1e6);
 // Da un file scelto ai byte da tenere: un PDF com'è, un'immagine ridisegnata. null: non è né l'uno né l'altra
-async function leggiFile(f) {
+async function leggiFile(f, lato = Biglietti.MAX.lato, q = .92) {
   const che = Biglietti.tipo(new Uint8Array(await f.slice(0, 12).arrayBuffer())); if (!che) return null;
   if (che === 'application/pdf') { if (f.size > Biglietti.MAX.byte) throw new Error('grande'); return { byte: await f.arrayBuffer(), tipo: che }; }
-  const c = await riduci(f, Biglietti.MAX.lato), x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'destination-over'; x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);   // un codice QR su fondo trasparente in JPEG diventa tutto nero
-  const b = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .92)); return b && { byte: await b.arrayBuffer(), tipo: 'image/jpeg' };
+  const c = await riduci(f, lato), x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'destination-over'; x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);   // un codice QR su fondo trasparente in JPEG diventa tutto nero
+  const b = await new Promise(ok => c.toBlob(ok, 'image/jpeg', q)); return b && { byte: await b.arrayBuffer(), tipo: 'image/jpeg' };
 }
 // k: il biglietto da cambiare. voce: la chiave della cosa da prenotare da cui si parte
 function bigliettoForm(k, voce) {
@@ -756,6 +756,82 @@ function bigliettoSheet(k) {
       const H = []; for (const y of x.f) { const blob = await Biglietti.prendi(T.id, y.id); if (!blob) { H.push(`<p class="small avv">«${esc(y.n)}» non è più su questo telefono: aggiungilo di nuovo con «Modifica».</p>`); continue; } const u = URL.createObjectURL(blob); U.push(u); pronti.push({ b: blob, n: y.n });
         H.push(blob.type === 'application/pdf' ? `<p class="row"><a class="btn" href="${u}" target="_blank" rel="noopener">Apri ${esc(y.n)}</a><a class="lnk" href="${u}" download="${esc(/\.pdf$/i.test(y.n) ? y.n : y.n + '.pdf')}">Scarica</a></p>` : `<a href="${u}" target="_blank" rel="noopener" aria-label="Apri grande: ${esc(y.n)}"><img src="${u}" alt="${esc(y.n)}"></a>`); }
       if (chiuso) return U.forEach(u => URL.revokeObjectURL(u)); b.querySelector('[data-file]').innerHTML = H.join(''); manda.disabled = false;
+    }
+  });
+}
+// ——— IL DIARIO (diario.js): una pagina per ogni giorno, con le proprie foto. Solo su questo telefono. Dal primo giorno del viaggio in poi ———
+const diario = () => T.creato ? Store.all('diario').filter(Diario.piena) : [], pagineDiario = () => Diario.pagine(DAYS, diario(), today());
+const giornoDiario = g => (g.i == null ? '' : `Giorno ${g.i + 1}, `) + fmtD(g.d), vistiDi = i => i == null ? [] : passport().seen.filter(s => s.i === i).map(s => s.n);
+function diarioConto() {
+  if (!T.creato || phase() === 'pre') return ''; const n = diario().length, oggi = phase() === 'during';
+  return conto('#programma', 'Il tuo diario', oggi ? Store.get('diario', today()) ? 'La pagina di oggi è scritta: la puoi cambiare' : 'Due righe su com\'è andata oggi, e le tue foto' : n ? `${n === 1 ? 'Una pagina scritta' : n + ' pagine scritte'}. Puoi farne un libretto da tenere o da mandare` : 'Due righe e le tue foto per ogni giorno: diventano un libretto da tenere o da mandare', 'diario');
+}
+function diarioSheet() {
+  const U = new Map(); let chiuso = false;   // le foto già lette, per non rileggerle a ogni ridisegno
+  sheet('Il tuo diario', '<div data-pagine></div>', {
+    fine: () => { chiuso = true; U.forEach(u => u && URL.revokeObjectURL(u)); },
+    mount: b => {
+      const box = b.querySelector('[data-pagine]');
+      const mostra = async () => {
+        const P = pagineDiario(), L = phase() === 'during' ? [...P].reverse() : P, scritte = P.filter(g => g.x).length;   // in viaggio oggi sta in cima. Dopo si legge dal primo giorno
+        box.innerHTML = `${scritte ? '' : '<p>Due righe su com\'è andata, e le tue foto: una pagina per ogni giorno.</p>'}${scritte ? '<p><button class="btn" type="button" data-libretto>Fanne un libretto</button></p>' : ''}
+        ${L.map(g => { const v = vistiDi(g.i), F = g.x?.f || []; return `<section class="pagdiario" data-d="${g.d}"><small>${esc(giornoDiario(g))}</small><h4>${esc(g.t)}</h4>${F.length ? `<div class="fotine">${F.map((y, j) => `<a data-f="${esc(y.id)}" target="_blank" rel="noopener" aria-label="Apri grande la foto ${j + 1}"></a>`).join('')}</div>` : ''}${g.x?.testo ? `<p class="acapo">${esc(g.x.testo)}</p>` : ''}${v.length ? `<p class="small mute">${v.length > 1 ? 'Luoghi visti' : 'Luogo visto'}: ${esc(v.join(', '))}</p>` : ''}<button class="${g.x ? 'lnk' : 'btn sec'}" type="button" data-scrivi="${g.d}" aria-label="${g.x ? 'Modifica la' : 'Scrivi la'} pagina: ${esc(giornoDiario(g))}">${g.x ? 'Modifica' : 'Scrivi'}</button></section>`; }).join('')}
+        <p class="small mute">Il diario resta solo su questo telefono, finché non mandi tu il libretto. Le foto sono copie più piccole: tieni gli originali, perché il browser può cancellare quello che salva.</p>`;
+        for (const a of box.querySelectorAll('[data-f]')) {
+          const id = a.dataset.f; if (!U.has(id)) { const t = await Biglietti.prendi(T.id, id); if (chiuso) return; U.set(id, t && URL.createObjectURL(t)); }
+          const u = U.get(id); if (u) { a.href = u; a.innerHTML = `<img src="${u}" alt="">`; } else { const s = document.createElement('span'); s.className = 'small mute'; s.textContent = 'Questa foto non è più su questo telefono'; a.replaceWith(s); }
+        }
+      };
+      box.onclick = e => { const d = e.target.closest('[data-scrivi]')?.dataset.scrivi; if (d) diarioForm(d, () => { mostra(); box.querySelector(`[data-scrivi="${d}"]`)?.focus({ preventScroll: true }); }); else if (e.target.closest('[data-libretto]')) librettoSheet(); };
+      mostra();
+    }
+  });
+}
+// d: la data della pagina. poi: si chiama quando è cambiata
+function diarioForm(d, poi) {
+  const x = Store.get('diario', d), i = DAYS.findIndex(g => g.d === d), titolo = i < 0 ? x?.t || '' : DAYS[i].t, chi = 'diario-' + d, b0 = bozze[chi], tenute = [...(x?.f || [])], nuove = [], via = [], U = new Map(), appunti = i < 0 ? [] : noteDi(i).map(n => n.testo); let chiuso = false;
+  sheet(fmtD(d).replace(/^./, c => c.toUpperCase()), `<form class="parti alloggio diarioform" novalidate><label for="di-t">Com'è andata?</label><textarea id="di-t" name="testo" rows="7" maxlength="${Diario.MAX.testo}">${esc(b0 ?? x?.testo ?? '')}</textarea>
+  ${b0 != null ? '<p class="small mute">Avevi scritto questo senza salvarlo.</p>' : ''}${appunti.length ? `<p><button class="lnk" type="button" data-appunti>${appunti.length === 1 ? 'Aggiungi la tua nota' : 'Aggiungi le tue note'} di questo giorno</button></p>` : ''}
+  <div class="fotine" data-foto></div><p><label class="btn sec mettifile">Aggiungi le tue foto<input type="file" accept="image/*" multiple></label></p>
+  <p class="small avv" role="alert" data-no></p><button class="btn wide" type="submit">Salva</button>${x ? '<button class="btn ghost" type="button" data-togli>Togli questa pagina</button>' : ''}</form>`, {
+    fine: () => { chiuso = true; U.forEach(u => URL.revokeObjectURL(u)); },
+    mount: (b, chiudi) => {
+      const f = b.querySelector('form'), c = f.elements.testo, box = f.querySelector('[data-foto]'), no = t => { f.querySelector('[data-no]').textContent = t; }, ok = f.querySelector('[type=submit]'), scegli = f.querySelector('[type=file]');
+      const bozza = () => { if (c.value.trim() && c.value !== x?.testo) bozze[chi] = c.value; else delete bozze[chi]; }; c.oninput = bozza;
+      const mostra = () => { const L = [...tenute, ...nuove]; box.hidden = !L.length; box.innerHTML = L.map((y, j) => `<span>${U.has(y.id) ? `<img src="${U.get(y.id)}" alt="Foto ${j + 1}">` : ''}<button type="button" data-via="${esc(y.id)}" aria-label="Togli la foto ${j + 1}">×</button></span>`).join(''); };
+      mostra(); (async () => { for (const y of tenute.slice()) { const t = await Biglietti.prendi(T.id, y.id); if (chiuso) return; if (t) U.set(y.id, URL.createObjectURL(t)); } if (tenute.length) mostra(); })();
+      box.onclick = e => { const id = e.target.closest('[data-via]')?.dataset.via; if (!id) return; for (const L of [tenute, nuove]) { const j = L.findIndex(y => y.id === id); if (j >= 0) { if (L === tenute) via.push(id); L.splice(j, 1); } } mostra(); scegli.focus(); };
+      const ap = f.querySelector('[data-appunti]'); if (ap) ap.onclick = () => { c.value = [c.value.trim(), ...appunti].filter(Boolean).join('\n').slice(0, Diario.MAX.testo); bozza(); ap.parentElement.remove(); c.focus(); };
+      scegli.onchange = async () => {
+        no(''); const S = [...scegli.files]; scegli.value = ''; ok.disabled = true;
+        for (const s of S) {   // una alla volta: quelle dei telefoni nuovi sono grandi
+          if (tenute.length + nuove.length >= Diario.MAX.foto) { no(`Al massimo ${Diario.MAX.foto} foto per giorno.`); break; }
+          try { const y = await leggiFile(s, Diario.MAX.lato, .85); if (chiuso) return; if (y?.tipo !== 'image/jpeg') { no(`«${s.name}» non è una foto.`); continue; } const id = Diario.nuova(); nuove.push({ id, byte: y.byte }); U.set(id, URL.createObjectURL(new Blob([y.byte], { type: y.tipo }))); mostra(); } catch (e) { no(`Non riesco a leggere «${s.name}». Prova con un'altra foto.`); }
+        }
+        ok.disabled = false;
+      };
+      f.addEventListener('submit', async e => {
+        e.preventDefault(); const testo = Diario.pulito(c.value), F = [...tenute, ...nuove].map(({ id }) => ({ id })); if (!testo && !F.length) { no(x ? 'Per togliere la pagina usa «Togli questa pagina».' : 'Scrivi qualcosa o aggiungi una foto.'); return c.focus(); }
+        ok.disabled = true;
+        try { for (const y of nuove) await Biglietti.metti(T.id, y.id, y.byte, 'image/jpeg'); } catch (err) { console.warn(err); for (const y of nuove) Biglietti.togli(T.id, y.id); ok.disabled = false; return no('Non riesco a salvare le foto: lo spazio è pieno o la navigazione è privata. Toglile, e il testo si salva.'); }
+        if (nuove.length) navigator.storage?.persist?.().catch(() => {}); for (const id of via) Biglietti.togli(T.id, id);
+        delete bozze[chi]; Store.put('diario', d, { testo, t: titolo, f: F }); chiudi(); toast('Pagina salvata su questo telefono'); poi?.();
+      });
+      if (x) f.querySelector('[data-togli]').onclick = async () => { if (!await ask('La pagina sparisce da questo telefono, con le sue foto. Gli originali restano tra le tue foto.', 'Togli')) return; for (const y of x.f) Biglietti.togli(T.id, y.id); delete bozze[chi]; Store.del('diario', d); chiudi(); poi?.(); };
+    }
+  });
+}
+function librettoSheet() {
+  sheet('Il libretto del diario', '<p>Una copertina con la mappa, poi le pagine che hai scritto, con le tue foto e i luoghi visti. Chi lo riceve legge tutto: controlla che cosa c\'è scritto prima di mandarlo.</p><div id="pdf-b" role="status"><p class="mute">Preparo il libretto…</p></div>', {
+    mount: async b => {
+      const box = b.querySelector('#pdf-b');
+      try {
+        if (!window.jspdf) await script('vendor/jspdf-4.2.1/jspdf.umd.min.js'); if (!window.creaDiario) await script('pdf.js');
+        let via = 0; const pagine = []; for (const g of pagineDiario().filter(g => g.x)) { const foto = []; for (const y of g.x.f) { const t = await Biglietti.prendi(T.id, y.id); if (t) foto.push(t); else via++; } pagine.push({ sopra: giornoDiario(g), t: g.t, testo: g.x.testo, visti: vistiDi(g.i), foto }); }
+        const { blob, mancano } = await creaDiario({ T, date: dateCorte(), pagine, mapSVG: w => mapSVG(null, 'hero', w) }), no = via + mancano, segni = pagine.some(p => nonInPDF(p.testo));
+        pdfPronto(box, blob, nomeFile('pdf').replace(/\.pdf$/, '-diario.pdf'));
+        if (no || segni) box.insertAdjacentHTML('beforeend', `<p class="small avv">${[no && (no === 1 ? 'Una foto non è più su questo telefono, e nel libretto non c\'è.' : `${no} foto non sono più su questo telefono, e nel libretto non ci sono.`), segni && 'Le faccine che hai scritto nel libretto non si vedono.'].filter(Boolean).join(' ')}</p>`);
+      } catch (e) { console.warn(e); box.innerHTML = '<p class="avv">Non riesco a preparare il libretto. La prima volta serve la connessione: controllala e riprova.</p>'; }
     }
   });
 }
@@ -1021,7 +1097,7 @@ function oggiHTML(i) {
   ${finite ? '' : pianoB(i, 'Qualcosa non va? C\'è un piano B')}
   ${!d.base ? (d.notte ? `<div class="stanotte"><span><small>Stanotte</small><b>In viaggio</b></span></div>` : '') : casa?.x ? `<div class="stanotte"><span><small>Stanotte ${prepA(d.base)} ${esc(d.base)}</small><b>${esc(casa.x.nome)}</b>${[esc(casa.x.indirizzo), codiceHTML(casa.x)].filter(Boolean).map(t => `<small>${t}</small>`).join('')}</span><a class="btn sec" href="${esc(casaMaps(casa))}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(casa.x.nome)}">Naviga</a></div>`
     : `<div class="stanotte"><span><small>Stanotte</small><b>${prepA(d.base).replace('a', 'A')} ${esc(d.base)}</b>${casa ? salvaCasa(casa) : ''}</span><a class="btn sec" href="${gnav(d.ll, d)}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(d.base)}">Naviga</a></div>`}
-  ${finite ? domani + annota : annota + domani}${dopo ? '' : finite ? contoHTML('post') : ricordoHTML()}`;
+  ${finite ? domani + annota : annota + domani}${!dopo && finite ? contoHTML('post') : diarioConto() + (dopo ? '' : ricordoHTML())}`;
 }
 // ——— «COM'È ANDATA?» E «QUALCOSA È CAMBIATO?» (andata.js: le parole del messaggio) ———
 // Quello che si tocca e si scrive resta su questo telefono (Store: andata = ne valeva la pena, cambiato = che cosa è diverso), un luogo una volta sola. Parte solo se la persona apre WhatsApp e lo manda.
@@ -1110,7 +1186,7 @@ function contoHTML(ph) {
   const R = Spese.pareggia(Spese.conti(spese()).di), conti = R.length ? conto('#info', 'I conti del viaggio', R.length > 1 ? `Per essere pari mancano ${R.length} pagamenti` : frase(Spese.daDare(R[0], nomeDi, io())), 'spese-vai') : '';
   const { all, seen } = passport(), visti = seen.length ? `Avete segnato ${seen.length === 1 ? 'un luogo' : seen.length + ' luoghi'} su ${all.length}` : '';
   // Nel viaggio d'esempio non c'è niente da raccontare a Daniele: restano i timbri
-  return conti + (!all.length ? '' : T.creato ? conto('#programma', 'Com\'è andata?', ls('andata')?.pronto ? 'Il messaggio per Daniele è pronto: potete cambiarlo o rimandarlo' : `${visti ? visti + '. ' : ''}Dite a Daniele quali valevano il viaggio e che cosa era cambiato`, 'andata') : conto('#giochi', 'I luoghi visti', visti || `Segnate quelli che avete visto: sono ${all.length}`)) + ricordoHTML();
+  return conti + (!all.length ? '' : T.creato ? conto('#programma', 'Com\'è andata?', ls('andata')?.pronto ? 'Il messaggio per Daniele è pronto: potete cambiarlo o rimandarlo' : `${visti ? visti + '. ' : ''}Dite a Daniele quali valevano il viaggio e che cosa era cambiato`, 'andata') : conto('#giochi', 'I luoghi visti', visti || `Segnate quelli che avete visto: sono ${all.length}`)) + diarioConto() + ricordoHTML();
 }
 
 // Feste e periodi particolari del Paese (componi.js): spiegati una volta in cima, e ricordati nel loro giorno e nel giorno prima.
@@ -1365,6 +1441,12 @@ const storyPlace = k => { const s = SC.find(x => x.k === k); if (s) storyShare({
 const nomeFile = est => T.titolo.toLowerCase().replace(/[^\p{L}\d]+/gu, '-').replace(/^-|-$/g, '') + '.' + est;
 // ——— Il viaggio in PDF: si prepara sul telefono. Le parti pesanti (pdf.js e la libreria) si caricano solo qui ———
 const script = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); ko(new Error(src)); }; document.head.appendChild(s); });
+function pdfPronto(box, blob, nome) {
+  const f = new File([blob], nome, { type: 'application/pdf' }), url = URL.createObjectURL(blob), manda = navigator.canShare?.({ files: [f] });
+  // iPhone apre il menu per salvare o mandare solo subito dopo un tocco: per questo c'è un pulsante, e non parte da solo
+  box.innerHTML = `<p><b>Il PDF è pronto</b> <span class="mute">(${(blob.size / 1048576).toLocaleString('it-IT', { maximumFractionDigits: 1 })} MB)</span></p><div class="row">${manda ? '<button class="btn" type="button" data-manda>Salva o manda</button>' : ''}<a class="btn${manda ? ' sec' : ''}" href="${url}" download="${esc(nome)}">Scarica</a></div>`;
+  if (manda) box.querySelector('[data-manda]').onclick = () => navigator.share({ files: [f], title: T.titolo }).catch(e => { if (e.name !== 'AbortError') toast('Non si apre: prova con "Scarica"'); });
+}
 function pdfSheet() {
   sheet('Il viaggio in PDF', `<p>Copertina, mappa, tutti i giorni, cose da prenotare e numeri utili: da stampare o da tenere sul telefono.</p>${T.creato ? '<p class="small mute">C\'è anche il link del viaggio: chi riceve il PDF può aprirlo.</p>' : ''}<div id="pdf-b" role="status"><p class="mute">Preparo il PDF…</p></div>`, {
     mount: async b => {
@@ -1373,10 +1455,7 @@ function pdfSheet() {
         if (!window.jspdf) await script('vendor/jspdf-4.2.1/jspdf.umd.min.js');
         if (!window.creaPDF) await script('pdf.js');
         const blob = await creaPDF({ T, SC, link: new URL(location.search || './', location.href).href, img: imgURL, mapSVG: w => mapSVG(null, 'hero', w), percorso: routeURL, letto: lettoRighe, todo: [...gruppiTodo(), ...ricontrollaPDF()], prepA, data: fmtD, date: dayRange(), km: kmFmt, kmTot: kmTot() });
-        const nome = nomeFile('pdf'), f = new File([blob], nome, { type: 'application/pdf' }), url = URL.createObjectURL(blob), manda = navigator.canShare?.({ files: [f] });
-        // iPhone apre il menu per salvare o mandare solo subito dopo un tocco: per questo c'è un pulsante, e non parte da solo
-        box.innerHTML = `<p><b>Il PDF è pronto</b> <span class="mute">(${(blob.size / 1048576).toLocaleString('it-IT', { maximumFractionDigits: 1 })} MB)</span></p><div class="row">${manda ? '<button class="btn" type="button" data-manda>Salva o manda</button>' : ''}<a class="btn${manda ? ' sec' : ''}" href="${url}" download="${esc(nome)}">Scarica</a></div>`;
-        if (manda) box.querySelector('[data-manda]').onclick = () => navigator.share({ files: [f], title: T.titolo }).catch(e => { if (e.name !== 'AbortError') toast('Non si apre: prova con "Scarica"'); });
+        pdfPronto(box, blob, nomeFile('pdf'));
       } catch (e) { console.warn(e); box.innerHTML = '<p class="avv">Non riesco a preparare il PDF. La prima volta serve la connessione: controllala e riprova.</p>'; }
     }
   });
@@ -1862,7 +1941,7 @@ function renderInfo() {
   if (T.creato) h += parte('Il link', 'Questo viaggio', chiave() ? 'I tuoi link, i dettagli, cancellarlo' : 'Il link, toglierlo da questo telefono', linkHTML());
   h += parte('App e dati', 'App e dati', 'Aspetto, senza rete, privacy', `<h3>Aspetto</h3><div class="seg tema" role="group" aria-label="Tema dell'app">${[['auto', 'Automatico'], ['chiaro', 'Chiaro'], ['scuro', 'Scuro']].map(([k, n]) => `<button type="button" data-act="tema" data-k="${k}" aria-pressed="${k === tm}">${n}</button>`).join('')}</div><p class="small mute" style="margin:4px 0 0">Automatico segue l'impostazione del telefono.</p>
     <h3>Senza rete</h3><div class="box" id="rete">${reteHTML()}</div>${installHTML()}
-    <h3>I tuoi dati</h3><p class="small mute">Spunte, giochi, timbri, note, spese, cose da portare, biglietti e alloggi salvati restano solo su questo telefono, finché non li mandi tu. Non servono nome, email o numero. <a href="?privacy">Privacy: che cosa si salva e dove</a></p>`);
+    <h3>I tuoi dati</h3><p class="small mute">Spunte, giochi, timbri, note, spese, diario, cose da portare, biglietti e alloggi salvati restano solo su questo telefono, finché non li mandi tu. Non servono nome, email o numero. <a href="?privacy">Privacy: che cosa si salva e dove</a></p>`);
   h += chiediHTML();
   h += `<p class="ver">${T.creato ? '' : 'Prezzi e orari vanno ricontrollati prima di partire. '}Previsioni meteo: <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>, licenza CC BY 4.0.</p><p class="ver" style="margin-top:8px">App <span data-appver>—</span> · <button type="button" class="lnk" data-agg>Controlla aggiornamenti</button></p>`;
   const voci = [...h.matchAll(/<h2 data-s="([^"]+)"/g)].map(x => x[1]);
@@ -2016,6 +2095,7 @@ document.addEventListener('click', async e => {
     case 'pdf': pdfSheet(); break;
     case 'manifesto': manifestoSheet(); break;
     case 'ricordo': e.preventDefault(); ricordoSheet(); break;
+    case 'diario': e.preventDefault(); diarioSheet(); break;
     case 'andata': e.preventDefault(); andataSheet(); break;
     case 'cambiato': cambiatoSheet(DAYS[i].stops[+a.dataset.j]); break;
     case 'dettagli': dettagliSheet(); break;
@@ -2047,12 +2127,12 @@ document.addEventListener('click', async e => {
     case 'scelte': mandaTesto(scelteTesto(), 'Le tue scelte sono copiate: incollale nel gruppo'); break;
     case 'todo-manda': mandaTesto(todoTesto(), 'L\'elenco è copiato: incollalo nel gruppo'); break;
     case 'cancella': {
-      if (!await ask('Il viaggio si cancella per tutti: il link smette di funzionare, anche per chi l\'ha già ricevuto.' + (L => L.length ? ` Spariscono anche ${L.join(' e ')} che hai salvato.` : '')([Store.all('alloggi').length && 'gli alloggi', Store.all('note').length && 'le note', Spese.vive(spese()).length && 'le spese', biglietti().length && 'i biglietti'].filter(Boolean)) + ' Non si può tornare indietro.', 'Cancella per tutti')) break;
+      if (!await ask('Il viaggio si cancella per tutti: il link smette di funzionare, anche per chi l\'ha già ricevuto.' + (L => L.length ? ` Spariscono anche ${L.join(' e ')} che hai salvato.` : '')([Store.all('alloggi').length && 'gli alloggi', Store.all('note').length && 'le note', Spese.vive(spese()).length && 'le spese', biglietti().length && 'i biglietti', diario().length && 'il diario'].filter(Boolean)) + ' Non si può tornare indietro.', 'Cancella per tutti')) break;
       a.disabled = true;
       try { await Database.cancella(T.id, chiave()); } catch (e) { console.error(e); a.disabled = false; toast('Non riesco a cancellarlo: controlla la connessione e riprova'); break; }
       await Viaggi.dimentica(T.id); location.href = './'; break;
     }
-    case 'togli': if (await ask('Il viaggio sparisce dall\'elenco e si cancellano timbri, giochi, spunte, note, spese, cose da portare, biglietti e alloggi salvati su questo telefono. Con il link si può riaprire.' + (chiave() ? ' Senza il tuo link personale, però, non potrai più ' + (window.CAMBIA ? 'cambiarlo o ' : '') + 'cancellarlo per tutti.' : ''), 'Togli')) { await Viaggi.dimentica(T.id); location.href = './'; } break;
+    case 'togli': if (await ask('Il viaggio sparisce dall\'elenco e si cancellano timbri, giochi, spunte, note, spese, diario, cose da portare, biglietti e alloggi salvati su questo telefono. Con il link si può riaprire.' + (chiave() ? ' Senza il tuo link personale, però, non potrai più ' + (window.CAMBIA ? 'cambiarlo o ' : '') + 'cancellarlo per tutti.' : ''), 'Togli')) { await Viaggi.dimentica(T.id); location.href = './'; } break;
     case 'sos': sosSheet(); break;
     case 'foto-salva': salvaTutto(); break;
     case 'install': if (installEvt) { installEvt.prompt(); installEvt = null; } break;

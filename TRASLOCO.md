@@ -57,7 +57,7 @@ echo "projects/$N/providers/crea-viaggi"
 
 **Not tried:** a real iPhone, also from the icon; the real Firebase Hosting, so the block above, the action and the music; `?daniele` at the new address.
 
-**Files of the tickets do not move** (2 January 2027): `trasloco.js` carries only localStorage, and photos and PDFs are in IndexedDB (`crea-viaggi-file`). On the new address a ticket keeps its words and code and says that the file is missing. Before a move: carry them too, or say it in the notice.
+**Files of the tickets and photos of the diary do not move** (2 January 2027): `trasloco.js` carries only localStorage, and photos and PDFs are in IndexedDB (`crea-viaggi-file`). On the new address a ticket keeps its words and code and says that the file is missing. Before a move: carry them too, or say it in the notice.
 
 ## Pages for Google
 

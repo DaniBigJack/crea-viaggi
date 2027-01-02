@@ -94,13 +94,13 @@
     }
   }
 
-  // I file dei biglietti (biglietti.js), che in localStorage non ci stanno: una scatola sola per tutti i viaggi, con chiave viaggio/file
+  // I file dei biglietti (biglietti.js) e le foto del diario (diario.js), che in localStorage non ci stanno: una scatola sola per tutti i viaggi, con chiave viaggio/file
   const deposito = () => new Promise((ok, ko) => { const r = indexedDB.open('crea-viaggi-file', 1); r.onupgradeneeded = () => r.result.createObjectStore('file'); r.onsuccess = () => ok(r.result); r.onerror = r.onblocked = () => ko(r.error); });
   const togliFile = id => deposito().then(db => new Promise(ok => { const t = db.transaction('file', 'readwrite'); t.objectStore('file').delete(IDBKeyRange.bound(id + '/', id + '/\uffff')); t.oncomplete = t.onerror = t.onabort = () => { db.close(); ok(); }; })).catch(() => {});
 
-  const SUE = ['alloggi', 'note', 'spese', 'gruppo', 'biglietti'];
-  // Quello che ha scritto chi usa questo telefono: gli alloggi e i biglietti con i loro codici, le note, e le spese con chi le divide
-  const scritti = id => { const [alloggi, note, spese, gruppo, biglietti] = SUE.map(c => { try { return Object.values(JSON.parse(localStorage.getItem(`trip:${id}:${c}`)) || {}); } catch (e) { return []; } }); return { alloggi, note, spese: spese.filter(x => !x.via), gruppo, biglietti }; };
+  const SUE = ['alloggi', 'note', 'spese', 'gruppo', 'biglietti', 'diario'];
+  // Quello che ha scritto chi usa questo telefono: gli alloggi e i biglietti con i loro codici, le note, le spese con chi le divide, e il diario
+  const scritti = id => { const [alloggi, note, spese, gruppo, biglietti, diario] = SUE.map(c => { try { return Object.values(JSON.parse(localStorage.getItem(`trip:${id}:${c}`)) || {}); } catch (e) { return []; } }); return { alloggi, note, spese: spese.filter(x => !x.via), gruppo, biglietti, diario }; };
   // Toglie tutto quello che questo telefono sa di un viaggio, anche le previsioni dei suoi posti. tranne: le raccolte che restano
   async function dimentica(id, tranne = []) {
     const c = await leggiCopia(id), posti = new Set((c?.trip?.days || []).filter(d => d.ll).map(d => 'meteo:' + d.ll.map(x => x.toFixed(3)).join(','))), restano = tranne.map(x => `trip:${id}:${x}`);
@@ -109,9 +109,9 @@
     try { await (await caches.open(DATI)).delete(copia(id)); } catch (e) {}
     if (!tranne.includes('biglietti')) await togliFile(id);
   }
-  // Nel database il viaggio non c'è più: l'ha cancellato chi l'ha creato, o sono passati 12 mesi. Gli alloggi, i biglietti, le note e le spese però sono di chi li ha scritti: restano, e il viaggio resta nell'elenco (finito), finché non li toglie lui (loader.js)
+  // Nel database il viaggio non c'è più: l'ha cancellato chi l'ha creato, o sono passati 12 mesi. Gli alloggi, i biglietti, le note, le spese e il diario però sono di chi li ha scritti: restano, e il viaggio resta nell'elenco (finito), finché non li toglie lui (loader.js)
   async function finito(id) {
-    const x = mio(id), s = scritti(id), tiene = s.alloggi.length + s.note.length + s.spese.length + s.biglietti.length > 0;
+    const x = mio(id), s = scritti(id), tiene = s.alloggi.length + s.note.length + s.spese.length + s.biglietti.length + s.diario.length > 0;
     await dimentica(id, tiene ? SUE : []);
     if (tiene && x) { const { dest, route, start, r } = dati(x); tieni([{ id, nome: x.nome, v: { dest, route, start, r }, finito: true }, ...miei()]); }   // i voli, le persone e la città no: erano del viaggio cancellato
   }
