@@ -138,7 +138,7 @@
     for (const m of t.matchAll(CORNICE)) if (!m[0].includes('#') && !/^nn? |^non /.test(m[0])) copri(m.index, m.index + m[0].length);
     // Le cose nominate («mettici le balene»): si leggono nella frase intera, perché il desiderio largo («animali») può aver già preso la parola
     const NOMINA = s => R.COSE_DETTE.some(([, q]) => piano(s).search(q) >= 0) ? R.capisci(s, { cat, oggi, citta }).altro.flatMap(y => y.cose || []) : [], togliere = [];
-    const resta = vero.replace(/\b(?:meno|basta(?: con)?|via|togli\w*|niente|senza|tropp\w+|non)\b((?:(?! (?:e|ma|con|però|invece) )[^,.;])*)/gi, (m, dopo) => { togliere.push(...NOMINA(dopo)); return ' , '; });
+    const resta = vero.replace(/\b(?:meno|(?:basta)(?: con)?|via|togli\w*|niente|senza|tropp\w+|non)\b((?:(?! (?:e|ma|con|però|invece) )[^,.;])*)/gi, (m, dopo) => { togliere.push(...NOMINA(dopo)); return ' , '; });
     x.coseNo = [...new Set(togliere)].filter(k => (r.cose || []).includes(k)); if (!/\b(?:dov|quand|quant|com)[oei]?\b/.test(t0)) x.cose = NOMINA(resta).filter(k => !x.coseNo.includes(k));
     let resto = ''; for (let i = 0; i < vero.length; i++) resto += t[i] === '#' ? (t[i - 1] === '#' ? '' : ' , ') : vero[i];
     if (/[a-z0-9]/i.test(resto.replace(/\b(?:e|ma|il|la|i|un|po)\b/gi, ''))) {
@@ -147,7 +147,7 @@
       for (const [k, e] of Object.entries(y.aperte)) if (!gia(k) && e.tra.length && e.tra.length < 5 && !e.tra.includes(r[k])) { const lato = [...new Set(e.tra.map(n => Math.sign(n - r[k])))]; if (k !== 'mese' && lato.length === 1) x.cambi.push({ k, a: e.tra.reduce((p, n) => Math.abs(n - r[k]) < Math.abs(p - r[k]) ? n : p), per: e.detto.join(', ') }); else x.forse.push({ k, tra: e.tra, per: e.detto.join(', ') }); }
       if (y.dove) x.dove = y.dove; if (y.persone) x.persone = y.persone; if (y.citta) x.citta = y.citta; if (y.senza && !x.senza) x.senza = { v: true, per: y.senza.per };
       for (const e of y.altro) if (e.voglie) x.voglie.push(...e.voglie.map(k => ({ k, per: e.per }))); else if (e.che === 'cosa') continue; else if (e.che === 'tranne' && e.ids.length) x.via.push(...e.ids.map(id => ({ id, per: e.per }))); else x.altro.push(e);
-      const mostrati = new Set(viste.map(o => o.D.id)); x.mete = y.mete.filter(m => !mostrati.has(m.id) && !x.via.some(v => v.id === m.id)); x.fuori = y.fuori; x.dubbi = y.dubbi.map(pulito).filter(d => d && !((x.cose.length || x.coseNo.length) && (/^(?:basta|togli\w*|via|niente|senza) \S+(?: \S+)?$/.test(piano(d)) && NOMINA(d.replace(/^\S+ /, '')).some(k => x.coseNo.includes(k)) || /^(?:(?:mett|aggiung|inser|infil|togli|lev)\w*(?: anche| pure| via)?|anche|pure|via|basta(?: con)?|non (?:mi|ci) interess\w+(?: piu)?)$/.test(piano(d)))));
+      const mostrati = new Set(viste.map(o => o.D.id)); x.mete = y.mete.filter(m => !mostrati.has(m.id) && !x.via.some(v => v.id === m.id)); x.fuori = y.fuori; x.dubbi = y.dubbi.map(pulito).filter(d => d && !((x.cose.length || x.coseNo.length) && (/^(?:basta|togli\w*|via|niente|senza) \S+(?: \S+)?$/.test(piano(d)) && NOMINA(d.replace(/^\S+ /, '')).some(k => x.coseNo.includes(k)) || /^(?:(?:mett|aggiung|inser|infil|togli|lev)\w*(?: anche| pure| via)?|anche|pure|via|(?:basta)(?: con)?|non (?:mi|ci) interess\w+(?: piu)?)$/.test(piano(d)))));
     }
     // «Più economico, anzi no, lasciamo così»: quello che viene prima di «anzi no» non vale più. «Più lungo, anzi più corto»: vale l'ultimo
     { const m = [...t0.matchAll(/\b(?:anzi no|no,? anzi|come non detto|no,? aspett\w+|(?:ripensandoci)(?: no)?|anzi)\b/g)].pop();
