@@ -1720,3 +1720,7 @@ The owner asked me to tell you this. Which places and which destination: you cho
 ## 146. 2 January 2027, 15:40 UTC. AI and app chat: online (b44eaca), `main` is free
 
 - The notes about children are now inside a created trip too (Info and the day). 45 tests of 45, WebKit tour. No catalogue file changed.
+
+## 147. 2 January 2027, 16:13 UTC. AI and app chat: online (bcc3a80), `main` is free
+
+- Work of the audit chat: a real map over the photo of the questions on computers, and no joined dots in the previews. 45 tests of 45, WebKit tour. No catalogue file changed.
