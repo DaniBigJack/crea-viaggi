@@ -910,6 +910,16 @@ function incollato(e, chiudi) {
   const s = e.clipboardData?.getData('text') || '', A = Alloggi.dalLink(s), N = Note.dalLink(s), S = Spese.dalLink(s), V = Valigia.dalLink(s); if (!A && !N && !S && !V) return;
   e.preventDefault(); chiudi(); A ? riceviAlloggi(A) : N ? riceviNote(N) : S ? riceviSpese(S) : riceviCose(V);
 }
+// ——— CON I BAMBINI: le frasi del catalogo che parlano di loro. Chi li ha chiesti fra le proposte, o lo dice in Info, le ritrova anche nel giorno giusto. La scelta resta su questo telefono ———
+const conBambini = () => ls('bambini') === true;
+const diLoro = L => Abbina.diBambini(L.map(x => ({ id: x.id, n: x.n, avv: x.avv, altro: [x.p, x.info] })));
+const bambiniDi = i => { if (!conBambini()) return ''; const { attenti, bene } = diLoro(DAYS[i].stops), L = [...attenti, ...bene]; return L.length ? `<div class="appunto perloro"><p class="small mute">Con i bambini</p>${L.map(([n, t]) => `<p><b>${esc(n)}:</b> ${esc(t)}</p>`).join('')}</div>` : ''; };
+function bambiniHTML() {
+  const S = DAYS.flatMap((d, i) => d.stops.map(x => ({ ...x, giorno: i }))), { attenti, bene } = diLoro(S), n = attenti.length + bene.length, si = conBambini(); if (!n && !si) return '';
+  const lista = (L, c) => L.length ? `<ul class="${c}">${L.map(([nome, t, k]) => `<li><b>${esc(nome)}:</b> ${esc(t)} <a class="giornoloro" href="#programma" data-act="open-day" data-i="${S[k].giorno}">Giorno ${S[k].giorno + 1}</a></li>`).join('')}</ul>` : '';
+  return `${lista(attenti, 'attenti')}${lista(bene, 'si')}<p class="small mute">${n ? 'Degli altri luoghi' : 'Dei luoghi di questo viaggio'} non abbiamo controllato se vanno bene per i bambini, né i limiti d'età: guardate i siti ufficiali prima di prenotare.</p>
+  <button class="solo" type="button" role="switch" aria-checked="${si}" data-act="bambini"><span><b>Viaggiamo con bambini</b><small>${n ? 'Lo ricordiamo anche nel giorno giusto. ' : ''}Resta su questo telefono</small></span><i aria-hidden="true"></i></button>`;
+}
 // sotto: il giorno aperto sotto la sua riga, che dice già data, titolo e notte e resta in alto mentre si scorre. Nella mappa quella riga non c'è, e il titolo si vede qui
 function dayHTML(d, i, sotto) {
   const l = luce(d), corto = d.base && d.km && (d.rit || d.drive), facts = d.sap || [], fi = (factIdx[i] || 0) % Math.max(1, facts.length), conNote = noteDi(i).length;
@@ -935,7 +945,7 @@ function dayHTML(d, i, sotto) {
   ${d.lungo ? `<p class="small avv"><b>Giornata lunga:</b> ${esc(d.lungo)}</p>` : ''}
   ${meteoSlot(i)}
   ${d.strada === false ? '' : `<a class="btn sec wide route" href="${routeURL(i)}" target="_blank" rel="noopener">Percorso in Google Maps</a>`}
-  ${ascoltaGiorno(i)}${bigliettiDi(d.d)}${conNote ? noteHTML(i) : ''}
+  ${ascoltaGiorno(i)}${bigliettiDi(d.d)}${bambiniDi(i)}${conNote ? noteHTML(i) : ''}
   <ol class="stops">${d.stops.map(li).join('')}
   ${d.base ? `<li class="base"><span class="n">Notte ${prepA(d.base)} ${esc(d.base)}</span><p>${l.alba}${corto && l.box[1]?.[0] === 'Luce' && l.box[0][0] === 'Tramonto' ? `, ${esc(l.box[1][1])} di luce` : ''}</p>${d.letto ? lettoHTML(d.letto, i) : ''}</li>` : ''}</ol>
   ${d.b ? `<div class="planb"><b>Piano B.</b> ${esc(d.b)}</div>` : ''}${conNote ? '' : scriviNota(i)}
@@ -1090,13 +1100,13 @@ function oggiHTML(i) {
     if (no.includes(j) && !st) return `<li class="tolta"><a class="che" href="#programma" data-act="open-day" data-i="${i}" data-j="${j}"><span><b>${esc(s.n)}</b></span><small class="orari">Oggi la saltate</small></a></li>`;
     return `<li class="${j < a ? 'via' : j === a ? 'ora' : ''}"><a class="che" href="#programma" data-act="open-day" data-i="${i}" data-j="${j}">${j === a ? `<small class="tag">${adesso ? 'Adesso' : 'Prossima tappa' + (M[j] >= 1440 && ora < 1440 ? ', dopo mezzanotte' : '')}</small>` : ''}<span>${R?.o[j] != null || s.h ? `<time>${R?.o[j] != null ? Ritardo.ora(R.o[j]) : esc(s.h)}</time>` : ''}<b>${esc(s.n)}${st ? ' <span class="ink" aria-label="vista">✓</span>' : ''}</b></span>${j > a && volo(s) ? nota(s) : ''}${j >= a && s.tip ? '<small class="dritta">Un consiglio di Daniele</small>' : ''}</a><a class="btn sec" href="${gnav(dove(s), d)}" target="_blank" rel="noopener" aria-label="Naviga verso ${esc(s.n)}">Naviga</a>${j === a && sotto(s) ? `<div class="dice">${sotto(s)}</div>` : ''}</li>`; };
   // La sera, a tappe finite, quello che serve è domani: viene prima delle note e delle spese
-  const domani = dopo && (finite || ora >= 17 * 60) ? `<div class="domani"><a href="#programma" data-act="open-day" data-i="${i + 1}"><small>Domani</small><b>${esc(dopo.t)}</b><span>${[primo && `${primo.h ? `alle ${esc(primo.h)}, ` : ''}${esc(primo.n)}`, dopo.drive && `guida ${esc(dopo.drive)}`].filter(Boolean).join(' · ')}</span>${volo(primo) ? nota(primo) : ''}</a>${bigliettiDi(dopo.d)}${noteDi(i + 1).map(x => `<div class="appunto"><p>${esc(x.testo)}</p></div>`).join('')}${meteoSlot(i + 1)}${pianoB(i + 1, 'Il piano B per domani')}</div>` : '', annota = `${conNote ? '' : scriviNota(i)}${nuovaSpesaHTML()}`;
+  const domani = dopo && (finite || ora >= 17 * 60) ? `<div class="domani"><a href="#programma" data-act="open-day" data-i="${i + 1}"><small>Domani</small><b>${esc(dopo.t)}</b><span>${[primo && `${primo.h ? `alle ${esc(primo.h)}, ` : ''}${esc(primo.n)}`, dopo.drive && `guida ${esc(dopo.drive)}`].filter(Boolean).join(' · ')}</span>${volo(primo) ? nota(primo) : ''}</a>${bigliettiDi(dopo.d)}${bambiniDi(i + 1)}${noteDi(i + 1).map(x => `<div class="appunto"><p>${esc(x.testo)}</p></div>`).join('')}${meteoSlot(i + 1)}${pianoB(i + 1, 'Il piano B per domani')}</div>` : '', annota = `${conNote ? '' : scriviNota(i)}${nuovaSpesaHTML()}`;
   return `<div class="vcover oggi">${pic ? `<img src="${imgURL(pic.k)}" alt="${esc(pic.n)}">` : ''}${stradaFatta(i)}<div class="vtx"><span class="hand">Oggi, giorno ${i + 1} di ${DAYS.length}</span><h2>${esc(d.t)}</h2><p>${fmtD(d.d)}</p></div></div>
   <div class="facts">${d.drive ? `<div><small>Guida</small><b>${esc(d.drive)}</b></div>` : ''}${d.km ? `<div><small>In auto</small><b>${kmFmt(d.km)} km</b></div>` : ''}${luceBox(luce(d).box.slice(0, 1))}${d.drive || d.km ? '' : d.base ? `<div><small>Stanotte</small><b>${esc(d.base)}</b></div>` : d.notte ? '<div><small>Stanotte</small><b>In viaggio</b></div>' : ''}</div>
   ${luceFrase(luce(d))}
   ${pic ? `<p class="credit">${credit(pic)}</p>` : ''}
   ${festaHTML(d, true)}${d.orologio ? `<p class="small"><b>Orologio:</b> ${esc(d.orologio)}</p>` : ''}${finite ? '' : meteoSlot(i)}
-  ${bigliettiDi(d.d)}${conNote ? noteHTML(i) : ''}
+  ${bigliettiDi(d.d)}${bambiniDi(i)}${conNote ? noteHTML(i) : ''}
   ${aBordoHTML(i)}
   ${R ? `<div class="box" id="rifatte"><b>Ore nuove, dalle ${esc(R.alle)}</b><p class="small">Valgono solo su questo telefono. Nei giorni qui sotto restano quelle del programma.</p><button class="lnk" type="button" data-act="ritardo-via">Torna alle ore del programma</button></div>` : ''}
   ${d.stops.length ? `<ol class="adesso">${d.stops.map(riga).join('')}</ol>` : ''}${siRifa(i) ? rifaiHTML(i, finite) : ''}${avanzaHTML(i)}${finite ? '' : ascoltaGiorno(i)}${domandaHTML()}
@@ -1942,9 +1952,10 @@ function renderInfo() {
   const frasi = parte('Frasi', `Due parole${T.lingua ? ' di ' + esc(T.lingua) : ''}`, 'Salutare, ringraziare, chiedere', T.frasi.length ? `<ul class="phr${T.frasi.some(f => Voce.puo(linguaDi(f))) ? ' ascolta' : ''}">${T.frasi.map(([a, b, c], i) => `<li>${ascoltaHTML('f:' + i, linguaDi([a, b]), '', { cls: 'ascoltafrase', nome: 'Ascolta: ' + a })}<b${lingua}>${esc(a)}</b><span>${esc(b)}${c ? `<br><small class="mute">si dice: ${esc(c)}</small>` : ''}</span></li>`).join('')}</ul>` : '', qui);
   const spese = parte('Spese', daSolo() ? 'Spese' : 'Spese in comune', daSolo() ? 'Quanto hai speso, e quanto resta' : 'Chi ha pagato, chi deve dare', speseHTML(), !pre);
   const bigliettiP = parte('Biglietti', 'Biglietti e prenotazioni', quantiBiglietti(), bigliettiHTML(), (pre || qui) && biglietti().length > 0);
-  let h = pre ? prenotare + (giorni <= 2 ? valigia + bigliettiP + documenti + ricontrollare : ricontrollare + bigliettiP + documenti + valigia) + emergenze + sicurezza + guidare + sapere + cambio + frasi + spese
-    : qui ? emergenze + bigliettiP + cambio + spese + frasi + sicurezza + guidare + sapere + ricontrollare + prenotare + documenti + valigia
-      : spese + bigliettiP + emergenze + sicurezza + guidare + cambio + frasi + sapere + prenotare + documenti + valigia;
+  const conLoro = bambiniHTML(), nLoro = (conLoro.match(/class="giornoloro"/g) || []).length, bambini = parte('Bambini', 'Con i bambini', nLoro ? `${cose(nLoro)} da sapere` : 'Che cosa non abbiamo controllato', conLoro, conBambini() && ph !== 'post');
+  let h = pre ? prenotare + (giorni <= 2 ? valigia + bigliettiP + documenti + ricontrollare : ricontrollare + bigliettiP + documenti + valigia) + (conBambini() ? bambini : '') + emergenze + sicurezza + guidare + sapere + (conBambini() ? '' : bambini) + cambio + frasi + spese
+    : qui ? emergenze + bigliettiP + cambio + spese + (conBambini() ? bambini : '') + frasi + sicurezza + guidare + sapere + (conBambini() ? '' : bambini) + ricontrollare + prenotare + documenti + valigia
+      : spese + bigliettiP + emergenze + sicurezza + guidare + cambio + frasi + sapere + bambini + prenotare + documenti + valigia;
   if (T.creato) h += parte('Il link', 'Questo viaggio', chiave() ? 'I tuoi link, i dettagli, cancellarlo' : 'Il link, toglierlo da questo telefono', linkHTML());
   h += parte('App e dati', 'App e dati', 'Aspetto, senza rete, privacy', `<h3>Aspetto</h3><div class="seg tema" role="group" aria-label="Tema dell'app">${[['auto', 'Automatico'], ['chiaro', 'Chiaro'], ['scuro', 'Scuro']].map(([k, n]) => `<button type="button" data-act="tema" data-k="${k}" aria-pressed="${k === tm}">${n}</button>`).join('')}</div><p class="small mute" style="margin:4px 0 0">Automatico segue l'impostazione del telefono.</p>
     <h3>Senza rete</h3><div class="box" id="rete">${reteHTML()}</div>${installHTML()}
@@ -2095,6 +2106,7 @@ document.addEventListener('click', async e => {
     case 'msel': msel = a.dataset.i === '' ? null : i; if (location.hash !== '#mappa') location.hash = '#mappa'; resta(renderMap); break;
     case 'mapmode': if (mapLive() && gmState === 'fail') { gmState = 'idle'; $('#gmnote').hidden = true; renderMap(); break; } ls('mapmode', mapLive() ? 'svg' : 'live'); if (!mapLive() && gm) { gm.remove(); gm = null; gmState = 'idle'; gmBaseMk = []; } if (mapLive()) gmState = 'idle'; renderMap(); break;
     case 'story': storyPlace(a.dataset.k); break;
+    case 'bambini': ls('bambini', !conBambini()); renderInfo(); { const d = $('#p-bambini'); if (d) { d.open = true; d.querySelector('[data-act="bambini"]').focus({ preventScroll: true }); d.scrollIntoView({ behavior: morbido(), block: 'nearest' }); } } break;
     case 'info-vai': accendi(scelto = a); infoVai(a.dataset.k); break;
     case 'info-apri': setTimeout(() => infoVai(a.dataset.k), 60); break;
     case 'domanda': domandaSheet(); break;

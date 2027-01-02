@@ -296,6 +296,13 @@
   // Quanti punti (su 100) perde un viaggio nello stesso posto di uno già proposto, e quanti in più se i luoghi sono tutti gli stessi.
   // Con cinque proposte e 5 punti erano cinque mete diverse il 62% delle volte, con 25 il 90%: di più non serve, e in media i viaggi valgono un punto in meno
   const UGUALI = { paese: 25, luoghi: 10 };
+  // Che cosa dice il catalogo dei bambini, luogo per luogo: L = [{ id, n, avv: l'avviso, altro: [testo, prezzo] }]. Si citano le sue frasi, senza aggiungere giudizi. { attenti: [[nome, frase, posto in L]], bene }
+  const PICCINI = /(^|[^a-zà-ù])(bambin|passeggin|sotto i \d+ anni|sotto i \d+ cm)/i, NON_PICCINI = /bambini dei paesi/i, parlaDiLoro = s => PICCINI.test(s.replace(/aspetta un bambino/g, '')) && !NON_PICCINI.test(s);
+  function diBambini(L) {
+    const visti = new Set(), soli = L.map((x, i) => ({ ...x, i })).filter(x => !visti.has(x.id ?? x.n) && visti.add(x.id ?? x.n));
+    const di = (x, t) => { const f = String(t || '').replace(/([.;]) (?=\S)/g, '$1\n').split('\n').filter(parlaDiLoro).map(s => s.replace(/[;.]$/, '')).join('. '); return f ? [[x.n, f[0].toUpperCase() + f.slice(1) + '.', x.i]] : []; };
+    return { attenti: soli.flatMap(x => di(x, x.avv)), bene: [0, 1].flatMap(k => soli.flatMap(x => di(x, x.altro?.[k]))) };
+  }
   // Chi nomina un posto («8 giorni alle Canarie») lo vede per primo, se un suo viaggio va bene con le risposte: gli altri restano sotto. In r.chiesti i posti voluti davvero, non i paragoni (racconto.js)
   function proponi(cat, r, dal) {
     const P = scegli(cat, r, dal), C = Array.isArray(r.chiesti) ? cat.destinazioni.filter(D => r.chiesti.includes(D.id)) : []; if (!C.length) return P;
@@ -427,6 +434,6 @@
       places: Object.fromEntries(luoghi.map(p => [p.id, p.name])), ll: Object.fromEntries(luoghi.map(p => [p.id, p.ll])) };
   }
 
-  const api = { ALTRI_NOMI, altriNomi, km, oreVolo, piu, data, con, elenco, MESI, aMese, prepA, clima, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, visitato, conosciuti, variante, giorniAuto, VOGLIE, GENERI, NESSUNO, ANCHE, voglie, voglia, letti, piace, senzaVoglia, valuta, riga, adatta, flessibile, uno, libere, chiudi, lascia, proponi, risposte, esce, quasi, cambi, carica, completa, nomePassaggio, conRitorno, tieni, figure };
+  const api = { diBambini, ALTRI_NOMI, altriNomi, km, oreVolo, piu, data, con, elenco, MESI, aMese, prepA, clima, CITTA, CODICI, PIU_AEROPORTI, LIVELLI, visitato, conosciuti, variante, giorniAuto, VOGLIE, GENERI, NESSUNO, ANCHE, voglie, voglia, letti, piace, senzaVoglia, valuta, riga, adatta, flessibile, uno, libere, chiudi, lascia, proponi, risposte, esce, quasi, cambi, carica, completa, nomePassaggio, conRitorno, tieni, figure };
   if (typeof module === 'object') module.exports = api; else root.Abbina = api;
 })(this);

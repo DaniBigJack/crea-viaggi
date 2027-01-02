@@ -223,9 +223,10 @@ function pocoSole(o, D, mese) {
 }
 // Quello che il catalogo scrive solo per certi mesi (neve sui passi, uragani, sentieri chiusi): si legge già qui, non solo a viaggio creato. Sta sotto i giorni, sempre aperto; in alto lo dice una riga che ci porta
 // Che cosa dicono dei bambini i luoghi di questo viaggio: avvisi e limiti d'età prima, poi dove stanno bene, in fondo i prezzi. Si citano le frasi del catalogo, senza aggiungere giudizi
-const PICCINI = /(^|[^a-zà-ù])(bambin|passeggin|sotto i \d+ anni|sotto i \d+ cm)/i, NON_PICCINI = /bambini dei paesi/i, daSoli = s => PICCINI.test(s.replace(/aspetta un bambino/g, '')) && !NON_PICCINI.test(s);
 const nomeFrase = (L, c) => L.length ? `<ul class="${c}">${L.map(([n, t]) => `<li><b>${esc(n)}:</b> ${esc(t)}</li>`).join('')}</ul>` : '';
-const perBambini = o => { const visti = new Set(), L = o.days.flatMap(d => d.tappe.map(t => t.b)).filter(b => !visti.has(b.id) && visti.add(b.id)), di = k => L.flatMap(b => { const f = String(b[k] || '').replace(/([.;]) (?=\S)/g, '$1\n').split('\n').filter(daSoli).map(s => s.replace(/[;.]$/, '')); return f.length ? [[b.name, maiu(f.join('. ')) + '.']] : []; }); return { attenti: di('warning'), bene: [...di('text'), ...di('cost_note')] }; };
+// Aprendo un viaggio dalle mete o dai messi da parte r sono le risposte di quel viaggio: quelle di chi guarda sono in vere
+const conPiccoli = () => [r, vere].some(x => x && A.voglie(x).includes('bambini'));
+const perBambini = o => A.diBambini(o.days.flatMap(d => d.tappe.map(({ b }) => ({ id: b.id, n: b.name, avv: b.warning, altro: [b.text, b.cost_note] }))));
 const stagione = (o, D, route, mese) => { const come = { mesi: new Set([mese]), dentro: new Set(o.days.flatMap(d => d.tappe.map(t => t.b.id))), auto: A.giorniAuto(route) > 0 }; return D.dest.good_to_know.filter(g => g.months.length < 12 && C.vale(g, come)); };
 // Senza il costo restano due caselle: che manca lo dice l'avviso
 const fatti = o => `<div class="facts${o.alGiorno == null ? ' f2' : ''}"><div><small>Durata</small><b>${o.route.days.length} giorni</b></div>${o.alGiorno == null ? '' : `<div><small>Stima al giorno</small><b>~${euro(o.alGiorno)}</b>${(L => L.length ? `<span>+ ${esc(L.length > 1 ? 'altro' : L[0])}</span>` : '')(fuoriConto(o))}</div>`}<div><small>Fatica</small><b>${o.fatica} su 5</b></div></div>`;
@@ -769,7 +770,7 @@ async function viaggio(id, su = prova?.id === id && prova.su || { href: '#propos
   const piega = (k, titolo, ora, dentro) => `<details class="road piega" data-piega="${k}"${pieghe.L.has(k) || k === 'giorni' && (suo.L.length || suo.detto) ? ' open' : ''}><summary><span><b>${titolo}</b><small>${esc(ora)}</small></span></summary><div class="rbody">${dentro}</div></details>`;
   const attenti = [pocoSole(o, D, rr.mese), ...avvisi(o).map(sua)].filter(Boolean).map(esc);
   if (sapere.length) attenti.unshift(`<button class="lnk" type="button" data-sapere>Da sapere ${esc(A.aMese(rr.mese))}: ${sapere.length === 1 ? 'una cosa' : sapere.length + ' cose'} su questa stagione</button>`);
-  const piccini = A.voglie(r).includes('bambini') ? perBambini(o) : null;
+  const piccini = conPiccoli() ? perBambini(o) : null;
   const nPiccini = piccini ? piccini.attenti.length + piccini.bene.length : 0;
   if (nPiccini) attenti.unshift(`<button class="lnk" type="button" data-bambini>Con i bambini: ${nPiccini === 1 ? 'una cosa' : nPiccini + ' cose'} da sapere</button>`);
   mostra(`${cima(o, cuore(codiceOra(), route.name))}
@@ -925,6 +926,8 @@ box.addEventListener('submit', async e => {
     return;
   }
   V.ricorda(id, route.name, { v, k });
+  // «Con bambini» segue il viaggio, ma resta su questo telefono: nel database non va (app.js, conBambini)
+  if (conPiccoli()) try { localStorage.setItem(`trip:${id}:ui:bambini`, 'true'); } catch (err) {}
   location.href = '?v=' + id;
 });
 

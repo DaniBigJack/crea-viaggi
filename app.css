@@ -133,6 +133,7 @@ nav.tabs a[aria-current=page] svg{background:light-dark(#fde7da,#3a2416)}
 /* Le note di chi parte: foglietti gialli, per non confonderle con il programma e con i consigli di Daniele */
 .appunto{margin:12px 0;padding:12px 14px 2px;border-radius:4px 16px 16px;background:light-dark(#fdf0c4,#3a3115)}
 .appunto p{margin:0;font-size:1rem;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere}.appunto .avv{margin-top:6px;font-size:.875rem}
+.appunto.perloro{padding-bottom:12px;border-radius:14px;background:var(--bg)}.perloro p{font-size:.9375rem}.perloro p+p{margin-top:4px}.attenti .giornoloro,.si .giornoloro{display:inline-block;padding:3px 0;color:var(--fjord2);white-space:nowrap}
 .appunto .row{margin:0;gap:0 18px}.appunto .lnk,#note .lnk{min-height:44px;font-weight:700;font-size:.9375rem;color:var(--fjord2)}.domani .appunto{margin:8px 0;padding-bottom:12px}
 .lnk.scrivi{display:flex;align-items:center;gap:8px;min-height:44px;margin:4px 0 8px;font-weight:700;font-size:.9375rem;color:var(--fjord2)}.scrivi svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #note{margin:14px 0}#note ul{margin:8px 0 0;padding-left:18px}#note li{overflow-wrap:anywhere}#note q{white-space:pre-line;quotes:'«' '»'}#note .row{gap:0 18px}.acapo{white-space:pre-line}.acc .ro b{color:var(--ink)}
