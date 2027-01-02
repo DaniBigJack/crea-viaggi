@@ -200,7 +200,9 @@ async function padre() {
   const somma = f => E.reduce((s, x) => s + f(x), 0), male = E.flatMap(x => x.guai), n = {}; for (const x of E) for (const k in x.n) (n[k] ||= [0, 0]).forEach((_, i) => { n[k][i] += x.n[k][i]; });
   prova('ogni percorso si può provare a cambiare', !E.some(x => x.vuoti.length), E.flatMap(x => x.vuoti));
   prova(`${somma(x => x.cercati)} ricerche: ogni cambio è un viaggio vero, dà quello che si voleva e non dice cose false`, somma(x => x.cercati) > 500 && !male.length, [male.length, ...male.slice(0, 8)]);
-  prova('ogni desiderio riesce in qualche percorso', Object.keys(M.VOGLIE).every(k => n[k]?.[1] || ['notte', 'terme'].includes(k)), n);
+  prova('ogni desiderio riesce in qualche percorso', Object.keys(M.VOGLIE).every(k => n[k]?.[1] || k === 'notte'), n);
+  // Con le sole giornate intere scambiate erano 38% e 34%: qui si vede se si smette di provare un posto alla volta
+  prova('un genere di posti si trova anche aggiungendone uno solo: città e storia in metà dei viaggi, templi e castelli in quattro su dieci', n.citta[1] / n.citta[0] >= .5 && n.antico[1] / n.antico[0] >= .4, [n.citta, n.antico]);
   prova(`dove non riesce, ${somma(x => x.altri)} volte c'è un altro viaggio da guardare`, somma(x => x.altri) > 0);
   { const [n, si] = [0, 1].map(j => somma(x => x.posti[j])), W = {}; for (const x of E) for (const k in x.senza) W[k] = (W[k] || 0) + x.senza[k]; prova(`${n} posti chiesti, ${si} con una giornata nuova (${Math.round(si / n * 100)}%), ${somma(x => x.corse)} volte con una corsa e ${somma(x => x.notti)} dormendo altrove; degli altri si sa il perché`, si / n > .25 && somma(x => x.corse) && somma(x => x.notti) && Object.keys(W).every(k => ['gia', 'mese', 'mezzo', 'senzaauto', 'corse', 'isola', 'strada', 'lontano', 'fatica', 'tempo', 'buio'].includes(k)), W); }
   { const [n, si] = [0, 1].map(j => somma(x => x.lista[j])); prova(`${n} posti nelle liste, ${si} per cui un giorno c'è: provati di fila o da soli la risposta è la stessa`, si > 200 && !male.some(x => /in fila/.test(x[2]))); }

@@ -501,6 +501,14 @@
     if (W.length > 1 && buone.length < quante) for (const p of prime.filter(p => p.V.some(v => v > 0) && !va(p)).sort((a, b) => b.V.filter(v => v > 0).length - a.V.filter(v => v > 0).length || b.punti - a.punti).slice(0, 6)) {
       buone.push(...(yield* tutte(p.x.L, [p.x.m.giorni > ora.m.giorni ? 0 : menoG, p.x.m.giorni < ora.m.giorni ? 0 : piuG].map(n => p.x.m.giorni !== ora.m.giorni ? 0 : n))).map(x => ({ x, ...voto(x) })).filter(va));
     }
+    // Un desiderio che è un genere di posti: si prova anche ad aggiungerne uno solo, dal più vicino ai letti, come «Aggiungi un posto». Scambiando giornate intere, per un castello in più se ne andava quasi sempre una visita
+    const genere = W.filter(k => k in LARGO || ['natura', 'mare', 'citta', 'cammini'].includes(k)); if (genere.length) {
+      const { T } = officina(com, D, r, tempi, regole), letti = [...new Set(ora.route.days.map(d => d.base).filter(Boolean))], lontano = b => Math.min(...letti.map(l => T(l, b.id) ?? 999)), intero = y => luoghi(ora.route.days).every(b => luoghi(y.x.route.days).includes(b));
+      for (const b of chiedibili(ora, D, r).filter(b => !b.optional && !via.includes(b.id) && genere.some(k => A.piace(b, k))).sort((a, z) => lontano(a) - lontano(z)).slice(0, 8)) {
+        for (const x of (yield* aPezzi(com, D, r, tempi, regole, ricetta, { vedere: [b.id], tieni, via, voglie: W, fissi: vuoi.fissi }, 2)).proposte) { const y = { x, ...voto(x) }; if (x.m.giorni !== ora.m.giorni && !piuG && !menoG) y.punti -= .8; if (ok(x) && y.V.every(v => v > 0) && y.punti > (W.some(k => k in LARGO) ? -2.5 : -1.5)) buone.push(y); }   // una gita in barca costa: chi la chiede proprio la vede, con il prezzo
+        if (buone.filter(y => intero(y) && y.x.m.giorni === ora.m.giorni).length >= quante) break;
+      }
+    }
     buone.sort((a, b) => b.punti - a.punti);
     // Diverse fra loro: almeno due luoghi, o altri giorni del viaggio. Lo stesso cambio con una visita di differenza non è un'altra proposta
     const suoi = x => x.L.filter(y => !y.r).map(chiave).join();
@@ -514,7 +522,7 @@
   // Lo stesso posto scritto due volte nel catalogo ("Belvedere di Stegastein" a piedi e "Stegastein" in bus): in un viaggio ce ne sta uno
   const gemelli = (a, b) => !!a && !!b && a.id !== b.id && a.photo === b.photo && Math.abs(a.ll[0] - b.ll[0]) + Math.abs(a.ll[1] - b.ll[1]) < .002;   // la stessa foto nello stesso punto: il nome non basta, a Rethymno il porto e la fortezza sono due posti
   // Un posto che si vuole vedere: si monta una giornata nuova attorno a lui, al posto di una che c'è (tenendo quello che ci sta) o in più.
-  // vuoi: { vedere: [luoghi], tieni: [...], voglie: [...] }. Come cerca(); senza: i luoghi per cui non si è trovato posto, con il perché
+  // vuoi: { vedere: [luoghi], tieni: [...], voglie: [...], fissi: il volo di ritorno è scritto, niente giorni in più }. Come cerca(); senza: i luoghi per cui non si è trovato posto, con il perché
   // A pezzi: si ferma ogni pochi conti (yield), così chi prova tutti i posti di una lista intanto lascia la pagina ai tocchi. Il conto è uno solo: aggiungi() è lo stesso, fatto tutto di seguito
   const tutto = g => { for (;;) { const { done, value } = g.next(); if (done) return value; } }, aggiungi = (...x) => tutto(aPezzi(...x));
   function* aPezzi(com, D, r, tempi, regole, ricetta, vuoi, quante = 3) {
@@ -525,7 +533,7 @@
     const sensata = sensate(ora);
     // Tutti i modi di mettere b in un viaggio
     const modi = function* (q, b, chiesti) {
-      const days = q.route.days, N = days.length, primo = vuole(0, com, regole, D) ? 2 : 1, fuori = [], visti = new Set(), fissi = new Set([...tieni, ...chiesti]), piuUno = q.m.giorni <= ora.m.giorni && !W.includes('meno'), modo = i => K.modo(days[i], q.route);
+      const days = q.route.days, N = days.length, primo = vuole(0, com, regole, D) ? 2 : 1, fuori = [], visti = new Set(), fissi = new Set([...tieni, ...chiesti]), piuUno = !vuoi.fissi && q.m.giorni <= ora.m.giorni && !W.includes('meno'), modo = i => K.modo(days[i], q.route);
       // Chi sta vicino e nel viaggio non c'è: fa compagnia a una visita breve
       const vicini = chiedibili(q, D, r).filter(y => y.id !== b && semplice(y, r, com) && (T(b, y.id) ?? 999) <= 45).sort((a, z) => T(b, a.id) - T(b, z.id)).slice(0, 4).map(y => y.id);
       const metti = (X, a, z) => { if (X.some(x => !x)) return; const M = [...q.L.slice(0, a), ...X.map(x => x.x), ...q.L.slice(z)], k = M.map(chiave).join(); if (visti.has(k)) return; visti.add(k); const y = conta(prova(com, D, r, tempi, regole, M, tolte)); if (y && [b, ...fissi].every(z => visita(y).has(z)) && !via.some(z => visita(y).has(z)) && !luoghi(y.route.days).some(z => gemelli(D.blocks[b], D.blocks[z]))) fuori.push(y); };
