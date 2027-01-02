@@ -1271,6 +1271,18 @@ const server = http.createServer((q, r) => {
         if (mandato.length) visto.mandato = mandato;
       }
     }),
+    // Chi viaggia da solo segna le spese senza dire nomi, e vede quanto resta della stima o di quanto vuole spendere. Se poi divide con qualcuno, le spese di prima restano sue
+    pagina('Le spese di chi viaggia da solo', '?v=' + CODICE + '#info', '#v-info h2', {
+      database: { ...DOC, fields: { ...DOC.fields, ...campi({ persone: 1 }) } }, ora: `${anno}-07-06T17:00:00Z`, async poi(p, visto) {
+        const S = p.locator('#p-spese'), F = p.locator('.sheet'), ok = async () => { await F.locator('[type=submit]').click(); await F.waitFor({ state: 'detached' }); }, t = async () => (await S.innerText()).replace(/\s+/g, ' ');
+        if (/comune|deve dare/.test(await t()) || !/La stima del viaggio è circa [\d.]+ € a testa/.test(await t())) visto.prima = await t();
+        await S.locator('[data-act="spesa"]').click(); if (await F.locator('fieldset').count() || /dividere|Te le hanno/.test(await F.innerText())) visto.modulo = await F.innerText(); await F.locator('#sp-quanto').fill('90'); await F.getByLabel('€', { exact: true }).check(); await F.locator('#sp-cosa').fill('Cena'); await ok(); await S.locator('.box', { hasText: 'Hai speso 90,00 € in tutto' }).waitFor();
+        await S.locator('[data-act="tetto"]').click(); await F.locator('#tt-q').fill('zero'); await F.locator('[type=submit]').click(); if (!await F.locator('#tt-q:invalid').count()) visto.tetto = 'zero va bene'; await F.locator('#tt-q').fill('790'); if (await largo(p)) visto.largo = true; await ok(); await S.locator('.tetto', { hasText: 'Restano 700 €: 100 € al giorno per gli altri 7 giorni' }).waitFor(); if (await S.locator('progress').getAttribute('value') !== '11' || await largo(p)) visto.barra = await t();
+        await S.locator('[data-act="tetto"]').click(); await F.locator('#tt-q').fill('50'); await ok(); await S.locator('.tetto', { hasText: 'Sei sopra di 40 €' }).waitFor(); await S.locator('[data-act="tetto"]').click(); await F.locator('#tt-q').fill(''); await ok(); await S.locator('.tetto', { hasText: 'La stima del viaggio' }).waitFor();
+        await S.locator('[data-act="spese-chi"]').click(); if (await F.locator('[name=p]').first().inputValue()) visto.nome = await F.locator('[name=p]').first().inputValue(); await F.locator('[name=p]').nth(1).fill('Bartolo'); await F.locator('[type=submit]').click(); if (!await F.locator('[name=p]').first().evaluate(x => !x.validity.valid)) visto.senza = 'senza il mio nome'; await F.locator('[name=p]').first().fill('Anna'); await ok();
+        await S.locator('.box', { hasText: 'Siete pari' }).waitFor(); const G = await p.evaluate(C => [Object.values(JSON.parse(localStorage.getItem(`trip:${C}:gruppo`))).filter(x => !x.via).map(x => x.n).sort().join(), Object.values(JSON.parse(localStorage.getItem(`trip:${C}:spese`))).map(x => x.da + x.per).join(), localStorage.getItem(`trip:${C}:ui:io`)], CODICE); if (G.join() !== 'Anna,Bartolo,p-annap-anna,"p-anna"' || !/comune/.test(await t())) visto.insieme = G;
+      }
+    }),
     // La valigia su due telefoni: le proprie cose non partono, quelle per tutti sì, con chi ci pensa. Alla fine le due liste sono uguali
     pagina('La valigia, e chi ci pensa', '?v=' + CODICE + '#info', '#p-valigia', {
       database: DOC, async poi(p, visto) {

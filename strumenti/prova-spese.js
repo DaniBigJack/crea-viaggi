@@ -58,6 +58,9 @@ prova('Se li segnano in due contano una volta, e se sono ridati davvero due volt
 const gemella = { ...spesa(1000, K[0], K), d: '2027-07-04' };
 prova('La stessa cena scritta da due persone si riconosce', S.somiglia(gemella, [a]) === a && !S.somiglia({ ...gemella, d: '2027-07-09' }, [a]) && !S.somiglia({ ...gemella, c: 999 }, [a]) && !S.somiglia({ ...gemella, da: K[1] }, [a]) && !S.somiglia(a, [a]));
 
+// ——— quanto resta ———
+uguale('Quanto resta di una cifra, e al giorno: sopra la cifra o a viaggio finito non si divide', [S.bilancio(30000, 100000, 7), S.bilancio(100000, 100000, 3), S.bilancio(120050, 100000, 3), S.bilancio(0, 100000, 0)], [{ resta: 70000, alGiorno: 10000 }, { resta: 0, alGiorno: null }, { resta: -20050, alGiorno: null }, { resta: 100000, alGiorno: null }]);
+
 // ——— il link ———
 const tutte = [spesa(9191, K[0], K, { o: 12500, v: 'ISK', t: 'Cena a Mývatn, «da ’Sæla»' }), spesa(3000, K[1], [K[0]], { pari: true, t: '' }), spesa(1, K[4], [K[4]], { d: '2020-01-01', t: '' }), { id: S.nuova(), r: 3, via: true }], L = S.pezzi(P, tutte, 'ISK'), R = S.dalLink('Testo prima\nhttps://x/?v=a#spese=' + L[0] + '\ne dopo');
 const fila = L => L.map(x => Object.entries(x).sort());

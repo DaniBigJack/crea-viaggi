@@ -124,7 +124,7 @@
     const facolt = cose.reduce((s, y) => s + (y.optional && y.cost_eur || 0), 0);   // il conto le tiene dentro: si dice, e si dice quanto pesano
     const [anno, quando] = x.data.split('-'), fuori = fuoriConto(days), voi = n === 1 ? 'una persona' : n + ' persone';
     return {
-      giorno: `Circa ${eur(x.giorno)} al giorno a persona`, tutto: `In tutto circa ${eur(x.persona)}${n > 1 ? ` a testa, ${eur(x.tutti)} per ${voi}` : ''}, senza il volo.`,
+      testa: Math.round(x.persona), giorno: `Circa ${eur(x.giorno)} al giorno a persona`, tutto: `In tutto circa ${eur(x.persona)}${n > 1 ? ` a testa, ${eur(x.tutti)} per ${voi}` : ''}, senza il volo.`,
       parti: Object.entries(x.parti).filter(([, v]) => v).map(([k, v]) => [k === 'strada' && !route.cost.car_days ? cose.some(y => y.by && y.by !== 'transfer' && y.cost_eur === 0 && !y.takes_car) ? 'Mezzi pubblici, con la tessera' : OGNI_GIORNO : k === 'biglietti' && facolt ? 'Ingressi, biglietti e attività facoltative' : PARTI[k], eur(v)]),
       nota: `I prezzi li abbiamo letti in rete: non è un preventivo. Euro al giorno a persona, con i prezzi ${x.alta ? 'dei mesi più cari' : 'fuori dai mesi più cari'}; il prezzo più vecchio è di ${A.MESI[quando - 1]} ${anno}. Camera doppia semplice${n % 2 ? n === 1 ? ' tutta per te' : ', una persona dorme da sola' : ''}, e una cena al ristorante al giorno.${facolt ? ` Le attività facoltative sono già nel conto, circa ${eur(facolt)} a testa in tutto: chi non le fa spende meno.` : ''} Non ci sono l'assicurazione di viaggio e gli acquisti${fuori ? ', e quello che è scritto fuori dal conto' : ''}.`, ...(fuori && { fuori })
     };

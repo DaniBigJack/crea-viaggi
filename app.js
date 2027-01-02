@@ -487,24 +487,51 @@ const io = () => ls('io'), spese = () => T.creato ? Store.all('spese') : [], nom
 const persone = () => { const usate = new Set(Spese.vive(spese()).flatMap(x => [x.da, ...x.per])); return Store.all('gruppo').filter(p => !p.via || usate.has(p.id)).sort((a, b) => (b.id === io()) - (a.id === io())); };
 const speseSue = k => Spese.vive(spese()).filter(x => x.da === k || x.per.includes(k));
 const frase = t => esc(t).replace(/[\d.]+,\d\d\u00a0€/g, '<b>$&</b>');
-// Da soli non c'è niente da dividere
-const siDivide = () => T.creato && (Viaggi.mio(T.id)?.v?.persone !== 1 || persone().length > 0);
+// Da soli non c'è niente da dividere: si segnano e basta, e i nomi non si chiedono
+const daSolo = () => Viaggi.mio(T.id)?.v?.persone === 1 && persone().length < 2;
 // Quelle scritte o cambiate qui, che gli altri non hanno ancora: si dice, se no i conti sui telefoni restano diversi
 const daMandare = () => (ls('spese-nuove') || []).filter(k => Store.get('spese', k));
 const scriviSpesa = x => { ls('spese-nuove', [...new Set([...daMandare(), x.id])]); Store.put('spese', x.id, x); };
 const spesaIcona = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>';
-const nuovaSpesaHTML = () => siDivide() && today() >= T.start ? `<button class="lnk scrivi" type="button" data-act="spesa">${spesaIcona}Aggiungi una spesa in comune</button>` : '';
+const nuovaSpesaHTML = () => T.creato && today() >= T.start ? `<button class="lnk scrivi" type="button" data-act="spesa">${spesaIcona}Aggiungi una spesa${daSolo() ? '' : ' in comune'}</button>` : '';
 const spesaHTML = x => {
   const P = persone().map(p => p.id), estera = x.o ? ` (${Spese.altri(x.o, x.v === VAL ? T.valuta.simbolo : x.v)})` : '';
-  return `<li><div><b>${esc(x.pari ? Spese.ridati(x, nomeDi, io()) : x.t || 'Spesa')}</b><small>${esc(x.pari ? fmtS(x.d) : `${fmtS(x.d)}. ${Spese.chiPaga(x, nomeDi, io(), P)}${estera}`)}</small></div><span><b>${Spese.soldi(x.c)}</b>${x.pari ? `<button class="lnk" type="button" data-act="spesa-via" data-k="${x.id}" aria-label="Togli: ${esc(Spese.ridati(x, nomeDi, io()))}">Togli</button>` : `<button class="lnk" type="button" data-act="spesa" data-k="${x.id}" aria-label="Modifica la spesa: ${esc(x.t || 'Spesa')}">Modifica</button>`}</span></li>`;
+  return `<li><div><b>${esc(x.pari ? Spese.ridati(x, nomeDi, io()) : x.t || 'Spesa')}</b><small>${esc(x.pari ? fmtS(x.d) : (P.length < 2 ? fmtS(x.d) : `${fmtS(x.d)}. ${Spese.chiPaga(x, nomeDi, io(), P)}`) + estera)}</small></div><span><b>${Spese.soldi(x.c)}</b>${x.pari ? `<button class="lnk" type="button" data-act="spesa-via" data-k="${x.id}" aria-label="Togli: ${esc(Spese.ridati(x, nomeDi, io()))}">Togli</button>` : `<button class="lnk" type="button" data-act="spesa" data-k="${x.id}" aria-label="Modifica la spesa: ${esc(x.t || 'Spesa')}">Modifica</button>`}</span></li>`;
 };
+// Quanto si è speso a testa, accanto alla stima del viaggio o a quanto si vuole spendere (ls 'tetto', in euro). Solo se si sa chi sono: la mia parte è la mia
+const inTondo = c => Spese.altri(Math.round(c / 100), '€'), tetto = () => ls('tetto') || T.costo?.testa || 0;
+function bilancioHTML(mia) {
+  const mio = ls('tetto'), t = tetto(), ph = phase(), n = DAYS.filter(d => d.d > today()).length, { resta, alGiorno } = Spese.bilancio(mia, t * 100, n), cambia = (x, piu = '') => `<button class="lnk" type="button" data-act="tetto"${piu}>${x}</button>`;
+  if (!t) return `<p>${cambia('Scrivi quanto vuoi spendere')}</p>`;
+  const che = mio ? `Volevi spendere al massimo ${inTondo(t * 100)}` : `La stima del viaggio è circa ${inTondo(t * 100)} a testa, senza il volo`, oltre = mio ? 'Sei sopra di' : 'Hai superato la stima di circa';
+  const ora = ph === 'post' ? `Hai speso ${inTondo(Math.abs(resta))} ${resta < 0 ? 'in più' : 'in meno'}.` : resta < 0 ? `${oltre} ${inTondo(-resta)}.` : `Restano ${mio ? '' : 'circa '}${inTondo(resta)}${alGiorno ? `: ${n === 1 ? 'domani è l\'ultimo giorno' : `${inTondo(alGiorno)} al giorno per ${ph === 'pre' ? 'i' : 'gli altri'} ${n} giorni`}` : ''}.`;
+  return `<div class="tetto"><progress max="100" value="${Math.min(100, Math.round(mia / t))}" aria-label="Speso ${inTondo(mia)} su ${inTondo(t * 100)}"${resta < 0 ? ' class="oltre"' : ''}></progress><p><b>${esc(ph === 'post' && !mia ? '' : ora)}</b></p><p class="small mute">${esc(che)}. Il conto torna solo se scrivi qui anche quello che hai già pagato, come i letti${DAYS.some(d => d.km || d.drive) ? ' e l\'auto' : ''}.</p>${cambia(mio ? 'Cambia quanto vuoi spendere' : 'Scegli tu quanto spendere')}</div>`;
+}
+function tettoSheet() {
+  sheet('Quanto vuoi spendere', `<form class="parti alloggio" novalidate><label for="tt-q">Euro a testa, per tutto il viaggio</label><input id="tt-q" name="q" inputmode="decimal" autocomplete="off" maxlength="12" value="${ls('tetto') ? esc(Spese.altri(ls('tetto'), '').trim()) : ''}"${T.costo?.testa ? ` placeholder="${Spese.altri(T.costo.testa, '').trim()}"` : ''}>
+  <p class="small mute">${T.costo?.testa ? 'Se lo lasci vuoto vale la stima del viaggio. ' : ''}Resta solo su questo telefono: gli altri non lo vedono.</p><button class="btn wide" type="submit">Salva</button></form>`, {
+    mount: (b, chiudi) => b.querySelector('form').addEventListener('submit', e => {
+      e.preventDefault(); const q = e.target.elements.q, n = Spese.numero(q.value); q.oninput = () => q.setCustomValidity('');
+      if (q.value.trim() && (!n || n < 1 || n > 1e6)) { q.setCustomValidity('Scrivi un importo, per esempio 900'); return q.reportValidity(); }
+      ls('tetto', q.value.trim() ? Math.round(n) : null); chiudi(); schedule();
+    })
+  });
+}
+// Chi viaggia da solo: quanto ha speso e quanto resta. Se poi si aggiunge qualcuno, le spese di prima restano sue
+function speseSoloHTML(L) {
+  const { tot } = Spese.conti(L);
+  return `<div class="box spese"><p>${tot ? frase(`Hai speso ${Spese.soldi(tot)} in tutto.`) : '<b>Ancora nessuna spesa</b>'}</p>${bilancioHTML(tot)}<div class="row"><button class="btn" type="button" data-act="spesa">Aggiungi una spesa</button></div></div>
+  ${L.length ? `<details class="road" id="spese-tutte"><summary><span><b>Tutte le spese</b><small>${L.length === 1 ? 'Per ora una sola' : `Sono ${L.length}`}. Qui si cambiano e si tolgono</small></span></summary><div class="rbody"><ul class="spesa">${L.map(spesaHTML).join('')}</ul></div></details>` : ''}
+  <button class="lnk scrivi" type="button" data-act="spese-chi">Dividi le spese con qualcuno</button>`;
+}
 function speseHTML() {
-  if (!siDivide()) return '';
+  if (!T.creato) return '';
   const P = persone(), L = Spese.vive(spese()).sort((a, b) => b.d < a.d ? -1 : b.d > a.d ? 1 : b.id < a.id ? -1 : 1);
+  if (daSolo()) return speseSoloHTML(L);
   if (P.length < 2) return `<div class="box spese"><p>Chi paga la cena, chi la benzina: scrivetelo qui, e l'app dice chi deve dare quanto a chi.</p><button class="btn sec" type="button" data-act="spese-chi">Comincia</button></div>`;
   const { tot, di } = Spese.conti(L), R = Spese.pareggia(di), n = daMandare().length, mia = di[io()]?.parte;
   return `<div class="box spese">${R.length ? `<ul class="dare">${R.map(r => `<li><span>${frase(Spese.daDare(r, nomeDi, io()))}</span><button class="lnk" type="button" data-act="spesa-pari" data-k="${r.join(' ')}" aria-label="Segna come pagato: ${esc(Spese.daDare(r, nomeDi, io()))}">Segna come pagato</button></li>`).join('')}</ul>` : `<p><b>${L.length ? 'Siete pari' : 'Ancora nessuna spesa'}</b></p>`}
-  ${tot ? `<p class="small mute">${frase(`Avete speso ${Spese.soldi(tot)} in tutto.${mia ? ` La tua parte è ${Spese.soldi(mia)}.` : ''}`)}</p>` : ''}
+  ${tot ? `<p class="small mute">${frase(`Avete speso ${Spese.soldi(tot)} in tutto.${mia ? ` La tua parte è ${Spese.soldi(mia)}.` : ''}`)}</p>` : ''}${mia ? bilancioHTML(mia) : ''}
   <div class="row"><button class="btn" type="button" data-act="spesa">Aggiungi una spesa</button><button class="btn sec" type="button" data-act="spese-manda">Manda agli altri</button></div>
   <p class="small mute">${n ? `<b>${n === 1 ? 'Una novità' : n + ' novità'} da mandare.</b> ` : ''}Ognuno scrive le sue sul suo telefono. Chi apre il messaggio le aggiunge alle proprie, e i conti diventano uguali.</p></div>
   ${L.length ? `<details class="road" id="spese-tutte"><summary><span><b>Tutte le spese</b><small>${L.length === 1 ? 'Per ora una sola' : `Sono ${L.length}`}. Qui si cambiano e si tolgono</small></span></summary><div class="rbody"><ul class="spesa">${L.map(spesaHTML).join('')}</ul></div></details>` : ''}
@@ -524,7 +551,7 @@ function rinomina(nomi) {
 // Chi divide le spese. poi: che cosa si stava facendo
 function gruppoSheet(poi) {
   const P = persone(), nuovo = P.length < 2, quanti = Math.min(Math.max(Viaggi.mio(T.id)?.v?.persone || 2, 2), 8), righe = nuovo ? Array.from({ length: quanti }, (_, i) => P[i]) : P, sono = nuovo || P.some(p => p.id === io());
-  const campo = (p, i) => `<input name="p" maxlength="${Spese.MAX.nome}" autocomplete="off" autocapitalize="words" ${p ? `data-k="${esc(p.id)}" value="${esc(p.n)}"` : ''} aria-label="${sono && !i ? 'Il tuo nome' : `Nome ${i + 1}`}" placeholder="${sono && !i ? 'Il tuo nome' : 'Un altro nome'}">`;
+  const campo = (p, i) => `<input name="p" maxlength="${Spese.MAX.nome}" autocomplete="off" autocapitalize="words" ${p ? `data-k="${esc(p.id)}" value="${p.id === IO ? '' : esc(p.n)}"` : ''} aria-label="${sono && !i ? 'Il tuo nome' : `Nome ${i + 1}`}" placeholder="${sono && !i ? 'Il tuo nome' : 'Un altro nome'}">`;
   sheet('Chi divide le spese', `<form class="parti alloggio nomi">${sono ? '' : chiSei(P, 'gr-io')}<p class="small mute">${sono ? 'Prima il tuo nome, poi quelli di chi parte con te. ' : ''}Scriveteli uguali su tutti i telefoni: meglio se uno solo comincia e manda i conti agli altri.</p>
   <div data-nomi>${righe.map(campo).join('')}</div><button class="lnk" type="button" data-piu>Aggiungi una persona</button>
   ${nuovo ? '<p class="small mute">Ti hanno già mandato i conti? Incolla qui sopra tutto il messaggio.</p>' : ''}<p class="small mute">I nomi e le spese restano solo su questo telefono, finché non li mandi tu.</p>
@@ -537,6 +564,7 @@ function gruppoSheet(poi) {
       f.addEventListener('submit', async e => {
         e.preventDefault();
         const no = (c, t) => { c.setCustomValidity(t); c.reportValidity(); }, N = campi().map(c => ({ c, n: Spese.nome(c.value), p: c.dataset.k && Store.get('gruppo', c.dataset.k) })), si = N.filter(x => x.n), chiavi = si.map(x => Spese.chiave(x.n));
+        if (nuovo && !N[0].n) return no(N[0].c, 'Scrivi il tuo nome');
         for (const { c, n, p } of N) if (p && !n && speseSue(p.id).length) return no(c, `${p.n} è in ${speseSue(p.id).length === 1 ? 'una spesa' : speseSue(p.id).length + ' spese'}: prima cambiale.`);
         if (sono && !N[0].n) return no(N[0].c, 'Scrivi il tuo nome');
         if (new Set(chiavi).size < 2) return no((N.find(x => !x.n) || N[1]).c, 'Servono almeno due persone');
@@ -558,8 +586,11 @@ function gruppoSheet(poi) {
 const pillole = (tipo, nome, L, si) => `<div class="pillole">${L.map(([v, t]) => `<label><input type="${tipo}" name="${nome}" value="${esc(v)}" ${si(v) ? 'checked' : ''}><span>${esc(t)}</span></label>`).join('')}</div>`;
 // Quello che si è scritto senza salvare, come per le note
 let bozzaSpesa = null;
+// Da soli le spese sono di «Io», finché non si scrive il nome vero per dividerle (rinomina)
+const IO = Spese.chiave('Io');
 function spesaSheet(k) {
-  const x = k && Store.get('spese', k), P = persone(); if (P.length < 2) return gruppoSheet(() => spesaSheet());
+  const solo = daSolo(); if (solo && !persone().length) { Store.put('gruppo', IO, { n: 'Io', r: (Store.get('gruppo', IO)?.r ?? -1) + 1 }); ls('io', IO); }
+  const x = k && Store.get('spese', k), P = persone(); if (P.length < 2 && !solo) return gruppoSheet(() => spesaSheet());
   const b0 = !x && bozzaSpesa, chi = P.map(p => [p.id, p.id === io() ? 'Tu' : p.n]), v = b0 || { valuta: x ? (x.o && x.v === VAL ? 'x' : 'e') : phase() === 'during' ? 'x' : 'e', quanto: x ? Spese.altri(x.o && x.v === VAL ? x.o : x.c / 100, '').trim() : '', cosa: x?.t || '', da: x ? x.da : P[0].id, per: x ? x.per : P.map(p => p.id), d: x?.d || today() };
   // In viaggio si parte sempre dalla moneta del posto: con quella dell'ultima volta, 12.500 corone diventano 12.500 euro senza accorgersene
   const cambio = `1 € = ${String(T.valuta.cambio).replace('.', ',')} ${T.valuta.simbolo}`;
@@ -567,10 +598,10 @@ function spesaSheet(k) {
   <label for="sp-quanto">Quanto</label><div class="quanto"><input id="sp-quanto" name="quanto" inputmode="decimal" autocomplete="off" maxlength="16" placeholder="${EURO ? '42,50' : ''}" value="${esc(v.quanto)}" aria-describedby="sp-euro">${EURO ? '' : pillole('radio', 'valuta', [['x', T.valuta.simbolo], ['e', '€']], y => y === v.valuta)}</div>
   <p class="small mute" id="sp-euro" aria-live="polite"></p>
   <label for="sp-cosa">Che cosa</label><input id="sp-cosa" name="cosa" maxlength="${Spese.MAX.cosa}" autocomplete="off" placeholder="Cena" value="${esc(v.cosa)}">
-  <fieldset><legend>Chi ha pagato</legend>${pillole('radio', 'da', chi, y => y === v.da)}</fieldset>
-  <fieldset><legend>Per chi</legend>${pillole('checkbox', 'per', chi, y => v.per.includes(y))}</fieldset>
+  ${solo ? `<input type="hidden" name="da" value="${esc(P[0].id)}"><input type="hidden" name="per" value="${esc(P[0].id)}">` : `<fieldset><legend>Chi ha pagato</legend>${pillole('radio', 'da', chi, y => y === v.da)}</fieldset>
+  <fieldset><legend>Per chi</legend>${pillole('checkbox', 'per', chi, y => v.per.includes(y))}</fieldset>`}
   <label for="sp-d">Quando</label><input id="sp-d" name="d" type="date" value="${esc(v.d)}">
-  <button class="btn wide" type="submit">Salva</button>${x ? '<button class="btn ghost" type="button" data-togli>Togli la spesa</button>' : '<p class="small mute">Te le hanno mandate? Incolla in «Che cosa» tutto il messaggio.</p>'}</form>`, {
+  <button class="btn wide" type="submit">Salva</button>${x ? '<button class="btn ghost" type="button" data-togli>Togli la spesa</button>' : solo ? '' : '<p class="small mute">Te le hanno mandate? Incolla in «Che cosa» tutto il messaggio.</p>'}</form>`, {
     mount: (b, chiudi) => {
       const f = b.querySelector('form'), q = f.elements.quanto, leggi = () => { const F = new FormData(f); return { valuta: EURO ? 'e' : F.get('valuta'), quanto: F.get('quanto'), cosa: F.get('cosa'), da: F.get('da'), per: F.getAll('per'), d: F.get('d') }; };
       // I centesimi di euro. Se l'importo in valuta non è cambiato resta il cambio di quando è stato scritto
@@ -595,7 +626,7 @@ function spesaSheet(k) {
     }
   });
 }
-const togliSpesa = async k => { const x = Store.get('spese', k); if (!await ask('Sparisce dai conti di questo telefono, e da quelli degli altri quando glieli mandi.', 'Togli')) return false; if (!x.r && daMandare().includes(k)) Store.del('spese', k); else scriviSpesa({ id: k, r: x.r + 1, via: true }); return true; };   // mai mandata: non serve ricordarsi che c'era
+const togliSpesa = async k => { const x = Store.get('spese', k); if (!await ask(daSolo() ? 'Sparisce dai conti di questo telefono.' : 'Sparisce dai conti di questo telefono, e da quelli degli altri quando glieli mandi.', 'Togli')) return false; if (!x.r && daMandare().includes(k)) Store.del('spese', k); else scriviSpesa({ id: k, r: x.r + 1, via: true }); return true; };   // mai mandata: non serve ricordarsi che c'era
 // Qualcuno ha dato i soldi: tutti, o una parte
 function pariSheet(da, a, c) {
   sheet('Segna come pagato', `<form class="parti alloggio" novalidate><p>${esc(da === io() ? `Hai dato i soldi ${Spese.ad(nomeDi(a))}?` : a === io() ? `${nomeDi(da)} ti ha dato i soldi?` : `${nomeDi(da)} ha dato i soldi ${Spese.ad(nomeDi(a))}?`)}</p><label for="pa-quanto">Quanto, in euro</label><input id="pa-quanto" name="quanto" inputmode="decimal" autocomplete="off" maxlength="16" value="${Spese.altri(c / 100, '').trim()}"><p class="small mute">L'app non muove soldi: lo scrive soltanto nei conti.</p><button class="btn wide" type="submit">Segna come pagato</button></form>`, {
@@ -729,7 +760,7 @@ function bigliettoSheet(k) {
 // ——— LA VALIGIA (valigia.js): quelle consigliate per il viaggio, le proprie, e quelle per tutti con scritto chi le porta ———
 const daPortare = () => T.creato ? Store.all('valigia') : [], inSieme = () => Viaggi.mio(T.id)?.v?.persone !== 1 || Valigia.comuni(daPortare()).length > 0;
 // Il nome di chi usa questo telefono, se l'ha già detto qui o nelle spese
-const ioNome = () => Store.get('gruppo', io())?.n || ls('valigia-io') || '', portoIo = x => Valigia.stesso(x.chi, ioNome());
+const ioNome = () => io() !== IO && Store.get('gruppo', io())?.n || ls('valigia-io') || '', portoIo = x => Valigia.stesso(x.chi, ioNome());
 // Si spunta quello che va nella propria valigia: non quello che porta un altro
 const daSpuntare = () => { const L = daPortare(); return [...T.valigia.map(x => x[0]), ...Valigia.mie(L).map(x => x.id), ...Valigia.comuni(L).filter(portoIo).map(x => x.id)]; };
 const valigiaQuante = () => { const s = ls('bag') || {}, L = daSpuntare(), f = L.filter(k => s[k]).length; return !L.length ? 'Che cosa portare, e chi lo porta' : f === L.length ? 'Tutto pronto' : f ? `${f} ${f === 1 ? 'pronta' : 'pronte'} su ${L.length}` : L.length === 1 ? 'Una cosa da portare' : `${L.length} cose da portare`; };
@@ -750,7 +781,7 @@ const cosaSu = (t, tutti) => { const n = Valigia.nuova(t, tutti, '', Store.get('
 function cosaIo(k) { const x = Store.get('valigia', k); if (!x) return; if (!ioNome()) return cosaSheet(k, true); scriviCosa({ ...x, r: x.r + 1, chi: ioNome() }); }
 // k: la cosa da cambiare. tutti: si parte da «per tutti»
 function cosaSheet(k, tutti) {
-  const x = k && Store.get('valigia', k), per = x ? !!x.tutti : !!tutti, noti = [...new Map([ioNome(), ...persone().map(p => p.n), ...Valigia.comuni(daPortare()).map(y => y.chi)].filter(Boolean).map(n => [n.toLowerCase(), n])).values()].slice(0, 8);
+  const x = k && Store.get('valigia', k), per = x ? !!x.tutti : !!tutti, noti = [...new Map([ioNome(), ...persone().filter(p => p.id !== IO).map(p => p.n), ...Valigia.comuni(daPortare()).map(y => y.chi)].filter(Boolean).map(n => [n.toLowerCase(), n])).values()].slice(0, 8);
   sheet(x ? 'Modifica' : per ? 'Una cosa per tutti' : 'Una cosa da portare', `<form class="parti alloggio" novalidate><label for="vl-t">Che cosa</label><input id="vl-t" name="t" maxlength="${Valigia.MAX.cosa}" required autocomplete="off" autocapitalize="sentences" value="${esc(x?.t || '')}">
   ${inSieme() && !x?.tutti ? `<fieldset><legend>Per chi</legend>${pillole('radio', 'per', [['io', 'Solo per me'], ['tutti', 'Una per tutti']], v => v === (per ? 'tutti' : 'io'))}</fieldset>` : ''}
   <div data-chi${per ? '' : ' hidden'}><label for="vl-chi">Chi ci pensa</label><input id="vl-chi" name="chi" maxlength="${Valigia.MAX.chi}" autocomplete="off" autocapitalize="words" placeholder="Ancora nessuno" value="${esc(x?.chi || '')}">${noti.length ? `<div class="pillole nomi">${noti.map(n => `<button type="button" data-n="${esc(n)}">${esc(n)}</button>`).join('')}</div>` : ''}
@@ -1805,7 +1836,7 @@ function renderInfo() {
   const sapere = avvisi('Da sapere', 'Buono a sapersi', `${cose(S.length)} utili sul posto`, `${altre.length ? righe(altre) : ''}${tranquille.length ? altre.length ? `<details class="road" id="pratiche"><summary><span><b>Prese, telefono, mance e simili</b><small>${cose(tranquille.length)}</small></span></summary><div class="rbody">${righe(tranquille)}</div></details>` : righe(tranquille) : ''}`);
   const cambio = parte('Cambio', 'Cambio', `Da ${esc(T.valuta.nome || VAL)} a euro`, EURO ? '' : `<div class="box conv"><div><label for="nok">${esc((T.valuta.nome || VAL).replace(/^./, c => c.toUpperCase()))} (${VAL})</label><input id="nok" type="number" inputmode="decimal" value="1000"></div><div><label for="eur">Euro (€)</label><input id="eur" type="number" inputmode="decimal"></div><p class="small mute" style="grid-column:1/-1;margin:0">Cambio indicativo: 1 € = ${String(T.valuta.cambio).replace('.', ',')} ${esc(T.valuta.simbolo)}</p></div>`, qui);
   const frasi = parte('Frasi', `Due parole${T.lingua ? ' di ' + esc(T.lingua) : ''}`, 'Salutare, ringraziare, chiedere', T.frasi.length ? `<ul class="phr">${T.frasi.map(([a, b, c]) => `<li><b${lingua}>${esc(a)}</b><span>${esc(b)}${c ? `<br><small class="mute">si dice: ${esc(c)}</small>` : ''}</span></li>`).join('')}</ul>` : '', qui);
-  const spese = parte('Spese', 'Spese in comune', 'Chi ha pagato, chi deve dare', speseHTML(), !pre);
+  const spese = parte('Spese', daSolo() ? 'Spese' : 'Spese in comune', daSolo() ? 'Quanto hai speso, e quanto resta' : 'Chi ha pagato, chi deve dare', speseHTML(), !pre);
   const bigliettiP = parte('Biglietti', 'Biglietti e prenotazioni', quantiBiglietti(), bigliettiHTML(), (pre || qui) && biglietti().length > 0);
   let h = pre ? prenotare + bigliettiP + (giorni <= 2 ? valigia + documenti + ricontrollare : ricontrollare + documenti + valigia) + emergenze + sicurezza + guidare + sapere + cambio + frasi + spese
     : qui ? emergenze + bigliettiP + cambio + spese + frasi + sicurezza + guidare + sapere + ricontrollare + prenotare + documenti + valigia
@@ -1981,6 +2012,7 @@ document.addEventListener('click', async e => {
     case 'spesa-via': togliSpesa(a.dataset.k); break;
     case 'spesa-pari': { const [da, a2, c] = a.dataset.k.split(' '); pariSheet(da, a2, +c); break; }
     case 'spese-chi': gruppoSheet(); break;
+    case 'tetto': tettoSheet(); break;
     case 'spese-manda': mandaSpese(); break;
     case 'biglietto': bigliettoSheet(a.dataset.k); break;
     case 'biglietto-nuovo': bigliettoForm(null, a.dataset.k); break;

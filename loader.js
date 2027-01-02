@@ -114,7 +114,8 @@ window.pronta = (function apri() {
   };
   const contiRighe = (spese, gruppo) => {
     const n = k => gruppo.find(p => p.id === k)?.n || '?', { tot, di } = Spese.conti(spese);
-    return [['Le spese in comune', `${Spese.soldi(tot)} in tutto`, ...Spese.pareggia(di).map(r => Spese.daDare(r, n))], ...spese.sort((a, b) => a.d < b.d ? -1 : 1).map(x => [x.pari ? Spese.ridati(x, n) : x.t || 'Spesa', `${Spese.soldi(x.c)}, ${Abbina.con('il', x.d)}`, !x.pari && Spese.chiPaga(x, n)])];
+    const solo = new Set(spese.flatMap(x => [x.da, ...x.per])).size < 2;   // chi viaggia da solo non divide niente
+    return [[solo ? 'Le tue spese' : 'Le spese in comune', `${Spese.soldi(tot)} in tutto`, ...Spese.pareggia(di).map(r => Spese.daDare(r, n))], ...spese.sort((a, b) => a.d < b.d ? -1 : 1).map(x => [x.pari ? Spese.ridati(x, n) : x.t || 'Spesa', `${Spese.soldi(x.c)}, ${Abbina.con('il', x.d)}`, !x.pari && !solo && Spese.chiPaga(x, n)])];
   };
   const nonTrovato = () => avviso('Viaggio non trovato', 'Il link è incompleto o sbagliato.');
   const sparito = () => avviso('Questo viaggio non si apre più', 'Il percorso che usava non è più nel nostro catalogo. Se qualcuno del gruppo lo ha già aperto sul suo telefono, lì si apre ancora: da Info si può salvare il PDF e mandarlo a tutti.');

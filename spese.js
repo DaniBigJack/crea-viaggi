@@ -56,6 +56,9 @@
     for (;;) { const d = ordina(D)[0], h = ordina(H)[0]; if (!d?.n || !h?.n) return R; passa(d, h); }
   }
 
+  // Quanto resta di una cifra a testa (centesimi), e quanto fa al giorno per i giorni che mancano. Si conta su tutto il viaggio e non a giornate: il noleggio e i letti si pagano spesso in una volta, e una media di due giorni direbbe il falso
+  const bilancio = (speso, tetto, giorni) => { const resta = tetto - speso; return { resta, alGiorno: resta > 0 && giorni > 0 ? Math.floor(resta / giorni) : null }; };
+
   // ——— unire due telefoni ———
   // Della stessa spesa (o persona) vale quella cambiata più volte. Se sono cambiate tutte e due lo stesso numero di volte si sceglie sempre la stessa, chiunque apra il link di chi
   const dentro = x => x.n != null ? x.n : JSON.stringify([x.c, x.o || 0, x.da, [...(x.per || [])].sort(), x.d, x.t, !!x.pari]);
@@ -102,6 +105,6 @@
   const ridati = (x, n, io) => { const b = x.per[0]; return x.da === io ? `Hai ridato soldi ${ad(n(b))}` : b === io ? `${n(x.da)} ti ha ridato soldi` : `${n(x.da)} ha ridato soldi ${ad(n(b))}`; };
   const chiPaga = (x, n, io, tutti = []) => `${x.da === io ? 'Hai pagato tu' : 'Ha pagato ' + n(x.da)}, ${tutti.length > 1 && x.per.length === tutti.length && tutti.every(p => x.per.includes(p)) ? tutti.length === 2 ? 'per tutti e due' : 'per tutti' : 'per ' + insieme(x.per.map(p => p === io ? 'te' : n(p)))}`;
 
-  const api = { MAX, nome, cosa, chiave, nuova, nuovaPari, somiglia, vive, numero, soldi, altri, centesimi, parti, conti, pareggia, novita, pezzi, dalLink, insieme, ad, daDare, ridati, chiPaga };
+  const api = { MAX, nome, cosa, chiave, nuova, nuovaPari, somiglia, vive, numero, soldi, altri, centesimi, parti, conti, pareggia, bilancio, novita, pezzi, dalLink, insieme, ad, daDare, ridati, chiPaga };
   if (typeof module === 'object') module.exports = api; else root.Spese = api;
 })(typeof window === 'object' ? window : globalThis);
