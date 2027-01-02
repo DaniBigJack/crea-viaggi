@@ -325,14 +325,14 @@ function gusti(P) {
 let aperti = false;
 function filtri(P) {
   if (!window.RACCONTA) return interruttore(P.length);
-  const [G, no] = gusti(P), accesi = nomiVoglie(r);
+  const [G, no] = gusti(P), C = A.cose(r), accesi = nomiVoglie({ voglie: A.voglie(r).filter(k => !C.some(c => A.COSE[c].largo === k)), cose: C });
   // Chi non guida non l'ha detto a nessuno: l'interruttore si vede subito. Se tutti i viaggi sono già senza auto non serve
   return `${r.senza || !P.length || P.some(o => A.giorniAuto(o.route)) ? interruttore(P.length) : ''}<details class="filtri"${aperti ? ' open' : ''}><summary><b>Che cosa ti piace</b> <span>${esc(accesi || 'scegli, se vuoi')}</span></summary>${G}</details>${no}`;
 }
 // Quello che manca nel catalogo si chiede a Daniele, con le sei risposte già scritte
 const manca = titolo => Chiedi.box(titolo, 'Scrivi a Daniele che viaggio vorresti: le destinazioni nuove si preparano su richiesta.',
   `Ciao Daniele! Nella tua app non ho trovato il viaggio che cerco.\nLe mie risposte: ${[...risposteDate().map(q => q.s(r[q.k])), ...(r.senza ? ['senza auto'] : [])].join(', ')}.${nomiVoglie(r) ? `\nMi piace: ${nomiVoglie(r)}.` : ''}\n\nMi piacerebbe andare a: `);
-const nomiVoglie = x => [...A.voglie(x).map(k => A.VOGLIE[k]), ...A.cose(x).map(k => A.COSE[k].n)].join(', ').toLowerCase(), stesse = (a, b) => V.numeri(a) === V.numeri(b) && !a.senza === !b.senza && nomiVoglie(a) === nomiVoglie(b) && A.libere(a).join() === A.libere(b).join() && String(a.via || '') === String(b.via || '') && a.dove?.nome === b.dove?.nome;   // le stesse risposte, con quello che sta accanto
+const nomiVoglie = x => [...A.cose(x).map(k => A.COSE[k].n), ...A.voglie(x).map(k => A.VOGLIE[k])].join(', ').toLowerCase(), stesse = (a, b) => V.numeri(a) === V.numeri(b) && !a.senza === !b.senza && nomiVoglie(a) === nomiVoglie(b) && A.libere(a).join() === A.libere(b).join() && String(a.via || '') === String(b.via || '') && a.dove?.nome === b.dove?.nome;   // le stesse risposte, con quello che sta accanto
 const TUTTE = '<p class="mete"><b>Sai già dove andare?</b> <a class="btn sec" href="#mete">Tutte le mete</a></p>';
 // Chi ha già le sei risposte non passa più dalla prima domanda, dov'è il riquadro: ci arriva da qui (verifica.js)
 const racconta = () => window.RACCONTA ? '<p class="rc-via"><a class="btn sec" href="#racconta">Racconta con parole tue</a></p>' : '';
