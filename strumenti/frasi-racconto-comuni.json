@@ -14,7 +14,7 @@
 ["mia moglie ed io, due settimane a giugno, bei paesaggi e buon cibo",{"mese":6,"giorni":14,"persone":2,"voglie":[null,"natura","citta","citta natura"],"resta":true}],
 ["un posto caldo dove rilassarci, 7 giorni a gennaio",{"mese":1,"giorni":7,"clima":2,"fatica":[null,1,2],"selvaggio":[null,1,2]}],
 ["voglio staccare la spina, 5 giorni a marzo",{"mese":3,"giorni":5,"fatica":[null,1,2],"resta":[true]}],
-["vorrei vedere posti nuovi e fare belle foto, 9 giorni a settembre",{"mese":9,"giorni":9,"resta":true}],
+["vorrei vedere posti nuovi e fare belle foto, 9 giorni a settembre",{"mese":9,"giorni":9,"voglie":"natura","resta":true}],
 ["ci piacciono le città d'arte e i musei, ponte dell'Immacolata",{"mese":12,"voglie":"citta"}],
 ["un viaggio avventuroso lontano dal turismo di massa, 2 settimane ad agosto",{"mese":8,"giorni":14,"selvaggio":[null,4,5],"fatica":[null,3,4]}],
 ["una meta poco turistica, a ottobre in due",{"mese":10,"persone":2,"selvaggio":[null,3,4,5]}],

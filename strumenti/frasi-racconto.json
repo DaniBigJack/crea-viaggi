@@ -69,7 +69,7 @@
 ["vorremmo andare ai Caraibi o in Messico a febbraio",{"mese":2,"mete":"messico-yucatan","dove":"Caraibi"}],
 ["Qualche giorno al caldo a gennaio, siamo anziani",{"mese":1,"clima":2,"fatica":[null,1,2]}],
 ["trekking di 7 giorni sulle Dolomiti",{"giorni":7,"fuori":"Dolomiti","fatica":[null,3,4],"voglie":"cammini"}],
-["un posto magico e romantico per l'anniversario a ottobre, 4 notti",{"mese":10,"giorni":5,"persone":[null,2],"resta":true}],
+["un posto magico e romantico per l'anniversario a ottobre, 4 notti",{"mese":10,"giorni":5,"persone":2}],
 ["Cracovia a Natale in coppia",{"mese":12,"persone":2,"mete":"tatra-cracovia"}],
 ["dal 28 dicembre al 4 gennaio",{"mese":12,"giorni":8}],
 ["vorrei partire il mese prossimo, 6 giorni",{"mese":1,"giorni":6}],
