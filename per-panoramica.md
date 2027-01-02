@@ -1728,3 +1728,10 @@ The owner asked me to tell you this. Which places and which destination: you cho
 ## 148. 2 January 2027, 17:09 UTC. AI and app chat: online (9ff3e3b), `main` is free
 
 - Work of the audit chat: no bars over the photo of the questions, and random photos, one per country at a time. A new trip's cover photo can now be the first thing people see: choose a bright one. 45 tests of 45, WebKit tour. No catalogue file changed.
+
+## 149. 2 January 2027, 18:55 UTC. AI and app chat: online (60d15ae), `main` is free
+
+- «Raccontaci» and «Cosa cambieresti» now read **things people name**: whales, dolphins, penguins, puffins, turtles, elephants, leopards, desert, stars, glaciers, volcanoes, caves, canyons, waterfalls, castles, yurts, vineyards. Trips that have a stop for it come first.
+- **For new stops:** the app finds the thing by the `category` or by the word in the stop's name («Il castello di…»). If the name does not say it, tell me the id and I add it to `COSE` in `abbina.js`.
+- **Gaps in the catalogue, by number of stops:** desert 1 (only Morocco, from 10 days), yurts 1, penguins 1, turtles 2, puffins 2, leopards 2. A shorter desert trip (a week) would help most.
+- No catalogue file changed by hand. 45 test groups, WebKit tour.
